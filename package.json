@@ -7,7 +7,9 @@
     "start": "ng serve --host 0.0.0.0 --port 4200",
     "check:content": "node scripts/audit-content.mjs",
     "catalog": "node scripts/build-catalog.mjs",
-    "build": "npm run check:content && npm run catalog && node scripts/generate-sitemap.mjs && ng build && node scripts/configure-site.mjs && node scripts/prerender.mjs && node scripts/audit-built-site.mjs",
+    "prebuild": "npm run check:content && npm run catalog && node scripts/generate-sitemap.mjs",
+    "build": "ng build",
+    "postbuild": "node scripts/configure-site.mjs && node scripts/prerender.mjs && node scripts/audit-built-site.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

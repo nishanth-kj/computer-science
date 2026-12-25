@@ -41,7 +41,7 @@ This is the command CI uses, and it exits when the tests finish. `ng test` runs 
 
 ## Build steps
 
-`npm run build` runs these in order and stops at the first failure:
+`npm run build` runs these in order and stops at the first failure. Steps 1 to 3 are the `prebuild` script in `package.json`, and steps 5 to 7 are `postbuild`:
 
 | # | Step | Result |
 | --- | --- | --- |

@@ -16,7 +16,7 @@ A new commit cancels an older run for the same pull request. Runs on `main` are 
 
 In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
 
-> The deploy job lists the build steps itself instead of calling `npm run build`, because it passes `--base-href`. If you change the build in `package.json`, change the workflow too.
+> The deploy job runs the same `npm run build` as everyone else, and adds `--base-href`. Change the steps only in `package.json`.
 
 ## Domain and base path
 

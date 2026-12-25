@@ -82,13 +82,7 @@ jobs:
           SITE_ORIGIN: ${{ steps.pages.outputs.base_url }}
           BASE_HREF: ${{ steps.pages.outputs.base_path }}/
         run: |
-          npm run catalog
-          node scripts/generate-sitemap.mjs
-          npx ng build --base-href "$BASE_HREF"
-          node scripts/configure-site.mjs
-          node scripts/prerender.mjs
-          node scripts/audit-built-site.mjs
-          node scripts/audit-editorial-content.mjs
+          npm run build -- --base-href "$BASE_HREF"
           touch dist/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
