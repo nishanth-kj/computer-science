@@ -1,82 +1,119 @@
+<div align="center">
+
+<img src="public/logo.svg" alt="Computer Science Handbook logo" width="96" height="96" />
+
 # Computer Science Handbook
 
-Static Angular website for computer science pages. Frontend only — no server, no database, no auth.
+A free road from your first program to expert-level computer science: narrated lessons, simulations, and practice questions.
 
-## Run locally
+[![CI and Deploy](https://github.com/nishanth-kj/computer-science/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/nishanth-kj/computer-science/actions/workflows/deploy.yml)
+![Angular 20](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
+![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+
+[Live site](https://computer-science.site) · [Documentation](docs/README.md) · [Report an issue](https://github.com/nishanth-kj/computer-science/issues)
+
+</div>
+
+## Overview
+
+Each lesson opens with a narrated flow diagram, then explains what the idea is, why it matters, how it works, and which mistakes to avoid. It ends with a quiz and links to primary sources. Many lessons also have code or an interactive simulation, such as a CPU scheduler, a TCP handshake, or a B+ tree. Subjects are ordered as a road map with an estimated study time for each course.
+
+The site is a static Angular app. It has no server, database, or user accounts. Every catalog page is written out as HTML at build time, so its text is available before JavaScript runs.
+
+## What's covered
+
+| Area | Lessons | Subjects |
+| --- | ---: | --- |
+| Programming | 126 | Programming Fundamentals, Programming Languages, Object-Oriented Design, Data Structures & Algorithms |
+| Languages in Depth | 69 | C Programming, C++ Programming, Rust Programming, Java Programming, Python Programming, JavaScript Programming, TypeScript Programming |
+| Mathematics | 69 | Discrete Mathematics, Engineering Mathematics |
+| Computer Hardware | 49 | Digital Logic, Computer Organization & Architecture, Embedded Systems & IoT |
+| Operating Systems | 70 | Operating Systems, Linux & the Shell |
+| Databases | 68 | Databases / DBMS |
+| Networks | 95 | Computer Networks |
+| Theory & Compilers | 42 | Theory of Computation, Compiler Design |
+| Software Engineering | 90 | Software Engineering, Web Development, Mobile Development, DevOps & Cloud, Human–Computer Interaction |
+| Cybersecurity | 22 | Cybersecurity |
+| Large Systems | 49 | Distributed Systems, System Design, Parallel Computing |
+| AI & Graphics | 142 | Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, Large Language Models, Computer Vision, Search & Recommendation, Robotics, Computer Graphics |
+| Aptitude | 19 | Reasoning & Aptitude |
+| **Total** | **910** | |
+
+## Quick start
+
+You need Node.js `^20.19`, `^22.12`, or `>=24`. CI uses Node 24.
 
 ```bash
+git clone https://github.com/nishanth-kj/computer-science.git
+cd computer-science
 npm install
 npm start
 ```
 
-Opens at [http://localhost:4200](http://localhost:4200).
+Open [http://localhost:4200](http://localhost:4200).
 
-## Production build
+## Scripts
 
-```bash
-npm run build
+| Command | What it does |
+| --- | --- |
+| `npm start` | Starts the development server on port 4200 |
+| `npm run build` | Builds the site into `dist/`, prerenders the pages, and runs the audits |
+| `npm run watch` | Rebuilds in development mode when files change |
+| `npm run check:content` | Checks every lesson, question, and link for missing or broken parts |
+| `npm run catalog` | Rebuilds the lesson catalog and study times after a content change |
+| `npm test` | Runs the tests with Vitest |
+
+See [docs/development.md](docs/development.md) for the build steps and troubleshooting.
+
+## Project structure
+
+```text
+src/
+  app/
+    app.routes.ts     Addresses; lesson routes come from the catalog
+    components/       Reusable parts: navigation, player, quiz, road map, simulations
+    layout/           App shell
+    pages/            One folder per kind of page, with its test
+    services/         SEO tags, consent, analytics, and ads
+  data/content/
+    subjects/         One file per subject: lessons, questions, and links
+    sections.json     Subject names and descriptions
+    section-groups.json   The road map, in order
+    catalog.json      Generated index of every lesson
+  lib/                Content lookup, languages, narration, theme
+public/               Files copied to the site root
+scripts/              Content check, catalog, sitemap, prerender, and site audit
+docs/                 Project documentation
 ```
 
-Static files land in `dist/`. The production build generates the sitemap, public site configuration, prerendered pages, and SEO/monetization audits.
+## Adding a topic
 
-## Deploy with GitHub Pages
+1. Add the lesson, its practice questions, and its links to `src/data/content/subjects/<section>.json`.
+2. Run `npm run check:content`, `npm test`, and `npm run build`.
 
-The workflow at `.github/workflows/deploy.yml` runs tests and a production build for pull requests. Pushes to `main` and manual workflow runs deploy the generated `dist/` directory to GitHub Pages.
+That one file is all you edit. The page, its address, the study time, search, and the sitemap follow from it. The [content guide](docs/content-guide.md) covers every field. The [editorial standards](docs/editorial-standards.md) describe what a good lesson contains.
 
-For a project site, use the base path selected by GitHub Pages; for the custom domain, configure the Pages domain and DNS correctly. The workflow reads the Pages URL, sets the matching base href, and generates canonical URLs and the sitemap.
+## Deployment
 
-## Optional analytics and advertising
+A push to `main` tests, builds, and deploys the site to GitHub Pages through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Pull requests are tested and built but not deployed.
 
-Analytics and advertising are disabled by default. The site does not load the configured analytics or AdSense scripts until a visitor chooses to allow optional services. Configure only genuine IDs from accounts you control using GitHub **Settings → Secrets and variables → Actions → Variables**:
+Analytics, advertising, and support links are off by default. [docs/deployment.md](docs/deployment.md) explains how to configure them.
 
-- `GA_MEASUREMENT_ID`: Google Analytics web stream ID such as `G-...`.
-- `ADSENSE_PUBLISHER_ID`: the publisher ID supplied by your AdSense account, in `ca-pub-0000000000000000` format.
-- `ADSENSE_IN_ARTICLE_SLOT`: the numeric in-article ad-unit ID generated in the approved AdSense account.
-- `SUPPORT_URL`: a live public HTTPS creator-support/donation page.
-- `DIGITAL_PRODUCTS_URL`: a live HTTPS storefront for original downloadable materials.
-- `NEWSLETTER_URL`: a live HTTPS signup page with an appropriate privacy notice.
+## Contributing
 
-The values are public browser configuration, not secrets. Do not put API keys, private payment tokens, or email-provider secrets in browser code or these public build variables.
+Corrections, clearer explanations, and new topics are welcome.
 
-### AdSense activation sequence
+1. [Open an issue](https://github.com/nishanth-kj/computer-science/issues) for an error or a larger proposal.
+2. Create a branch and make your change.
+3. Run `npm test` and `npm run build`.
+4. Open a pull request that says what changed and why.
 
-1. Improve the content and navigation and apply for AdSense in the account that owns the site.
-2. After the account supplies a genuine publisher ID, configure `ADSENSE_PUBLISHER_ID`. The build adds Google's publisher verification meta tag to `dist/index.html` and writes the matching authorized seller line to `dist/ads.txt`.
-3. After approval, create an in-article ad unit and configure `ADSENSE_IN_ARTICLE_SLOT`. Ads remain disabled unless both publisher and slot IDs are valid and the visitor allows optional services.
-4. Inspect `https://computer-science.site/ads.txt` and the homepage source after deploying. The build audit checks that the generated seller record and verification tag match the configured publisher ID.
-5. Complete Google's current privacy/consent requirements before enabling advertising for the regions you serve. The site's built-in banner is a basic first-party choice control, not a Google-certified CMP and does not create IAB TCF signals. Google requires a certified CMP integrated with the TCF when serving personalized ads to visitors in the EEA, UK, and Switzerland. Review Google's [publisher CMP requirements](https://support.google.com/adsense/answer/13554116). Do not treat passing the build as AdSense approval or legal compliance.
+## Documentation
 
-Never use a placeholder publisher ID or ad-unit ID. Leave the variables empty until the real account values exist. The site cannot request AdSense approval, configure account-side settings, or guarantee acceptance automatically.
-
-## Reader support and sponsorships
-
-The `/support` page explains reader support, the kinds of educational sponsorships considered, and how to contact the maintainer. No donation flow or paid sponsorship inventory is represented as active until a real destination or campaign is configured.
-
-- Reader support: configure `SUPPORT_URL` only after an account and destination are active.
-- Sponsorship inquiry: the page links to email; there are no invented visitor, reach, or impression claims. Use actual privacy-respecting analytics and current Search Console data when preparing a media kit.
-- Sponsored work: label paid placements near the content, preserve editorial independence, and do not sell favourable technical conclusions.
-- Digital products/newsletter: set the URLs only after the storefront or signup page is live.
-
-Use [docs/sponsorship-media-kit.md](docs/sponsorship-media-kit.md) as an internal template. Fill in verified figures before sending it to any prospective sponsor. See [docs/monetization-plan.md](docs/monetization-plan.md) for the wider roadmap and policy checklist.
-
-## Content quality
-
-Full lessons should teach a concept with a definition, rationale, mental model, worked trace, practical uses, mistakes, and answered questions. See [docs/editorial-standards.md](docs/editorial-standards.md) for authoring guidance. The production audit enforces a minimum editorial-coverage threshold and lists the remaining summary-only topics so they can be expanded deliberately.
-
-## Test
-
-```bash
-npm test
-```
-
-Run the full unit test and build workflow before merging changes. A green build validates the generated site structure; it does not validate the live domain's DNS, AdSense approval, CMP certification, audience metrics, payment links, or sponsorship sales process.
-
-Page specs live next to each screen in `src/app/pages/` (`home.spec.ts`, `library.spec.ts`, …).
-
-## Layout
-
-- `src/data/content/` — catalog and topic data
-- `src/lib/` — theme, content helpers, utilities
-- `src/app/components/` — layout and article
-- `src/app/pages/` — routed pages
-- `src/app/app.routes.ts` — home, library, fields, and topic pages
+- [Architecture](docs/architecture.md)
+- [Content guide](docs/content-guide.md)
+- [Development](docs/development.md)
+- [Deployment](docs/deployment.md)
+- [Editorial standards](docs/editorial-standards.md)
+- [All documentation](docs/README.md)

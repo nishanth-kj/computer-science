@@ -1,37 +1,29 @@
-import { Component, computed, effect, input, signal } from "@angular/core";
+import { Component, computed, inject, input } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { getSectionTopics, SECTION_BY_ID, topicHref } from "@/lib/content";
+import { AdSlot } from "@/app/components/ui/ad-slot/ad-slot";
+import { Icon } from "@/app/components/ui/icon";
+import { SECTION_BY_ID, getSectionTopics, studyMinutes, topicHref, type CatalogEntry } from "@/lib/content";
 import type { SectionId } from "@/lib/content/types";
-import { Pagination } from "@/app/components/ui/pagination/pagination";
+import { I18n } from "@/lib/i18n";
 
-const PAGE_SIZE = 20;
-
+/** A subject as a course: total time, a start button, and its lessons in order. */
 @Component({
   selector: "cs-section-view",
-  imports: [RouterLink, Pagination],
+  imports: [AdSlot, RouterLink, Icon],
   templateUrl: "./section-view.html",
   styleUrl: "./section-view.css",
 })
 export class SectionView {
+  private readonly i18n = inject(I18n);
+  readonly text = this.i18n.text;
+  readonly subject = this.i18n.subject;
   readonly topicHref = topicHref;
-  readonly pageSize = PAGE_SIZE;
   readonly id = input.required<string>();
-  readonly page = signal(1);
   readonly section = computed(() => SECTION_BY_ID[this.id() as SectionId]);
   readonly topics = computed(() => (this.section() ? getSectionTopics(this.id() as SectionId) : []));
-  readonly paged = computed(() => {
-    const start = (this.page() - 1) * PAGE_SIZE;
-    return this.topics().slice(start, start + PAGE_SIZE);
-  });
+  readonly time = computed(() => this.i18n.duration(studyMinutes(this.topics())));
 
-  constructor() {
-    effect(() => {
-      this.id();
-      this.page.set(1);
-    });
-  }
-
-  pad(n: number) {
-    return String(n).padStart(2, "0");
+  timeOf(topic: CatalogEntry) {
+    return this.i18n.duration(studyMinutes([topic]));
   }
 }

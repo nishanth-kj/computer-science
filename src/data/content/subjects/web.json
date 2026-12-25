@@ -1,0 +1,2400 @@
+{
+ "lessons": [
+  {
+   "slug": "how-the-web-works",
+   "section": "web",
+   "title": "How the Web Works",
+   "summary": "What happens between typing an address and seeing a page.",
+   "level": "beginner",
+   "prereqs": [
+    "http",
+    "dns"
+   ],
+   "related": [
+    "html-css",
+    "browser-rendering"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "The web is a system of documents and applications identified by URLs, transferred with HTTP, and displayed by browsers. A browser finds the server, requests the page, and then fetches everything the page refers to.",
+   "why": "Every web bug sits somewhere on this path. Knowing the steps tells you where to look first.",
+   "mental": "Ordering by post: look up the address, send a letter, get a parcel back, and find that it contains a list of more parcels to order.",
+   "points": [
+    "A URL holds a scheme, host, optional port, path, query, and fragment. The fragment is never sent to the server.",
+    "HTTP is stateless. Cookies or tokens carry identity from one request to the next.",
+    "HTML describes content, CSS describes appearance, and JavaScript adds behavior.",
+    "Status codes: 2xx success, 3xx redirect, 4xx client error, 5xx server error."
+   ],
+   "steps": [
+    "The browser asks DNS for the server's address",
+    "It opens a secure connection to the server",
+    "It sends an HTTP request for the page",
+    "The server replies with HTML",
+    "The browser fetches styles, scripts, and images, then draws the page"
+   ],
+   "usage": [
+    "Debugging a page that will not load",
+    "Every web application"
+   ],
+   "mistakes": [
+    "Thinking that the web and the internet are the same thing. The web is one application running on the internet.",
+    "Trusting data from the browser because your own page sent it."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between 401 and 403?",
+     "a": "401 means the request is not authenticated. 403 means the server knows who you are but refuses access.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why do sites need cookies if HTTP already has requests and responses?",
+     "a": "Each request stands alone. A cookie lets the server recognize that two requests come from the same session.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "html-css",
+   "section": "web",
+   "title": "HTML and CSS",
+   "summary": "HTML gives content its meaning, and CSS decides how that content looks and is laid out.",
+   "level": "beginner",
+   "prereqs": [
+    "how-the-web-works"
+   ],
+   "related": [
+    "dom-events",
+    "web-accessibility"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "HTML is a markup language of nested elements that describe the structure and meaning of a document. CSS is a language of rules that select those elements and set their appearance and layout.",
+   "why": "Meaningful HTML works for screen readers, search engines, and browsers before any styling loads. Keeping style separate lets one change restyle a whole site.",
+   "mental": "HTML is the skeleton and labels, and CSS is the clothing. You can change the clothes without moving a bone.",
+   "points": [
+    "Use elements for their meaning: `<button>` for actions, `<a>` for navigation, and headings in order.",
+    "The box model is content, padding, border, and margin. `box-sizing: border-box` makes width include padding and border.",
+    "When rules conflict, the cascade considers origin and importance, layers, specificity, and then source order.",
+    "Flexbox lays out along one axis. Grid lays out rows and columns together."
+   ],
+   "steps": [
+    "Write the content with meaningful elements",
+    "The browser builds a tree from the HTML",
+    "CSS selectors match elements in the tree",
+    "The cascade picks a winner for every property",
+    "Layout gives each box its size and position"
+   ],
+   "usage": [
+    "Every page on the web",
+    "Email templates and e-books"
+   ],
+   "mistakes": [
+    "Using a clickable `<div>` instead of a `<button>`, which loses keyboard and screen-reader support.",
+    "Adding `!important` to win a specificity fight, which makes the next one worse."
+   ],
+   "interview": [
+    {
+     "q": "Which wins, `#menu a` or `.nav .item a`?",
+     "a": "`#menu a`. Its specificity is one ID and one element (1,0,1), which beats two classes and one element (0,2,1).",
+     "level": "beginner"
+    },
+    {
+     "q": "When would you choose Grid over Flexbox?",
+     "a": "When rows and columns must line up together, such as a page layout or a gallery. Use Flexbox for a single row or column of items.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A box has width 200px, padding 10px, and border 2px. With the default `content-box` it takes 200 + 20 + 4 = 224px across. With `border-box` it takes exactly 200px."
+    }
+   ]
+  },
+  {
+   "slug": "dom-events",
+   "section": "web",
+   "title": "The DOM and Events",
+   "summary": "The live tree a browser builds from HTML, and how pages react to clicks, keys, and timers.",
+   "level": "intermediate",
+   "prereqs": [
+    "html-css",
+    "javascript"
+   ],
+   "related": [
+    "browser-rendering",
+    "frontend-frameworks"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "The Document Object Model is a tree of objects that represents the page and can be read or changed from JavaScript. Events are notifications that travel through that tree when something happens.",
+   "why": "Every interactive page changes this tree in response to events. Frameworks automate the work, but they do not remove it.",
+   "mental": "The page is a family tree. When a child shouts, its parent hears, then its grandparent, unless someone says \"stop\".",
+   "points": [
+    "An event goes down from the document (capture), reaches the target, and goes back up (bubble).",
+    "Event delegation puts one listener on a parent to handle many children, including ones added later.",
+    "JavaScript in a page runs on one main thread, so a long task blocks clicks and drawing.",
+    "Promise callbacks (microtasks) all run before the next timer callback (a task)."
+   ],
+   "steps": [
+    "The user clicks a button inside a list",
+    "The event travels down from the document",
+    "The button's own listener runs",
+    "The event bubbles up to the list",
+    "One listener on the list updates the page"
+   ],
+   "usage": [
+    "Menus, forms, and drag and drop",
+    "The internals of every front-end framework"
+   ],
+   "mistakes": [
+    "Putting user text in `innerHTML`, which can run an attacker's script. Use `textContent`.",
+    "Attaching a separate listener to each of a thousand rows."
+   ],
+   "interview": [
+    {
+     "q": "What prints first: `setTimeout(() => log(\"A\"), 0); Promise.resolve().then(() => log(\"B\")); log(\"C\")`?",
+     "a": "C, then B, then A. The current code finishes first, then microtasks, then timers.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between `preventDefault` and `stopPropagation`?",
+     "a": "`preventDefault` cancels the browser's own action, such as submitting a form. `stopPropagation` stops the event from reaching other elements.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "browser-rendering",
+   "section": "web",
+   "title": "How Browsers Render a Page",
+   "summary": "The path from HTML and CSS text to pixels, and which changes make the browser repeat it.",
+   "level": "intermediate",
+   "prereqs": [
+    "html-css",
+    "dom-events"
+   ],
+   "related": [
+    "web-performance"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "A browser parses HTML into the DOM and CSS into the CSSOM, combines them into a render tree, computes the geometry of every box, paints them, and composites the layers on screen.",
+   "why": "Smooth pages depend on repeating as little of this as possible. At 60 frames per second there are about 16.7 ms for everything.",
+   "mental": "A theater: write the cast list, assign costumes, mark positions on the stage, paint the set, then raise the curtain. Moving one actor may mean marking every position again.",
+   "points": [
+    "Changing size or position triggers layout, paint, and composite. Changing color triggers paint and composite.",
+    "Animating `transform` and `opacity` can usually skip layout and paint.",
+    "A plain `<script>` blocks parsing. `defer` waits until parsing ends and keeps the order, and `async` runs as soon as it arrives.",
+    "Reading a layout value just after changing styles forces an immediate layout, which is slow in a loop."
+   ],
+   "steps": [
+    "Parse HTML into the DOM tree",
+    "Parse CSS and match it to elements",
+    "Compute the size and position of every box",
+    "Paint colors, text, and images into layers",
+    "Composite the layers into the final frame"
+   ],
+   "usage": [
+    "Smooth animation",
+    "Finding the cause of slow pages in developer tools"
+   ],
+   "mistakes": [
+    "Animating `top` or `width` where `transform` would do.",
+    "Alternating reads and writes of layout in a loop."
+   ],
+   "interview": [
+    {
+     "q": "Why does CSS block rendering?",
+     "a": "Without it the browser would draw unstyled content and then redraw it, so it waits for the styles it knows about.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between `visibility: hidden` and `display: none`?",
+     "a": "A hidden element still takes up space in layout. An element with `display: none` is removed from layout completely.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "rest-apis",
+   "section": "web",
+   "title": "REST and Web APIs",
+   "summary": "Resources with URLs, acted on with standard HTTP methods, and the alternatives when that does not fit.",
+   "level": "intermediate",
+   "prereqs": [
+    "http",
+    "api-design"
+   ],
+   "related": [
+    "web-authentication",
+    "microservices"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "REST is an architectural style in which clients work with resources through uniform operations and stateless requests. In practice it usually means JSON over HTTP, with nouns in URLs and the method giving the action.",
+   "why": "Following HTTP's own rules gives you caching, safe retries, and tools that already understand your service.",
+   "mental": "A library desk. Every item has a shelf number, and there are only a few things you can ask: see it, add one, replace it, or remove it.",
+   "points": [
+    "GET is safe. GET, PUT, and DELETE are idempotent, so repeating them has the same effect as sending them once. POST is not.",
+    "201 means created, 204 means success without a body, 404 means not found, 409 means conflict, and 429 means too many requests.",
+    "Cursor paging stays correct when rows are inserted. Offset paging can skip or repeat rows.",
+    "GraphQL lets the client choose fields in one request. gRPC sends compact binary messages defined by a schema."
+   ],
+   "steps": [
+    "The client sends POST /orders with a unique key",
+    "The server checks who is asking and what they sent",
+    "It stores the order and the key together",
+    "It replies 201 with the new order's address",
+    "A retry with the same key returns the same order"
+   ],
+   "usage": [
+    "Mobile and web back ends",
+    "Integrations between companies"
+   ],
+   "mistakes": [
+    "Putting verbs in URLs, such as `/getUser`, or changing data with GET.",
+    "Retrying a payment POST without an idempotency key."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between PUT and PATCH?",
+     "a": "PUT replaces the whole resource and is idempotent. PATCH changes part of it and is idempotent only if the change is designed that way.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does stateless mean here?",
+     "a": "Each request carries everything needed to process it, so any server can handle it.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "web-authentication",
+   "section": "web",
+   "title": "Sessions, Tokens, and OAuth",
+   "summary": "How a site remembers who you are after you log in, and how \"sign in with\" works.",
+   "level": "intermediate",
+   "prereqs": [
+    "http",
+    "https"
+   ],
+   "related": [
+    "access-control",
+    "web-attacks"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "After checking a user's credentials, a server either stores a session and gives the browser its random ID in a cookie, or issues a signed token that carries the claims itself. OAuth 2.0 lets an app act for a user without seeing the password, and OpenID Connect adds identity to it.",
+   "why": "The session is as valuable as the password. Whoever holds it is the user, as far as the server can tell.",
+   "mental": "A cloakroom ticket and a festival wristband. The ticket means nothing without the cloakroom's records, and the wristband proves itself but is hard to cancel.",
+   "points": [
+    "Mark session cookies `HttpOnly`, `Secure`, and `SameSite`.",
+    "A JWT is signed, not encrypted. Anyone can read it, but nobody can change it without breaking the signature.",
+    "Sessions are easy to revoke. Tokens avoid a lookup but stay valid until they expire, so keep access tokens short-lived.",
+    "The recommended OAuth flow for apps is authorization code with PKCE."
+   ],
+   "steps": [
+    "The user chooses \"sign in with\" a provider",
+    "The app sends them to the provider's login page",
+    "The provider returns with a one-time code",
+    "The app exchanges the code for tokens",
+    "The app starts its own session for the user"
+   ],
+   "usage": [
+    "Single sign-on in companies",
+    "Letting a calendar app read your events"
+   ],
+   "mistakes": [
+    "Storing secrets inside a JWT because it looks scrambled.",
+    "Keeping the same session ID after login, which allows session fixation."
+   ],
+   "interview": [
+    {
+     "q": "How do you log out a user who has a JWT?",
+     "a": "Use short lifetimes and revoke the refresh token, or keep a server-side deny list. The token itself cannot be recalled.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between OAuth and OpenID Connect?",
+     "a": "OAuth grants access to resources. OpenID Connect adds an ID token that states who the user is.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "frontend-frameworks",
+   "section": "web",
+   "title": "Front-End Frameworks",
+   "summary": "Describe the interface as a function of state, and let the framework update the page.",
+   "level": "intermediate",
+   "prereqs": [
+    "dom-events",
+    "browser-rendering"
+   ],
+   "related": [
+    "web-performance"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "A front-end framework lets you build an interface from components whose templates depend on state. When the state changes, the framework works out which parts of the DOM must change and updates them.",
+   "why": "Updating the DOM by hand becomes unmanageable as features interact. Declaring the result removes a whole class of \"forgot to update that label\" bugs.",
+   "mental": "A spreadsheet. You change one cell, and every formula that depends on it updates by itself.",
+   "points": [
+    "React re-renders components and compares virtual trees. Signals, used in Angular, Solid, and others, track exactly which values changed.",
+    "Data usually flows down through inputs, and events flow up.",
+    "A stable key for each list item lets the framework move elements instead of rebuilding them.",
+    "Server-side rendering sends ready HTML. Hydration then attaches behavior to it in the browser."
+   ],
+   "steps": [
+    "State holds the list of tasks",
+    "The user ticks a task",
+    "An event updates the state",
+    "The framework finds what depends on it",
+    "Only the changed parts of the page update"
+   ],
+   "usage": [
+    "Dashboards, editors, and web apps",
+    "Component libraries shared between products"
+   ],
+   "mistakes": [
+    "Copying the same data into several states, which then disagree. Derive values where possible.",
+    "Using the array index as the key for a list that can be reordered."
+   ],
+   "interview": [
+    {
+     "q": "Why does server-side rendering help?",
+     "a": "Content appears before the JavaScript has loaded, and crawlers can read it. The page becomes interactive after hydration.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When do you not need a framework?",
+     "a": "For mostly static pages with little interaction. Plain HTML, CSS, and a little script load faster and last longer.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "web-performance",
+   "section": "web",
+   "title": "Web Performance",
+   "summary": "Making pages load quickly, respond at once, and stay still.",
+   "level": "intermediate",
+   "prereqs": [
+    "browser-rendering"
+   ],
+   "related": [
+    "caching-strategies",
+    "cdn"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "Web performance is how fast a page shows its content and reacts to the user. Core Web Vitals measure it with Largest Contentful Paint for loading, Interaction to Next Paint for responsiveness, and Cumulative Layout Shift for stability.",
+   "why": "Slow pages lose readers, most of all on cheap phones and weak networks, which is how many people use the web.",
+   "mental": "A restaurant: how soon the main dish arrives, how quickly the waiter reacts, and whether the table keeps moving while you eat.",
+   "points": [
+    "Good targets are LCP within 2.5 s, INP within 200 ms, and CLS of 0.1 or less, at the 75th percentile of visits.",
+    "Images are often the largest files. Use modern formats, correct sizes, and lazy loading below the first screen.",
+    "Always give images a width and height, so that their space is reserved.",
+    "Files with a hash in their name can be cached for a year, because new content gets a new name."
+   ],
+   "steps": [
+    "Measure real visits, not only your own laptop",
+    "Find what the biggest element is waiting for",
+    "Remove or shrink what blocks it",
+    "Reserve space so that nothing jumps",
+    "Measure again"
+   ],
+   "usage": [
+    "Shops and news sites",
+    "Any site used on mobile networks"
+   ],
+   "mistakes": [
+    "Lazy-loading the main image, which delays the largest paint.",
+    "Testing only on a fast computer with a warm cache."
+   ],
+   "interview": [
+    {
+     "q": "A page has a good LCP but feels stuck when tapped. What do you check?",
+     "a": "Long JavaScript tasks on the main thread, which hurt Interaction to Next Paint. Split them up or do less.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use the 75th percentile?",
+     "a": "It describes the experience of most visits, including slower ones, without being ruled by rare extremes.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "web-accessibility",
+   "section": "web",
+   "title": "Web Accessibility",
+   "summary": "Building pages that people can use with a keyboard, a screen reader, larger text, or low vision.",
+   "level": "beginner",
+   "prereqs": [
+    "html-css"
+   ],
+   "related": [
+    "usability",
+    "dom-events"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "Accessibility means that people with disabilities can perceive, operate, and understand a site. The Web Content Accessibility Guidelines organize this under four principles: perceivable, operable, understandable, and robust.",
+   "why": "Around one in six people lives with a significant disability, and many countries require accessible services by law. The same work helps people with a broken arm or bright sunlight on the screen.",
+   "mental": "A ramp beside the stairs. It was built for wheelchairs, and everyone with a suitcase uses it too.",
+   "points": [
+    "Normal text needs a contrast ratio of at least 4.5:1 for WCAG level AA, and large text needs 3:1.",
+    "Everything that works with a mouse must work with a keyboard, with a visible focus outline.",
+    "Images that carry meaning need alternative text. Decorative ones should have empty alt text.",
+    "Native elements come with roles and keyboard support. Use ARIA only when no native element fits."
+   ],
+   "steps": [
+    "Put the mouse away and press Tab",
+    "Check that you can always see where you are",
+    "Zoom the page to 200%",
+    "Listen to it with a screen reader",
+    "Run an automated checker for the rest"
+   ],
+   "usage": [
+    "Government and education sites",
+    "Any public product"
+   ],
+   "mistakes": [
+    "Removing the focus outline because it looks untidy.",
+    "Using color alone to show an error."
+   ],
+   "interview": [
+    {
+     "q": "Why is a `<div>` with a click handler a problem?",
+     "a": "It cannot be focused with the keyboard, has no role for screen readers, and ignores Enter and Space. A `<button>` does all of this.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can automated tools prove a page is accessible?",
+     "a": "No. They find some problems, such as missing labels and low contrast. Whether a page makes sense needs a person.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "same-origin-cors",
+   "section": "web",
+   "title": "Same-Origin Policy, CORS, and Security Headers",
+   "summary": "Which pages may read which answers, and how a server says yes.",
+   "level": "intermediate",
+   "prereqs": [
+    "how-the-web-works",
+    "http"
+   ],
+   "related": [
+    "web-attacks",
+    "rest-apis",
+    "web-authentication"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "An origin is the scheme, host, and port of an address. The same-origin policy stops a page from reading data that belongs to another origin. CORS is a set of response headers with which a server allows chosen origins to read its answers.",
+   "why": "Without this rule, any page you open could read your mail in another tab. It also explains one of the most common errors in web work.",
+   "mental": "A post office that delivers letters to anyone, but lets you open a reply only if the sender wrote your name on the allowed list.",
+   "points": [
+    "https://a.example and https://api.a.example are different origins, and so are ports 443 and 8443.",
+    "The browser enforces the policy. A command-line tool ignores it, so CORS does not protect your API by itself.",
+    "Some requests need a preflight: the browser first sends OPTIONS and asks for permission.",
+    "With cookies, the server must name the exact origin. The star is not allowed.",
+    "A content security policy limits which scripts may run. HSTS makes browsers use HTTPS only."
+   ],
+   "steps": [
+    "A page on one origin calls an API on another",
+    "The browser sees a custom header and pauses",
+    "The browser sends an OPTIONS request with the origin",
+    "The server answers with the allowed origin and headers",
+    "The browser finds the page's origin in the answer",
+    "The browser sends the real request",
+    "The page may now read the reply"
+   ],
+   "usage": [
+    "Single-page apps with a separate API",
+    "Loading fonts and scripts from other hosts"
+   ],
+   "mistakes": [
+    "Copying any origin from the request into the reply while also allowing cookies, which lets every site in.",
+    "Trying to fix a CORS error in the page. The change belongs on the server."
+   ],
+   "interview": [
+    {
+     "q": "Does CORS stop cross-site request forgery?",
+     "a": "No. A simple form post is still sent, and only reading the reply is blocked. Use SameSite cookies and CSRF tokens.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can a page show an image from another site but not read its pixels?",
+     "a": "Embedding is allowed for history's sake. Reading the content would leak data, so it needs permission.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A page at https://shop.example sends JSON with PUT to https://api.example. The browser first asks with OPTIONS. If the reply contains Access-Control-Allow-Origin: https://shop.example and allows PUT and Content-Type, the PUT follows. If not, the PUT is never sent and the script sees only an error."
+    }
+   ]
+  },
+  {
+   "slug": "responsive-layout",
+   "section": "web",
+   "title": "Responsive Layout: Flexbox and Grid",
+   "summary": "Arranging one page so that it reads well on a phone, a laptop, and a wide screen.",
+   "level": "beginner",
+   "prereqs": [
+    "html-css"
+   ],
+   "related": [
+    "mobile-ui-navigation",
+    "web-accessibility",
+    "browser-rendering"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "Responsive layout lets a page adapt to the space it has. CSS gives two main tools: flexbox places items along one line, a row or a column, and grid places items in rows and columns at the same time.",
+   "why": "People open the same page on screens from about 320 to over 2,500 pixels wide. One flexible page is far easier to maintain than a separate site for each size.",
+   "mental": "Water in different jars. The amount is the same, and it takes the shape of whatever holds it.",
+   "points": [
+    "In flexbox, `flex-grow` shares out spare space, `flex-shrink` takes away missing space, and `flex-basis` is the starting size.",
+    "In grid, the unit `fr` means one share of the space left after fixed columns and gaps.",
+    "`repeat(auto-fit, minmax(200px, 1fr))` fits as many columns of at least 200 pixels as possible, with no media query.",
+    "A media query changes rules by screen size. A container query changes them by the size of the parent box.",
+    "The viewport meta tag with `width=device-width` tells phones to use their real width and not a wide desktop page.",
+    "Prefer relative units such as rem and %. Set `max-width: 100%` on images so that they never overflow."
+   ],
+   "steps": [
+    "The browser reads the width of the screen",
+    "Media queries that match switch their rules on",
+    "The container subtracts fixed columns and gaps",
+    "The space left is divided into shares",
+    "Items that do not fit wrap to a new line",
+    "Heights grow to hold the wrapped text",
+    "The page is painted at its new shape"
+   ],
+   "usage": [
+    "Every modern website",
+    "Email previews, dashboards, and web apps"
+   ],
+   "mistakes": [
+    "Setting fixed widths in pixels, which forces sideways scrolling on small screens.",
+    "Changing the visual order with CSS while the source order stays the same. Keyboard and screen reader users then get a confusing order."
+   ],
+   "interview": [
+    {
+     "q": "When do you choose flexbox and when grid?",
+     "a": "Flexbox for one line of items, such as a toolbar. Grid when rows and columns must line up, such as a page layout or a gallery.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does mobile-first mean?",
+     "a": "You write the small-screen rules as the default and add rules for wider screens with min-width queries. Phones then load the simplest styles.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A container is 1,000 pixels wide with `grid-template-columns: 200px 1fr 3fr` and a 20-pixel gap. Two gaps take 40 pixels, so 1,000 − 200 − 40 = 760 pixels are left. There are 4 shares of 190 pixels. The columns are 200, 190, and 570 pixels. On a 400-pixel phone, a media query changes it to one column."
+    }
+   ]
+  },
+  {
+   "slug": "web-forms",
+   "section": "web",
+   "title": "Forms and Validation",
+   "summary": "Collecting input from people, checking it kindly in the browser, and checking it strictly on the server.",
+   "level": "beginner",
+   "prereqs": [
+    "html-css",
+    "http"
+   ],
+   "related": [
+    "web-accessibility",
+    "web-attacks",
+    "backend-request-lifecycle"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "An HTML form groups labeled controls and sends their values to a server as name and value pairs. Validation checks that the values make sense, first in the browser for quick help and then on the server for safety.",
+   "why": "Forms are where users sign up, pay, and leave. A confusing form loses customers, and an unchecked one lets bad data into the system.",
+   "mental": "A clerk at a counter who points out a missing date, and a back office that still checks every page before filing it.",
+   "points": [
+    "GET puts the values in the URL and suits searches. POST puts them in the request body and suits changes.",
+    "Every control needs a `<label>` tied to it. Placeholder text disappears when typing starts and is not a label.",
+    "Built-in rules such as `required`, `type=\"email\"`, `min`, and `pattern` need no script.",
+    "Browser checks can be skipped by anyone, so the server must repeat every rule.",
+    "Show an error next to its field, say how to fix it, and keep what the user already typed.",
+    "Use `autocomplete` and the right input type, so that phones show the best keyboard."
+   ],
+   "steps": [
+    "The user fills in the fields and presses the button",
+    "The browser runs its built-in checks",
+    "A failed check moves focus to the first bad field",
+    "When all pass, the browser sends the values",
+    "The server checks every value again",
+    "Bad values return an error with the field names",
+    "Good values are saved and the user is redirected"
+   ],
+   "usage": [
+    "Sign-up, checkout, and search pages",
+    "Internal tools for entering data"
+   ],
+   "mistakes": [
+    "Trusting hidden fields. A hidden price can be edited by the sender, so look up the price on the server.",
+    "Rejecting valid input with rules that are too strict, such as names without spaces or accents."
+   ],
+   "interview": [
+    {
+     "q": "Why redirect after a successful POST?",
+     "a": "Without it, refreshing the page repeats the POST. A redirect makes the last request a harmless GET.",
+     "level": "beginner"
+    },
+    {
+     "q": "If the server checks everything, why check in the browser?",
+     "a": "It gives instant feedback without a round trip. It is there for comfort, not for safety.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An order form has quantity with `min=\"1\"` and `max=\"10\"`. A user types 50, and the browser refuses to send. Someone else sends quantity=50 directly without a browser. The server checks 1 ≤ 50 ≤ 10, finds it false, and answers status 422 with the message \"Quantity must be from 1 to 10\". For quantity=5, it saves the order and answers 303 to the receipt page, so refreshing does not order twice."
+    }
+   ]
+  },
+  {
+   "slug": "http-caching",
+   "section": "web",
+   "title": "HTTP Caching",
+   "summary": "Reusing a stored response instead of asking for it again, under rules the server sets.",
+   "level": "intermediate",
+   "prereqs": [
+    "http"
+   ],
+   "related": [
+    "cdn",
+    "web-performance",
+    "caching-strategies",
+    "service-workers"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "HTTP caching lets a browser or a shared cache keep a response and use it for later requests. Headers say how long the copy is fresh, who may keep it, and how to check whether an old copy is still valid.",
+   "why": "The fastest request is the one never sent. Good caching makes repeat visits feel instant and removes most of the load from a server.",
+   "mental": "A carton of milk. Before the date you just drink it. After the date you smell it first, and you often find it is still good.",
+   "points": [
+    "`Cache-Control: max-age=600` keeps a copy fresh for 600 seconds from when the server created it.",
+    "`no-store` forbids keeping a copy. `no-cache` allows a copy but demands a check before each use.",
+    "`private` allows only the user's own browser to store it. `public` and `s-maxage` address shared caches such as a CDN.",
+    "An `ETag` names a version. The browser sends it back in `If-None-Match`, and the server answers 304 with no body if nothing changed.",
+    "`Vary` lists request headers that lead to different responses, such as Accept-Encoding.",
+    "For files with a content hash in the name, use `max-age=31536000, immutable`. A change gives a new name, so the old copy never matters."
+   ],
+   "steps": [
+    "The browser needs a file and looks in its cache",
+    "A fresh copy is used at once with no request",
+    "A stale copy is checked by sending its ETag",
+    "The server compares the ETag with the current version",
+    "If they match, it answers 304 with no body",
+    "The browser marks the old copy fresh again",
+    "If they differ, a full new response replaces it"
+   ],
+   "usage": [
+    "Browsers and CDNs",
+    "Reducing load on public APIs"
+   ],
+   "mistakes": [
+    "Reading no-cache as do not store. It stores the response, but checks it before every use.",
+    "Letting a shared cache keep a personal page. Mark it `private` or `no-store`, or one user may see another's data."
+   ],
+   "interview": [
+    {
+     "q": "How do you update a file that is cached for a year?",
+     "a": "Change its URL, usually by putting a hash of the content in the file name. The page that names it is cached only briefly.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does a 304 save, and what does it not save?",
+     "a": "It saves sending the body. It still costs one round trip to the server.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 200 KB script has `max-age=600` and `ETag: \"v7\"`. At 0 s it is downloaded. At 300 s it comes from the cache with no traffic. At 700 s it is stale, so the browser sends `If-None-Match: \"v7\"`. The server answers 304 with about 0.3 KB of headers. The copy is fresh for another 600 s, and nearly 200 KB was saved."
+    }
+   ]
+  },
+  {
+   "slug": "browser-storage",
+   "section": "web",
+   "title": "Cookies and Browser Storage",
+   "summary": "The places where a website can keep data in the browser, and which one to use.",
+   "level": "beginner",
+   "prereqs": [
+    "http",
+    "dom-events"
+   ],
+   "related": [
+    "web-authentication",
+    "data-privacy",
+    "service-workers",
+    "same-origin-cors"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "HTTP itself remembers nothing between requests. A cookie is a small piece of text that the browser stores and sends back to the server automatically. Web storage and IndexedDB keep larger data that only the page's own scripts can read.",
+   "why": "Logins, carts, and settings all depend on remembering something. Choosing the wrong place can slow every request or expose a session to theft.",
+   "mental": "A coat check ticket, a sticky note, and a filing cabinet. The ticket is shown at the desk each time, and the other two stay at home.",
+   "points": [
+    "A cookie holds about 4 KB and travels with every matching request, so keep it tiny.",
+    "`HttpOnly` hides a cookie from scripts, `Secure` limits it to HTTPS, and `SameSite` limits sending it from other sites.",
+    "Without `Max-Age` or `Expires`, a cookie lasts for the browser session.",
+    "`localStorage` keeps strings, about 5 MB per origin, until they are cleared. `sessionStorage` lasts for one tab. Both block the page while they work.",
+    "IndexedDB is an asynchronous database for large structured data and files.",
+    "The browser may clear stored data when space is low, and users can clear it at any time. Keep the real copy on the server."
+   ],
+   "steps": [
+    "The user signs in",
+    "The server creates a session with a random ID",
+    "Its response asks the browser to set a cookie",
+    "The browser stores the cookie for that site",
+    "Each later request carries the cookie automatically",
+    "The server finds the session by its ID",
+    "Signing out deletes the session and the cookie"
+   ],
+   "usage": [
+    "Logins and shopping carts",
+    "Web apps that work without a connection"
+   ],
+   "mistakes": [
+    "Keeping session tokens in localStorage. Any script injected into the page can read them, while an HttpOnly cookie stays hidden.",
+    "Storing an object directly in localStorage. It becomes the text [object Object], so convert it with JSON.stringify first."
+   ],
+   "interview": [
+    {
+     "q": "Why does deleting the cookie not fully sign a user out?",
+     "a": "A copied cookie still works while the session exists. The server must delete or expire the session too.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does SameSite=Lax do?",
+     "a": "The cookie is left out of most requests started by other sites, but it is still sent when the user follows a normal link to the site.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A page loads 40 files from its own site and has 3 KB of cookies. Each request carries them, so 40 × 3 = 120 KB goes up before anything arrives (compression in newer HTTP versions lowers this). Moving 2.9 KB of settings to localStorage leaves a 0.1 KB session cookie, and the total falls to 4 KB."
+    }
+   ]
+  },
+  {
+   "slug": "graphql-grpc",
+   "section": "web",
+   "title": "GraphQL and gRPC",
+   "summary": "Two alternatives to REST: one lets the client pick its fields, the other makes fast typed calls between services.",
+   "level": "intermediate",
+   "prereqs": [
+    "rest-apis"
+   ],
+   "related": [
+    "api-design",
+    "backend-request-lifecycle",
+    "microservices",
+    "quic-http3"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "GraphQL is a query language for APIs. The client sends one query that names exactly the fields it wants. gRPC is a framework for calling functions on another machine, with messages defined in a schema and sent in a compact binary form over HTTP/2.",
+   "why": "A screen may need data from five REST calls, and a busy service may make thousands of internal calls a second. These tools address those two different problems.",
+   "mental": "Ordering à la carte, against a pneumatic tube between two offices that accepts only standard capsules.",
+   "points": [
+    "GraphQL usually has one endpoint and a typed schema. A query reads, a mutation changes, and a subscription streams updates.",
+    "GraphQL avoids over-fetching (too much data) and under-fetching (too many calls).",
+    "Its main server trap is the N+1 problem: one query for a list, then one more per item. Batching the lookups fixes it.",
+    "Limit the depth and cost of queries, because a client can ask for something huge. Caching by URL is also harder than in REST.",
+    "gRPC uses Protocol Buffers. Fields are identified by number, so never reuse the number of a removed field.",
+    "gRPC supports streaming in both directions and deadlines. Browsers need a proxy layer such as gRPC-Web."
+   ],
+   "steps": [
+    "The client writes a query naming its fields",
+    "The server checks it against the schema",
+    "A resolver function runs for each field",
+    "Lookups of the same kind are batched together",
+    "The database answers one query per batch",
+    "The server builds JSON in the shape of the query",
+    "The client receives only what it asked for"
+   ],
+   "usage": [
+    "Mobile apps that combine many kinds of data",
+    "Calls between internal services"
+   ],
+   "mistakes": [
+    "Choosing GraphQL to make a slow database fast. It changes how you ask, not how quickly the data is found.",
+    "Expecting HTTP status codes to report every GraphQL error. Many servers answer 200 with an `errors` list in the body."
+   ],
+   "interview": [
+    {
+     "q": "When is plain REST still the best choice?",
+     "a": "For simple public resources, where URLs, standard status codes, and HTTP caching do most of the work for free.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is a gRPC message smaller than JSON?",
+     "a": "It sends field numbers and binary values, and not repeated field names and text.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A page lists 20 posts, each with its author's name. Without batching, the server runs 1 query for the posts and 20 for the authors, 21 in all. With batching, it collects the 20 author IDs and runs one query with all of them, so the total is 2. At 2 ms per query in sequence, the time falls from 42 ms to 4 ms."
+    }
+   ]
+  },
+  {
+   "slug": "rendering-strategies",
+   "section": "web",
+   "title": "Server, Static, and Client Rendering",
+   "summary": "Choosing whether the HTML is made at build time, on each request, or inside the browser.",
+   "level": "intermediate",
+   "prereqs": [
+    "frontend-frameworks",
+    "browser-rendering"
+   ],
+   "related": [
+    "web-performance",
+    "seo-basics",
+    "cdn",
+    "build-tools"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "Every page becomes HTML somewhere. Static generation builds it once before release, server rendering builds it for each request, and client rendering sends a nearly empty page whose JavaScript builds the content in the browser.",
+   "why": "This choice decides how fast the first text appears, how much the servers work, and how easily search engines read the page.",
+   "mental": "A bakery with bread ready on the shelf, a kitchen that cooks each order, and a box of ingredients sent to your home.",
+   "points": [
+    "Static pages are the fastest and cheapest, and a CDN can serve them. They suit content that is the same for everyone.",
+    "Server rendering suits personal or fast-changing pages. Each request costs server time.",
+    "Client rendering suits apps behind a login. The first view waits for the script to download and run.",
+    "Hydration attaches event handlers to HTML that came from the server. Until it finishes, buttons may look ready but do nothing.",
+    "Incremental regeneration rebuilds a static page after a set time. Streaming sends the HTML in parts as they become ready.",
+    "Many sites mix the strategies page by page, or keep small interactive islands in static HTML."
+   ],
+   "steps": [
+    "The browser asks for a page",
+    "The server or CDN returns ready HTML",
+    "The browser shows the text at once",
+    "The script downloads in the background",
+    "The framework matches its components to the HTML",
+    "It attaches the event handlers",
+    "The page now reacts to clicks"
+   ],
+   "usage": [
+    "Online shops, blogs, and documentation",
+    "Dashboards behind a login"
+   ],
+   "mistakes": [
+    "Rendering a page on the server and then drawing something different in the browser, such as a local time. This causes a hydration mismatch.",
+    "Using client rendering for articles, where readers and crawlers want plain text first."
+   ],
+   "interview": [
+    {
+     "q": "How would you render a news article and its comments?",
+     "a": "Build the article statically or cache it, because everyone sees the same text. Load the comments afterward, because they change often.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does server rendering remove the need for JavaScript?",
+     "a": "It removes the need for the first view. Interactive parts still need a script, which must be hydrated.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Suppose a round trip takes 100 ms, the server needs 150 ms to build a page, and the script takes 600 ms to download and run. A static page shows text after about 100 ms. Server rendering shows it after 100 + 150 = 250 ms. Client rendering needs the empty page (100), the script (600), and a data call (100 + 150), so text appears after about 950 ms."
+    }
+   ]
+  },
+  {
+   "slug": "build-tools",
+   "section": "web",
+   "title": "Build Tools and Bundling",
+   "summary": "Turning many source files into a few small files that browsers can load quickly.",
+   "level": "intermediate",
+   "prereqs": [
+    "javascript",
+    "frontend-frameworks"
+   ],
+   "related": [
+    "web-performance",
+    "ci-cd",
+    "package-management",
+    "webassembly"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "A web build tool follows the imports in your code, translates newer or typed syntax into JavaScript that browsers understand, and joins the modules into bundles. It also shrinks the files and gives them names that suit caching.",
+   "why": "Source code is written for people, in hundreds of small files. Sending it unchanged would mean many requests and much unused code.",
+   "mental": "Packing for a trip. You lay everything out, leave behind what you will not use, and fold the rest tightly into two bags.",
+   "points": [
+    "Transpiling rewrites syntax, for example TypeScript to JavaScript. A polyfill adds a missing function while the page runs.",
+    "Tree shaking drops exports nobody imports. It depends on static `import` and `export` statements.",
+    "Code splitting makes separate chunks, and `import()` loads one only when it is needed.",
+    "Minifying removes spaces and shortens names. The server then compresses the text with gzip or Brotli.",
+    "A content hash in the file name allows caching for a long time.",
+    "A source map links the shrunken code back to the original lines for debugging."
+   ],
+   "steps": [
+    "The tool starts at the entry file",
+    "It follows each import to build a module graph",
+    "Each file is translated to plain JavaScript",
+    "Unused exports are removed",
+    "The modules are grouped into chunks",
+    "The chunks are minified and named by their hash",
+    "The HTML is updated to load the new names"
+   ],
+   "usage": [
+    "Almost every modern front-end project",
+    "Packaging libraries for others"
+   ],
+   "mistakes": [
+    "Importing a whole library for one function when the library cannot be tree-shaken.",
+    "Putting a secret key in front-end code. Everything in a bundle can be read by anyone who opens the page."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between transpiling and a polyfill?",
+     "a": "Transpiling changes syntax before release. A polyfill supplies a missing object or function while the page runs.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why split vendor code from your own?",
+     "a": "Libraries change rarely. In their own hashed file they stay in the cache when you release new app code.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An app has 900 KB of source in 300 modules. Tree shaking removes 250 KB, leaving 650. Splitting moves a 300 KB chart library into a chunk loaded only on the report page, so the first page needs 350 KB. Minifying cuts that to 160 KB, and Brotli to about 45 KB. At 1 MB per second that is 0.045 s of transfer instead of 0.9 s."
+    }
+   ]
+  },
+  {
+   "slug": "service-workers",
+   "section": "web",
+   "title": "Service Workers and Progressive Web Apps",
+   "summary": "A script that sits between a page and the network, so that a website can work offline.",
+   "level": "intermediate",
+   "prereqs": [
+    "javascript",
+    "http-caching"
+   ],
+   "related": [
+    "offline-first",
+    "push-notifications",
+    "browser-storage"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "A service worker is a script the browser runs in the background, separate from any page. It can answer the network requests of its pages from a cache. A progressive web app is a website that uses such features to be installed and to work without a connection.",
+   "why": "Networks fail in trains, elevators, and crowded halls. A site that opens anyway feels like an installed app, and there is no store in between.",
+   "mental": "A concierge at the door. Every request passes the concierge, who may hand over a stored copy or send someone out for a new one.",
+   "points": [
+    "It works only over HTTPS (localhost is allowed for development) and has no access to the page's elements.",
+    "Its life has three stages: install, wait, and activate. By default a new version waits until pages using the old one close.",
+    "Cache first suits files that never change under one name. Network first suits fresh data, with the cache as a fallback.",
+    "Stale-while-revalidate answers from the cache at once and updates the copy for next time.",
+    "The browser may stop a worker when it is idle, so keep state in IndexedDB and not in variables.",
+    "A web app manifest gives the name, icons, and start page used for installing."
+   ],
+   "steps": [
+    "The page registers the service worker",
+    "The worker installs and stores the main files",
+    "It activates and takes control of later pages",
+    "A page asks for a file",
+    "The worker looks for it in the cache",
+    "A stored copy is returned without the network",
+    "A missing file is fetched and then stored"
+   ],
+   "usage": [
+    "News, travel, and note apps",
+    "Shops for areas with weak networks"
+   ],
+   "mistakes": [
+    "Caching the main HTML page cache first with no update plan. Users can be stuck on an old release.",
+    "Assuming the worker runs all the time. It starts for an event and is stopped soon after."
+   ],
+   "interview": [
+    {
+     "q": "How is a service worker different from the HTTP cache?",
+     "a": "The HTTP cache follows headers automatically. A service worker runs your code, so you decide what to store, when to use it, and what to show offline.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does it require HTTPS?",
+     "a": "It can change every response of a site. Over plain HTTP, an attacker on the network could install a harmful one.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A train timetable stores 6 files (180 KB) on install. In a tunnel, the user opens the app. The worker finds the page, style, and script in the cache and returns them in a few milliseconds. The request for live delays fails, so it returns the copy saved at 08:10, and the page shows \"Last updated 08:10\"."
+    }
+   ]
+  },
+  {
+   "slug": "seo-basics",
+   "section": "web",
+   "title": "Search Engine Optimization",
+   "summary": "Making pages easy for search engines to find, understand, and recommend.",
+   "level": "beginner",
+   "prereqs": [
+    "how-the-web-works",
+    "html-css"
+   ],
+   "related": [
+    "rendering-strategies",
+    "web-performance",
+    "inverted-index",
+    "information-architecture"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "Search engine optimization, or SEO, is the work that helps a page appear for the searches it truly answers. An engine crawls pages by following links, indexes what they say, and ranks them for each query. SEO improves all three steps.",
+   "why": "Many visits begin with a search. A useful page that is blocked, slow, or unclear might as well not exist.",
+   "mental": "A library. A book must reach the building, be placed in the catalog, and have a clear title before anyone can borrow it.",
+   "points": [
+    "Give each page one clear topic, a unique title, one main heading, and a readable URL.",
+    "`robots.txt` asks crawlers not to fetch certain paths. It does not reliably keep a page out of results. A `noindex` rule does, but only if the page can be crawled.",
+    "A sitemap lists the pages you want found. Links between your own pages help even more.",
+    "A canonical link names the main version when the same content has several URLs.",
+    "Structured data describes the page in a form machines can read. It can enable richer results, but it does not guarantee them.",
+    "Useful, original content and links from trusted sites matter most. Buying links or hiding text breaks the rules of search engines."
+   ],
+   "steps": [
+    "A crawler follows a link to the page",
+    "It checks whether robots.txt allows the visit",
+    "It downloads and renders the page",
+    "The text, title, and links are analyzed",
+    "The page is added to the index",
+    "A person types a query",
+    "The engine ranks matching pages and shows the best"
+   ],
+   "usage": [
+    "Public sites, shops, and documentation",
+    "Planning a new site's structure"
+   ],
+   "mistakes": [
+    "Blocking a page in robots.txt and adding noindex to it. The crawler cannot read the page, so it never sees the noindex.",
+    "Repeating a keyword many times. It reads badly and can lower the ranking."
+   ],
+   "interview": [
+    {
+     "q": "Why might a page not appear in search?",
+     "a": "It may be unlinked, blocked, marked noindex, treated as a duplicate, or judged too thin. Check in the order crawl, index, rank.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can you pay a search engine to rank higher in normal results?",
+     "a": "No. Ads are sold separately and labeled. Normal results depend on relevance and quality.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A shop shows one shoe at 12 URLs, one for each color and sort order. Links and signals are divided among them. The team adds a canonical link from all 12 to the main URL and gives it the title \"Trail Running Shoe, Waterproof\". In a month, 2,000 views in search give 60 visits, a click rate of 3%. After a clearer title, 2,000 views give 100 visits, or 5%."
+    }
+   ]
+  },
+  {
+   "slug": "internationalization",
+   "section": "web",
+   "title": "Internationalization and Localization",
+   "summary": "Building software so that it can be adapted to any language and region without changing the code.",
+   "level": "intermediate",
+   "prereqs": [
+    "html-css",
+    "character-encoding"
+   ],
+   "related": [
+    "inclusive-design",
+    "responsive-layout",
+    "web-forms"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "Internationalization, often written i18n, prepares the code: text is kept outside it, and dates, numbers, and layouts can vary. Localization, or l10n, then supplies the translations and formats for one language and region, called a locale.",
+   "why": "Most people do not read English as a first language. Adding a language later to code full of fixed sentences is slow and full of errors.",
+   "mental": "A picture frame with a standard slot. Making the slot is internationalization, and sliding in each picture is localization.",
+   "points": [
+    "A locale tag such as `pt-BR` names a language and a region. The formats can differ between regions of one language.",
+    "Never glue a sentence together from pieces, because word order differs. Translate whole messages with named placeholders.",
+    "Plural rules vary. English has 2 forms, Arabic has 6, and Japanese has 1. Use a plural-aware message format.",
+    "Store times in UTC and money as an amount with its currency code. Format both only for display, for example with the browser's `Intl` functions.",
+    "Arabic and Hebrew run right to left. Use logical CSS such as `margin-inline-start` and set `dir=\"rtl\"`.",
+    "Leave room. Short labels can grow by half or more in another language."
+   ],
+   "steps": [
+    "The app finds the user's preferred locale",
+    "It loads the message file for that locale",
+    "The code asks for a message by its key",
+    "The plural rule picks the right form",
+    "Placeholders are filled with formatted values",
+    "A missing message falls back to a default language",
+    "The page is shown with its language marked"
+   ],
+   "usage": [
+    "Global products and government sites",
+    "Preparing an app for a new market"
+   ],
+   "mistakes": [
+    "Using flags to stand for languages. Spanish is used in many countries, and one country may use several languages.",
+    "Choosing the language by location with no way to change it. Travelers get pages they cannot read."
+   ],
+   "interview": [
+    {
+     "q": "Why translate \"You have {count} new messages\" as one unit?",
+     "a": "Another language may move the number or change the noun and the verb with the count. A translator needs the whole sentence to do that.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is pseudolocalization?",
+     "a": "Replacing text with longer, accented text during testing, as in [Ŝéttîñĝš one]. It reveals fixed strings and tight layouts before any real translation.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The number 1234567.5 is shown as 1,234,567.5 in American English, 1.234.567,5 in German, and 12,34,567.5 in Indian English. The date 3 April 2026 is 4/3/2026 in the United States and 03/04/2026 in Britain. If the code stored the text \"03/04/2026\", nobody could say which day it meant. Storing 2026-04-03 removes the doubt."
+    }
+   ]
+  },
+  {
+   "slug": "webassembly",
+   "section": "web",
+   "title": "WebAssembly",
+   "summary": "A compact binary code that lets languages such as C++ and Rust run in the browser at close to native speed.",
+   "level": "advanced",
+   "prereqs": [
+    "javascript",
+    "compiler-phases"
+   ],
+   "related": [
+    "browser-rendering",
+    "build-tools",
+    "virtualization"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "WebAssembly, or Wasm, is a low-level instruction format for a simple virtual machine. Compilers for many languages can produce it, and browsers check it and translate it to machine code. It runs beside JavaScript in the same sandbox.",
+   "why": "Video editing, games, and design tools need heavy, steady computation. Wasm also lets decades of existing code move to the web without a rewrite.",
+   "mental": "A shipping container. Any factory can fill one, and any port can handle it, because the box is standard.",
+   "points": [
+    "Wasm is a stack machine: instructions take their inputs from a stack and push the result back.",
+    "The core number types are 32- and 64-bit integers and floats.",
+    "A module sees its own linear memory, one growable array of bytes in pages of 64 KB, and it cannot read outside it.",
+    "It has no direct access to the page, the network, or files. It can use only functions that the host passes in.",
+    "Calls between JavaScript and Wasm cost little, but copying large data across the border can cost more than the work saved.",
+    "Outside the browser, WASI gives modules a standard way to reach system features."
+   ],
+   "steps": [
+    "A compiler turns source code into a Wasm module",
+    "The browser downloads the compact binary file",
+    "It checks that the module is valid and safe",
+    "It translates the code to machine instructions",
+    "JavaScript supplies the functions the module may use",
+    "JavaScript calls an exported function",
+    "The result comes back as a number or in memory"
+   ],
+   "usage": [
+    "Design tools, games, and video in the browser",
+    "Safe plug-ins and small server functions"
+   ],
+   "mistakes": [
+    "Expecting Wasm to speed up ordinary page code. Changing the page's elements still goes through JavaScript.",
+    "Calling it perfectly safe. The sandbox protects the browser, but a memory bug can still damage the module's own data."
+   ],
+   "interview": [
+    {
+     "q": "Does WebAssembly replace JavaScript?",
+     "a": "No. JavaScript handles the page and events, and Wasm handles heavy computation. They call each other.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why does the browser validate a module before running it?",
+     "a": "Checking types and jumps once lets the machine code run fast without testing everything again, while staying inside the sandbox.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The function (a + b) × 2 becomes local.get a, local.get b, i32.add, i32.const 2, i32.mul. With a = 3 and b = 4 the stack goes: 3; then 3, 4; then 7; then 7, 2; then 14. The value left, 14, is returned. An image of 1,000 × 1,000 pixels at 4 bytes each needs 4,000,000 bytes, which is 62 pages of 65,536 bytes after rounding up."
+    }
+   ]
+  },
+  {
+   "slug": "backend-request-lifecycle",
+   "section": "web",
+   "title": "The Life of a Backend Request",
+   "summary": "What a server does between receiving a request and sending the reply.",
+   "level": "beginner",
+   "prereqs": [
+    "http",
+    "rest-apis"
+   ],
+   "related": [
+    "web-forms",
+    "load-balancing",
+    "access-control",
+    "logs-and-traces"
+   ],
+   "tags": [
+    "core-concept",
+    "web"
+   ],
+   "what": "A backend is the part of an application that runs on servers. Each request passes through a chain of steps: it is accepted, matched to a route, checked, handled by business code that uses a database, and turned into a response.",
+   "why": "When a request fails or is slow, knowing the chain tells you where to look. It also shows where security checks belong.",
+   "mental": "A letter in a large office. The mail room opens it, a guard checks the sender, a clerk routes it, a specialist answers, and it is posted back.",
+   "points": [
+    "Middleware is code that wraps every request, for logging, authentication, limits, and compression. Its order matters.",
+    "Authentication asks who you are, and a failure gives 401. Authorization asks whether you may do this, and a failure gives 403.",
+    "Keep layers apart: the handler deals with HTTP, the service holds the rules, and the repository talks to the database.",
+    "Opening a database connection is slow, so servers keep a pool of open ones and lend them out.",
+    "Move slow work such as email to a queue and answer at once with status 202.",
+    "Little's law: requests in progress = arrival rate × average time. It tells you how big a pool must be."
+   ],
+   "steps": [
+    "A connection arrives at the server",
+    "The server reads the method, path, and headers",
+    "Middleware logs it and checks the identity",
+    "The router picks a handler for the path",
+    "The handler validates the input",
+    "Business code borrows a connection and queries the database",
+    "The result is written as JSON with a status code",
+    "The connection returns to the pool"
+   ],
+   "usage": [
+    "Every web API",
+    "Finding the slow step in a request"
+   ],
+   "mistakes": [
+    "Checking only that the user is signed in and not that order 42 belongs to them.",
+    "Sending raw error details to the client. Log them, and return a short message with a request ID."
+   ],
+   "interview": [
+    {
+     "q": "Why use a pool with a limit instead of opening more connections?",
+     "a": "A database slows down with too many connections. A limit makes extra requests wait briefly instead of overloading everything.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why keep business rules out of the handler?",
+     "a": "The same rules can then serve an API, a job, or a test, without a fake web request.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "GET /orders/42 arrives. Logging takes 1 ms, the session check 4 ms, routing 0.1 ms, the query 15 ms, and building JSON 2 ms, about 22 ms in total. At 200 requests per second, each holding a database connection for 15 ms, 200 × 0.015 = 3 connections are busy on average. A pool of 10 leaves room for peaks. If a missing index makes the query take 500 ms, 100 connections would be needed, and requests queue up."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "how-the-web-works",
+   "type": "one",
+   "q": "A browser opens https://shop.example/items?id=7#reviews with a normal HTTP/1.1 request. Which request line does the server receive?",
+   "options": [
+    "GET /items?id=7 HTTP/1.1",
+    "GET /items?id=7#reviews HTTP/1.1",
+    "GET /items HTTP/1.1",
+    "GET /reviews?id=7 HTTP/1.1"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The path and the query are sent, so the server sees /items?id=7. The fragment #reviews stays in the browser, which uses it to scroll to that part of the page. The host name goes in the separate Host header."
+  },
+  {
+   "topic": "how-the-web-works",
+   "type": "one",
+   "q": "A visitor who is not signed in requests a private report. After signing in, they request it again, but their account is not allowed to see it. The server reports each reason plainly. Which two status codes should they get, in order?",
+   "options": [
+    "403, then 401",
+    "400, then 401",
+    "401, then 403",
+    "403, then 500"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "401 means that the request carries no valid proof of identity, so signing in may help. 403 means that the server knows who is asking and still refuses, so signing in again changes nothing. 400 is for malformed requests, and 500 is for faults on the server."
+  },
+  {
+   "topic": "html-css",
+   "type": "number",
+   "q": "A box uses the default box-sizing: content-box. It has width 300px, padding 15px, border 5px, and margin 20px on every side. How many pixels of horizontal space does it take up, including its margins?",
+   "answer": [
+    380,
+    380
+   ],
+   "solution": "With content-box, the width covers only the content. Padding, border, and margin are added on both sides: 300 + 2 × 15 + 2 × 5 + 2 × 20 = 380px. With border-box, the padding and border would fit inside the 300px, and the total would be 340px."
+  },
+  {
+   "topic": "html-css",
+   "type": "one",
+   "q": "A paragraph is written as <p class=\"intro\" style=\"color: orange\"> inside an element with the ID main. The author's style sheet has these rules: #main p { color: red } then p.intro { color: blue !important } then #main p.intro { color: green }. What color is the text?",
+   "options": [
+    "Orange",
+    "Green",
+    "Blue",
+    "Red"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Importance is compared before specificity. The blue rule is the only important declaration, so it wins over the inline style and over both ID selectors. Without !important, the inline orange would win. Without either of those, green would win, because #main p.intro is more specific than #main p."
+  },
+  {
+   "topic": "dom-events",
+   "type": "one",
+   "q": "What does this script print? log(\"A\"); setTimeout(() => log(\"B\"), 0); Promise.resolve().then(() => { log(\"C\"); Promise.resolve().then(() => log(\"D\")); }); log(\"E\");",
+   "options": [
+    "A, E, C, D, B",
+    "A, E, C, B, D",
+    "A, E, B, C, D",
+    "A, B, C, D, E"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The running code finishes first, printing A and E. Next, all waiting microtasks run, including any added along the way, so C prints and then D. Only after the microtask queue is empty does the timer callback run and print B. A delay of 0 does not mean \"at once\"."
+  },
+  {
+   "topic": "dom-events",
+   "type": "one",
+   "q": "One click listener on a <ul> handles clicks for all its rows during the bubble phase. A developer adds a listener to a button inside one row, and that listener calls event.stopPropagation(). What happens when the button is clicked?",
+   "options": [
+    "The listener on the list runs first, and then the button's listener",
+    "Both listeners run, but the browser's default action is canceled",
+    "Neither listener runs, because the event was stopped at the button",
+    "The button's listener runs, but the listener on the list does not"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The event reaches the button, whose listener runs and stops it from traveling further. It therefore never bubbles up to the list, and the delegated listener misses it. Canceling the browser's own action is a different call, preventDefault."
+  },
+  {
+   "topic": "browser-rendering",
+   "type": "one",
+   "q": "A page loads three external scripts from its head: a.js with defer (arrives at 300 ms), b.js with defer (arrives at 50 ms), and c.js with async (arrives at 100 ms). Parsing the HTML takes until 200 ms. Ignoring run times, in what order do the scripts run?",
+   "options": [
+    "b.js, c.js, a.js",
+    "c.js, a.js, b.js",
+    "c.js, b.js, a.js",
+    "a.js, b.js, c.js"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "An async script runs as soon as it arrives, so c.js runs at about 100 ms, during parsing. Deferred scripts wait until parsing has ended and also keep their order in the document. So b.js, although it arrived first, waits for a.js, which runs at about 300 ms."
+  },
+  {
+   "topic": "browser-rendering",
+   "type": "many",
+   "q": "Changing which of these CSS properties normally forces the browser to recalculate layout?",
+   "options": [
+    "background-color",
+    "transform",
+    "font-size",
+    "width"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "Width and font size change the geometry of the box or its text, so positions must be computed again, followed by paint and composite. A new background color needs only paint and composite. A transform is applied after layout and can often be handled by compositing alone."
+  },
+  {
+   "topic": "rest-apis",
+   "type": "number",
+   "q": "An API lists messages newest first, 10 per page, using offsets. A client reads the page at offset 0. Three new messages then arrive, and the client reads the page at offset 10. How many messages on the second page has the client already seen?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "The three new messages push everything down by three places, so the last 3 messages of the first page are now at positions 11 to 13. The second page starts with them. A cursor such as \"older than message 812\" would not be affected by the new arrivals."
+  },
+  {
+   "topic": "rest-apis",
+   "type": "one",
+   "q": "A client's request times out, so it cannot tell whether the server acted on it. The server offers no idempotency keys. Which request can the client safely send again?",
+   "options": [
+    "POST /carts/9/items with the body {\"product\": 4}",
+    "PUT /carts/9/items/4 with the body {\"quantity\": 3}",
+    "PATCH /carts/9/items/4 with the body {\"add\": 1}",
+    "POST /payments with the body {\"cart\": 9}"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "PUT sets the resource to a given state, so sending it twice leaves the quantity at 3. Repeating the first POST can add a second item, repeating the payment can charge twice, and repeating a PATCH that means \"add 1\" adds 2. A timeout does not prove that the first attempt failed."
+  },
+  {
+   "topic": "web-authentication",
+   "type": "one",
+   "q": "A web app issues signed JWTs that are not encrypted. A user decodes their own token, changes \"role\": \"member\" to \"role\": \"admin\", and sends it back. The server checks tokens correctly. What happens?",
+   "options": [
+    "The user cannot decode it without the server's signing key",
+    "The server accepts it, because a token carries its own claims",
+    "The server accepts it until the token's expiry time passes",
+    "The server rejects it, because the signature no longer matches"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The payload is only encoded, so anyone holding the token can read it. The signature covers the payload, though, and producing a new valid one needs the signing key. A changed token therefore fails the check. This is why a JWT must not hold secrets, even though its claims can be trusted."
+  },
+  {
+   "topic": "web-authentication",
+   "type": "one",
+   "q": "In the OAuth authorization code flow, a malicious app on the same phone manages to intercept the one-time code. How does PKCE stop it from getting tokens?",
+   "options": [
+    "It lacks the secret verifier that the real app made for this login",
+    "It cannot read the code, because PKCE encrypts it for the real app",
+    "It cannot reach the token address, which accepts only known devices",
+    "It would need the user's password to exchange the code for tokens"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The real app creates a random verifier for each login and sends only its hash at the start. To exchange the code, a client must present the verifier itself. The thief has the code but not the verifier, and it cannot be worked out from the hash."
+  },
+  {
+   "topic": "frontend-frameworks",
+   "type": "one",
+   "q": "A list of tasks uses the array index as the key for each row, and each row has a text box whose contents live only in the DOM. The user types a note beside the first task, and then a new task is inserted at the top. What will the user probably see?",
+   "options": [
+    "The note moves down and stays beside its original task",
+    "The note disappears, because every row is built again",
+    "The note now appears beside the new task at the top",
+    "The note is copied into every row that has been moved"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "With index keys, the row with key 0 is taken to be the same row as before, so its DOM element and the typed text are reused for whatever is now first. That is the new task. A key taken from the task's own ID would let the framework move the row together with its note."
+  },
+  {
+   "topic": "frontend-frameworks",
+   "type": "one",
+   "q": "A server-rendered page appears after 1 second. Its JavaScript finishes loading and hydrates the page after 4 seconds. The framework does not record early events. What happens if the user clicks a script-driven \"Add\" button after 2 seconds?",
+   "options": [
+    "It works, because the server sent the complete button",
+    "It works, but the item is added only on the server",
+    "Nothing, because no listener has been attached to it yet",
+    "An error appears, because the HTML is not yet valid"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Server rendering sends finished HTML, so the button is visible early. Its behavior arrives only when hydration attaches the listeners at 4 seconds. Between the two, the page looks ready but does not respond, which is why shipping less JavaScript still matters."
+  },
+  {
+   "topic": "web-performance",
+   "type": "number",
+   "q": "Eight visits recorded these Largest Contentful Paint times in seconds: 2.9, 1.4, 6.0, 1.9, 1.2, 2.4, 1.6, 2.1. Using the nearest-rank method, what is the 75th percentile in seconds?",
+   "answer": [
+    2.4,
+    2.4
+   ],
+   "solution": "Sorted, the times are 1.2, 1.4, 1.6, 1.9, 2.1, 2.4, 2.9, 6.0. The rank is 0.75 × 8 = 6, and the sixth value is 2.4 s. This is within the 2.5 s target, and the single 6.0 s visit does not decide the result as it would with the maximum."
+  },
+  {
+   "topic": "web-performance",
+   "type": "one",
+   "q": "A site puts a content hash in the name of each script and style file and caches them for a year. By mistake, it also caches the HTML page for a year. What goes wrong after the next release?",
+   "options": [
+    "Returning visitors keep the old page, which asks for the old files",
+    "New visitors get the old scripts, because the file names are unchanged",
+    "Returning visitors get the new page, but it runs with the old scripts",
+    "All visitors download every file again, because the hashes are ignored"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Hashed files can be cached for a long time because new content gets a new name. Browsers learn the new names from the HTML, so the HTML must be checked for updates. If it is cached too, returning visitors never hear about the new files and stay on the old version."
+  },
+  {
+   "topic": "web-accessibility",
+   "type": "number",
+   "q": "WCAG defines contrast ratio as (L1 + 0.05) ÷ (L2 + 0.05), where L1 is the relative luminance of the lighter color and L2 that of the darker one. Gray text with luminance 0.15 sits on a white background with luminance 1. What is the contrast ratio, to two decimal places?",
+   "answer": [
+    5.24,
+    5.26
+   ],
+   "solution": "The ratio is (1 + 0.05) ÷ (0.15 + 0.05) = 1.05 ÷ 0.20 = 5.25, written 5.25:1. Level AA requires at least 4.5:1 for normal text, so this passes. It would not pass level AAA, which asks for 7:1."
+  },
+  {
+   "topic": "web-accessibility",
+   "type": "many",
+   "q": "Which of these designs create a barrier for some users?",
+   "options": [
+    "Fields with errors are marked only by a red border",
+    "A purely decorative divider image has empty alt text",
+    "A menu opens only when the mouse moves over it",
+    "Links show a thick outline when they have keyboard focus"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Someone who cannot distinguish red from the normal border color gets no sign of the error, and someone using a keyboard or a touch screen cannot open a hover-only menu. Empty alt text correctly tells a screen reader to skip a decoration, and a visible focus outline helps keyboard users."
+  },
+  {
+   "topic": "same-origin-cors",
+   "type": "many",
+   "q": "Which addresses have the same origin as https://news.example/today?",
+   "options": [
+    "https://news.example/archive/2020",
+    "http://news.example/today",
+    "https://news.example:8443/today",
+    "https://news.example:443/today"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "Scheme, host, and port must all match. The path does not matter, and 443 is the default port for https."
+  },
+  {
+   "topic": "same-origin-cors",
+   "type": "one",
+   "q": "A script on shop.example calls an API on another origin, and the browser reports a CORS error. Where is the correct fix?",
+   "options": [
+    "In the response headers of the API",
+    "In the user's browser settings",
+    "In the HTML of shop.example",
+    "In the name server"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The API must state that this origin may read its answers. The calling page cannot give itself permission."
+  },
+  {
+   "topic": "responsive-layout",
+   "type": "number",
+   "q": "A grid container is 900 pixels wide with columns 100px 1fr 1fr and a 10-pixel gap between columns. How wide is each 1fr column in pixels?",
+   "answer": [
+    390,
+    390
+   ],
+   "solution": "Two gaps take 20 pixels. 900 - 100 - 20 = 780 pixels remain for 2 shares, so each is 390 pixels."
+  },
+  {
+   "topic": "responsive-layout",
+   "type": "one",
+   "q": "A photo gallery must line up in both rows and columns and fit as many columns as possible. Which tool fits best?",
+   "options": [
+    "Flexbox with a single row",
+    "Fixed widths in pixels",
+    "One media query per photo",
+    "Grid with auto-fit and minmax"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Grid controls rows and columns together, and auto-fit with minmax adds or removes columns as the width changes."
+  },
+  {
+   "topic": "web-forms",
+   "type": "one",
+   "q": "A form checks the quantity only in the browser. What is the risk?",
+   "options": [
+    "The page loads too slowly",
+    "The labels stop working",
+    "Anyone can send a bad quantity directly to the server",
+    "The browser refuses all requests"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Browser checks can be skipped by sending the request with another tool, so the server must check again."
+  },
+  {
+   "topic": "web-forms",
+   "type": "one",
+   "q": "Why does a server answer a successful form POST with a redirect?",
+   "options": [
+    "To keep a page refresh from sending the form again",
+    "To hide the values from the server log",
+    "To make the browser skip validation",
+    "To encrypt the form data"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "After the redirect, the last request is a GET. Refreshing repeats the GET and not the POST."
+  },
+  {
+   "topic": "http-caching",
+   "type": "one",
+   "q": "Which header value lets the browser store a response but makes it check with the server before each use?",
+   "options": [
+    "no-store",
+    "no-cache",
+    "max-age=600",
+    "immutable"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "no-cache allows storing but requires a check each time. no-store forbids storing."
+  },
+  {
+   "topic": "http-caching",
+   "type": "number",
+   "q": "A response has max-age=600 and was created by the server 450 seconds ago. For how many more seconds is it fresh?",
+   "answer": [
+    150,
+    150
+   ],
+   "solution": "The copy is fresh for 600 seconds in total, so 600 - 450 = 150 seconds remain."
+  },
+  {
+   "topic": "browser-storage",
+   "type": "one",
+   "q": "Where is a session ID best kept so that an injected script cannot read it?",
+   "options": [
+    "localStorage",
+    "sessionStorage",
+    "A global JavaScript variable",
+    "A cookie marked HttpOnly"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "HttpOnly hides the cookie from scripts. All the other places can be read by any script in the page."
+  },
+  {
+   "topic": "browser-storage",
+   "type": "number",
+   "q": "A page makes 25 requests to its own site, and each carries 2 KB of cookies. How many KB of cookies are sent, ignoring compression?",
+   "answer": [
+    50,
+    50
+   ],
+   "solution": "Cookies travel with every matching request, so 25 x 2 = 50 KB."
+  },
+  {
+   "topic": "graphql-grpc",
+   "type": "number",
+   "q": "A query asks for 30 books and the author of each. With no batching, one query fetches the list and one more runs per book. How many database queries run?",
+   "answer": [
+    31,
+    31
+   ],
+   "solution": "This is the N+1 problem: 1 query for the list plus 30 for the authors gives 31."
+  },
+  {
+   "topic": "graphql-grpc",
+   "type": "one",
+   "q": "In Protocol Buffers, a field with number 4 is removed. What must you avoid?",
+   "options": [
+    "Adding a field with number 5",
+    "Renaming other fields in the source",
+    "Sending messages without field 4",
+    "Giving number 4 to a new field"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Fields are identified by number. Old programs would read the new field 4 as the old one."
+  },
+  {
+   "topic": "rendering-strategies",
+   "type": "one",
+   "q": "A help article is the same for everyone and changes once a week. Which strategy is the fastest and cheapest?",
+   "options": [
+    "Client rendering",
+    "Static generation served from a CDN",
+    "Server rendering for each request",
+    "Streaming from the database"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The page can be built once and served as a file. No work is needed for each request."
+  },
+  {
+   "topic": "rendering-strategies",
+   "type": "one",
+   "q": "What does hydration do?",
+   "options": [
+    "Compresses the HTML before sending it",
+    "Removes unused styles from the page",
+    "Attaches event handlers to HTML that came from the server",
+    "Loads the page from a local cache"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The HTML is already visible. Hydration connects the framework's components and events to it."
+  },
+  {
+   "topic": "build-tools",
+   "type": "one",
+   "q": "What does tree shaking remove?",
+   "options": [
+    "Exported code that nothing imports",
+    "Spaces and comments",
+    "Old browser versions",
+    "Duplicate network requests"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Tree shaking uses static imports and exports to find code that is never used. Removing spaces is minifying."
+  },
+  {
+   "topic": "build-tools",
+   "type": "one",
+   "q": "Why does a bundle file name contain a hash of its content?",
+   "options": [
+    "To encrypt the file",
+    "To make the file smaller",
+    "To choose the order in which scripts run",
+    "To allow long caching, since changed content gets a new name"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "When the content changes, the name changes, so an old cached copy is never used by mistake."
+  },
+  {
+   "topic": "service-workers",
+   "type": "one",
+   "q": "An app shows an article instantly from the cache and updates the stored copy for the next visit. Which strategy is this?",
+   "options": [
+    "Network first",
+    "Network only",
+    "Stale-while-revalidate",
+    "Cache first with no update"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The stale copy is used at once while a fresh copy is fetched in the background."
+  },
+  {
+   "topic": "service-workers",
+   "type": "many",
+   "q": "Which statements about service workers are true?",
+   "options": [
+    "They can answer requests from a cache",
+    "They require HTTPS outside local development",
+    "They can directly change the elements of a page",
+    "They may be stopped when idle"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "A service worker has no access to the page's elements. It communicates by messages. The other three are true."
+  },
+  {
+   "topic": "seo-basics",
+   "type": "one",
+   "q": "A page must not appear in search results. What works?",
+   "options": [
+    "Allowing the crawl and adding noindex",
+    "Blocking it in robots.txt and adding noindex",
+    "Leaving it out of the sitemap",
+    "Giving it a short title"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The crawler must be able to read the page to see the noindex rule. A block in robots.txt would hide the rule."
+  },
+  {
+   "topic": "seo-basics",
+   "type": "number",
+   "q": "A result is shown 4,000 times and clicked 180 times. What is the click rate in percent?",
+   "answer": [
+    4.5,
+    4.5
+   ],
+   "solution": "180 / 4,000 = 0.045, which is 4.5%."
+  },
+  {
+   "topic": "internationalization",
+   "type": "one",
+   "q": "How should an app store the moment an event happens?",
+   "options": [
+    "As text in the user's local format",
+    "In UTC, formatted only for display",
+    "As a day and month without a year",
+    "In the time zone of the server's city"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "One standard time can be shown correctly in any time zone and format."
+  },
+  {
+   "topic": "internationalization",
+   "type": "one",
+   "q": "Why is it wrong to build a message from \"You have \" + n + \" files\"?",
+   "options": [
+    "Joining strings is not allowed in most languages",
+    "Word order and plural forms differ between languages",
+    "Numbers cannot be shown inside sentences",
+    "It makes the page too long"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Translators need the whole sentence, so that they can move the number and choose the right plural form."
+  },
+  {
+   "topic": "webassembly",
+   "type": "number",
+   "q": "A Wasm program runs: push 5, push 3, add, push 4, multiply. What value is left on the stack?",
+   "answer": [
+    32,
+    32
+   ],
+   "solution": "5 + 3 = 8 is pushed, then 4. Multiplying gives 8 x 4 = 32."
+  },
+  {
+   "topic": "webassembly",
+   "type": "one",
+   "q": "How does a WebAssembly module reach the network?",
+   "options": [
+    "It opens a socket by itself",
+    "It writes to a fixed memory address",
+    "It asks the operating system directly",
+    "It calls functions that the host passes in"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The module is sandboxed. It can use only what the host, such as JavaScript, provides as imports."
+  },
+  {
+   "topic": "backend-request-lifecycle",
+   "type": "number",
+   "q": "A server gets 300 requests per second and each holds a database connection for 20 ms. How many connections are busy on average?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "Little's law: 300 per second x 0.020 seconds = 6 connections."
+  },
+  {
+   "topic": "backend-request-lifecycle",
+   "type": "one",
+   "q": "A signed-in user asks for another person's private order. Which response fits?",
+   "options": [
+    "200",
+    "202",
+    "403",
+    "401"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The identity is known, so 401 is wrong. The user is not allowed to see the order, which is 403."
+  }
+ ],
+ "links": {
+  "how-the-web-works": [
+   {
+    "title": "World Wide Web",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+   },
+   {
+    "title": "How the web works",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+   }
+  ],
+  "html-css": [
+   {
+    "title": "HTML",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/HTML"
+   },
+   {
+    "title": "Basic HTML syntax",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+   },
+   {
+    "title": "What is CSS?",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS"
+   }
+  ],
+  "dom-events": [
+   {
+    "title": "Document Object Model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Document_Object_Model"
+   },
+   {
+    "title": "Document Object Model (DOM)",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+   },
+   {
+    "title": "Introduction to events",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events"
+   }
+  ],
+  "browser-rendering": [
+   {
+    "title": "Browser engine",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Browser_engine"
+   },
+   {
+    "title": "Populating the page: how browsers work",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+   },
+   {
+    "title": "How browsers work",
+    "site": "web.dev",
+    "url": "https://web.dev/articles/howbrowserswork"
+   }
+  ],
+  "rest-apis": [
+   {
+    "title": "REST",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/REST"
+   },
+   {
+    "title": "Representational State Transfer (REST)",
+    "site": "UC Irvine",
+    "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+   },
+   {
+    "title": "Using the Fetch API",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   }
+  ],
+  "web-authentication": [
+   {
+    "title": "OAuth",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/OAuth"
+   },
+   {
+    "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+    "site": "RFC Editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+   },
+   {
+    "title": "Session Management",
+    "site": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+   }
+  ],
+  "frontend-frameworks": [
+   {
+    "title": "Web framework",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_framework"
+   },
+   {
+    "title": "Introduction to client-side frameworks",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction"
+   },
+   {
+    "title": "Thinking in React",
+    "site": "React docs",
+    "url": "https://react.dev/learn/thinking-in-react"
+   }
+  ],
+  "web-performance": [
+   {
+    "title": "Web performance",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_performance"
+   },
+   {
+    "title": "Web Vitals",
+    "site": "web.dev",
+    "url": "https://web.dev/articles/vitals"
+   },
+   {
+    "title": "What is web performance?",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/What_is_web_performance"
+   }
+  ],
+  "web-accessibility": [
+   {
+    "title": "Web accessibility",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_accessibility"
+   },
+   {
+    "title": "Introduction to Web Accessibility",
+    "site": "W3C",
+    "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+   },
+   {
+    "title": "What is accessibility?",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/What_is_accessibility"
+   }
+  ],
+  "same-origin-cors": [
+   {
+    "title": "Same-origin policy",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Same-origin_policy"
+   },
+   {
+    "title": "Cross-Origin Resource Sharing (CORS)",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+   },
+   {
+    "title": "Same-origin policy - Security",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy"
+   }
+  ],
+  "responsive-layout": [
+   {
+    "title": "Responsive web design",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Responsive_web_design"
+   },
+   {
+    "title": "Responsive web design",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+   },
+   {
+    "title": "Flexbox",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+   }
+  ],
+  "web-forms": [
+   {
+    "title": "HTML form",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/HTML_form"
+   },
+   {
+    "title": "Client-side form validation",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+   },
+   {
+    "title": "Your first form",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form"
+   }
+  ],
+  "http-caching": [
+   {
+    "title": "Web cache",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_cache"
+   },
+   {
+    "title": "HTTP caching",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+   },
+   {
+    "title": "RFC 9111: HTTP Caching",
+    "site": "RFC Editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+   }
+  ],
+  "browser-storage": [
+   {
+    "title": "Web storage",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_storage"
+   },
+   {
+    "title": "Using HTTP cookies",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+   },
+   {
+    "title": "Web Storage API",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+   }
+  ],
+  "graphql-grpc": [
+   {
+    "title": "GraphQL",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/GraphQL"
+   },
+   {
+    "title": "Introduction to GraphQL",
+    "site": "GraphQL",
+    "url": "https://graphql.org/learn/"
+   },
+   {
+    "title": "Introduction to gRPC",
+    "site": "gRPC",
+    "url": "https://grpc.io/docs/what-is-grpc/introduction/"
+   }
+  ],
+  "rendering-strategies": [
+   {
+    "title": "Server-side scripting",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Server-side_scripting"
+   },
+   {
+    "title": "Rendering on the web",
+    "site": "web.dev",
+    "url": "https://web.dev/articles/rendering-on-the-web"
+   }
+  ],
+  "build-tools": [
+   {
+    "title": "Module bundler",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Module_bundler"
+   },
+   {
+    "title": "webpack Concepts",
+    "site": "webpack docs",
+    "url": "https://webpack.js.org/concepts/"
+   },
+   {
+    "title": "Why Vite",
+    "site": "Vite docs",
+    "url": "https://vite.dev/guide/why.html"
+   }
+  ],
+  "service-workers": [
+   {
+    "title": "Progressive web app",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Progressive_web_app"
+   },
+   {
+    "title": "Using Service Workers",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"
+   },
+   {
+    "title": "Service workers",
+    "site": "web.dev",
+    "url": "https://web.dev/learn/pwa/service-workers"
+   }
+  ],
+  "seo-basics": [
+   {
+    "title": "Search engine optimization",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Search_engine_optimization"
+   },
+   {
+    "title": "SEO Starter Guide: The Basics",
+    "site": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+   }
+  ],
+  "internationalization": [
+   {
+    "title": "Internationalization and localization",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Internationalization_and_localization"
+   },
+   {
+    "title": "Localization vs. Internationalization",
+    "site": "W3C",
+    "url": "https://www.w3.org/International/questions/qa-i18n"
+   },
+   {
+    "title": "Intl",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl"
+   }
+  ],
+  "webassembly": [
+   {
+    "title": "WebAssembly",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/WebAssembly"
+   },
+   {
+    "title": "WebAssembly concepts",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts"
+   }
+  ],
+  "backend-request-lifecycle": [
+   {
+    "title": "Web server",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_server"
+   },
+   {
+    "title": "Client-server overview",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+   },
+   {
+    "title": "What is a web server?",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"
+   }
+  ]
+ }
+}

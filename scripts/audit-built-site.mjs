@@ -1,9 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { siteOrigin } from "./site-origin.mjs";
 
-const cname = fs.existsSync("CNAME") ? fs.readFileSync("CNAME", "utf8").trim() : "";
-const fallbackOrigin = /^[a-z0-9.-]+$/i.test(cname) ? `https://${cname}` : "https://computer-science.site";
-const origin = (process.env.SITE_ORIGIN?.trim() || fallbackOrigin).replace(/\/+$/, "");
+const origin = siteOrigin();
 const siteUrl = new URL(origin);
 const basePath = siteUrl.pathname.replace(/\/+$/, "");
 const sitemapPath = "dist/sitemap.xml";

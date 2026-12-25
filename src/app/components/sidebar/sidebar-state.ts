@@ -1,4 +1,8 @@
-import { Injectable, signal } from "@angular/core";
+import { Location } from "@angular/common";
+import { Injectable, inject, signal } from "@angular/core";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { NavigationEnd, Router } from "@angular/router";
+import { filter, map } from "rxjs";
 
 const KEY = "cs-atlas-sidebar";
 
@@ -16,6 +20,20 @@ function readInitial() {
 @Injectable({ providedIn: "root" })
 export class SidebarState {
   readonly open = signal(readInitial());
+
+  private readonly location = inject(Location);
+  /** The landing page has no lesson list. */
+  readonly available = toSignal(
+    inject(Router).events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.hasLessons()),
+    ),
+    { initialValue: this.hasLessons() },
+  );
+
+  private hasLessons() {
+    return !["", "/"].includes(this.location.path());
+  }
 
   toggle() {
     this.set(!this.open());

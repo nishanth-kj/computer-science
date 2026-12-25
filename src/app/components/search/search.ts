@@ -1,6 +1,7 @@
 import { Component, effect, inject, input, output, signal } from "@angular/core";
 import { Router } from "@angular/router";
 import { SECTIONS, searchTopics, topicHref } from "@/lib/content";
+import { I18n } from "@/lib/i18n";
 
 @Component({
   selector: "cs-search",
@@ -8,6 +9,8 @@ import { SECTIONS, searchTopics, topicHref } from "@/lib/content";
   styleUrl: "./search.css",
 })
 export class SearchDialog {
+  readonly text = inject(I18n).text;
+  readonly subject = inject(I18n).subject;
   readonly open = input(false);
   readonly openChange = output<boolean>();
   readonly q = signal("");

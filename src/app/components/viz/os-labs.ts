@@ -80,7 +80,7 @@ function schedule(kind: "fcfs" | "sjf" | "rr", quantum: number) {
       </select>
       <div class="flex h-12 overflow-hidden rounded-md border border-border">
         @for (s of shown(); track $index) {
-          <div class="flex flex-1 items-center justify-center font-mono text-[10px] text-[#0c0e11]" [class]="job(s.id).color">{{ s.id }}</div>
+          <div class="flex flex-1 items-center justify-center font-mono text-[10px] text-[#141414]" [class]="job(s.id).color">{{ s.id }}</div>
         }
       </div>
       <p class="mt-2 font-mono text-xs text-muted">t = {{ sim.step() }}</p>

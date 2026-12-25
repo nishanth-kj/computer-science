@@ -1,0 +1,1909 @@
+{
+ "lessons": [
+  {
+   "slug": "intelligent-agents",
+   "section": "ai",
+   "title": "Intelligent Agents",
+   "summary": "Programs that observe their surroundings, choose an action, and are judged by the result.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "uninformed-search",
+    "reinforcement-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "An agent perceives an environment through sensors and acts on it through actuators. A rational agent picks the action expected to do best by its performance measure, given what it has perceived and knows.",
+   "why": "The same frame describes a thermostat, a chess program, and a delivery robot. Describing the environment first tells you which methods can work.",
+   "mental": "A driver: eyes and ears bring information, hands and feet act, and arriving safely is the score.",
+   "points": [
+    "Describe a task by PEAS: performance measure, environment, actuators, and sensors.",
+    "Environments can be fully or partly observable, deterministic or random, static or changing, and discrete or continuous.",
+    "Types of agent, from simple to capable: simple reflex, model-based, goal-based, utility-based, and learning.",
+    "Rational does not mean all-knowing. It means doing the best with the information available."
+   ],
+   "steps": [
+    "Sensors report the state of the room",
+    "The agent updates its picture of the world",
+    "It compares what each action would lead to",
+    "It picks the one with the best expected score",
+    "The action changes the room, and the loop repeats"
+   ],
+   "usage": [
+    "Robots and game characters",
+    "Automated trading and scheduling"
+   ],
+   "mistakes": [
+    "Rewarding the wrong thing. A vacuum paid per gram of dust may tip it out and collect it again.",
+    "Assuming that a good outcome proves a rational choice, or that a bad one disproves it."
+   ],
+   "interview": [
+    {
+     "q": "Classify chess and driving as environments.",
+     "a": "Chess is fully observable, deterministic, and discrete. Driving is partly observable, uncertain, changing, and continuous.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why does a reflex agent fail in a partly observable world?",
+     "a": "It reacts only to the current observation. Without memory it cannot track what it no longer sees.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "uninformed-search",
+   "section": "ai",
+   "title": "Search Problems and Uninformed Search",
+   "summary": "Turning a problem into states and moves, then exploring without any hint of where the goal is.",
+   "level": "beginner",
+   "prereqs": [
+    "bfs",
+    "dfs",
+    "intelligent-agents"
+   ],
+   "related": [
+    "a-star-search",
+    "constraint-satisfaction"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "A search problem has an initial state, actions, a transition model, a goal test, and a path cost. Uninformed methods explore using only this definition, with no estimate of the distance to the goal.",
+   "why": "Route planning, puzzles, and scheduling can all be written this way. Once they are, one algorithm solves them all.",
+   "mental": "Exploring a maze without a map. You choose only the order in which you try the corridors.",
+   "points": [
+    "With branching factor b, solution depth d, and maximum depth m: breadth-first takes O(b^d) time and space, and depth-first O(b^m) time but only O(bm) space.",
+    "Breadth-first finds the fewest steps. Uniform-cost search finds the cheapest path when step costs differ.",
+    "Iterative deepening repeats depth-first with growing limits. It needs little memory and still finds the shallowest goal.",
+    "Remember visited states, or the search can loop for ever."
+   ],
+   "steps": [
+    "Describe the start, the moves, and the goal",
+    "Put the start in the frontier",
+    "Take one state out and test it",
+    "Add its unseen neighbors",
+    "Repeat until the goal comes out"
+   ],
+   "usage": [
+    "Solving puzzles",
+    "Exploring program states in verification tools"
+   ],
+   "mistakes": [
+    "Testing for the goal when a state is added in uniform-cost search. A cheaper route may still arrive.",
+    "Using breadth-first on deep problems and running out of memory."
+   ],
+   "interview": [
+    {
+     "q": "Why does iterative deepening not waste much time?",
+     "a": "Most nodes are on the deepest level, so repeating the shallow levels adds little. For b = 10 it is about 11% extra.",
+     "level": "beginner"
+    },
+    {
+     "q": "When is depth-first search a poor choice?",
+     "a": "When paths can be very deep or endless, or when you need the shortest solution.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "a-star-search",
+   "section": "ai",
+   "title": "A* and Heuristic Search",
+   "summary": "Finding the cheapest path quickly by adding what you have spent to what you expect to spend.",
+   "level": "intermediate",
+   "prereqs": [
+    "uninformed-search",
+    "dijkstra",
+    "heaps"
+   ],
+   "related": [
+    "game-playing"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "A* search always expands the state with the smallest f(n) = g(n) + h(n), where g is the cost so far and h is a heuristic estimate of the remaining cost. With a suitable heuristic it finds an optimal path while exploring far less than Dijkstra's algorithm.",
+   "why": "Dijkstra's algorithm looks in every direction equally. A hint about where the goal lies saves most of that work.",
+   "mental": "Walking through a city toward a tower you can see. You still follow streets, but you try the ones that lead toward it first.",
+   "points": [
+    "A heuristic is admissible if it never overestimates. Then A* tree search is optimal.",
+    "It is consistent if h(n) ≤ cost(n, n′) + h(n′). Then no state has to be expanded twice.",
+    "With h = 0, A* becomes Dijkstra's algorithm.",
+    "Straight-line distance suits roads. Manhattan distance suits a grid with four directions."
+   ],
+   "steps": [
+    "Start with cost zero and an estimate to the goal",
+    "Expand the state with the smallest total",
+    "Update each neighbor's cost and estimate",
+    "States leading away look expensive and wait",
+    "The goal comes out with the cheapest path"
+   ],
+   "usage": [
+    "Maps and game characters",
+    "Robot motion planning"
+   ],
+   "mistakes": [
+    "Using a heuristic that overestimates and still expecting the best path.",
+    "Stopping when the goal is first seen and not when it is taken from the queue."
+   ],
+   "interview": [
+    {
+     "q": "Which of two admissible heuristics is better?",
+     "a": "The larger one, if it is never smaller than the other. It is closer to the truth and expands no more states, apart from ties.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How can you create an admissible heuristic?",
+     "a": "Solve an easier version of the problem with some rules removed. Its exact cost never exceeds that of the real problem.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "From S you can go to A (cost 1, h = 5) or B (cost 4, h = 1). A leads to the goal for 6 more, and B for 1 more. f(A) = 6 and f(B) = 5, so B is expanded first and gives the goal f = 5. That is less than 6, so the search ends without expanding A. The path costs 5."
+    }
+   ]
+  },
+  {
+   "slug": "game-playing",
+   "section": "ai",
+   "title": "Minimax and Alpha–Beta Pruning",
+   "summary": "Choosing a move by assuming that your opponent will reply with their best one.",
+   "level": "intermediate",
+   "prereqs": [
+    "uninformed-search",
+    "recursion"
+   ],
+   "related": [
+    "a-star-search",
+    "reinforcement-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Minimax evaluates a game tree by assuming that one player maximizes the score and the other minimizes it. Alpha–beta pruning gives the same answer while skipping branches that cannot affect it.",
+   "why": "It is the foundation of programs for chess, draughts, and other two-player games, and a clear example of reasoning about an opponent.",
+   "mental": "Choosing the restaurant whose worst dish is best, because your rival gets to order for you.",
+   "points": [
+    "Plain minimax takes O(b^m) time. With the best move order, alpha–beta takes O(b^(m/2)), so it can look about twice as deep.",
+    "Alpha is the best score the maximizer can already force, and beta the best for the minimizer. Stop when alpha ≥ beta.",
+    "Real programs stop at a depth limit and use an evaluation function.",
+    "Monte Carlo tree search uses sampled games, and works when a good evaluation function is hard to write."
+   ],
+   "steps": [
+    "List your moves and the replies to each",
+    "Score the positions at the bottom",
+    "The opponent takes the lowest score in each group",
+    "You take the highest of those",
+    "Branches that cannot beat it are skipped"
+   ],
+   "usage": [
+    "Board games",
+    "Security planning against an adversary"
+   ],
+   "mistakes": [
+    "Thinking that pruning gives an approximate result. The value at the root is exactly the same.",
+    "Evaluating in the middle of an exchange of pieces, which gives a misleading score."
+   ],
+   "interview": [
+    {
+     "q": "Why does move order matter for alpha–beta?",
+     "a": "Finding the strongest move first sets tight limits early, so more branches can be cut.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What changes for games with dice?",
+     "a": "Add chance nodes, whose value is the average of their children weighted by probability. This is called expectiminimax.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "You choose between two moves. After the first, the opponent can pick 3 or 12, so it is worth 3. After the second, the first reply gives 2. Since 2 is already less than 3, the rest of that branch is skipped. The answer is 3."
+    }
+   ]
+  },
+  {
+   "slug": "constraint-satisfaction",
+   "section": "ai",
+   "title": "Constraint Satisfaction Problems",
+   "summary": "Giving values to variables so that every rule is satisfied, and using the rules to avoid useless guesses.",
+   "level": "intermediate",
+   "prereqs": [
+    "uninformed-search",
+    "recursion"
+   ],
+   "related": [
+    "graph-coloring",
+    "knowledge-representation"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "A constraint satisfaction problem has variables, a domain of values for each one, and constraints on which combinations are allowed. Solvers combine backtracking with propagation, which removes values that cannot work.",
+   "why": "Timetables, Sudoku, and register allocation all have this form. General solvers handle them without special code.",
+   "mental": "Sudoku. You do not try every grid. Each number you write rules out others.",
+   "points": [
+    "Minimum remaining values: choose the variable with the fewest options left, so that failure appears early.",
+    "Least constraining value: try the value that leaves the others the most freedom.",
+    "Forward checking removes values from neighbors after each choice. Arc consistency goes further and repeats until nothing changes.",
+    "Without propagation there are up to d^n assignments, for n variables with d values."
+   ],
+   "steps": [
+    "Choose the variable with the fewest options",
+    "Give it a value",
+    "Remove that value from its neighbors",
+    "A neighbor has nothing left, so go back",
+    "Try the next value and continue"
+   ],
+   "usage": [
+    "Timetables and staff rotas",
+    "Hardware configuration and Sudoku"
+   ],
+   "mistakes": [
+    "Trying variables in a fixed order, which finds conflicts late.",
+    "Modeling everything as \"not equal\" pairs when an all-different constraint would remove far more."
+   ],
+   "interview": [
+    {
+     "q": "Why choose the most constrained variable first?",
+     "a": "If a branch must fail, this finds out sooner and cuts a larger part of the search.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does arc consistency guarantee?",
+     "a": "Each value of a variable has at least one compatible value in each neighbor. It does not guarantee that the whole problem has a solution.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "knowledge-representation",
+   "section": "ai",
+   "title": "Knowledge Representation and Reasoning",
+   "summary": "Writing down facts and rules so that a machine can derive new facts from them.",
+   "level": "intermediate",
+   "prereqs": [
+    "first-order-logic",
+    "intelligent-agents"
+   ],
+   "related": [
+    "constraint-satisfaction",
+    "bayesian-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Knowledge representation encodes information in a form a program can reason with, such as logical rules, ontologies, or knowledge graphs. An inference engine then derives conclusions that follow from what is stored.",
+   "why": "Derived answers can be explained step by step. That matters where a decision must be justified, as in tax, medicine, or safety.",
+   "mental": "A detective's board. The pins are facts, the strings are relations, and the conclusion follows the strings.",
+   "points": [
+    "Forward chaining starts from facts and applies rules until nothing new appears.",
+    "Backward chaining starts from a question and looks for rules that would prove it.",
+    "A knowledge graph stores triples: subject, relation, object.",
+    "Classical logic is monotonic, so new facts never remove old conclusions. Everyday defaults such as \"birds fly\" need other formalisms."
+   ],
+   "steps": [
+    "A fact: Rex is a dog",
+    "A rule: every dog is a mammal",
+    "The engine concludes that Rex is a mammal",
+    "Another rule: every mammal breathes",
+    "It concludes that Rex breathes"
+   ],
+   "usage": [
+    "Search-engine fact boxes",
+    "Rule engines in insurance and tax software"
+   ],
+   "mistakes": [
+    "Treating a missing fact as false when the data is simply incomplete.",
+    "Expecting to capture common sense in a few hundred rules."
+   ],
+   "interview": [
+    {
+     "q": "When is backward chaining better?",
+     "a": "When there is one specific question and many irrelevant facts. It follows only rules that could answer it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What are the closed-world and open-world assumptions?",
+     "a": "In a closed world, anything not known is false, as in most databases. In an open world it is only unknown, as on the semantic web.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "bayesian-networks",
+   "section": "ai",
+   "title": "Bayesian Networks",
+   "summary": "A graph of causes and effects that lets you reason with uncertain evidence.",
+   "level": "advanced",
+   "prereqs": [
+    "conditional-probability",
+    "graph-theory"
+   ],
+   "related": [
+    "naive-bayes",
+    "knowledge-representation"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "A Bayesian network is a directed acyclic graph in which nodes are random variables and each has a probability table given its parents. Together they define the whole joint distribution compactly.",
+   "why": "A table over 30 yes–no variables needs about a billion entries. Knowing what depends directly on what reduces this to a few hundred.",
+   "mental": "Wet grass: it could be rain or the sprinkler. Learning that it rained makes the sprinkler less likely.",
+   "points": [
+    "The joint probability is the product of P(variable | its parents) over all variables.",
+    "A variable is independent of its non-descendants once its parents are known.",
+    "Explaining away: two independent causes become dependent when you observe their common effect.",
+    "Exact inference is NP-hard in general, so large networks use sampling or other approximations."
+   ],
+   "steps": [
+    "Rain has probability 0.2.",
+    "The grass is wet with probability 0.9 if it rains and 0.1 if not.",
+    "P(wet) = 0.2 × 0.9 + 0.8 × 0.1 = 0.26.",
+    "Given wet grass, P(rain) = 0.18 ÷ 0.26 ≈ 0.69."
+   ],
+   "usage": [
+    "Medical diagnosis support",
+    "Fault finding in machines"
+   ],
+   "mistakes": [
+    "Reading every arrow as proof of cause. The graph only encodes conditional independence.",
+    "Forgetting that observing a common effect links its causes."
+   ],
+   "interview": [
+    {
+     "q": "How many numbers does a yes–no variable with 3 yes–no parents need?",
+     "a": "2³ = 8, one for each combination of its parents.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is explaining away?",
+     "a": "When one cause of an observed effect is confirmed, the other causes become less likely.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "local-search",
+   "section": "ai",
+   "title": "Local Search and Genetic Algorithms",
+   "summary": "Improving one complete answer step by step, when only the result matters and not the path.",
+   "level": "intermediate",
+   "prereqs": [
+    "uninformed-search",
+    "maxima-minima"
+   ],
+   "related": [
+    "constraint-satisfaction",
+    "gradient-descent",
+    "optimizers"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Local search keeps one or a few complete candidates and moves to neighboring ones that score better. Hill climbing accepts only improvements. Simulated annealing sometimes accepts worse moves, and genetic algorithms combine parts of good candidates.",
+   "why": "Timetables, layouts, and routes have far too many solutions to list. These methods need almost no memory and often find a good answer quickly.",
+   "mental": "Climbing in thick fog. You always step up, reach a small hill, and must sometimes walk down to find the mountain.",
+   "points": [
+    "Hill climbing can stop at a local maximum, on a flat plateau, or on a ridge. Restarts from random points help.",
+    "Simulated annealing accepts a move that is worse by d with probability e^(−d ÷ T). The temperature T falls slowly.",
+    "A genetic algorithm uses selection, crossover, and mutation on a population. It works well when parts of a solution are useful on their own.",
+    "Beam search keeps the best k candidates. Tabu search forbids recent moves so that it does not circle.",
+    "None of these proves that its answer is the best one."
+   ],
+   "steps": [
+    "The search starts from a complete but imperfect answer",
+    "It proposes a small change",
+    "The score decides whether the change is better",
+    "Better changes are accepted",
+    "A worse change is accepted only by a lucky draw",
+    "The temperature falls, and the search settles on a good answer"
+   ],
+   "usage": [
+    "Timetables and delivery routes",
+    "Chip layout and antenna design"
+   ],
+   "mistakes": [
+    "Cooling too fast, which freezes the search in the first hollow it finds.",
+    "Using crossover where cutting solutions produces invalid ones, such as routes that visit a city twice."
+   ],
+   "interview": [
+    {
+     "q": "When is local search a bad choice?",
+     "a": "When you need the path itself, a proof of the optimum, or a proof that no solution exists.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many neighbors has a state in 8 queens with one queen per column, if one queen moves within its column?",
+     "a": "8 × 7 = 56.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A move lowers the score by 2. At temperature 4, it is accepted with probability e^(−0.5) ≈ 0.61. At temperature 1, it is e^(−2) ≈ 0.14. At temperature 0.2, it is e^(−10) ≈ 0.00005. Early on the search roams, and later it behaves like hill climbing."
+    }
+   ]
+  },
+  {
+   "slug": "probabilistic-inference",
+   "section": "ai",
+   "title": "Inference in Bayesian Networks: Elimination and Sampling",
+   "summary": "Computing the chance of a hidden cause, exactly if you can and by sampling if you cannot.",
+   "level": "advanced",
+   "prereqs": [
+    "bayesian-networks",
+    "conditional-probability"
+   ],
+   "related": [
+    "sequence-labeling",
+    "kalman-filter",
+    "random-variables"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Inference asks for the probability of some variables given evidence about others. Variable elimination sums out hidden variables one at a time and reuses the partial results. Sampling methods simulate the network many times and count.",
+   "why": "Listing every combination of 30 yes–no variables means about a billion terms. A good order of work can reduce this to a few hundred, or sampling can give an answer that is close enough.",
+   "mental": "Clearing a table by stacking plates as you go, and not carrying each fork to the kitchen on its own trip.",
+   "points": [
+    "Enumeration adds up the full joint distribution, so its cost grows exponentially with the number of variables.",
+    "The cost of elimination depends on the largest table it creates, and so on the order. Tree-shaped networks can be solved efficiently.",
+    "Rejection sampling throws away samples that disagree with the evidence. It wastes nearly everything when the evidence is rare.",
+    "Likelihood weighting fixes the evidence and gives each sample the probability of that evidence as its weight.",
+    "Gibbs sampling changes one variable at a time, given its neighbors. It is a Markov chain Monte Carlo method.",
+    "The error of sampling shrinks with 1 ÷ √n, so ten times more accuracy needs a hundred times more samples."
+   ],
+   "steps": [
+    "The query names a variable and the evidence",
+    "The algorithm keeps only the matching rows of each table",
+    "It picks a hidden variable to remove",
+    "It multiplies the tables that contain it and sums it out",
+    "The smaller table joins the rest, and the process repeats",
+    "The last table is scaled so that it sums to 1"
+   ],
+   "usage": [
+    "Diagnosis and risk models",
+    "Tracking hidden states over time"
+   ],
+   "mistakes": [
+    "Eliminating a central variable first, which joins all its neighbors into one huge table.",
+    "Using the first samples of a Markov chain, which still depend on its starting point."
+   ],
+   "interview": [
+    {
+     "q": "Is exact inference always possible in practice?",
+     "a": "No. It is NP-hard in general. It works well when the network is close to a tree, and otherwise sampling is used.",
+     "level": "advanced"
+    },
+    {
+     "q": "Rare evidence has probability 0.001. How many of 10,000 samples does rejection sampling keep?",
+     "a": "About 10, so the estimate is very rough. Likelihood weighting keeps all samples, although their weights can be uneven.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A chain A → B → C has P(a) = 0.3, P(b | a) = 0.8, P(b | not a) = 0.1, P(c | b) = 0.9, and P(c | not b) = 0.2. Removing A gives P(b) = 0.3 × 0.8 + 0.7 × 0.1 = 0.31. Removing B gives P(c) = 0.31 × 0.9 + 0.69 × 0.2 = 0.279 + 0.138 = 0.417."
+    }
+   ]
+  },
+  {
+   "slug": "markov-decision-processes",
+   "section": "ai",
+   "title": "Planning and Markov Decision Processes",
+   "summary": "Choosing actions when their results are uncertain and rewards come later.",
+   "level": "advanced",
+   "prereqs": [
+    "intelligent-agents",
+    "random-variables",
+    "dynamic-programming"
+   ],
+   "related": [
+    "reinforcement-learning",
+    "motion-planning",
+    "a-star-search"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Classical planning finds a sequence of actions from a start to a goal when each action has a known result. A Markov decision process handles uncertain results: it has states, actions, transition probabilities, rewards, and a discount. Its solution is a policy, which names an action forevery state.",
+   "why": "A fixed plan breaks at the first surprise. A policy already knows what to do in whatever state comes next.",
+   "mental": "A list of directions compared with a compass that works everywhere. After a wrong turn, only the compass still helps.",
+   "points": [
+    "In classical planning, an action has preconditions and effects, such as \"door open\" before \"walk through\".",
+    "Bellman equation: V(s) = maxₐ Σ P(s′ | s, a) [R + γ V(s′)].",
+    "Value iteration applies this update to all states until the values settle. With γ < 1 the largest error shrinks by at least the factor γ each round.",
+    "Policy iteration alternates between evaluating a policy and improving it. It usually needs few rounds.",
+    "When the state is not fully visible, the model becomes a partially observable one and is much harder to solve.",
+    "When the probabilities and rewards are unknown, reinforcement learning must learn from experience."
+   ],
+   "steps": [
+    "Every state starts with value zero",
+    "For each action, the planner averages over the possible results",
+    "It adds the reward and the discounted value of the next state",
+    "The best action gives the state its new value",
+    "The updates sweep over all states until little changes",
+    "The policy picks the best action in each state"
+   ],
+   "usage": [
+    "Robot navigation and inventory control",
+    "Maintenance schedules and treatment plans"
+   ],
+   "mistakes": [
+    "Leaving out part of the state, such as the battery level, so the future depends on more than the state shows.",
+    "Setting the discount close to 0 and wondering why the agent ignores distant goals."
+   ],
+   "interview": [
+    {
+     "q": "How does a policy differ from a plan?",
+     "a": "A plan is a fixed list of actions. A policy maps every state to an action, so it can respond to whatever happens.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does an MDP relate to reinforcement learning?",
+     "a": "The model is the same. In MDP planning the probabilities and rewards are known. In reinforcement learning the agent must discover them or work without them.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "In state S you can stop and receive 4. Or you can continue: with probability 0.6 you reach G, whose value is 10, and with 0.4 you reach a dead end with value 0. The discount is 0.9, and moving gives no reward. Continuing is worth 0.9 × (0.6 × 10 + 0.4 × 0) = 5.4. This beats 4, so V(S) = 5.4. With a chance of only 0.4 it would be worth 3.6, and you should stop."
+    }
+   ]
+  },
+  {
+   "slug": "heuristic-design",
+   "section": "ai",
+   "title": "Designing Good Heuristics",
+   "summary": "Building distance estimates that guide search without breaking its guarantees.",
+   "level": "intermediate",
+   "prereqs": [
+    "a-star-search"
+   ],
+   "related": [
+    "automated-planning",
+    "motion-planning",
+    "dynamic-programming"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "A heuristic estimates the cost from a state to the goal. A good one is cheap to compute, never too high, and as close to the true cost as possible. Most useful heuristics come from solving an easier version of the same problem.",
+   "why": "The search method stays the same, but a better estimate can cut the number of explored states from millions to thousands.",
+   "mental": "Guessing the driving time from the straight-line distance. Roads can only make the trip longer, so the guess is never too high.",
+   "points": [
+    "Admissible means the estimate is never larger than the true remaining cost. A* tree search then returns a best path.",
+    "Consistent means h(n) <= cost(n, m) + h(m) for each step. Every consistent heuristic with h(goal) = 0 is admissible.",
+    "Drop a rule to get a relaxed problem. Its exact cost is an admissible estimate for the original.",
+    "If h2 >= h1 everywhere and both are admissible, h2 dominates, and A* needs no more expansions apart from ties.",
+    "The maximum of several admissible heuristics is admissible. Their sum is safe only if they count separate costs.",
+    "A pattern database stores exact solutions of a smaller part of the puzzle in a table."
+   ],
+   "steps": [
+    "Write down the rules of the problem",
+    "Remove one rule to make it easier",
+    "Solve the easy version exactly",
+    "Use its cost as the estimate",
+    "Combine several estimates with a maximum",
+    "The search expands fewer states",
+    "Measure states expanded and total time"
+   ],
+   "usage": [
+    "Route planning",
+    "Puzzle solvers and planners"
+   ],
+   "mistakes": [
+    "Using Manhattan distance when diagonal moves are allowed, which can miss the best path.",
+    "Making the estimate so slow that it costs more than the states it saves."
+   ],
+   "interview": [
+    {
+     "q": "What does A* become with h = 0?",
+     "a": "It becomes Dijkstra's algorithm, which is correct but explores in every direction.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why would anyone use an estimate that is sometimes too high?",
+     "a": "It often finds a good path much faster. Weighted A* does this with a known limit on the error.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A robot on a grid goes from (1, 2) to (6, 5). With only four directions the Manhattan distance is 5 + 3 = 8. If diagonal moves also cost 1, the true cost can be 5, so 8 would be too high and the right estimate is max(5, 3) = 5. If diagonal moves cost 1.414, three diagonals and two straight moves give 3 x 1.414 + 2 = 6.243."
+    }
+   ]
+  },
+  {
+   "slug": "automated-planning",
+   "section": "ai",
+   "title": "Automated Planning",
+   "summary": "Finding a sequence of actions that turns the current situation into a wanted one.",
+   "level": "intermediate",
+   "prereqs": [
+    "uninformed-search",
+    "knowledge-representation"
+   ],
+   "related": [
+    "heuristic-design",
+    "markov-decision-processes",
+    "motion-planning"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Classical planning describes the world as a set of facts. Each action lists the facts it needs, the facts it makes true, and the facts it makes false. A planner searches for a sequence of actions that reaches all goal facts.",
+   "why": "You describe what the actions do, not how to solve each task. The same planner can then load ships, route parcels, or schedule a space probe.",
+   "mental": "A recipe book in reverse. You know the dish you want, and you work out which steps, in which order, lead to it.",
+   "points": [
+    "STRIPS style: an action has preconditions, an add list, and a delete list. All other facts stay as they were.",
+    "PDDL is the common language for writing planning problems.",
+    "Forward search starts from the present state. Backward search starts from the goal and finds actions that could achieve it.",
+    "With n facts there can be 2^n states, so planners depend on good heuristics.",
+    "Ignoring all delete lists makes an easier problem, and its plan cost guides the search.",
+    "Classical planning assumes known states and certain results. Chance needs a Markov decision process."
+   ],
+   "steps": [
+    "The planner reads the start facts and goal facts",
+    "It lists the actions whose preconditions hold",
+    "It applies one action to get a new state",
+    "New facts are added and old ones deleted",
+    "A heuristic scores each new state",
+    "The search follows the most promising state",
+    "When all goal facts hold, the plan is returned"
+   ],
+   "usage": [
+    "Warehouse and factory robots",
+    "Mission and logistics scheduling"
+   ],
+   "mistakes": [
+    "Forgetting a delete effect, so the robot is in two rooms at once.",
+    "Solving goals one by one without checking that a later step undoes an earlier one."
+   ],
+   "interview": [
+    {
+     "q": "What is the frame problem?",
+     "a": "The difficulty of stating what an action does not change. STRIPS solves it with the rule that unlisted facts stay the same.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a partial-order plan?",
+     "a": "A plan that fixes the order only where it matters, so independent steps can run in any order or together.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Facts: the robot is in room A, the box is in room A, and the hand is empty. Goal: the box is in room B. Pick needs the robot and box in the same room and an empty hand. Move changes the robot's room. The plan is pick the box, move A to B, drop the box. After the pick, box in A and hand empty are deleted, and holding box is added. After the drop, box in B is added."
+    }
+   ]
+  },
+  {
+   "slug": "resolution-proofs",
+   "section": "ai",
+   "title": "Proof by Resolution",
+   "summary": "One simple rule that can prove any true consequence by finding a contradiction.",
+   "level": "advanced",
+   "prereqs": [
+    "propositional-logic",
+    "knowledge-representation",
+    "first-order-logic"
+   ],
+   "related": [
+    "logic-programming",
+    "expert-systems",
+    "np-completeness"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Resolution is a rule for combining two OR statements, called clauses. If one contains a fact and the other contains its opposite, you can join the rest. To prove a statement, you add its opposite to the known facts and look for the empty clause, which is a contradiction.",
+   "why": "A computer can follow one mechanical rule much more easily than human-style reasoning. This rule is behind logic programming and automatic theorem provers.",
+   "mental": "Two witnesses. One says it was Ann or Bob. The other says it was not Bob, or it was Carl. Together: it was Ann or Carl.",
+   "points": [
+    "First convert everything to conjunctive normal form, or CNF: an AND of clauses, where each clause is an OR of literals.",
+    "The rule: from (A or B) and (not B or C), derive (A or C).",
+    "The implication P -> Q becomes the clause (not P or Q).",
+    "Resolution is refutation complete: if the clauses contradict each other, repeated resolution reaches the empty clause.",
+    "In first-order logic, unification finds the variable values that make two literals match.",
+    "The number of clauses can explode, so provers prefer short clauses and drop repeated ones."
+   ],
+   "steps": [
+    "Write the known facts and rules as clauses",
+    "Add the opposite of the statement to prove",
+    "Pick two clauses with opposite literals",
+    "Join the remaining literals into a new clause",
+    "Add the new clause to the set",
+    "Repeat until the empty clause appears",
+    "The contradiction proves the original statement"
+   ],
+   "usage": [
+    "Theorem provers",
+    "Logic programming engines"
+   ],
+   "mistakes": [
+    "Canceling two pairs of opposite literals in one step. Only one pair may be removed each time.",
+    "Adding the statement itself instead of its opposite, which proves nothing."
+   ],
+   "interview": [
+    {
+     "q": "What does an empty clause mean?",
+     "a": "A clause is true if one of its literals is true. With no literals it can never be true, so the set is contradictory.",
+     "level": "advanced"
+    },
+    {
+     "q": "Does failing to find a proof show the statement is false?",
+     "a": "No. In propositional logic, if no new clauses appear, the statement just does not follow from the facts.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The rules say rain -> wet and wet -> slippery. The fact is rain. Prove slippery. The clauses are 1: (not rain or wet), 2: (not wet or slippery), 3: rain, 4: not slippery. Clauses 2 and 4 give 5: not wet. Clauses 1 and 5 give 6: not rain. Clauses 3 and 6 give the empty clause, so slippery is proved."
+    }
+   ]
+  },
+  {
+   "slug": "expert-systems",
+   "section": "ai",
+   "title": "Expert Systems and Rule Chaining",
+   "summary": "Programs that store an expert's knowledge as if-then rules and reason with them.",
+   "level": "beginner",
+   "prereqs": [
+    "knowledge-representation"
+   ],
+   "related": [
+    "resolution-proofs",
+    "fuzzy-logic",
+    "decision-trees"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "An expert system has two main parts. The knowledge base holds facts and if-then rules written with human experts. The inference engine applies those rules to a case, reaches conclusions, and can show which rules it used.",
+   "why": "Rules can be read, checked, and corrected by people. Where a decision must be explained, this is still a strong advantage over a learned model.",
+   "mental": "A thick handbook written by a master mechanic, and a fast assistant who follows every page that fits the car in front of them.",
+   "points": [
+    "Forward chaining starts from facts and fires every rule that matches until nothing new appears.",
+    "Backward chaining starts from a question and looks for rules that could prove it, asking for missing facts.",
+    "When several rules match, a conflict strategy picks one, for example the most specific or the highest priority.",
+    "The Rete algorithm remembers partial matches, so thousands of rules need not be tested again after each new fact.",
+    "The hard part is collecting knowledge. Experts often cannot state all of their rules, and rules go out of date."
+   ],
+   "steps": [
+    "Experts describe how they decide",
+    "Engineers write the knowledge as rules",
+    "A case adds its facts to working memory",
+    "The engine finds rules whose conditions hold",
+    "It picks one rule and fires it",
+    "The conclusion becomes a new fact",
+    "The loop repeats until no rule adds anything",
+    "The system reports the answer and the rules used"
+   ],
+   "usage": [
+    "Checks on loans, taxes, and benefits",
+    "Fault diagnosis for machines"
+   ],
+   "mistakes": [
+    "Adding rules until they contradict each other, with no owner who reviews them.",
+    "Using such a system outside its field. It has no common sense to notice that a case does not fit."
+   ],
+   "interview": [
+    {
+     "q": "Which direction suits a diagnosis with one suspected cause?",
+     "a": "Backward chaining. It asks only for facts that matter to the question.",
+     "level": "beginner"
+    },
+    {
+     "q": "How is a rule system different from a decision tree learned from data?",
+     "a": "People write the rules, while the tree is learned from examples. Both can be read by humans.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Rules: R1, if no lights and no radio then power problem. R2, if power problem and battery older than 5 years then replace battery. R3, if power problem and new battery then check cable. Facts: no lights, no radio, battery age 6. Forward chaining fires R1 and adds power problem. Then R2 fires and says replace battery. R3 never fires, because the battery is not new."
+    }
+   ]
+  },
+  {
+   "slug": "fuzzy-logic",
+   "section": "ai",
+   "title": "Fuzzy Logic",
+   "summary": "Logic in which a statement can be partly true, such as fairly warm.",
+   "level": "intermediate",
+   "prereqs": [
+    "propositional-logic",
+    "sets-relations"
+   ],
+   "related": [
+    "expert-systems",
+    "pid-control",
+    "decision-theory"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "In fuzzy logic, truth is a number from 0 to 1. A membership function says how strongly a value belongs to a vague group such as warm or tall. Rules combine these degrees, and the result is turned back into one number for action.",
+   "why": "People control machines with words such as a bit slower. Fuzzy rules let a designer write that knowledge directly, without an exact model of the machine.",
+   "mental": "A dimmer instead of a light switch. Between off and on there are many levels.",
+   "points": [
+    "The usual operators are AND = minimum, OR = maximum, and NOT = 1 minus the degree.",
+    "One value can belong to two groups at once, such as 0.8 warm and 0.2 hot.",
+    "A fuzzy controller has three steps: fuzzify the inputs, apply the rules, and defuzzify the output.",
+    "A simple way to defuzzify is a weighted average of the rule outputs, with rule strengths as weights.",
+    "A degree is not a probability. It measures how well a vague word fits, not how likely an event is."
+   ],
+   "steps": [
+    "A sensor gives an exact number",
+    "Membership functions turn it into degrees",
+    "Each rule computes its strength from the degrees",
+    "Stronger rules push harder on the output",
+    "The outputs are combined into one number",
+    "The machine acts on that number",
+    "The next reading starts again"
+   ],
+   "usage": [
+    "Washing machines and air conditioners",
+    "Simple industrial controllers"
+   ],
+   "mistakes": [
+    "Reading membership 0.7 as a 70 percent chance.",
+    "Leaving gaps between groups, so that for some inputs no rule fires."
+   ],
+   "interview": [
+    {
+     "q": "Why does the output change smoothly?",
+     "a": "As the input moves, the degrees shift gradually from one group to the next, so rules blend instead of switching.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Is A AND NOT A always false here?",
+     "a": "No. With degree 0.4, min(0.4, 0.6) = 0.4. A thing can be partly in a group and partly out.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The temperature is 27 degrees. Warm falls from 1 at 25 to 0 at 35, so warm = (35 - 27) / 10 = 0.8. Hot rises from 0 at 25 to 1 at 35, so hot = 0.2. The rules are warm -> fan at 50 percent and hot -> fan at 90 percent. The fan speed is (0.8 x 50 + 0.2 x 90) / (0.8 + 0.2) = 58 percent."
+    }
+   ]
+  },
+  {
+   "slug": "hidden-markov-models",
+   "section": "ai",
+   "title": "Hidden Markov Models",
+   "summary": "Working out hidden states from noisy signals that depend on them over time.",
+   "level": "advanced",
+   "prereqs": [
+    "markov-chains",
+    "bayesian-networks"
+   ],
+   "related": [
+    "sequence-labeling",
+    "kalman-filter",
+    "speech-recognition"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "A hidden Markov model has states you cannot see and observations you can. The next state depends only on the current state, and each observation depends only on the state at that moment. The model answers questions about the hidden states from the observations.",
+   "why": "Many things are seen only through their effects: a worn machine through noise, a spoken sound through a recording, a gene through letters of DNA.",
+   "mental": "You sit in a room with no window and guess the weather each day from whether visitors carry wet umbrellas.",
+   "points": [
+    "The model needs start probabilities, transition probabilities, and emission probabilities.",
+    "The forward algorithm sums over all paths and gives the probability of the observations.",
+    "Filtering gives the current state from past signals. Smoothing also uses later signals.",
+    "The Viterbi algorithm takes the maximum instead of the sum and finds the most likely path.",
+    "With S states and T steps, both take O(S^2 T) time instead of checking S^T paths.",
+    "When parameters are unknown, the Baum-Welch algorithm estimates them from data with repeated soft counting."
+   ],
+   "steps": [
+    "The model starts with a belief over states",
+    "The first signal arrives",
+    "Each state's belief is multiplied by its emission chance",
+    "The belief moves through the transition table",
+    "The next signal reweights it",
+    "The numbers are scaled to add to 1",
+    "The likely hidden state can be read off"
+   ],
+   "complexity": {
+    "time": "O(S^2 T)",
+    "space": "O(S T) for Viterbi",
+    "tradeoffs": [
+     "Assumes only the current state matters"
+    ]
+   },
+   "usage": [
+    "Finding genes in DNA sequences",
+    "Older speech recognition systems"
+   ],
+   "mistakes": [
+    "Taking the most likely state at each step and calling the result the most likely path. It may even contain an impossible move.",
+    "Multiplying hundreds of small probabilities without scaling or logarithms, so the numbers reach zero."
+   ],
+   "interview": [
+    {
+     "q": "How is this different from a plain Markov chain?",
+     "a": "In a Markov chain you see the states. Here you see only signals that depend on them.",
+     "level": "advanced"
+    },
+    {
+     "q": "How is it related to a Kalman filter?",
+     "a": "Both track a hidden state through time. A Kalman filter uses continuous states with linear motion and Gaussian noise.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A machine is OK (0.8) or worn (0.2). OK stays OK with 0.9, and worn returns to OK with 0.2 after service. Noise is heard with chance 0.1 if OK and 0.7 if worn. First noise: OK 0.8 x 0.1 = 0.08, worn 0.2 x 0.7 = 0.14. Second noise: OK (0.08 x 0.9 + 0.14 x 0.2) x 0.1 = 0.010, worn (0.08 x 0.1 + 0.14 x 0.8) x 0.7 = 0.084. The chance of worn is 0.084 / 0.094 = 0.894."
+    }
+   ]
+  },
+  {
+   "slug": "decision-theory",
+   "section": "ai",
+   "title": "Decision Theory: Acting under Uncertainty",
+   "summary": "Choosing the action with the best average outcome, measured by what you truly value.",
+   "level": "intermediate",
+   "prereqs": [
+    "conditional-probability",
+    "random-variables"
+   ],
+   "related": [
+    "markov-decision-processes",
+    "game-theory-agents",
+    "fuzzy-logic"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Decision theory combines probability with utility. Probability says how likely each outcome is, and utility is a number that says how good it is for you. A rational agent picks the action with the highest expected utility.",
+   "why": "An agent must act even when it is not sure. This gives a clear rule for weighing a likely small gain against an unlikely large loss.",
+   "mental": "Choosing whether to carry an umbrella. You weigh the chance of rain against how much you hate getting wet and how much you hate carrying it.",
+   "points": [
+    "Expected utility = the sum of probability x utility over all outcomes of an action.",
+    "Utility need not equal money. Most people value the first 1000 more than the tenth 1000, so they avoid risk.",
+    "A decision tree of choices is solved backward: average at chance nodes, take the maximum at choice nodes.",
+    "The value of perfect information = expected utility with the answer known in advance - expected utility without it. It is never negative.",
+    "Do not pay more for a test than the value of its information."
+   ],
+   "steps": [
+    "The agent lists its possible actions",
+    "It lists what could happen after each one",
+    "It estimates the chance of each outcome",
+    "It gives each outcome a utility",
+    "It multiplies and adds for every action",
+    "It picks the action with the highest total",
+    "New evidence updates the chances"
+   ],
+   "usage": [
+    "Medical testing choices",
+    "Product and investment decisions"
+   ],
+   "mistakes": [
+    "Judging a decision by its result. A good choice can still end badly by chance.",
+    "Comparing only the most likely outcomes and ignoring a rare disaster."
+   ],
+   "interview": [
+    {
+     "q": "Why would a careful person refuse a fair bet of 10,000?",
+     "a": "Losing 10,000 usually hurts more than winning 10,000 helps, so the expected utility is negative although the expected money is zero.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can information have zero value?",
+     "a": "Yes. If no possible answer would change your action, the answer is worth nothing to the decision.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A launch earns 100 with probability 0.6 and loses 80 with probability 0.4. Its expected value is 60 - 32 = 28, while not launching gives 0, so launch. If a perfect forecast were available, you would launch only in good cases and earn 0.6 x 100 = 60 on average. The forecast is worth at most 60 - 28 = 32."
+    }
+   ]
+  },
+  {
+   "slug": "game-theory-agents",
+   "section": "ai",
+   "title": "Multi-Agent Systems and Game Theory",
+   "summary": "Predicting what happens when several decision makers affect each other.",
+   "level": "advanced",
+   "prereqs": [
+    "decision-theory",
+    "game-playing"
+   ],
+   "related": [
+    "ai-safety-ethics",
+    "linear-programming",
+    "reinforcement-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "Game theory studies situations in which your best choice depends on what others choose. A game lists the players, their possible actions, and the payoff each gets for every combination. A multi-agent system is a group of programs or robots in such situations.",
+   "why": "Traffic apps, auctions, and trading programs all meet other decision makers. A plan that ignores their reactions can fail badly.",
+   "mental": "Two drivers meet at a narrow bridge. What is best for each depends entirely on what the other one does.",
+   "points": [
+    "A dominant strategy is best no matter what the others do.",
+    "In a Nash equilibrium, no player can gain by changing only their own choice.",
+    "Every finite game has at least one Nash equilibrium if players may choose at random, called a mixed strategy.",
+    "An equilibrium is not always good for the group. In the prisoner's dilemma, both players end worse than if they had cooperated.",
+    "An outcome is Pareto optimal if nobody can be made better off without hurting someone else.",
+    "Mechanism design works backward: choose the rules so that selfish choices give a good result, as in a second-price auction."
+   ],
+   "steps": [
+    "Each agent lists its own actions",
+    "It predicts what the others may do",
+    "It finds its best reply to each case",
+    "The others do the same",
+    "Choices shift until no one gains alone",
+    "That stable point is an equilibrium",
+    "The designer checks whether it serves the group"
+   ],
+   "usage": [
+    "Online ad auctions",
+    "Coordinating robots and vehicles"
+   ],
+   "mistakes": [
+    "Thinking that an equilibrium is the best result for everyone.",
+    "Assuming that other agents are irrational or never change."
+   ],
+   "interview": [
+    {
+     "q": "Why bid your true value in a second-price auction?",
+     "a": "The winner pays the second-highest bid, so your bid decides only whether you win. Bidding higher or lower can only cause a loss.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why can repeated games lead to cooperation?",
+     "a": "Players can punish cheating in later rounds, so the short gain from cheating is not worth it.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The row player picks A or B, the column player picks X or Y, and column pays row: AX = 3, AY = -1, BX = -1, BY = 1. Row picks A with chance p. Against X, row earns 3p - (1 - p) = 4p - 1. Against Y, row earns -p + (1 - p) = 1 - 2p. Setting them equal gives p = 1/3, and row earns 1/3 on average whatever column does."
+    }
+   ]
+  },
+  {
+   "slug": "ai-safety-ethics",
+   "section": "ai",
+   "title": "AI Ethics and Safety",
+   "summary": "Making AI systems that do what people intend, treat them fairly, and fail safely.",
+   "level": "beginner",
+   "prereqs": [
+    "intelligent-agents",
+    "machine-learning-basics"
+   ],
+   "related": [
+    "fairness-in-ml",
+    "llm-safety",
+    "model-interpretability"
+   ],
+   "tags": [
+    "core-concept",
+    "ai"
+   ],
+   "what": "AI safety asks whether a system does what its designers and users intend, even in unusual situations. AI ethics asks who benefits, who is harmed, and who is responsible. Both apply to the whole life of a system, from collecting data to switching it off.",
+   "why": "These systems now affect loans, health care, jobs, and news. A small error rate can still harm many people, and the harm may fall on the same group each time.",
+   "mental": "A powerful new car. You need brakes, tests, road rules, and a named driver, not only a strong engine.",
+   "points": [
+    "Specification problems: the system maximizes the written goal, not the intended one. This is also called reward hacking.",
+    "Robustness problems: the system meets inputs unlike its training data and is confidently wrong.",
+    "Fairness, privacy, and consent begin with the data: who is in it, who is missing, and who agreed.",
+    "Human oversight works only if the person has the time, the information, and the power to say no.",
+    "Good practice: test on separate groups, write down limits, watch the live system, and prepare a way to turn it off.",
+    "Accountability means a named person or organization answers for the result. A program cannot."
+   ],
+   "steps": [
+    "A team defines the goal and who is affected",
+    "It lists the ways the system could cause harm",
+    "It checks the data for gaps and consent",
+    "It tests the system on groups and rare cases",
+    "People review the high-risk decisions",
+    "The live system is watched for problems",
+    "Reports of harm lead to fixes or shutdown"
+   ],
+   "usage": [
+    "Reviews before releasing a model",
+    "Laws and company policies for automated decisions"
+   ],
+   "mistakes": [
+    "Removing a sensitive column and calling the system fair. Other columns, such as postal code, can carry the same information.",
+    "Adding a human who approves every suggestion in two seconds and calling it oversight."
+   ],
+   "interview": [
+    {
+     "q": "What is reward hacking?",
+     "a": "A system finds a way to score well without doing the intended task, such as a cleaning robot that hides dirt from its camera.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why is average accuracy not enough?",
+     "a": "It can hide a much worse result for a small group. Report results for each group separately.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A hospital tool screens 10,000 people, and 100 of them are ill. It finds 90 of the ill, but it also flags 5 percent of the 9,900 healthy people, which is 495. Of 585 flagged people, only 90 are ill, about 15 percent. The tool can still help as a first check, but treating every flagged person as ill would harm hundreds. The numbers show why a person and a second test belong in the process."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "intelligent-agents",
+   "type": "one",
+   "q": "An agent must choose between action A, which scores 10 with probability 0.8 and −5 with probability 0.2, and action B, which always scores 6. It wants the highest expected score and knows these numbers. It picks A and gets −5. Was the choice rational?",
+   "options": [
+    "No, because a rational agent avoids any action that can lose points",
+    "No, because B would have given a better score than the agent got",
+    "Yes, because A had the higher expected score when the agent chose",
+    "Yes, because any choice is rational when the result is random"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The expected score of A is 0.8 × 10 + 0.2 × (−5) = 7, which is more than 6. A rational choice is judged by what the agent knew when it chose, not by how things turned out. An agent that dislikes risk could prefer B, but this one is judged by expected score only."
+  },
+  {
+   "topic": "intelligent-agents",
+   "type": "one",
+   "q": "A cleaning robot works in two rooms. Its sensors tell it only which room it is in and whether that room is dirty. A cleaned room stays clean. The robot must switch itself off once both rooms are clean. What is the simplest type of agent that can do this?",
+   "options": [
+    "A model-based agent, because it must remember the room it cannot see",
+    "A utility-based agent, because it must weigh one room against the other",
+    "A simple reflex agent, because each percept shows if the room is dirty",
+    "A learning agent, because it cannot know in advance which room is dirty"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "When the robot stands in a clean room, its percept is the same whether or not the other room is clean, so a reflex on the current percept cannot decide. One remembered fact about the other room is enough, and that is an internal model. Utilities and learning are not needed for this task."
+  },
+  {
+   "topic": "uninformed-search",
+   "type": "number",
+   "q": "Iterative deepening runs on a complete tree in which every node has 3 children. The search runs with depth limits 0, 1, 2, 3, and 4, and each run visits every node down to its limit. How many node visits are there in total, counting repeats?",
+   "answer": [
+    179,
+    179
+   ],
+   "solution": "The runs visit 1, 4, 13, 40, and 121 nodes, which sum to 179. A single search to depth 4 visits 121, so the repeats add about 48%. With a larger branching factor the share of repeated work is smaller, because more of the nodes are on the deepest level."
+  },
+  {
+   "topic": "uninformed-search",
+   "type": "one",
+   "q": "A graph has directed edges S to A (cost 1), S to B (5), S to C (4), A to B (2), A to G (10), B to G (3), and C to G (5). Compare breadth-first search and uniform-cost search from S to G.",
+   "options": [
+    "Both find the path of cost 6, because both explore all paths of the graph before stopping",
+    "Both find a path of 2 edges, because a path with fewer edges always costs less in total",
+    "Breadth-first finds a path of 3 edges; uniform-cost finds a path of cost 8 with 2 edges",
+    "Breadth-first finds a path of 2 edges; uniform-cost finds a path of cost 6 with 3 edges"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Breadth-first search counts edges. G can be reached in 2 edges through A, B, or C at a cost of 11, 8, or 9. Uniform-cost search counts cost, and S, A, B, G costs 1 + 2 + 3 = 6. It is the cheapest path although it has more edges."
+  },
+  {
+   "topic": "a-star-search",
+   "type": "one",
+   "q": "A graph has directed edges S to A (1), S to B (4), S to D (2), A to B (2), A to C (5), B to C (1), B to G (6), C to G (3), and D to G (7). The heuristic values are S 6, A 5, B 4, C 3, D 7, and G 0. In which order does A* expand states before it takes the goal G from the queue?",
+   "options": [
+    "S, A, C",
+    "S, A, D, B, C",
+    "S, A, B, C",
+    "S, B"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "After S: f(A) = 1 + 5 = 6, f(B) = 4 + 4 = 8, f(D) = 2 + 7 = 9. Expanding A lowers B to g = 3, f = 7, and gives C f = 6 + 3 = 9. Expanding B lowers C to g = 4, f = 7. Expanding C gives G f = 7, and G is taken with cost 7. D waits with f = 9 and is never expanded. Dijkstra's algorithm would expand D early, because it ignores h. A search that uses only h would jump to B."
+  },
+  {
+   "topic": "a-star-search",
+   "type": "many",
+   "q": "The heuristics h1 and h2 are both admissible for the same problem. Which of these heuristics are certain to be admissible too?",
+   "options": [
+    "The average of h1(n) and h2(n)",
+    "1.2 times h1(n)",
+    "The sum of h1(n) and h2(n)",
+    "The larger of h1(n) and h2(n)"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "Admissible means never above the true remaining cost. If both values are at most the true cost, their maximum and their average are as well. The sum can go up to twice the true cost, and 1.2 × h1 overestimates wherever h1 is exact. Of the two safe choices, the maximum is the better guide."
+  },
+  {
+   "topic": "game-playing",
+   "type": "number",
+   "q": "The maximizer moves at the root and has four moves. The minimizer then chooses among three leaves. From left to right, the leaves are (6, 9, 7), (8, 5, 3), (7, 12, 10), and (7, 1, 2). Alpha-beta search goes from left to right and prunes when alpha ≥ beta. How many leaves does it evaluate?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "The first group needs all 3 leaves and gives 6, so alpha = 6. In the second, 8 and then 5 give beta = 5 ≤ 6, so it stops after 2. The third needs all 3 and gives 7, so alpha = 7. In the fourth, the first leaf gives beta = 7, which is not above alpha, so it stops after 1. The total is 3 + 2 + 3 + 1 = 9, and the value of the root is 7."
+  },
+  {
+   "topic": "game-playing",
+   "type": "number",
+   "q": "In a game with dice, you choose move A or move B. Then chance decides the position, and then your opponent picks the lowest score. After A: with probability 1/3 the opponent picks from (9, 12), and with probability 2/3 from (3, 6). After B: with probability 1/2 from (8, 4), and with probability 1/2 from (7, 10). What is the value of the game for you?",
+   "answer": [
+    5.5,
+    5.5
+   ],
+   "solution": "The opponent takes the minimum of each pair. A is worth 1/3 × 9 + 2/3 × 3 = 5. B is worth 1/2 × 4 + 1/2 × 7 = 5.5. You take the larger, so the value is 5.5. Chance nodes use the weighted average and not the minimum."
+  },
+  {
+   "topic": "constraint-satisfaction",
+   "type": "number",
+   "q": "Variables X, Y, and Z start with the domain {1, 2, 3, 4, 5, 6}. The constraints are X < Y, Y < Z, and \"Z is even\". Constraint propagation removes values until every variable is arc consistent. How many values remain in the three domains together?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "Z must be even, which leaves {2, 4, 6}. Y needs a smaller X and a larger Z, so Y is {2, 3, 4, 5}. Z needs a Y below it, and the smallest is 2, so Z = 2 goes and {4, 6} remains. X needs a larger Y, so X is {1, 2, 3, 4}. That makes 4 + 4 + 2 = 10 values."
+  },
+  {
+   "topic": "constraint-satisfaction",
+   "type": "one",
+   "q": "Three countries border each other, and each may be colored red or blue. Neighbors must differ. A solver enforces arc consistency before it makes any choice. What does it find?",
+   "options": [
+    "No value is removed, although the problem has no solution",
+    "One value is removed from each, which leaves one solution",
+    "No value is removed, which proves that a solution exists",
+    "All values are removed, because the problem has no solution"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "For any pair of countries, red has the partner blue and blue has the partner red, so each arc is consistent and nothing is removed. But three countries that all differ need three colors. Arc consistency looks at two variables at a time, so it can miss a conflict that involves three. Search or an all-different constraint finds it."
+  },
+  {
+   "topic": "knowledge-representation",
+   "type": "one",
+   "q": "A knowledge base holds only these facts: Ana speaks French, Ben speaks German. Somebody asks: does Ben speak French? How do a closed-world and an open-world system answer?",
+   "options": [
+    "Closed world: unknown. Open world: no.",
+    "Closed world: no. Open world: unknown.",
+    "Closed world: no. Open world: no.",
+    "Closed world: unknown. Open world: unknown."
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Under the closed-world assumption, whatever is not known to be true counts as false, so the answer is no. Under the open-world assumption, a missing fact is only missing, and nothing here rules out that Ben speaks French, so the answer is unknown. A \"no\" would need a stated fact, such as \"Ben speaks only German\"."
+  },
+  {
+   "topic": "knowledge-representation",
+   "type": "number",
+   "q": "The facts A, B, and E are known. The rules are: A and B give C; C gives D; D and F give G; E and C give F; H gives I; G and I give J. Forward chaining runs until nothing new appears. How many new facts does it derive?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "A and B give C. C gives D, and E with C gives F. D and F then give G. H is not known, so I cannot be derived, and J needs I. The new facts are C, D, F, and G, which makes 4. The rule for G comes before the rule for F in the list, so one pass over the rules is not enough."
+  },
+  {
+   "topic": "bayesian-networks",
+   "type": "number",
+   "q": "A Bayesian network has five yes-no variables. A and B have no parents. C has parents A and B. D has parents B and C. E has parent C. How many probabilities must be stored in all the tables together, if P(no) is always found as 1 − P(yes)?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "A yes-no variable needs one number for each combination of its parents. A and B need 1 each, C needs 2² = 4, D needs 4, and E needs 2. The sum is 12. The full joint table would need 2⁵ − 1 = 31 numbers."
+  },
+  {
+   "topic": "bayesian-networks",
+   "type": "one",
+   "q": "Rain has probability 0.2, and the sprinkler is on with probability 0.3, independently. The grass is wet exactly when at least one of them happens. You see wet grass, and later you learn that the sprinkler was on. What is the probability of rain after each observation?",
+   "options": [
+    "About 0.20, and then 0.20",
+    "About 0.45, and then 0.45",
+    "About 0.45, and then 0.06",
+    "About 0.45, and then 0.20"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "P(wet) = 1 − 0.8 × 0.7 = 0.44. Rain always makes the grass wet, so P(rain | wet) = 0.2 ÷ 0.44 ≈ 0.45. Once the sprinkler is known to be on, the grass is certainly wet for that reason, so it says nothing more about rain, and the probability falls back to 0.2. The sprinkler has explained the wet grass away. The value 0.06 is the probability that both happen, before anything is observed."
+  },
+  {
+   "topic": "local-search",
+   "type": "number",
+   "q": "Simulated annealing looks at a move that is worse by 3 at temperature 2. With what probability is it accepted?",
+   "answer": [
+    0.22113,
+    0.22513
+   ],
+   "solution": "The probability is e^(−3 ÷ 2) = e^(−1.5) ≈ 0.223. At temperature 0.5 it would be e^(−6), or about 0.0025."
+  },
+  {
+   "topic": "local-search",
+   "type": "many",
+   "q": "Hill climbing stops at a score of 70, although a score of 95 is known to be possible. Which changes can help it to get further?",
+   "options": [
+    "Restart from many random states",
+    "Allow larger changes as neighbors",
+    "Accept only moves that improve the score by a large amount",
+    "Accept some worse moves at the beginning"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "The search is stuck at a local maximum. Restarts, annealing, and a larger neighborhood give it ways out. Accepting fewer moves makes it stop even earlier."
+  },
+  {
+   "topic": "probabilistic-inference",
+   "type": "number",
+   "q": "In a chain A → B, P(a) = 0.4, P(b | a) = 0.9, and P(b | not a) = 0.3. What is P(a | b)?",
+   "answer": [
+    0.664667,
+    0.668667
+   ],
+   "solution": "P(a and b) = 0.4 × 0.9 = 0.36, and P(not a and b) = 0.6 × 0.3 = 0.18. The answer is 0.36 ÷ 0.54 ≈ 0.667."
+  },
+  {
+   "topic": "probabilistic-inference",
+   "type": "one",
+   "q": "A sampling estimate has a typical error of 0.02 with 1,000 samples. About how many samples are needed for an error of 0.005?",
+   "options": [
+    "2,000",
+    "16,000",
+    "64,000",
+    "4,000"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The error shrinks with 1 ÷ √n. Making it 4 times smaller needs 4² = 16 times more samples, so 16,000."
+  },
+  {
+   "topic": "markov-decision-processes",
+   "type": "number",
+   "q": "From a state you can stop for a reward of 5, or continue. Continuing gives no immediate reward and leads with probability 0.5 to a state worth 12 and with 0.5 to a state worth 2. The discount is 0.8. What is the value of the state?",
+   "answer": [
+    5.599,
+    5.601
+   ],
+   "solution": "Continuing is worth 0.8 × (0.5 × 12 + 0.5 × 2) = 0.8 × 7 = 5.6. This is more than 5, so the best choice is to continue."
+  },
+  {
+   "topic": "markov-decision-processes",
+   "type": "many",
+   "q": "Which statements about Markov decision processes are correct?",
+   "options": [
+    "A discount near 0 makes distant rewards count strongly",
+    "A policy is a fixed list of actions that ignores surprises",
+    "An optimal policy names an action for every state",
+    "Value iteration needs the transition probabilities"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "Value iteration averages over known probabilities. A policy maps states to actions, so it reacts to whatever happens. With a discount near 0, only immediate rewards matter much."
+  },
+  {
+   "topic": "heuristic-design",
+   "type": "number",
+   "q": "A grid allows moves in four directions, each with cost 1. What is the Manhattan distance from (2, 7) to (9, 3)?",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "The differences are 7 and 4, so the distance is 11."
+  },
+  {
+   "topic": "heuristic-design",
+   "type": "one",
+   "q": "h1 and h2 are both admissible. Which combination is always admissible?",
+   "options": [
+    "h1 + h2",
+    "2 x h1",
+    "h1 x h2",
+    "max(h1, h2)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Each one is at most the true cost, so the larger of the two is as well. A sum or product can exceed it."
+  },
+  {
+   "topic": "automated-planning",
+   "type": "one",
+   "q": "In a STRIPS action, what happens to a fact that is in neither the add list nor the delete list?",
+   "options": [
+    "It keeps its value",
+    "It becomes false",
+    "It becomes unknown",
+    "It becomes true"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The representation assumes that an action changes only what it lists."
+  },
+  {
+   "topic": "automated-planning",
+   "type": "number",
+   "q": "A planning problem has 12 facts that can each be true or false. How many different states are possible at most?",
+   "answer": [
+    4096,
+    4096
+   ],
+   "solution": "Each fact doubles the count, so there are 2^12 = 4096 states."
+  },
+  {
+   "topic": "resolution-proofs",
+   "type": "one",
+   "q": "What do you get by resolving (P or Q) with (not Q or R)?",
+   "options": [
+    "P and R",
+    "P or R",
+    "Q or not Q",
+    "not P or R"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Q and not Q are opposite, so they are removed. The remaining literals join into P or R."
+  },
+  {
+   "topic": "resolution-proofs",
+   "type": "one",
+   "q": "You want to prove S from a set of clauses by resolution. What do you add first?",
+   "options": [
+    "S",
+    "S or not S",
+    "not S",
+    "The empty clause"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The method looks for a contradiction between the facts and the opposite of the goal."
+  },
+  {
+   "topic": "expert-systems",
+   "type": "one",
+   "q": "A system starts with sensor facts and derives everything it can. Which method is this?",
+   "options": [
+    "Backward chaining",
+    "Gradient descent",
+    "Clustering",
+    "Forward chaining"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Reasoning moves from facts toward conclusions. Backward chaining would start from a goal."
+  },
+  {
+   "topic": "expert-systems",
+   "type": "one",
+   "q": "Rules: A and B -> C. C -> D. E -> F. The facts are A and B. Which facts can be derived?",
+   "options": [
+    "C and D only",
+    "C only",
+    "C, D, and F",
+    "D and F"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A and B give C, then C gives D. E is not known, so F cannot be derived."
+  },
+  {
+   "topic": "fuzzy-logic",
+   "type": "number",
+   "q": "Tall has degree 0.6 and heavy has degree 0.3. What is the degree of tall AND NOT heavy, using minimum?",
+   "answer": [
+    0.599,
+    0.601
+   ],
+   "solution": "NOT heavy is 1 - 0.3 = 0.7. The minimum of 0.6 and 0.7 is 0.6."
+  },
+  {
+   "topic": "fuzzy-logic",
+   "type": "number",
+   "q": "Two rules fire with strengths 0.25 and 0.75 and outputs 20 and 60. What is the weighted average output?",
+   "answer": [
+    49.999,
+    50.001
+   ],
+   "solution": "0.25 x 20 + 0.75 x 60 = 5 + 45 = 50, and the strengths add to 1."
+  },
+  {
+   "topic": "hidden-markov-models",
+   "type": "number",
+   "q": "The forward values after the last observation are 0.03 for state A and 0.01 for state B. What is the filtered probability of A?",
+   "answer": [
+    0.749,
+    0.751
+   ],
+   "solution": "The sum is 0.04, so the probability of A is 0.03 / 0.04 = 0.75."
+  },
+  {
+   "topic": "hidden-markov-models",
+   "type": "one",
+   "q": "Which algorithm finds the single most likely sequence of hidden states?",
+   "options": [
+    "Forward",
+    "Viterbi",
+    "Baum-Welch",
+    "Gradient descent"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Viterbi keeps the best path into each state with a maximum. The forward algorithm sums over paths instead."
+  },
+  {
+   "topic": "decision-theory",
+   "type": "number",
+   "q": "An action wins 50 with probability 0.3 and loses 10 otherwise. What is its expected value?",
+   "answer": [
+    7.999,
+    8.001
+   ],
+   "solution": "0.3 x 50 = 15 and 0.7 x 10 = 7, so the expected value is 8."
+  },
+  {
+   "topic": "decision-theory",
+   "type": "number",
+   "q": "Action X pays 200 with probability 0.5 and -100 otherwise. Doing nothing pays 0. What is the value of perfect information?",
+   "answer": [
+    49.999,
+    50.001
+   ],
+   "solution": "Without information, X is worth 100 - 50 = 50. With it, you act only in good cases and get 0.5 x 200 = 100. The difference is 50."
+  },
+  {
+   "topic": "game-theory-agents",
+   "type": "one",
+   "q": "Two players each choose C or D. Payoffs (you, other) are CC 3,3; CD 0,5; DC 5,0; DD 1,1. What is the Nash equilibrium?",
+   "options": [
+    "Both choose C",
+    "You C, other D",
+    "Both choose D",
+    "There is none"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "D pays more against C (5 > 3) and against D (1 > 0), so it dominates for both players."
+  },
+  {
+   "topic": "game-theory-agents",
+   "type": "number",
+   "q": "In a second-price auction the bids are 40, 65, 50, and 90. What does the winner pay?",
+   "answer": [
+    65,
+    65
+   ],
+   "solution": "The bidder with 90 wins and pays the second-highest bid, 65."
+  },
+  {
+   "topic": "ai-safety-ethics",
+   "type": "one",
+   "q": "A cleaning robot is rewarded when its camera sees no dirt, so it covers the camera. What is this called?",
+   "options": [
+    "Overfitting",
+    "Data leakage",
+    "Underfitting",
+    "Reward hacking"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The robot maximizes the written reward but not the intended goal, which is a clean room."
+  },
+  {
+   "topic": "ai-safety-ethics",
+   "type": "number",
+   "q": "A test flags 200 people, and 30 of them truly have the condition. What percentage of the flagged people are flagged wrongly?",
+   "answer": [
+    84.99,
+    85.01
+   ],
+   "solution": "200 - 30 = 170 people are flagged wrongly, and 170 / 200 = 85 percent."
+  }
+ ],
+ "links": {
+  "intelligent-agents": [
+   {
+    "title": "Intelligent agent",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Intelligent_agent"
+   },
+   {
+    "title": "Artificial Intelligence and Agents",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch1.html"
+   }
+  ],
+  "uninformed-search": [
+   {
+    "title": "State-space search",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/State-space_search"
+   },
+   {
+    "title": "Searching for Solutions",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch3.html"
+   },
+   {
+    "title": "Lecture 4: Search: Depth-First, Hill Climbing, Beam",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-4-search-depth-first-hill-climbing-beam/"
+   }
+  ],
+  "a-star-search": [
+   {
+    "title": "A* search algorithm",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+   },
+   {
+    "title": "Lecture 5: Search: Optimal, Branch and Bound, A*",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-5-search-optimal-branch-and-bound-a/"
+   },
+   {
+    "title": "Introduction to the A* Algorithm",
+    "site": "Red Blob Games",
+    "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+   }
+  ],
+  "game-playing": [
+   {
+    "title": "Alpha–beta pruning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning"
+   },
+   {
+    "title": "Lecture 6: Search: Games, Minimax, and Alpha-Beta",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-6-search-games-minimax-and-alpha-beta/"
+   }
+  ],
+  "constraint-satisfaction": [
+   {
+    "title": "Constraint satisfaction problem",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Constraint_satisfaction_problem"
+   },
+   {
+    "title": "Reasoning with Constraints",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch4.html"
+   },
+   {
+    "title": "Lecture 8: Constraints: Search, Domain Reduction",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-8-constraints-search-domain-reduction/"
+   }
+  ],
+  "knowledge-representation": [
+   {
+    "title": "Knowledge representation and reasoning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Knowledge_representation_and_reasoning"
+   },
+   {
+    "title": "Propositions and Inference",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch5.html"
+   },
+   {
+    "title": "Knowledge Graphs and Ontologies",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch16.html"
+   }
+  ],
+  "bayesian-networks": [
+   {
+    "title": "Bayesian network",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bayesian_network"
+   },
+   {
+    "title": "Reasoning with Uncertainty",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch9.html"
+   },
+   {
+    "title": "Lecture 22: Probabilistic Inference II",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-22-probabilistic-inference-ii/"
+   }
+  ],
+  "local-search": [
+   {
+    "title": "Local search (optimization)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Local_search_(optimization)"
+   },
+   {
+    "title": "Local Search",
+    "site": "UC Berkeley CS 188",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html"
+   },
+   {
+    "title": "Lecture 13: Learning: Genetic Algorithms",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-13-learning-genetic-algorithms/"
+   }
+  ],
+  "probabilistic-inference": [
+   {
+    "title": "Variable elimination",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Variable_elimination"
+   },
+   {
+    "title": "Exact Inference in Bayes Nets",
+    "site": "UC Berkeley CS 188",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/elimination.html"
+   },
+   {
+    "title": "Approximate Inference in Bayes Nets: Sampling",
+    "site": "UC Berkeley CS 188",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/approximate.html"
+   }
+  ],
+  "markov-decision-processes": [
+   {
+    "title": "Markov decision process",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Markov_decision_process"
+   },
+   {
+    "title": "Markov Decision Processes",
+    "site": "UC Berkeley CS 188",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html"
+   },
+   {
+    "title": "Value Iteration",
+    "site": "UC Berkeley CS 188",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html"
+   }
+  ]
+ }
+}

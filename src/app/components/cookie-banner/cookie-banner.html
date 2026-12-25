@@ -1,21 +1,12 @@
 @if (visible()) {
-  <aside class="cookie-banner" role="dialog" aria-label="Cookie and Privacy Consent">
-    <div class="cookie-banner__inner">
-      <div class="cookie-banner__text">
-        <p class="cookie-banner__title">Cookie & Privacy Notice</p>
-        <p class="cookie-banner__desc">
-          With your permission, configured analytics or advertising partners may use cookies or similar technologies. Theme preferences stay in your browser. Learn more in our
-          <a routerLink="/privacy" class="cookie-banner__link">Privacy Policy</a>.
-        </p>
-      </div>
-      <div class="cookie-banner__actions">
-        <button type="button" class="btn btn--ghost" (click)="decline()">
-          Decline
-        </button>
-        <button type="button" class="btn btn--primary" (click)="accept()">
-          Allow optional services
-        </button>
-      </div>
+  <aside class="consent" role="dialog" aria-labelledby="consent-text">
+    <p id="consent-text">
+      {{ text("cookie.text") }}
+      <a routerLink="/privacy">{{ text("cookie.policy") }}</a>
+    </p>
+    <div class="consent__choices">
+      <button type="button" (click)="privacy.choose('declined')">{{ text("cookie.decline") }}</button>
+      <button type="button" (click)="privacy.choose('accepted')">{{ text("cookie.accept") }}</button>
     </div>
   </aside>
 }

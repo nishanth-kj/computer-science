@@ -1,57 +1,57 @@
 :host {
   display: block;
+  min-width: 0;
+  flex: 1;
 }
 
-.crumbs {
-  width: 100%;
-  padding: 1.5rem 1rem 0;
-}
-
-@media (min-width: 640px) {
-  .crumbs {
-    padding: 1.5rem 1.5rem 0;
-  }
-}
-
-@media (min-width: 768px) {
-  .crumbs {
-    padding: 1.5rem 2rem 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .crumbs {
-    padding: 1.75rem 3rem 0;
-  }
-}
-
-.crumbs ol {
+ol {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.45rem;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
+}
+
+li {
+  display: flex;
+  min-width: 0;
+  flex-shrink: 0;
+  gap: 0.5rem;
   color: var(--muted);
 }
 
-.crumbs li:not(:last-child)::after {
+li::before {
   content: "/";
-  margin-left: 0.45rem;
   color: var(--subtle);
 }
 
-.crumbs a {
+li:last-child {
+  flex-shrink: 1;
+}
+
+a {
   color: var(--muted);
   text-decoration: none;
 }
 
-.crumbs a:hover {
+a:hover {
   color: var(--fg);
 }
 
-.crumbs span {
+span {
+  overflow: hidden;
   font-weight: 500;
   color: var(--fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Small screens have room for the current page only */
+@media (max-width: 767px) {
+  li:not(:last-child),
+  li::before {
+    display: none;
+  }
 }

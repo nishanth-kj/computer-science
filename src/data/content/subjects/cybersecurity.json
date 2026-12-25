@@ -1,0 +1,2222 @@
+{
+ "lessons": [
+  {
+   "slug": "security-basics",
+   "section": "cybersecurity",
+   "title": "Security Fundamentals",
+   "summary": "Confidentiality, integrity, and availability, and the principles that protect them.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "threat-modeling",
+    "access-control"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Information security protects three properties: confidentiality (only the right people can read it), integrity (nobody can change it unnoticed), and availability (it is there when needed). A risk combines how likely a threat is with how much harm it would do.",
+   "why": "You cannot secure everything equally. Naming what you protect, and from whom, turns worry into decisions.",
+   "mental": "A bank vault: closed to strangers, impossible to alter without a record, and open to customers in business hours.",
+   "points": [
+    "Least privilege: give each user and program only the access it needs.",
+    "Defense in depth: several independent controls, so that one failure is not a breach.",
+    "Fail securely: if a check cannot run, deny access.",
+    "Kerckhoffs's principle: a system should stay secure even if everything except the key is public."
+   ],
+   "steps": [
+    "List what is worth protecting",
+    "Ask who might want it and how they would try",
+    "Rate each risk by likelihood and harm",
+    "Add a control for the worst ones",
+    "Check that the control works"
+   ],
+   "usage": [
+    "Security policies and audits",
+    "Everyday design decisions"
+   ],
+   "mistakes": [
+    "Relying on nobody knowing how the system works.",
+    "Protecting confidentiality and forgetting availability, for example by having no backups."
+   ],
+   "interview": [
+    {
+     "q": "Which property does ransomware attack?",
+     "a": "Mainly availability, because the data becomes unusable. Many attackers also steal it, which breaks confidentiality.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between a vulnerability, a threat, and a risk?",
+     "a": "A vulnerability is a weakness, a threat is something that could exploit it, and risk is the likelihood and impact of that happening.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "threat-modeling",
+   "section": "cybersecurity",
+   "title": "Threat Modeling",
+   "summary": "Finding what could go wrong in a design before an attacker does.",
+   "level": "intermediate",
+   "prereqs": [
+    "security-basics"
+   ],
+   "related": [
+    "web-attacks",
+    "access-control"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Threat modeling is a structured review of a system that asks what you are building, what can go wrong, what you will do about it, and whether you did enough. It works on a diagram of data flows and trust boundaries.",
+   "why": "A flaw in the design cannot be patched with one line. Finding it on a whiteboard costs an hour.",
+   "mental": "Walking round your own house as a burglar would.",
+   "points": [
+    "A trust boundary is where data passes between parts with different levels of trust. Most threats are found there.",
+    "STRIDE: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege.",
+    "For each threat you can reduce it, avoid it, transfer it, or accept it and write down why.",
+    "Repeat it when the design changes, not once a year."
+   ],
+   "steps": [
+    "Draw the parts and the data moving between them",
+    "Mark every trust boundary",
+    "Ask the STRIDE questions at each boundary",
+    "Choose a response to each threat",
+    "Turn the responses into tests"
+   ],
+   "usage": [
+    "Design reviews for payment and health systems",
+    "Preparing for a penetration test"
+   ],
+   "mistakes": [
+    "Listing threats without deciding what to do about them.",
+    "Drawing the system as intended and not as built."
+   ],
+   "interview": [
+    {
+     "q": "Which STRIDE category is editing the price in a request?",
+     "a": "Tampering. The server must look up the price itself.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Where do you start on a large system?",
+     "a": "At the trust boundaries around the most valuable data, since they combine high exposure with high impact.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "symmetric-encryption",
+   "section": "cybersecurity",
+   "title": "Symmetric Encryption",
+   "summary": "One shared key that both locks and unlocks, and the modes that make it safe to use.",
+   "level": "intermediate",
+   "prereqs": [
+    "security-basics"
+   ],
+   "related": [
+    "public-key-cryptography",
+    "password-hashing"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Symmetric encryption uses the same secret key to encrypt and decrypt. AES is the standard block cipher: it works on 128-bit blocks with 128-, 192-, or 256-bit keys, and a mode of operation extends it to longer messages.",
+   "why": "It is fast enough for whole disks and video streams. Nearly all encrypted traffic is protected by it once a key has been agreed.",
+   "mental": "A box with one key that two friends each own a copy of. The hard part is giving your friend the copy.",
+   "points": [
+    "ECB mode encrypts equal blocks to equal results, so patterns show through. Do not use it.",
+    "Authenticated modes such as AES-GCM and ChaCha20-Poly1305 hide the data and detect changes.",
+    "Never reuse a nonce with the same key in GCM. Reuse breaks its security.",
+    "Among n people, each pair needs its own key: n(n − 1) ÷ 2 keys in total."
+   ],
+   "steps": [
+    "Both sides already share a secret key",
+    "The sender picks a fresh nonce",
+    "The cipher turns the message into ciphertext and a tag",
+    "The receiver checks the tag",
+    "Only if it matches is the message decrypted"
+   ],
+   "usage": [
+    "Disk encryption",
+    "The data phase of TLS"
+   ],
+   "mistakes": [
+    "Writing your own cipher or mode in place of a reviewed library.",
+    "Encrypting without authentication, so that an attacker can alter the message."
+   ],
+   "interview": [
+    {
+     "q": "Why is ECB insecure?",
+     "a": "Identical plaintext blocks give identical ciphertext blocks, so the structure of the data stays visible.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many keys do 10 people need for private pairs?",
+     "a": "10 × 9 ÷ 2 = 45.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "public-key-cryptography",
+   "section": "cybersecurity",
+   "title": "Public-Key Cryptography",
+   "summary": "A pair of keys, one public and one private, that lets strangers communicate securely.",
+   "level": "intermediate",
+   "prereqs": [
+    "symmetric-encryption"
+   ],
+   "related": [
+    "digital-signatures",
+    "https"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Public-key cryptography gives each person a public key to share and a private key to keep. What one key does, only the other can undo or verify, which makes key agreement, encryption to a stranger, and signatures possible.",
+   "why": "Symmetric encryption needs a shared secret, and the internet connects people who have never met. This solves that first step.",
+   "mental": "An open padlock you hand out freely. Anyone can snap it shut, but only you have the key.",
+   "points": [
+    "RSA relies on the difficulty of factoring large numbers. Elliptic-curve systems reach similar strength with much smaller keys.",
+    "Diffie–Hellman lets two parties derive the same secret over a public channel, without sending it.",
+    "It is slow, so real protocols use it to agree on a symmetric key and then switch.",
+    "Fresh keys for each session give forward secrecy: stealing the long-term key later does not reveal old traffic."
+   ],
+   "steps": [
+    "Both sides agree on public numbers",
+    "Each picks a private number",
+    "They exchange values computed from those numbers",
+    "Each combines the other's value with its own secret",
+    "Both now hold the same key, and a listener does not"
+   ],
+   "usage": [
+    "The start of every HTTPS connection",
+    "SSH logins and secure messaging"
+   ],
+   "mistakes": [
+    "Trusting a public key without checking whose it is, which allows a man in the middle.",
+    "Encrypting large files directly with RSA."
+   ],
+   "interview": [
+    {
+     "q": "Why does plain Diffie–Hellman need certificates or signatures?",
+     "a": "It hides the secret from listeners but does not show who you are talking to. An attacker in the middle could agree a key with each side.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Which key signs and which key verifies?",
+     "a": "The private key signs, and anyone can verify with the public key.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take p = 23 and g = 5. Alice picks 6 and sends 5⁶ mod 23 = 8. Bob picks 15 and sends 5¹⁵ mod 23 = 19. Alice computes 19⁶ mod 23 = 2, and Bob computes 8¹⁵ mod 23 = 2. Both hold the secret 2. Real systems use numbers hundreds of digits long."
+    }
+   ]
+  },
+  {
+   "slug": "digital-signatures",
+   "section": "cybersecurity",
+   "title": "Digital Signatures and Certificates",
+   "summary": "Proof of who produced some data and that it has not changed, and how browsers know whose key is whose.",
+   "level": "intermediate",
+   "prereqs": [
+    "public-key-cryptography",
+    "password-hashing"
+   ],
+   "related": [
+    "https",
+    "web-authentication"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "A digital signature is computed from a message with a private key and checked with the public key. A certificate is a statement, signed by a certificate authority, that a public key belongs to a name such as a domain.",
+   "why": "Encryption to the wrong party is worthless. Certificates are how your browser knows it is really talking to your bank.",
+   "mental": "A passport. You trust the holder's name because you trust the government that issued it.",
+   "points": [
+    "The signer hashes the message and signs the hash, so even large files give small signatures.",
+    "A signature provides integrity and authenticity. It does not hide the message.",
+    "A server's certificate is signed by an intermediate authority, which is signed by a root your device already trusts.",
+    "A message authentication code uses a shared key, so it cannot prove to a third party which side made it."
+   ],
+   "steps": [
+    "The server sends its certificate",
+    "The browser checks the name and the dates",
+    "It follows the signatures up to a trusted root",
+    "The server proves that it holds the private key",
+    "The secure connection begins"
+   ],
+   "usage": [
+    "HTTPS and software updates",
+    "Signed documents and code commits"
+   ],
+   "mistakes": [
+    "Clicking past a certificate warning.",
+    "Forgetting to renew a certificate before it expires. Automate it."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a hash, a MAC, and a signature?",
+     "a": "A hash detects accidental change. A MAC also needs a shared key, so it detects tampering. A signature uses a private key, so anyone can verify who made it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What stops an attacker from presenting your bank's certificate?",
+     "a": "The certificate is public, but the attacker lacks its private key and so cannot complete the handshake.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "password-hashing",
+   "section": "cybersecurity",
+   "title": "Hash Functions and Password Storage",
+   "summary": "One-way fingerprints of data, and why passwords need slow ones.",
+   "level": "intermediate",
+   "prereqs": [
+    "hash-tables",
+    "security-basics"
+   ],
+   "related": [
+    "web-authentication",
+    "digital-signatures"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "A cryptographic hash maps any input to a fixed-size value such that finding an input for a given value, or two inputs with the same value, is infeasible. Passwords are stored with a deliberately slow, salted hash made for the purpose.",
+   "why": "Databases leak. Good hashing decides whether a leak exposes every password in an hour or very few of them.",
+   "mental": "Turning a cow into burgers is easy. Turning burgers back into the cow is not.",
+   "points": [
+    "SHA-256 and SHA-3 are in good standing. MD5 and SHA-1 have known collisions.",
+    "A salt is a random value stored with each hash. It makes equal passwords look different and defeats precomputed tables.",
+    "Use Argon2id, scrypt, or bcrypt. A general hash such as SHA-256 is too fast for passwords.",
+    "By the birthday bound, an n-bit hash gives about n/2 bits of collision resistance."
+   ],
+   "steps": [
+    "The user chooses a password",
+    "The server generates a random salt",
+    "It runs a slow hash over both",
+    "It stores the salt and the result",
+    "At login it repeats the hash and compares"
+   ],
+   "usage": [
+    "Login systems",
+    "File integrity checks and Git object names"
+   ],
+   "mistakes": [
+    "Encrypting passwords in place of hashing them. Whoever steals the key gets them all.",
+    "Using one salt for every user."
+   ],
+   "interview": [
+    {
+     "q": "Is a salt secret?",
+     "a": "No. It is stored next to the hash. Its job is to make every hash unique, so that attackers must attack each one separately.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is a fast hash bad for passwords?",
+     "a": "An attacker with graphics cards can try billions of guesses per second. A slow, memory-hard hash cuts that by many orders of magnitude.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "access-control",
+   "section": "cybersecurity",
+   "title": "Authentication and Authorization",
+   "summary": "First prove who you are, then find out what you are allowed to do.",
+   "level": "beginner",
+   "prereqs": [
+    "security-basics"
+   ],
+   "related": [
+    "web-authentication",
+    "threat-modeling"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Authentication establishes identity. Authorization decides whether that identity may perform an action on a resource. Common models are access control lists, role-based control, and attribute-based control.",
+   "why": "Broken access control is among the most common serious web flaws. Usually the user is genuine and the missing check is about which record they may open.",
+   "mental": "A hotel: reception checks your passport, and your key card opens only your own room.",
+   "points": [
+    "Factors are something you know, something you have, and something you are. Two from different groups make multi-factor authentication.",
+    "Passkeys use public-key cryptography bound to the site's address, so a phishing page cannot reuse them.",
+    "Role-based control gives permissions to roles and roles to people, which keeps large organizations manageable.",
+    "Check on the server, on every request, and deny by default."
+   ],
+   "steps": [
+    "The user signs in with a passkey",
+    "The server creates a session",
+    "The user asks for invoice 42",
+    "The server checks that invoice 42 belongs to them",
+    "Only then does it return the invoice"
+   ],
+   "usage": [
+    "Company systems and admin panels",
+    "File permissions in operating systems"
+   ],
+   "mistakes": [
+    "Hiding a button and calling it security, while the server still accepts the request.",
+    "Checking that a user is logged in but not that the record is theirs."
+   ],
+   "interview": [
+    {
+     "q": "Are a password and a PIN two-factor?",
+     "a": "No. Both are things you know. Add something you have, such as a security key.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is an insecure direct object reference?",
+     "a": "A request that names a record by ID where the server returns it without checking ownership, so changing the number reveals other people's data.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "web-attacks",
+   "section": "cybersecurity",
+   "title": "SQL Injection, XSS, and CSRF",
+   "summary": "Three classic web attacks, each caused by trusting something that should not be trusted.",
+   "level": "intermediate",
+   "prereqs": [
+    "sql",
+    "dom-events",
+    "web-authentication"
+   ],
+   "related": [
+    "secure-coding",
+    "threat-modeling"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "SQL injection makes user input run as part of a database query. Cross-site scripting (XSS) makes it run as script in another user's browser. Cross-site request forgery (CSRF) makes a victim's browser send a request they did not intend.",
+   "why": "They have been known for decades and still appear, because each needs only one careless line.",
+   "mental": "Leaving a gap in a form letter where the reader can write new instructions and the clerk will follow them.",
+   "points": [
+    "SQL injection: use parameterized queries, so that data can never become code.",
+    "XSS: escape output for its context, avoid raw HTML, and add a Content Security Policy as a second layer.",
+    "CSRF: use `SameSite` cookies and an unpredictable token that other sites cannot read.",
+    "The shared cause of the first two is mixing data with code."
+   ],
+   "steps": [
+    "A login form builds its query by joining strings",
+    "Someone types a quote mark and extra SQL",
+    "The database reads their text as part of the query",
+    "A parameterized query sends the text separately",
+    "Now the same input is only an odd user name"
+   ],
+   "usage": [
+    "Reviewing web applications",
+    "The OWASP Top 10"
+   ],
+   "mistakes": [
+    "Filtering \"bad\" characters rather than separating data from code.",
+    "Assuming that a framework's automatic escaping still applies when you insert raw HTML."
+   ],
+   "interview": [
+    {
+     "q": "Why do prepared statements stop SQL injection?",
+     "a": "The query's structure is fixed before the values arrive, so a value can never change what the query does.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does CSRF differ from XSS?",
+     "a": "CSRF makes the victim's browser send a request without seeing the reply. XSS runs the attacker's code inside the site, so it can read the page and defeat CSRF tokens too.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "secure-coding",
+   "section": "cybersecurity",
+   "title": "Memory Safety and Secure Coding",
+   "summary": "Why a write past the end of an array can become a security hole, and the habits that prevent it.",
+   "level": "intermediate",
+   "prereqs": [
+    "pointers",
+    "stack-and-heap"
+   ],
+   "related": [
+    "web-attacks",
+    "malware"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "A memory-safety bug lets a program read or write memory it should not, as in a buffer overflow or a use after free. Secure coding is a set of practices, such as validating input and using safe libraries, that prevents such flaws.",
+   "why": "Large vendors have reported that around 70% of their serious vulnerabilities come from memory-safety bugs.",
+   "mental": "Writing past the edge of a form onto the instructions underneath it.",
+   "points": [
+    "On the stack, an overflow can overwrite the return address, which decides where the program goes next.",
+    "Defenses include stack canaries, non-executable memory, and randomized addresses (ASLR). They make attacks harder but do not remove the bug.",
+    "Languages such as Rust, Java, Go, and Python prevent most of these bugs by design.",
+    "Fuzzing feeds a program huge numbers of odd inputs to find crashes before attackers do."
+   ],
+   "steps": [
+    "A function reserves 16 bytes for a name",
+    "It copies input without checking the length",
+    "Extra bytes run over the neighboring data",
+    "A length check would have rejected the input",
+    "A memory-safe language makes that check for you"
+   ],
+   "usage": [
+    "Operating systems, browsers, and embedded devices",
+    "Choosing a language for a new component"
+   ],
+   "mistakes": [
+    "Using `strcpy` or `gets`, which cannot know the size of the destination.",
+    "Checking lengths with arithmetic that can itself overflow."
+   ],
+   "interview": [
+    {
+     "q": "What does a stack canary do?",
+     "a": "It places a known value before the return address and checks it before returning. An overflow that reaches the address changes the canary first, so the program stops.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Where should input be validated?",
+     "a": "On the trusted side, at the boundary where it enters, by checking that it matches what is allowed.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "malware",
+   "section": "cybersecurity",
+   "title": "Malware and Social Engineering",
+   "summary": "The main kinds of malicious software, and why most attacks begin with a person.",
+   "level": "beginner",
+   "prereqs": [
+    "security-basics"
+   ],
+   "related": [
+    "network-security",
+    "access-control"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Malware is software made to harm or exploit a system, including viruses, worms, trojans, ransomware, and spyware. Social engineering persuades people to give away access, most often through phishing messages.",
+   "why": "It is easier to ask for a password than to crack one. Knowing the patterns protects you, your family, and your employer.",
+   "mental": "The best lock does not help if a person in a uniform asks you to open the door.",
+   "points": [
+    "A virus attaches to files and needs them to be run. A worm spreads by itself across a network. A trojan pretends to be something useful.",
+    "Ransomware encrypts files and demands payment. The best defense is backups that the infected machine cannot reach, and that you have tested.",
+    "Phishing works by urgency, authority, and fear. Check the request through a channel you already trust.",
+    "Prompt updates close the known holes that most mass attacks use."
+   ],
+   "steps": [
+    "An urgent message arrives from \"the bank\"",
+    "The link leads to a copy of the login page",
+    "Typed passwords go to the attacker",
+    "A passkey would refuse, because the address is wrong",
+    "Reporting the message protects everyone else"
+   ],
+   "usage": [
+    "Staff security training",
+    "Planning backups"
+   ],
+   "mistakes": [
+    "Believing that only careless people are fooled.",
+    "Keeping the only backup on a drive that is always connected."
+   ],
+   "interview": [
+    {
+     "q": "How does a worm differ from a virus?",
+     "a": "A worm spreads on its own through networks. A virus needs a host file and someone to run it.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the 3-2-1 backup rule?",
+     "a": "Three copies of the data, on two kinds of storage, with one kept elsewhere.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "network-security",
+   "section": "cybersecurity",
+   "title": "Network Security",
+   "summary": "Protecting traffic and services with segmentation, filtering, encryption, and detection.",
+   "level": "intermediate",
+   "prereqs": [
+    "firewall",
+    "tcp-ip-model",
+    "symmetric-encryption"
+   ],
+   "related": [
+    "https",
+    "malware"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Network security controls who can reach what, protects traffic in transit, and watches for abuse. Its main tools are firewalls, VPNs, segmentation, TLS, and intrusion detection systems.",
+   "why": "An attacker who gets into one machine looks for the next one. A network that trusts everything inside it makes that easy.",
+   "mental": "A ship with watertight compartments. One hole floods one section and does not sink the ship.",
+   "points": [
+    "A stateful firewall remembers connections, so it can allow replies without opening ports to everyone.",
+    "A VPN encrypts traffic between a device and a network. It does not make websites trustworthy.",
+    "Zero trust checks every request by identity and device, wherever it comes from.",
+    "A distributed denial-of-service attack floods a target from many machines. Absorb it with large networks, filtering, and rate limits."
+   ],
+   "steps": [
+    "A request arrives from the internet",
+    "The firewall allows only the web port",
+    "The web server sits in its own segment",
+    "It may talk to the database on one port only",
+    "A detector raises an alert when it tries anything else"
+   ],
+   "usage": [
+    "Company and cloud networks",
+    "Payment systems that must isolate card data"
+   ],
+   "mistakes": [
+    "Assuming that everything inside the office network is safe.",
+    "Leaving management interfaces open to the internet."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between an IDS and an IPS?",
+     "a": "An intrusion detection system reports suspicious traffic. An intrusion prevention system sits in the path and can block it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does a SYN flood work, and what helps?",
+     "a": "It leaves many TCP connections half open to exhaust the server. SYN cookies let the server avoid storing state until the handshake completes.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "digital-forensics",
+   "section": "cybersecurity",
+   "title": "Digital Forensics",
+   "summary": "Finding out what happened on a computer without damaging the evidence.",
+   "level": "intermediate",
+   "prereqs": [
+    "security-basics",
+    "file-systems"
+   ],
+   "related": [
+    "incident-response",
+    "malware",
+    "password-hashing"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Digital forensics collects, examines, analyzes, and reports data from computers and networks in a way that others can check and trust. The investigator works on exact copies and records every step, so that the result can be used in a company or in court.",
+   "why": "After a break-in you must know how they came in and what they took. Curious clicking can wipe out the answer.",
+   "mental": "A detective who photographs the room and wears gloves before touching anything.",
+   "points": [
+    "Collect the most short-lived data first: memory and network connections, then disks, then backups.",
+    "A cryptographic hash of the original and the copy proves that they are identical.",
+    "The chain of custody records who held the evidence, when, and why.",
+    "Deleting a file usually removes only its entry, so the content may be recovered until it is overwritten.",
+    "Attackers can change file times and logs, so compare several independent sources.",
+    "Laws on searching devices differ. Get permission before you begin."
+   ],
+   "steps": [
+    "The investigator records the scene and the time",
+    "The investigator saves the contents of memory",
+    "The investigator copies the disk through a write blocker",
+    "The investigator compares the hashes of disk and copy",
+    "The investigator searches the copy for files and traces",
+    "The investigator puts the events on one timeline",
+    "The report states the facts and how they were found"
+   ],
+   "usage": [
+    "Investigating a break-in",
+    "Legal cases and company inquiries"
+   ],
+   "mistakes": [
+    "Restarting the machine first, which destroys everything in memory.",
+    "Working on the original disk."
+   ],
+   "interview": [
+    {
+     "q": "Why is recovery harder on a solid-state drive?",
+     "a": "After TRIM, the drive may erase deleted blocks by itself, so the old content can soon be gone.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What if the hash of a copy does not match?",
+     "a": "Do not use the copy as evidence. Copy again, look for read errors, and write down what happened.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A server log shows a login at 02:14, a firewall log shows a large upload at 02:31, and a deleted archive was created at 02:26. The server clock is 3 minutes slow. Corrected, the login is at 02:17 and the archive at 02:29, so the order is login, archive, upload."
+    }
+   ]
+  },
+  {
+   "slug": "block-cipher-modes",
+   "section": "cybersecurity",
+   "title": "Block Cipher Modes: ECB, CBC, CTR, and GCM",
+   "summary": "How a cipher that handles only 16 bytes at a time safely encrypts a message of any length.",
+   "level": "intermediate",
+   "prereqs": [
+    "symmetric-encryption"
+   ],
+   "related": [
+    "message-authentication-codes",
+    "https",
+    "diffie-hellman"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "A block cipher such as AES turns one 16-byte block into another under a key. A mode of operation says how to apply it to a longer message, how to bring in a fresh starting value, and whether changes to the message are detected.",
+   "why": "AES is strong, but a bad mode wastes that strength. Many real failures came from a poor mode or a repeated starting value, and not from the cipher.",
+   "mental": "A stamp that prints one tile. Press the same tile again and again and the picture shows through, so each press must be varied.",
+   "points": [
+    "ECB encrypts each block alone, so equal blocks give equal ciphertext. Do not use it for messages.",
+    "CBC mixes each plaintext block with the previous ciphertext block by XOR. It needs an unpredictable random IV and padding, and it does not detect changes.",
+    "CTR encrypts a counter to make a keystream and XORs it with the data. It needs no padding and runs in parallel.",
+    "In CTR and GCM, never use the same nonce twice with one key. The two keystreams would be equal, and the XOR of the ciphertexts would reveal the XOR of the messages.",
+    "GCM is CTR plus an authentication tag. This is authenticated encryption (AEAD), the usual choice today.",
+    "The IV or nonce is not secret. It is sent along with the ciphertext."
+   ],
+   "steps": [
+    "The sender picks a fresh nonce for the message",
+    "A counter starts from the nonce",
+    "The cipher encrypts each counter value",
+    "The results form a keystream",
+    "The keystream is XORed with the message",
+    "A tag is computed over the ciphertext",
+    "The receiver checks the tag before decrypting"
+   ],
+   "usage": [
+    "TLS, disk, and file encryption",
+    "Encrypted messages and backups"
+   ],
+   "mistakes": [
+    "Encrypting without authentication. An attacker who flips a ciphertext bit in CTR flips the same message bit.",
+    "Writing your own mode or using the default of an old library, which may be ECB."
+   ],
+   "interview": [
+    {
+     "q": "Why can you see the outline of a picture encrypted with ECB?",
+     "a": "Areas of one color are made of equal blocks, and ECB turns them into equal ciphertext blocks. The pattern survives.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What should a program use today?",
+     "a": "An authenticated mode from a trusted library, such as AES-GCM or ChaCha20-Poly1305, with a nonce that never repeats for a key.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A toy keystream shows CTR. The message bits are 1011 0010 and the keystream is 0110 1100. XOR gives the ciphertext 1101 1110. The receiver makes the same keystream, and 1101 1110 XOR 0110 1100 = 1011 0010, the message. Now a second message 1011 1111 uses the same keystream and becomes 1101 0011. XORing the two ciphertexts gives 0000 1101, which equals the XOR of the two messages. The key was never needed, so repeated nonces leak."
+    }
+   ]
+  },
+  {
+   "slug": "message-authentication-codes",
+   "section": "cybersecurity",
+   "title": "Message Authentication Codes and HMAC",
+   "summary": "A short tag that proves a message came from someone who knows the key and was not changed.",
+   "level": "intermediate",
+   "prereqs": [
+    "password-hashing",
+    "symmetric-encryption"
+   ],
+   "related": [
+    "digital-signatures",
+    "block-cipher-modes",
+    "authentication-protocols"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "A message authentication code, or MAC, is computed from a message and a shared secret key. The receiver computes it again and compares. HMAC builds a MAC out of an ordinary hash function such as SHA-256 by hashing twice with the key.",
+   "why": "A plain hash finds accidents, not attacks, because anyone who changes the message can compute a new hash. A MAC needs the key.",
+   "mental": "A wax seal pressed with a private ring. Anyone can see the seal, but only the owner of the ring can make it.",
+   "points": [
+    "A MAC gives integrity and authenticity between people who share the key. It does not hide the message.",
+    "HMAC(K, m) = H((K ⊕ opad) || H((K ⊕ ipad) || m)), where opad and ipad are fixed patterns and || joins strings.",
+    "The simple form H(K || m) is unsafe with SHA-256, because an attacker can extend the message without knowing the key.",
+    "An n-bit tag is guessed with probability 1 in 2^n per try.",
+    "A MAC does not stop replay. Include a counter, a time, or a one-time number in the message.",
+    "Compare tags in constant time, so that the time taken does not reveal how many bytes matched."
+   ],
+   "steps": [
+    "Two parties share a secret key",
+    "The sender computes a tag from key and message",
+    "The message and the tag are sent together",
+    "The receiver computes the tag again",
+    "The two tags are compared in constant time",
+    "Equal tags mean the message is accepted",
+    "A different tag means it is thrown away"
+   ],
+   "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "tradeoffs": [
+     "One pass over a message of n bytes, plus one short extra hash."
+    ]
+   },
+   "usage": [
+    "Webhooks and signed API requests",
+    "Protecting cookies and TLS records"
+   ],
+   "mistakes": [
+    "Checking the tag after parsing the JSON and formatting it again. One changed space gives another tag, so check the raw bytes.",
+    "Using a MAC where proof to outsiders is needed. Either holder of the key could have made the tag, so use a digital signature."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a hash, a MAC, and a signature?",
+     "a": "A hash has no key and detects accidents. A MAC uses a shared key and convinces the other holder. A signature uses a private key and convinces anyone with the public key.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Should you encrypt first or authenticate first?",
+     "a": "Encrypt first and compute the MAC over the ciphertext, or simply use an authenticated mode that does both correctly.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A payment service calls a shop's server with the body \"order=81&paid=40&t=1700000000\" and the tag HMAC-SHA256 of that body. Someone who changes 40 to 4 must also produce a new 256-bit tag without the key, with a chance of 1 in 2^256 per guess. The shop computes the tag again, finds a difference, and rejects the call. It also refuses any call whose time t is more than 300 seconds old, which stops an old message from being sent again."
+    }
+   ]
+  },
+  {
+   "slug": "diffie-hellman",
+   "section": "cybersecurity",
+   "title": "Diffie-Hellman Key Exchange",
+   "summary": "Two strangers agree on a secret number while everyone listens to their whole conversation.",
+   "level": "intermediate",
+   "prereqs": [
+    "modular-arithmetic",
+    "public-key-cryptography"
+   ],
+   "related": [
+    "https",
+    "pki",
+    "monoids-groups",
+    "block-cipher-modes"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "In Diffie-Hellman key exchange, each side picks a private number, raises a shared base to it modulo a prime, and sends the result. Each then raises the received value to its own private number. Both reach the same secret, which was never sent.",
+   "why": "Fast ciphers need a shared key, and two computers that have never met have none. This method starts most encrypted web connections.",
+   "mental": "Mixing paint. Both start with yellow, each stirs in a secret color, they swap cans, and each adds the secret color again. Both end with the same shade.",
+   "points": [
+    "Public: a prime p and a base g. Private: a and b. Sent: A = g^a mod p and B = g^b mod p.",
+    "Shared secret: B^a = A^b = g^(ab) mod p.",
+    "A listener must find a from g^a mod p. This is the discrete logarithm problem, and no efficient method is known for ordinary computers at large sizes.",
+    "Real primes have 2,048 bits or more. The elliptic curve version, such as X25519, gives similar strength with 256-bit keys and is faster.",
+    "With fresh private numbers for each session, stealing a long-term key later does not open old recordings. This is forward secrecy.",
+    "Alone it does not prove identity. A large quantum computer would break it, so new systems combine it with a post-quantum method such as ML-KEM."
+   ],
+   "steps": [
+    "Both sides agree on a prime and a base",
+    "Each side picks a private number",
+    "Each computes and sends its public value",
+    "Each raises the received value to its private number",
+    "Both arrive at the same secret",
+    "A key derivation function turns it into cipher keys",
+    "The private numbers are erased"
+   ],
+   "usage": [
+    "TLS, SSH, and VPN connections",
+    "End-to-end encrypted messaging"
+   ],
+   "mistakes": [
+    "Using it without checking identity. Someone in the middle can agree one key with each side and read everything.",
+    "Using the shared number directly as a cipher key. Pass it through a key derivation function first."
+   ],
+   "interview": [
+    {
+     "q": "How does TLS stop a man in the middle?",
+     "a": "The server signs the exchanged values with the private key that matches its certificate. An attacker cannot produce that signature.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How is this different from RSA encryption?",
+     "a": "RSA can encrypt a chosen message for a key owner. Diffie-Hellman only lets two sides agree on a secret, and neither one chooses it alone.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take p = 29 and g = 2. Ana picks a = 5 and sends A = 2^5 mod 29 = 32 mod 29 = 3. Ben picks b = 9 and sends B = 2^9 mod 29 = 512 mod 29 = 19. Ana computes 19^5 mod 29: 19^2 = 361, which is 13; 19^4 is 13^2 = 169, which is 24; and 19^5 is 24 × 19 = 456, which is 21. Ben computes 3^9 = 19,683 mod 29 = 21. Both hold 21. A listener saw only 29, 2, 3, and 19. With numbers this small, trying all 28 exponents breaks it at once, so real primes are enormous."
+    }
+   ]
+  },
+  {
+   "slug": "pki",
+   "section": "cybersecurity",
+   "title": "Certificates and Public Key Infrastructure",
+   "summary": "The system of authorities, checks, and rules that lets you trust a stranger's public key.",
+   "level": "intermediate",
+   "prereqs": [
+    "digital-signatures"
+   ],
+   "related": [
+    "https",
+    "diffie-hellman",
+    "supply-chain-security",
+    "authentication-protocols"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "A public key infrastructure, or PKI, is the set of organizations, software, and procedures that issue, check, and cancel certificates. A certificate authority confirms that someone controls a name and signs a certificate that ties the name to a public key.",
+   "why": "Encryption is useless if you encrypt to the wrong person. Every secure website depends on this chain of trust being correct.",
+   "mental": "A passport. The border officer has never met you, but trusts the office that issued it and checks the stamp and the date.",
+   "points": [
+    "The chain runs from a root certificate in your device, through one or more intermediates, to the site's own certificate.",
+    "Root keys are kept offline. Intermediates sign daily, and one can be canceled without replacing the root on every device.",
+    "To issue a normal certificate, the authority checks control of the domain, for example with a file on the site or a DNS record. This says nothing about honesty.",
+    "The client checks every signature, the dates, the exact host name, the allowed use, and whether the certificate was revoked.",
+    "Revocation lists and online checks work imperfectly, so lifetimes are getting shorter and renewal is automated, for example with the ACME protocol.",
+    "Certificate Transparency publishes issued certificates in open logs, so that owners can spot ones they did not ask for."
+   ],
+   "steps": [
+    "The site makes a key pair and keeps the private key",
+    "It sends the public key and its name to an authority",
+    "The authority checks control of the domain",
+    "It signs and returns a certificate",
+    "The site shows the certificate to each visitor",
+    "The browser follows the signatures to a trusted root",
+    "Name and dates match, so the connection continues"
+   ],
+   "usage": [
+    "HTTPS websites",
+    "Company networks, signed email, and device identity"
+   ],
+   "mistakes": [
+    "Thinking a padlock means an honest site. It means a private connection to whoever controls that name.",
+    "Turning off certificate checks to silence an error in code. The program then accepts any attacker."
+   ],
+   "interview": [
+    {
+     "q": "A site works in a browser but another program reports an incomplete chain. Why?",
+     "a": "The server probably does not send its intermediate certificate. Some browsers find it by themselves, while many programs do not. Configure the full chain.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why are roots kept offline?",
+     "a": "A stolen root key could sign for any name, and removing a root needs an update on every device in the world.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A browser opens shop.example. It receives the site's certificate (valid 3 March to 1 June, for shop.example and www.shop.example), signed by Intermediate 1, which is signed by Root A. Root A is in the device's store. The date is 10 April and the name matches, so all is well. If the user opens pay.shop.example, the name is not in the list, and the browser warns, although the signatures are perfect. On 2 June the same certificate would fail for its date."
+    }
+   ]
+  },
+  {
+   "slug": "intrusion-detection",
+   "section": "cybersecurity",
+   "title": "Intrusion Detection and Security Monitoring",
+   "summary": "Noticing an attack in progress from traffic and logs, without drowning in false alarms.",
+   "level": "intermediate",
+   "prereqs": [
+    "network-security",
+    "firewall"
+   ],
+   "related": [
+    "incident-response",
+    "digital-forensics",
+    "logs-and-traces",
+    "conditional-probability"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "An intrusion detection system watches network traffic or a computer's activity and raises an alert when it sees signs of an attack. An intrusion prevention system sits in the path and can also block. Alerts and logs from many sources are joined in a central system called a SIEM.",
+   "why": "Some attacks get past every wall. The damage then depends on how long the intruder stays unseen.",
+   "mental": "A burglar alarm and a night guard. The lock keeps most people out, and the alarm tells you about the one who got in.",
+   "points": [
+    "Network sensors see traffic between machines. Host sensors see files, processes, and logins on one machine. Encryption hides content from the first kind.",
+    "Signature detection matches known patterns. It is precise, but blind to new attacks.",
+    "Anomaly detection learns normal behavior and reports what differs. It can find new attacks, but raises more false alarms.",
+    "Because attacks are rare, even an accurate detector gives mostly false alarms. This is the base-rate problem.",
+    "A prevention system can block real users by mistake, so new rules usually run in alert-only mode first.",
+    "A honeypot is a decoy that nobody should use, so any contact with it is suspicious."
+   ],
+   "steps": [
+    "Sensors collect traffic and system events",
+    "The events are sent to a central store",
+    "Rules and models look for signs of attack",
+    "Related events are joined into one alert",
+    "An analyst judges whether the alert is real",
+    "A real one starts the incident plan",
+    "The rule is tuned with what was learned"
+   ],
+   "usage": [
+    "Security operations centers",
+    "Protecting servers and cloud accounts"
+   ],
+   "mistakes": [
+    "Judging a detector by its accuracy. One that never raises an alert is 99.99% accurate here and useless.",
+    "Collecting logs on the same machine only. An intruder can erase them, so send copies elsewhere at once."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between an IDS and a firewall?",
+     "a": "A firewall enforces rules about which connections are allowed. An IDS studies the activity, including allowed connections, and reports what looks harmful.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Where should sensors be placed?",
+     "a": "At the edge of the network, between important segments, and on key servers, so that movement inside the network is seen too.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Of 1,000,000 events a day, 100 are attacks. A detector finds 99% of the attacks and wrongly flags 1% of normal events. True alerts: 99. False alerts: 0.01 × 999,900 = 9,999. Only 99 of 10,098 alerts are real, about 1%. Requiring two independent signs, each with a 1% false rate, cuts the false alerts to about 100, while 0.99 × 0.99 = 98% of attacks are still found. Now about half of the alerts are real."
+    }
+   ]
+  },
+  {
+   "slug": "authentication-protocols",
+   "section": "cybersecurity",
+   "title": "Authentication Protocols: Kerberos, SSO, and Passkeys",
+   "summary": "Ways to prove who you are to many services without sending a password to each of them.",
+   "level": "intermediate",
+   "prereqs": [
+    "access-control",
+    "public-key-cryptography",
+    "web-authentication"
+   ],
+   "related": [
+    "pki",
+    "zero-trust",
+    "message-authentication-codes"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "An authentication protocol is a fixed exchange of messages that proves an identity. Kerberos uses tickets from a trusted server inside an organization, single sign-on lets one login serve many websites, and passkeys replace the password with a key pair held by your device.",
+   "why": "Passwords are reused, guessed, and typed into fake sites. These protocols reduce how often a password is used, or remove it completely.",
+   "mental": "A theme park. You show your ID once at the gate, receive a dated wristband, and use it to get a ticket for each ride.",
+   "points": [
+    "Challenge and response: the server sends a fresh random number (a nonce), and the client proves that it knows a key by using it on that number. Old answers are useless.",
+    "Kerberos: a first login gives a ticket-granting ticket, which is exchanged for one ticket per service. Tickets expire, and clocks must agree, by default within 5 minutes.",
+    "SAML and OpenID Connect carry a signed statement from an identity provider to an application. OAuth by itself grants access and does not prove who the user is.",
+    "A passkey signs the server's challenge with a private key that stays protected by your device or password manager. The site stores only a public key.",
+    "Passkeys are tied to the site's domain, so a look-alike site receives nothing useful. Codes sent by text message can be typed into a fake site.",
+    "Factors are something you know, have, or are. Two passwords are still one factor."
+   ],
+   "steps": [
+    "The user opens a site and chooses a passkey",
+    "The site sends a random challenge",
+    "The browser adds the true address of the site",
+    "The device asks for a fingerprint or PIN",
+    "It signs the challenge with the key for that site",
+    "The site checks the signature with its public key",
+    "The user is signed in without a shared secret"
+   ],
+   "usage": [
+    "Company networks and single sign-on",
+    "Consumer accounts without passwords"
+   ],
+   "mistakes": [
+    "Using an OAuth access token as proof of login. It may have been issued to another app. Use OpenID Connect and check the audience.",
+    "Protecting a passkey account with weak recovery by email. Attackers will choose the weakest way in."
+   ],
+   "interview": [
+    {
+     "q": "Why does Kerberos need synchronized clocks?",
+     "a": "Messages carry a time so that old copies are refused. If the clocks differ by more than the allowed gap, valid requests look old and fail.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does a thief gain from a site's database of passkeys?",
+     "a": "Only public keys. They verify signatures but cannot create them, so nobody can sign in with them.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Mia has a passkey for bank.example. An email leads her to bank-example.test, which looks the same. The browser searches for a passkey that belongs to bank-example.test and finds none, so nothing is signed. With a password and a 6-digit code, she could have typed both, and the attacker would have had about 30 seconds to use them. On the real site, the challenge 7f3a... is signed, and the same signature fails tomorrow, because the challenge will be new."
+    }
+   ]
+  },
+  {
+   "slug": "data-privacy",
+   "section": "cybersecurity",
+   "title": "Privacy and Data Protection",
+   "summary": "Collecting less about people, using it only as promised, and being able to delete it.",
+   "level": "beginner",
+   "prereqs": [
+    "security-basics"
+   ],
+   "related": [
+    "engineering-ethics",
+    "access-control",
+    "browser-storage"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Personal data is any information about a person who can be identified, directly or by combining facts. Privacy is that person's say over how it is used. Data protection is the set of technical steps and legal duties that respect it.",
+   "why": "Security can be perfect while privacy is broken, for example when a company sells its records on purpose. Laws in many countries, such as the GDPR in the European Union, set duties and large fines.",
+   "mental": "Lending a neighbor your key to water the plants. You did not agree to a copy of the key or to a party.",
+   "points": [
+    "Data minimization: do not collect what you do not need. Data you never stored cannot leak.",
+    "Purpose limitation: data given for delivery is not free to use for advertising.",
+    "Pseudonymized data replaces names with codes and is still personal. Truly anonymous data cannot be linked back, which is hard to achieve.",
+    "k-anonymity: each combination of traits such as age group and postal area is shared by at least k people. It fails if all k share the same secret, such as one disease.",
+    "Differential privacy adds measured random noise, so that a result is nearly the same with or without any one person. A smaller ε means more privacy and more noise.",
+    "Set a time limit for each kind of data, and give people a way to see, correct, move, and delete theirs."
+   ],
+   "steps": [
+    "A feature seems to need personal data",
+    "The team asks what the least data would be",
+    "They write down the purpose and the time limit",
+    "People are told clearly and can refuse",
+    "Access is limited to those who need it",
+    "Reports use grouped or noisy numbers",
+    "At the time limit the data is deleted everywhere"
+   ],
+   "usage": [
+    "Health, schools, and advertising",
+    "Designing sign-up forms and analytics"
+   ],
+   "mistakes": [
+    "Calling data anonymous because the names were removed. A few other facts can identify a person.",
+    "Deleting a user in the main database but leaving them in logs, exports, and partner systems."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between privacy and security?",
+     "a": "Security keeps out those who should not have the data. Privacy also limits what those who do have it may do.",
+     "level": "beginner"
+    },
+    {
+     "q": "Does encryption make data anonymous?",
+     "a": "No. Whoever holds the key can read it, so it stays personal data. Encryption reduces the harm if the storage is stolen.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A clinic publishes rows with full birth date, sex, and postal code but no names. Many people are unique on those three facts, so a voter list can name them. The clinic changes to age groups of 10 years and the first 3 digits of the code. Now the smallest group has 8 people, so k = 8. In one group, all 8 have the same illness, so knowing that someone is in it reveals the illness. The clinic merges that group with another."
+    }
+   ]
+  },
+  {
+   "slug": "security-testing",
+   "section": "cybersecurity",
+   "title": "Security Testing Methods",
+   "summary": "Looking for weaknesses on purpose, with permission, before someone else finds them.",
+   "level": "intermediate",
+   "prereqs": [
+    "threat-modeling",
+    "test-levels"
+   ],
+   "related": [
+    "secure-coding",
+    "web-attacks",
+    "supply-chain-security",
+    "ci-cd"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Security testing checks whether a system keeps its promises under misuse. Static analysis reads the code, dynamic analysis probes the running program, fuzzing feeds it strange input, and a penetration test lets skilled people try to break in under agreed rules.",
+   "why": "Normal tests ask whether the right thing works. Attackers look for the wrong thing that also works, and no ordinary test covers it.",
+   "mental": "Hiring a locksmith to try your own doors. You sign a paper first, and you get a list of what to fix.",
+   "points": [
+    "Static analysis (SAST) finds flaws early and names the line, but it raises false alarms.",
+    "Dynamic analysis (DAST) sees real behavior and settings, but it covers only the pages it reaches.",
+    "Dependency scanning compares your packages with lists of known vulnerabilities (CVEs).",
+    "CVSS scores severity from 0 to 10. Severity is not risk: a score of 9.8 on an unreachable machine may matter less than a 6.5 on the login page.",
+    "Penetration tests are black, gray, or white box, by how much the testers are told. Written permission with a scope and dates is essential, and testing without it is illegal in many countries.",
+    "A coordinated disclosure policy tells outside finders how to report and promises them fair treatment."
+   ],
+   "steps": [
+    "The owner signs the scope and the rules",
+    "A threat model points to the riskiest parts",
+    "Scanners find the common faults",
+    "People look for faults in the logic",
+    "Each finding is confirmed with little harm",
+    "The report ranks findings by risk with a fix",
+    "After the fixes, the testers check again"
+   ],
+   "usage": [
+    "Release checks for web and mobile apps",
+    "Compliance reviews in finance and health"
+   ],
+   "mistakes": [
+    "Running a scanner and calling it a penetration test. Tools rarely understand business rules.",
+    "Fixing only the example in the report. Search for the same mistake in the rest of the code."
+   ],
+   "interview": [
+    {
+     "q": "Where do these tests fit in development?",
+     "a": "Threat modeling at design, static analysis and dependency scans on each change, dynamic scans on a test system, and penetration tests before large releases and regularly after.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What should you do if you find a weakness in someone else's system by accident?",
+     "a": "Stop, do not explore or copy data, and report it privately through the owner's security contact.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A scan of a shop reports 120 findings. After review, 70 are false or duplicates, 45 are small, and 5 are serious. A human tester then finds something no scanner saw: changing the order number in the address shows other people's orders. The team adds an ownership check on every order request, plus an automatic test in which user A asks for user B's order and must get a 403 or 404. The retest passes."
+    }
+   ]
+  },
+  {
+   "slug": "supply-chain-security",
+   "section": "cybersecurity",
+   "title": "Software Supply Chain Security",
+   "summary": "Protecting everything that goes into your software but was not written by you.",
+   "level": "intermediate",
+   "prereqs": [
+    "package-management",
+    "digital-signatures"
+   ],
+   "related": [
+    "open-source-licenses",
+    "ci-cd",
+    "secrets-management",
+    "security-testing"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "A software supply chain is all the packages, tools, build servers, and people between source code and the user. Supply chain security makes sure that each part is what it claims to be and that nobody slipped something in on the way.",
+   "why": "One popular package can sit inside thousands of products. An attacker who changes it once reaches all of them through a normal update.",
+   "mental": "A restaurant kitchen. The cook may be excellent, but the meal is only as safe as every supplier and every delivery.",
+   "points": [
+    "A lock file fixes the exact version and hash of each package, including indirect ones, so every build gets the same bytes.",
+    "Typosquatting offers a harmful package with a name close to a known one. Dependency confusion offers a public package with the same name as your private one.",
+    "A software bill of materials (SBOM) lists every component. When a flaw is announced, you can see in minutes where you use it.",
+    "Signed provenance states which source and which build system made a file, so users can verify it. The SLSA framework describes levels for this.",
+    "A reproducible build gives identical bytes from the same source, so others can check that the released file matches.",
+    "Treat the build server as production: short-lived credentials, few rights, and required reviews."
+   ],
+   "steps": [
+    "A developer asks for a package",
+    "The team checks its name, owner, and upkeep",
+    "The lock file records the version and hash",
+    "The build downloads it and compares the hash",
+    "A changed file stops the build",
+    "The build signs the result and lists its parts",
+    "The user's system verifies the signature"
+   ],
+   "usage": [
+    "Companies that build on open source",
+    "Suppliers to governments and hospitals"
+   ],
+   "mistakes": [
+    "Updating to every new version the minute it appears. A delay of a few days lets others discover a poisoned release, although urgent security fixes should go faster.",
+    "Trusting a package because it has many downloads. Accounts of well-known authors have been stolen."
+   ],
+   "interview": [
+    {
+     "q": "What does a lock file protect against, and what not?",
+     "a": "It stops silent changes to versions you already use. It does not help if the version you locked was harmful from the start.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is an SBOM useful if you already scan packages?",
+     "a": "It belongs to a released product. You can answer questions about old releases and about software you bought, without the source.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An app lists 12 direct packages, and the lock file shows 340 in total. One morning a serious flaw is announced in versions 2.0 to 2.14 of a logging package. The team searches the SBOMs of its 25 services and finds 2.11 in 7 of them, 6 of these through another package. They force version 2.15 in the lock files, and all 7 are released by the afternoon. Without the lists, someone would have had to open 25 projects by hand."
+    }
+   ]
+  },
+  {
+   "slug": "zero-trust",
+   "section": "cybersecurity",
+   "title": "Zero Trust Architecture",
+   "summary": "Treating the inside of the network as no safer than the outside, and checking every request.",
+   "level": "advanced",
+   "prereqs": [
+    "network-security",
+    "access-control"
+   ],
+   "related": [
+    "authentication-protocols",
+    "cloud-networking",
+    "pki",
+    "secrets-management"
+   ],
+   "tags": [
+    "core-concept",
+    "cybersecurity"
+   ],
+   "what": "Zero trust is a security design in which being on the company network grants nothing. Each request to each resource is allowed or refused by a policy that looks at the user, the device, the resource, and the situation at that moment.",
+   "why": "The older design had a hard wall and a soft inside. One stolen laptop or password let an attacker move freely from machine to machine.",
+   "mental": "A hospital where every door reads your badge. Passing the front entrance does not open the medicine room.",
+   "points": [
+    "Three habits: verify explicitly, give the least privilege, and assume that a breach has already happened.",
+    "A policy decision point decides, and a policy enforcement point in front of the resource carries it out.",
+    "Signals include strong login, device health, place, time, and how sensitive the data is.",
+    "Microsegmentation splits the network into small zones, so that a broken machine reaches few others.",
+    "Services check each other too, often with mutual TLS, in which both sides show certificates.",
+    "It is a direction for many projects and not a product to buy. Start with identity and the most valuable data."
+   ],
+   "steps": [
+    "A user opens an internal application",
+    "The request stops at an enforcement point",
+    "The point sends the facts to the policy engine",
+    "The engine checks user, device, and resource",
+    "Low risk gives short access to that one app",
+    "A doubtful sign asks for a stronger login",
+    "The decision is logged and checked again later"
+   ],
+   "usage": [
+    "Companies with remote workers",
+    "Government networks and cloud systems"
+   ],
+   "mistakes": [
+    "Buying a VPN replacement and declaring the work done, while every user still has rights to everything.",
+    "Asking for a new login every few minutes. People get tired and approve anything. Ask again when the risk changes."
+   ],
+   "interview": [
+    {
+     "q": "How does zero trust differ from a VPN?",
+     "a": "A classic VPN puts the user on the network and trusts them there. Zero trust gives access to one application at a time and keeps checking.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is lateral movement?",
+     "a": "After taking one machine, an attacker uses it to reach others inside. Small segments and a check on every request limit how far that goes.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A nurse opens patient records from a managed laptop with current updates and a passkey. The policy asks for role = nurse, device healthy, and strong login, so access is given for 1 hour. The same account then tries from an unknown computer in another country. The device check fails, and access is refused although the password is right. A stolen badge for the building's network changes neither result. If each account reaches 4 applications and not all 200, one stolen account exposes 2% of them."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "security-basics",
+   "type": "one",
+   "q": "Before showing a patient record, an app asks a permission service whether the user may see it. The permission service stops responding. What should the app do to fail securely?",
+   "options": [
+    "Show the record, and log the access so it can be reviewed",
+    "Show the record if the user was allowed to see it last week",
+    "Refuse access and report that the check could not be made",
+    "Show the record with the name of the patient removed"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Failing securely means that when a check cannot be completed, the result is denial. Otherwise an attacker who can knock out the permission service gains access to everything. This costs some availability, so systems with emergencies need a designed and audited override and not a silent default."
+  },
+  {
+   "topic": "security-basics",
+   "type": "number",
+   "q": "A type of breach costs $80,000 each time and is expected once every 4 years. A control costing $9,000 a year would reduce it to once every 20 years. On average, how many dollars a year does the company save by buying the control?",
+   "answer": [
+    7000,
+    7000
+   ],
+   "solution": "The expected yearly loss is 80,000 ÷ 4 = $20,000 without the control and 80,000 ÷ 20 = $4,000 with it. The control prevents $16,000 a year of expected loss and costs $9,000, so the net saving is $7,000 a year. If it cost more than $16,000, accepting the risk would be cheaper."
+  },
+  {
+   "topic": "threat-modeling",
+   "type": "one",
+   "q": "A manager approves a large transfer and later claims never to have done so. The system keeps no record that could settle the matter. Which STRIDE category is this?",
+   "options": [
+    "Spoofing",
+    "Tampering",
+    "Repudiation",
+    "Information disclosure"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Repudiation is denying an action when nobody can prove otherwise. The response is evidence, such as a protected audit log or a digital signature on each approval. Spoofing would be another person acting as the manager, and tampering would be changing the transfer itself."
+  },
+  {
+   "topic": "threat-modeling",
+   "type": "many",
+   "q": "An online shop has a web server, and a database reached over the network. Which of these data flows cross a trust boundary?",
+   "options": [
+    "A shopper's browser sends an order to the web server",
+    "A pricing function calls a private helper in the same process",
+    "The web server reads a constant from its own program code",
+    "An outside payment company posts a result to the web server"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "A trust boundary lies between parts with different levels of trust. The browser is controlled by the shopper and the payment company is another organization, so both messages must be authenticated and checked. The helper and the constant are inside the same process as the code that uses them."
+  },
+  {
+   "topic": "symmetric-encryption",
+   "type": "number",
+   "q": "In a group of 20 people, every pair shares its own secret key. Then 5 more people join, and every pair in the larger group must have its own key. How many new keys are needed?",
+   "answer": [
+    110,
+    110
+   ],
+   "solution": "20 people need 20 × 19 ÷ 2 = 190 keys, and 25 people need 25 × 24 ÷ 2 = 300, so 110 new keys are needed. As a check, the 5 newcomers need 5 × 20 = 100 keys with the existing members and 5 × 4 ÷ 2 = 10 among themselves."
+  },
+  {
+   "topic": "symmetric-encryption",
+   "type": "one",
+   "q": "Two messages are encrypted by AES in counter (CTR) mode with the same key and, by mistake, the same nonce. An eavesdropper sees both ciphertexts. What can the eavesdropper compute at once?",
+   "options": [
+    "The XOR of the two original messages",
+    "The secret key that both messages used",
+    "The full text of both original messages",
+    "Nothing, because AES itself is unbroken"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "CTR mode turns AES into a stream of key bytes that is XORed with the message. The same key and nonce give the same stream, so XORing the two ciphertexts cancels it and leaves the XOR of the messages. That often lets the texts be worked out by guessing, although the AES key itself stays unknown."
+  },
+  {
+   "topic": "public-key-cryptography",
+   "type": "number",
+   "q": "In a small RSA example, p = 13, q = 17, and the public exponent is e = 11. Using (p − 1)(q − 1) as the modulus for the exponents, what is the smallest positive private exponent d?",
+   "answer": [
+    35,
+    35
+   ],
+   "solution": "(p − 1)(q − 1) = 12 × 16 = 192, so 11d must leave remainder 1 when divided by 192. Since 11 × 35 = 385 = 2 × 192 + 1, d = 35. A real key uses primes hundreds of digits long, because anyone who can factor n = 221 can repeat this calculation."
+  },
+  {
+   "topic": "public-key-cryptography",
+   "type": "one",
+   "q": "An attacker records encrypted traffic for a year and then steals the server's long-term private key. Every session used fresh Diffie-Hellman values that were deleted afterward, and the long-term key was used only to sign them. What can the attacker do?",
+   "options": [
+    "Read the old sessions, but not impersonate the server in future",
+    "Read the old sessions and also impersonate the server in future",
+    "Neither, because the stolen key was never used for encryption",
+    "Impersonate the server in future, but not read the old sessions"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The session keys came from temporary values that no longer exist, so the signing key does not help to recover them. This property is forward secrecy. The stolen key does prove the server's identity, however, so it can be used to impersonate the server until its certificate is revoked or expires."
+  },
+  {
+   "topic": "digital-signatures",
+   "type": "one",
+   "q": "A bank and a customer protect their messages with a MAC under a key that both of them hold. The customer denies having sent an order, and the bank shows a judge the message with its valid MAC. Why is this weak evidence?",
+   "options": [
+    "A MAC protects only against accidental changes, not deliberate ones",
+    "The bank holds the same key, so it could have made the MAC itself",
+    "The judge cannot check a MAC without the customer's private key",
+    "A MAC hides the message, so the judge cannot read what was sent"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A valid MAC shows that someone holding the shared key produced it, and two parties hold it. That convinces the bank, which knows that it did not make the MAC, but not an outsider. A digital signature can be made only with the customer's private key, so it can support a claim to a third party."
+  },
+  {
+   "topic": "digital-signatures",
+   "type": "one",
+   "q": "Priya wants to send Omar a message that only Omar can read and that Omar can be sure came from Priya. Which keys does she use to sign it and to encrypt it?",
+   "options": [
+    "Sign with Priya's public key, and encrypt with Omar's private key",
+    "Sign with Priya's private key, and encrypt with Omar's public key",
+    "Sign with Omar's public key, and encrypt with Priya's private key",
+    "Sign with Priya's private key, and encrypt with Priya's public key"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Only Priya holds her private key, so a signature made with it identifies her, and anyone can check it with her public key. Only Omar can undo encryption done with his public key. If she encrypted with her own public key, only she could read the message. She never has Omar's private key."
+  },
+  {
+   "topic": "password-hashing",
+   "type": "number",
+   "q": "An attacker steals 720 password hashes, each with its own random salt, and wants to try the same list of 1,000,000 common passwords against every account. The hash is deliberately slow, so the attacker's machine manages 10,000 hashes per second. How many hours does the full attack take?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "Because every salt is different, each guess must be hashed separately for each account: 720 × 1,000,000 = 720 million hashes. At 10,000 a second that takes 72,000 seconds, which is 20 hours. Without salts, one pass of 1,000,000 hashes, taking 100 seconds, would test all 720 accounts."
+  },
+  {
+   "topic": "password-hashing",
+   "type": "one",
+   "q": "For an ideal hash function with a 160-bit output, roughly how many attempts are needed to find any two inputs with the same hash, and to find an input that matches one given hash?",
+   "options": [
+    "About 2^160 for any two, and 2^80 for a given hash",
+    "About 2^80 for any two, and 2^80 for a given hash",
+    "About 2^159 for any two, and 2^160 for a given hash",
+    "About 2^80 for any two, and 2^160 for a given hash"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "By the birthday bound, collisions appear after about the square root of the number of possible values, which is 2^(160/2) = 2^80. Matching one fixed value has no such shortcut and takes about 2^160 attempts. This is why a hash needs twice as many bits as the collision resistance you want."
+  },
+  {
+   "topic": "access-control",
+   "type": "many",
+   "q": "Which of these sign-in methods combine two different kinds of authentication factor?",
+   "options": [
+    "A password and the answer to a security question",
+    "A password and a hardware security key",
+    "A fingerprint and a memorized PIN",
+    "A one-time code from an app and one from a key fob"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "A password with a security key combines something you know with something you have. A fingerprint with a PIN combines something you are with something you know. A password and a security answer are both things you know, and the app and the key fob are both things you have."
+  },
+  {
+   "topic": "access-control",
+   "type": "one",
+   "q": "A signed-in customer changes /invoices/1042 to /invoices/1043 in the address bar and sees another customer's invoice. Which change fixes the underlying fault?",
+   "options": [
+    "On each request, check that the invoice belongs to the user",
+    "Remove the invoice number from the links shown on the page",
+    "Replace the invoice numbers with long, random identifiers",
+    "Ask users to sign in again before they open any invoice"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The server checks who the user is but not whether this invoice is theirs, so authorization is missing. Hiding links or using random identifiers makes the numbers harder to guess, but a leaked or shared address still works. Signing in again only repeats the authentication, which was never the problem."
+  },
+  {
+   "topic": "web-attacks",
+   "type": "one",
+   "q": "A login page joins strings to build: SELECT * FROM users WHERE name = 'NAME' AND pin = 'PIN'. An attacker enters the name x and the PIN ' OR '1'='1. Nobody is called x. Which rows does the query return?",
+   "options": [
+    "No rows, as no name is x",
+    "Only rows with an empty PIN",
+    "Every row in the table",
+    "No rows, as the syntax is wrong"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The query becomes WHERE name = 'x' AND pin = '' OR '1'='1'. AND binds more tightly than OR, so it means (name = 'x' AND pin = '') OR '1'='1'. The last part is always true, so every row matches. With a parameterized query, the whole input would be compared as an ordinary, wrong PIN."
+  },
+  {
+   "topic": "web-attacks",
+   "type": "many",
+   "q": "A bank relies on a session cookie. Which measures help stop another website from making a signed-in customer's browser submit a transfer?",
+   "options": [
+    "Mark the session cookie as SameSite=Strict",
+    "Mark the session cookie as HttpOnly",
+    "Serve every page of the bank over HTTPS",
+    "Require an unpredictable token in the form"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "The attack works because the browser attaches the cookie to a request that another site started. SameSite=Strict keeps the cookie off such requests, and the other site cannot read or guess the token. HttpOnly only hides the cookie from scripts, and HTTPS protects traffic on the way, so the forged request would still be accepted."
+  },
+  {
+   "topic": "secure-coding",
+   "type": "number",
+   "q": "A program reserves memory for count records of 16 bytes each and computes the size as count × 16 in a 32-bit unsigned integer, which wraps around at 2^32. An attacker supplies count = 268,435,457. How many bytes are actually requested?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "268,435,457 is 2^28 + 1, so the true product is 2^32 + 16. Wrapped to 32 bits, that becomes 16. The program reserves room for one record and then writes millions, which overflows the heap. The safe check is count > limit ÷ 16, made before the multiplication."
+  },
+  {
+   "topic": "secure-coding",
+   "type": "one",
+   "q": "A structure on the stack holds a 16-byte name followed directly by an isAdmin flag. Copying a 20-byte name into it changes the flag. The program was compiled with stack canaries. Why is the attack not detected?",
+   "options": [
+    "The canary is only checked when a program is first started",
+    "The canary protects memory on the heap, but not on the stack",
+    "The overflow never reached the canary, so its value is intact",
+    "The overflow changed the canary back to its original value"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The canary sits between the local variables and the return address, and it is checked when the function returns. This overflow stops inside the structure, so the canary is unchanged. Canaries make it harder to hijack the return address, but only a length check removes the bug itself."
+  },
+  {
+   "topic": "malware",
+   "type": "one",
+   "q": "Overnight, malicious software reached 300 office computers by exploiting a flaw in a file-sharing service. Nobody opened a message or ran a file. Which measure would have limited it most directly?",
+   "options": [
+    "Patching the service and separating parts of the network",
+    "Training all the staff to recognize phishing messages",
+    "Blocking macros in documents that arrive by email",
+    "Requiring longer passwords on every staff account"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Malware that spreads by itself through a network service is a worm. It needed neither a user's mistake nor a password, so training, macro blocking, and longer passwords do not touch its route. A patch closes the hole, and separating the network limits how far one infected machine can reach."
+  },
+  {
+   "topic": "malware",
+   "type": "one",
+   "q": "A small company wants to recover its files even if ransomware spreads through its network or a fire destroys the office. Which backup plan meets both needs?",
+   "options": [
+    "A daily copy to each of two drives that stay connected in the office",
+    "A cloud folder that at once mirrors every change made to the files",
+    "A weekly copy to an unplugged drive kept in a locked office cabinet",
+    "A daily copy to an office drive, and a weekly offline copy elsewhere"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Ransomware can encrypt anything the infected machine can write to, and a mirrored folder faithfully copies the damage. A fire destroys everything on the site. Only a copy that is both offline and elsewhere survives the two events. With the originals, this plan gives three copies, and restoring from it should be tested."
+  },
+  {
+   "topic": "network-security",
+   "type": "one",
+   "q": "A stateful firewall lets office computers open connections to outside web servers and blocks connections opened from outside. Two packets arrive from the internet, both with source port 443. One answers a request that an office computer just made, and the other answers nothing. What does the firewall do?",
+   "options": [
+    "It passes both, since both come from port 443",
+    "It passes the reply and drops the other packet",
+    "It drops both, since both arrive from outside",
+    "It passes both, then blocks the outside sender"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The firewall keeps a table of the connections it has seen. The first packet matches one that began inside, so it is let through. The second matches nothing and is dropped. A simple filter that allowed every packet from source port 443 would be fooled, because a sender can choose its source port."
+  },
+  {
+   "topic": "network-security",
+   "type": "number",
+   "q": "A server can hold 1,200 half-open TCP connections and drops each one after 60 seconds if the handshake is not finished. It does not use SYN cookies. How many fake SYN packets per second are enough to keep this table full?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "Each fake SYN holds a place for 60 seconds, so 1,200 ÷ 60 = 20 a second replaces entries as fast as they expire. Such a small rate shows that the attack exhausts memory and not bandwidth. SYN cookies prevent it by storing nothing until the client completes the handshake."
+  },
+  {
+   "topic": "digital-forensics",
+   "type": "one",
+   "q": "In which order should an investigator normally collect evidence from a running computer?",
+   "options": [
+    "Backups, disk, memory",
+    "Disk, memory, backups",
+    "Disk, backups, memory",
+    "Memory, disk, backups"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The data that disappears soonest comes first. Memory is lost at power-off, while backups change slowly."
+  },
+  {
+   "topic": "digital-forensics",
+   "type": "one",
+   "q": "Why does the investigator compute a hash of the original disk and of the copy?",
+   "options": [
+    "To show that the copy is identical to the original",
+    "To make the copy smaller",
+    "To hide the contents from others",
+    "To recover deleted files"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Equal values from a strong hash show that nothing changed. A hash neither compresses usefully nor hides or recovers the data."
+  },
+  {
+   "topic": "block-cipher-modes",
+   "type": "one",
+   "q": "An encrypted picture still shows the outline of the original. Which mode was probably used?",
+   "options": [
+    "ECB",
+    "CTR",
+    "GCM",
+    "CBC"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "ECB turns equal plaintext blocks into equal ciphertext blocks, so large patterns stay visible."
+  },
+  {
+   "topic": "block-cipher-modes",
+   "type": "one",
+   "q": "Two messages are encrypted in CTR mode with the same key and nonce. What does a listener learn at once?",
+   "options": [
+    "The key",
+    "The length of the key",
+    "Nothing at all",
+    "The XOR of the two messages"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The keystreams are equal and cancel when the ciphertexts are XORed, leaving the XOR of the messages."
+  },
+  {
+   "topic": "message-authentication-codes",
+   "type": "one",
+   "q": "A server must detect deliberate changes to a message from a partner with whom it shares a key. What fits?",
+   "options": [
+    "A plain SHA-256 hash",
+    "HMAC-SHA256",
+    "Base64 encoding",
+    "A checksum such as CRC"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "An attacker can recompute a plain hash or a CRC. A valid HMAC needs the shared key."
+  },
+  {
+   "topic": "message-authentication-codes",
+   "type": "one",
+   "q": "An attacker records a valid message with its MAC and sends it again. What stops this?",
+   "options": [
+    "A longer tag",
+    "A faster hash function",
+    "A counter or time inside the message",
+    "Sending the tag before the message"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The copied tag is still valid, so length does not help. A checked counter or time shows that the message is old."
+  },
+  {
+   "topic": "diffie-hellman",
+   "type": "number",
+   "q": "With p = 23 and g = 5, Ana's private number is 4 and Ben's is 3. What is their shared secret?",
+   "answer": [
+    18,
+    18
+   ],
+   "solution": "Ana sends 5^4 mod 23 = 625 mod 23 = 4. Ben computes 4^3 mod 23 = 64 mod 23 = 18. Ana gets 10^4 mod 23 = 18 as well."
+  },
+  {
+   "topic": "diffie-hellman",
+   "type": "one",
+   "q": "What does plain Diffie-Hellman not provide?",
+   "options": [
+    "A shared secret",
+    "Safety against a passive listener",
+    "Two private numbers",
+    "Proof of who is on the other side"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Without signatures or another check, an attacker in the middle can run a separate exchange with each side."
+  },
+  {
+   "topic": "pki",
+   "type": "one",
+   "q": "A certificate has valid signatures and dates and names shop.example. A browser uses it for pay.shop.example. What happens?",
+   "options": [
+    "The browser accepts it because the root is trusted",
+    "The browser warns, because the name does not match",
+    "The browser renews it automatically",
+    "The browser removes the root"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The host name must match a name in the certificate. Correct signatures do not make up for a wrong name."
+  },
+  {
+   "topic": "pki",
+   "type": "one",
+   "q": "Why do certificate authorities sign with intermediates and not with the root?",
+   "options": [
+    "Intermediate signatures are shorter",
+    "Browsers cannot read root certificates",
+    "The root key can stay offline, and an intermediate can be replaced",
+    "Roots expire every day"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "An intermediate that is broken into can be revoked without changing the trusted root on every device."
+  },
+  {
+   "topic": "intrusion-detection",
+   "type": "number",
+   "q": "In 100,000 events, 100 are attacks. A detector finds 90% of the attacks and flags 2% of the normal events. How many false alerts does it raise?",
+   "answer": [
+    1998,
+    1998
+   ],
+   "solution": "There are 99,900 normal events, and 0.02 x 99,900 = 1,998 false alerts."
+  },
+  {
+   "topic": "intrusion-detection",
+   "type": "one",
+   "q": "Which method can notice an attack that nobody has seen before?",
+   "options": [
+    "Anomaly detection",
+    "Signature detection",
+    "A list of blocked addresses",
+    "A padlock icon check"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Anomaly detection reports behavior that differs from normal, so it needs no known pattern."
+  },
+  {
+   "topic": "authentication-protocols",
+   "type": "one",
+   "q": "Why does a passkey resist a look-alike site?",
+   "options": [
+    "The user must type a longer password",
+    "The false site cannot show images",
+    "The key is tied to the true domain, so the false site gets no valid signature",
+    "The passkey is sent by text message"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The browser uses the real address to choose the key. No key belongs to the false address."
+  },
+  {
+   "topic": "authentication-protocols",
+   "type": "one",
+   "q": "In Kerberos, what does the ticket-granting ticket do?",
+   "options": [
+    "It lets the user obtain tickets for single services",
+    "It opens every file on the network",
+    "It replaces the user's password forever",
+    "It encrypts the disk"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "After the first login, the client shows this ticket to get a separate ticket for each service."
+  },
+  {
+   "topic": "data-privacy",
+   "type": "one",
+   "q": "Names in a table are replaced by codes, and a separate list links codes to names. What is this data?",
+   "options": [
+    "Anonymous",
+    "Pseudonymized and still personal",
+    "Public",
+    "Encrypted"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The link still exists, so people can be identified again. That makes it pseudonymized personal data."
+  },
+  {
+   "topic": "data-privacy",
+   "type": "number",
+   "q": "A table has groups that share age range and area, with sizes 12, 7, 9, and 5. What is the largest k for which it is k-anonymous?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Every group must have at least k people, so k is the size of the smallest group, 5."
+  },
+  {
+   "topic": "security-testing",
+   "type": "one",
+   "q": "Which method reads the source code without running it?",
+   "options": [
+    "Dynamic analysis",
+    "Penetration testing",
+    "Fuzzing",
+    "Static analysis"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Static analysis studies the code itself. The other methods act on a running program."
+  },
+  {
+   "topic": "security-testing",
+   "type": "one",
+   "q": "What must exist before a penetration test starts?",
+   "options": [
+    "A CVSS score",
+    "A finished report",
+    "Written permission with a scope",
+    "A software bill of materials"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Without permission, the same actions may be illegal. The scope says what may be tested and when."
+  },
+  {
+   "topic": "supply-chain-security",
+   "type": "one",
+   "q": "A build must fail if a package's content changes under the same version number. What makes this possible?",
+   "options": [
+    "Hashes stored in the lock file",
+    "A longer package name",
+    "A faster download server",
+    "A popular package"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The build compares the hash of the downloaded file with the recorded one and stops when they differ."
+  },
+  {
+   "topic": "supply-chain-security",
+   "type": "one",
+   "q": "A flaw is announced in one logging package. What shows most quickly which released products contain it?",
+   "options": [
+    "The license text",
+    "A software bill of materials for each product",
+    "The number of downloads",
+    "The commit messages"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "An SBOM lists every component and version in a product, including indirect ones."
+  },
+  {
+   "topic": "zero-trust",
+   "type": "one",
+   "q": "In a zero trust design, what does a connection from the office network give by itself?",
+   "options": [
+    "No access",
+    "Full access",
+    "Access to all internal pages",
+    "Administrator rights"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Every request is judged by identity, device, and resource. Location on the network grants nothing."
+  },
+  {
+   "topic": "zero-trust",
+   "type": "number",
+   "q": "A company has 150 applications, and each account can reach only 6. What percentage does one stolen account expose?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "6 / 150 = 0.04, or 4%."
+  }
+ ],
+ "links": {
+  "security-basics": [
+   {
+    "title": "Information security",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Information_security"
+   },
+   {
+    "title": "NIST SP 800-12 Rev. 1: An Introduction to Information Security",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/12/r1/final"
+   },
+   {
+    "title": "Introduction to Operating System Security",
+    "site": "OSTEP",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-intro.pdf"
+   }
+  ],
+  "threat-modeling": [
+   {
+    "title": "Threat model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Threat_model"
+   },
+   {
+    "title": "Threat Modeling",
+    "site": "OWASP",
+    "url": "https://community.owasp.org/Threat_Modeling"
+   },
+   {
+    "title": "Threat Modeling",
+    "site": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+   }
+  ],
+  "symmetric-encryption": [
+   {
+    "title": "Symmetric-key algorithm",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Symmetric-key_algorithm"
+   },
+   {
+    "title": "FIPS 197, Advanced Encryption Standard (AES)",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/fips/197/final"
+   },
+   {
+    "title": "Lecture 22: Cryptography: Encryption",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-22-cryptography-encryption/"
+   }
+  ],
+  "public-key-cryptography": [
+   {
+    "title": "Public-key cryptography",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+   },
+   {
+    "title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2",
+    "site": "RFC Editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc8017.html"
+   },
+   {
+    "title": "How Does Public Key Encryption Work?",
+    "site": "Cloudflare Learning",
+    "url": "https://www.cloudflare.com/learning/ssl/how-does-public-key-encryption-work/"
+   }
+  ],
+  "digital-signatures": [
+   {
+    "title": "Digital signature",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Digital_signature"
+   },
+   {
+    "title": "FIPS 186-5, Digital Signature Standard (DSS)",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/fips/186-5/final"
+   },
+   {
+    "title": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+    "site": "RFC Editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc5280.html"
+   }
+  ],
+  "password-hashing": [
+   {
+    "title": "Cryptographic hash function",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function"
+   },
+   {
+    "title": "Password Storage",
+    "site": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+   },
+   {
+    "title": "FIPS 180-4, Secure Hash Standard (SHS)",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+   }
+  ],
+  "access-control": [
+   {
+    "title": "Access control",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Access_control"
+   },
+   {
+    "title": "Authorization",
+    "site": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+   },
+   {
+    "title": "Authentication",
+    "site": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+   }
+  ],
+  "web-attacks": [
+   {
+    "title": "SQL injection",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/SQL_injection"
+   },
+   {
+    "title": "SQL Injection Prevention",
+    "site": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+   },
+   {
+    "title": "Cross Site Scripting Prevention",
+    "site": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+   }
+  ],
+  "secure-coding": [
+   {
+    "title": "Memory safety",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Memory_safety"
+   },
+   {
+    "title": "Buffer Overflow",
+    "site": "OWASP",
+    "url": "https://community.owasp.org/vulnerabilities/Buffer_Overflow"
+   },
+   {
+    "title": "CWE-787: Out-of-bounds Write",
+    "site": "CWE",
+    "url": "https://cwe.mitre.org/data/definitions/787.html"
+   }
+  ],
+  "malware": [
+   {
+    "title": "Malware",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Malware"
+   },
+   {
+    "title": "Avoiding Social Engineering and Phishing Attacks",
+    "site": "CISA",
+    "url": "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+   },
+   {
+    "title": "NIST SP 800-83 Rev. 1: Guide to Malware Incident Prevention and Handling for Desktops and Laptops",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/83/r1/final"
+   }
+  ],
+  "network-security": [
+   {
+    "title": "Network security",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Network_security"
+   },
+   {
+    "title": "NIST SP 800-207: Zero Trust Architecture",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+   },
+   {
+    "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+   }
+  ],
+  "digital-forensics": [
+   {
+    "title": "Digital forensics",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Digital_forensics"
+   },
+   {
+    "title": "NIST SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+   }
+  ]
+ }
+}

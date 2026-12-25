@@ -1,0 +1,4099 @@
+{
+ "lessons": [
+  {
+   "slug": "matrices",
+   "section": "engineering-math",
+   "title": "Matrices",
+   "summary": "Rectangular arrays of numbers that represent linear maps, with rank as the key measure.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "determinants",
+    "linear-equations"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "An m × n matrix represents a linear map from n-dimensional to m-dimensional space. Its rank is the number of linearly independent rows, which always equals the number of independent columns.",
+   "why": "Graphics transforms, neural networks, and graph algorithms are matrix computations.",
+   "mental": "Each column says where one basis vector lands. Multiplying matrices means doing one transformation after another.",
+   "points": [
+    "AB is defined when the columns of A match the rows of B. In general AB ≠ BA.",
+    "(AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹.",
+    "Rank–nullity: rank + dimension of the null space = number of columns.",
+    "rank(AB) ≤ min(rank A, rank B).",
+    "Symmetric: A = Aᵀ. Skew-symmetric: A = −Aᵀ, with a zero diagonal. Orthogonal: AAᵀ = I.",
+    "Every real square matrix is the sum of a symmetric and a skew-symmetric matrix."
+   ],
+   "steps": [
+    "An m × n matrix represents a linear map from n-dimensional to m-dimensional space.",
+    "The rows of [[1, 2, 3], [2, 4, 6], [1, 0, 1]] include one duplicate direction, because row 2 is twice row 1.",
+    "The rank is 2, so the null space has dimension 3 − 2 = 1."
+   ],
+   "usage": [
+    "3D graphics transformations",
+    "Adjacency matrices of graphs"
+   ],
+   "mistakes": [
+    "Canceling matrices: AB = AC does not give B = C unless A is invertible.",
+    "Assuming AB = 0 forces one of them to be zero."
+   ],
+   "interview": [
+    {
+     "q": "When is a square matrix invertible?",
+     "a": "When it has full rank, which is the same as having a non-zero determinant.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the determinant of an odd-order skew-symmetric matrix?",
+     "a": "Zero, because det A = det(−Aᵀ) = (−1)ⁿ det A with n odd.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "determinants",
+   "section": "engineering-math",
+   "title": "Determinants",
+   "summary": "One number that tells whether a square matrix can be inverted and how it scales volume.",
+   "level": "beginner",
+   "prereqs": [
+    "matrices"
+   ],
+   "related": [
+    "eigenvalues",
+    "linear-equations"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The determinant of a square matrix is a scalar computed by cofactor expansion or elimination. It is zero exactly when the rows are linearly dependent.",
+   "why": "It decides whether a system has a unique solution, and it defines the characteristic polynomial used to find eigenvalues.",
+   "mental": "It is the signed volume of the unit cube after the map. Zero means the cube has been squashed flat.",
+   "points": [
+    "det(AB) = det A · det B, det(Aᵀ) = det A, and det(A⁻¹) = 1/det A.",
+    "Swapping two rows changes the sign. Scaling one row by k scales the determinant by k.",
+    "Adding a multiple of one row to another leaves it unchanged.",
+    "det(kA) = kⁿ det A for an n × n matrix.",
+    "The determinant of a triangular matrix is the product of its diagonal.",
+    "det(adj A) = (det A)ⁿ⁻¹."
+   ],
+   "steps": [
+    "The determinant of a square matrix is a scalar computed by cofactor expansion or elimination.",
+    "For [[2, 1, 0], [0, 3, 4], [0, 0, 5]] the determinant is 2·3·5 = 30.",
+    "Doubling the entire matrix gives 2³·30 = 240."
+   ],
+   "usage": [
+    "Testing invertibility",
+    "Change of variables and orientation tests in geometry"
+   ],
+   "mistakes": [
+    "Writing det(kA) = k det A.",
+    "Assuming det(A + B) = det A + det B."
+   ],
+   "interview": [
+    {
+     "q": "What is the efficient way to compute a large determinant?",
+     "a": "Reduce to triangular form in O(n³) and multiply the diagonal, tracking sign changes from row swaps. Cofactor expansion takes factorial time.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does det A = 0 say about Ax = 0?",
+     "a": "It has infinitely many solutions, not only x = 0.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "linear-equations",
+   "section": "engineering-math",
+   "title": "Systems of Linear Equations",
+   "summary": "When Ax = b has no solution, one solution, or infinitely many, and how to find it.",
+   "level": "beginner",
+   "prereqs": [
+    "matrices"
+   ],
+   "related": [
+    "lu-decomposition",
+    "determinants"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A linear system Ax = b asks for a vector that satisfies every equation at once. Comparing the rank of A with the rank of the augmented matrix [A | b] settles how many solutions exist.",
+   "why": "Circuit analysis, regression, and simulation all come down to solving linear systems.",
+   "mental": "Each equation is a plane. The planes may meet at a point, along a line, or nowhere in common.",
+   "points": [
+    "No solution: rank A < rank [A | b].",
+    "Unique solution: rank A = rank [A | b] = number of unknowns n.",
+    "Infinitely many solutions: rank A = rank [A | b] < n, with n − rank A free variables.",
+    "A homogeneous system Ax = 0 is always consistent.",
+    "Gaussian elimination takes about n³/3 multiplications for an n × n system.",
+    "Fewer equations than unknowns can never give a unique solution."
+   ],
+   "steps": [
+    "x + y = 2 and 2x + 2y = k.",
+    "Row reduction leaves 0 = k − 4.",
+    "If k = 4 there are infinitely many solutions with one free variable.",
+    "For any other k there are none."
+   ],
+   "usage": [
+    "Circuit and structural analysis",
+    "Fitting models to data"
+   ],
+   "mistakes": [
+    "Concluding \"no solution\" from det A = 0. The system may instead have infinitely many.",
+    "Dividing by a pivot that could be zero for some parameter value."
+   ],
+   "interview": [
+    {
+     "q": "Can a linear system have exactly two solutions?",
+     "a": "No. If two solutions exist, every point on the line through them is also a solution.",
+     "level": "beginner"
+    },
+    {
+     "q": "A is 3 × 5 with rank 3. What can you say about Ax = b?",
+     "a": "It is always consistent, with 2 free variables, so it has infinitely many solutions.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "lu-decomposition",
+   "section": "engineering-math",
+   "title": "LU Decomposition",
+   "summary": "Factor a matrix into lower and upper triangles so repeated solves become cheap.",
+   "level": "intermediate",
+   "prereqs": [
+    "linear-equations"
+   ],
+   "related": [
+    "matrices"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "LU decomposition writes A = LU, with L lower triangular and U upper triangular. Solving Ax = b becomes forward substitution Ly = b followed by back substitution Ux = y.",
+   "why": "The expensive factorization is done once. Each additional right-hand side then costs only O(n²).",
+   "mental": "L is the record of the row operations, and U is where elimination finished.",
+   "points": [
+    "Doolittle's method puts 1s on the diagonal of L. Crout's method puts them on the diagonal of U.",
+    "The entries of L below the diagonal are the elimination multipliers.",
+    "LU without row swaps exists with non-zero pivots when all leading principal minors are non-zero.",
+    "With row swaps the factorization is PA = LU, which exists for every invertible matrix.",
+    "det A is the product of the diagonal entries of U under Doolittle, up to sign if rows were swapped."
+   ],
+   "steps": [
+    "LU decomposition writes A = LU, with L lower triangular and U upper triangular.",
+    "For A = [[2, 1], [6, 8]] the multiplier is 6/2 = 3, so L = [[1, 0], [3, 1]] and U = [[2, 1], [0, 5]].",
+    "The determinant is 2·5 = 10, matching 2·8 − 1·6."
+   ],
+   "usage": [
+    "Numerical linear algebra libraries",
+    "Simulations that reuse one matrix"
+   ],
+   "mistakes": [
+    "Storing the multiplier in L with the wrong sign.",
+    "Skipping pivoting when a pivot is zero or tiny, which breaks the method or its accuracy."
+   ],
+   "interview": [
+    {
+     "q": "Why prefer LU to computing A⁻¹?",
+     "a": "It takes fewer operations, is numerically more stable, and handles many right-hand sides cheaply.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What are the costs of factorizing and solving?",
+     "a": "O(n³) to factorize once and O(n²) for each solve.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "eigenvalues",
+   "section": "engineering-math",
+   "title": "Eigenvalues and Eigenvectors",
+   "summary": "Directions a matrix only stretches, and the stretch factors.",
+   "level": "intermediate",
+   "prereqs": [
+    "determinants"
+   ],
+   "related": [
+    "matrices"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A non-zero vector v is an eigenvector of A with eigenvalue λ if Av = λv. The eigenvalues are the roots of the characteristic equation det(A − λI) = 0.",
+   "why": "They describe the long-term behavior of repeated processes, and they underlie PageRank and principal component analysis.",
+   "mental": "Most arrows turn when the matrix acts. Eigenvectors stay on their own line and only change length.",
+   "points": [
+    "The sum of the eigenvalues is the trace, and their product is the determinant.",
+    "Aᵏ has eigenvalues λᵏ, A⁻¹ has 1/λ, and A + cI has λ + c, all with the same eigenvectors.",
+    "A real symmetric matrix has real eigenvalues, and eigenvectors for different eigenvalues are orthogonal.",
+    "Triangular matrices display their eigenvalues on the diagonal.",
+    "Cayley–Hamilton: a matrix satisfies its own characteristic equation.",
+    "An n × n matrix is diagonalizable exactly when it has n linearly independent eigenvectors. Distinct eigenvalues guarantee this."
+   ],
+   "steps": [
+    "A non-zero vector v is an eigenvector of A with eigenvalue λ if Av = λv.",
+    "For [[4, 1], [2, 3]] the trace is 7 and the determinant is 10, so λ² − 7λ + 10 = 0 and λ = 2 or 5.",
+    "For λ = 5, (A − 5I)v = 0 gives −x + y = 0, so v = (1, 1)."
+   ],
+   "usage": [
+    "Ranking web pages",
+    "Dimensionality reduction and vibration analysis"
+   ],
+   "mistakes": [
+    "Accepting the zero vector as an eigenvector.",
+    "Assuming repeated eigenvalues mean the matrix cannot be diagonalized. The identity matrix is a counterexample."
+   ],
+   "interview": [
+    {
+     "q": "What does an eigenvalue of 0 mean?",
+     "a": "The matrix is singular, because the determinant is the product of the eigenvalues.",
+     "level": "intermediate"
+    },
+    {
+     "q": "The eigenvalues of A are 1, 2, and 3. What is det(A²)?",
+     "a": "(1·2·3)² = 36.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "limits-continuity",
+   "section": "engineering-math",
+   "title": "Limits, Continuity, and Differentiability",
+   "summary": "What a function approaches, whether it has breaks, and whether it has a slope.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "maxima-minima",
+    "integration"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The limit of f at a is the value f(x) approaches as x approaches a. f is continuous at a if that limit equals f(a), and differentiable at a if the slope from the left and the slope from the right agree.",
+   "why": "Asymptotic growth is defined with limits, and gradient-based optimization needs derivatives to exist.",
+   "mental": "Continuous: you can draw it without lifting the pen. Differentiable: you can draw it without a sharp corner.",
+   "points": [
+    "A limit exists only if the left and right limits exist and agree.",
+    "Differentiable implies continuous. The reverse is false: |x| at 0.",
+    "L'Hôpital's rule applies to 0/0 and ∞/∞ forms: take the limit of f′/g′ if that exists.",
+    "sin x / x → 1 as x → 0, and (1 + 1/n)ⁿ → e as n → ∞.",
+    "For the form 1^∞, lim fᵍ = e^(lim g·(f − 1)).",
+    "Intermediate value theorem: a continuous function takes every value between f(a) and f(b)."
+   ],
+   "steps": [
+    "lim x→0 (1 − cos x)/x².",
+    "This is 0/0.",
+    "L'Hôpital gives sin x / 2x, which tends to 1/2."
+   ],
+   "usage": [
+    "Comparing growth rates of algorithms",
+    "Convergence of numerical methods"
+   ],
+   "mistakes": [
+    "Applying L'Hôpital when the form is not indeterminate.",
+    "Differentiating f/g with the quotient rule rather than differentiating the top and bottom separately."
+   ],
+   "interview": [
+    {
+     "q": "Is f(x) = |x − 2| differentiable at 2?",
+     "a": "No. It is continuous, but the left slope is −1 and the right slope is +1.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is lim n→∞ of (log n)/n?",
+     "a": "Zero: any positive power of n grows faster than log n.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "maxima-minima",
+   "section": "engineering-math",
+   "title": "Maxima, Minima, and the Mean Value Theorem",
+   "summary": "Finding peaks and valleys with derivatives, and the theorem linking average and instantaneous slope.",
+   "level": "intermediate",
+   "prereqs": [
+    "limits-continuity"
+   ],
+   "related": [
+    "integration"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "At an interior local maximum or minimum of a differentiable function the derivative is zero. The second derivative, or the sign change of the first, tells which kind it is. The mean value theorem says that some interior point has a slope equal to the average slope.",
+   "why": "Optimization, from tuning a block size to training a model, is a search for stationary points.",
+   "mental": "At the top of a hill you are momentarily walking level. That is f′ = 0.",
+   "points": [
+    "f′(c) = 0 with f″(c) > 0 gives a local minimum. With f″(c) < 0 it gives a local maximum.",
+    "If f″(c) = 0 the test is inconclusive, so check the sign of f′ on each side.",
+    "On a closed interval, compare the critical points with the endpoints to find the global extremes.",
+    "Critical points include places where f′ does not exist.",
+    "Mean value theorem: if f is continuous on [a, b] and differentiable on (a, b), some c has f′(c) = (f(b) − f(a))/(b − a).",
+    "Rolle's theorem is the special case f(a) = f(b), which gives f′(c) = 0."
+   ],
+   "steps": [
+    "Find the extremes of f(x) = x³ − 3x on [0, 3]. f′ = 3x² − 3 = 0 at x = 1 in the interval.",
+    "The values are f(0) = 0, f(1) = −2, and f(3) = 18.",
+    "The minimum is −2 at 1 and the maximum is 18 at the endpoint 3."
+   ],
+   "usage": [
+    "Choosing optimal parameters",
+    "Error bounds in numerical analysis"
+   ],
+   "mistakes": [
+    "Forgetting the endpoints.",
+    "Declaring every point with f′ = 0 an extremum. x³ at 0 is not one."
+   ],
+   "interview": [
+    {
+     "q": "What does the mean value theorem say about average speed?",
+     "a": "If you average 60 km/h over a trip, at some instant your speed was exactly 60 km/h.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What if f′ > 0 throughout an interval?",
+     "a": "f is strictly increasing there, which follows from the mean value theorem.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "integration",
+   "section": "engineering-math",
+   "title": "Integration",
+   "summary": "Accumulating infinitely many small pieces, and the theorem that ties it to derivatives.",
+   "level": "intermediate",
+   "prereqs": [
+    "limits-continuity"
+   ],
+   "related": [
+    "random-variables"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The definite integral of f from a to b is the signed area under its curve. The fundamental theorem of calculus says that it equals F(b) − F(a) for any antiderivative F.",
+   "why": "Probabilities of continuous variables, averages, and bounds on sums are all integrals.",
+   "mental": "Slice the region into thin strips and add them up. The antiderivative is a running total you can read at both ends.",
+   "points": [
+    "Integration by parts: ∫u dv = uv − ∫v du.",
+    "Reflection: ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx.",
+    "Over [−a, a] an odd function integrates to 0 and an even function to twice its integral over [0, a].",
+    "d/dx of ∫ₐˣ f(t) dt = f(x) for continuous f.",
+    "For a decreasing function, the integral bounds the sum, which gives Hₙ = Θ(log n)."
+   ],
+   "steps": [
+    "Let I = ∫₀^(π/2) sin x/(sin x + cos x) dx.",
+    "Replacing x by π/2 − x gives the same integral with cos x on top.",
+    "Adding the two gives 2I = π/2, so I = π/4."
+   ],
+   "usage": [
+    "Continuous probability",
+    "Bounding sums in algorithm analysis"
+   ],
+   "mistakes": [
+    "Forgetting to change the limits after a substitution.",
+    "Integrating across a point where the function is unbounded, as with 1/x² over [−1, 1]."
+   ],
+   "interview": [
+    {
+     "q": "What is ∫ from −1 to 1 of x³ cos x dx?",
+     "a": "Zero, because the integrand is odd and the interval is symmetric.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does an integral show that the harmonic sum grows like log n?",
+     "a": "1/x is decreasing, so ln(n + 1) ≤ Hₙ ≤ 1 + ln n.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "conditional-probability",
+   "section": "engineering-math",
+   "title": "Conditional Probability and Bayes' Theorem",
+   "summary": "Updating probabilities when you learn something, and reversing the direction of a condition.",
+   "level": "beginner",
+   "prereqs": [
+    "counting"
+   ],
+   "related": [
+    "random-variables"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The conditional probability P(A | B) = P(A ∩ B)/P(B) is the probability of A once B is known. Bayes' theorem computes P(B | A) from P(A | B).",
+   "why": "Spam filters, medical tests, and fault diagnosis all reason backwards from evidence to cause.",
+   "mental": "Learning B shrinks the world to B. Ask what fraction of that smaller world is also A.",
+   "points": [
+    "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+    "Independent: P(A ∩ B) = P(A)P(B). Mutually exclusive: P(A ∩ B) = 0.",
+    "Total probability: P(A) = Σ P(A | Bᵢ)P(Bᵢ), where the Bᵢ partition the sample space.",
+    "Bayes: P(Bᵢ | A) = P(A | Bᵢ)P(Bᵢ)/P(A).",
+    "Pairwise independence does not imply mutual independence."
+   ],
+   "steps": [
+    "A condition affects 1% of people.",
+    "A test detects 99% of cases and gives 5% false positives.",
+    "P(positive) = 0.0099 + 0.0495 = 0.0594.",
+    "P(condition | positive) = 0.0099/0.0594 = 1/6, about 17%.",
+    "Most positives come from the much larger healthy group."
+   ],
+   "usage": [
+    "Naive Bayes classifiers",
+    "Diagnosis and reliability analysis"
+   ],
+   "mistakes": [
+    "Confusing P(A | B) with P(B | A).",
+    "Believing mutually exclusive events with positive probability are independent. They are strongly dependent."
+   ],
+   "interview": [
+    {
+     "q": "Two dice sum to 8. What is the probability that one shows a 3?",
+     "a": "There are 5 outcomes with sum 8, and 2 of them contain a 3: (3,5) and (5,3). The answer is 2/5.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the base-rate fallacy?",
+     "a": "Ignoring the prior probability when interpreting evidence, for example taking a positive test as near certainty for a rare condition.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "random-variables",
+   "section": "engineering-math",
+   "title": "Random Variables",
+   "summary": "Numbers attached to random outcomes, summarized by expectation and variance.",
+   "level": "intermediate",
+   "prereqs": [
+    "conditional-probability"
+   ],
+   "related": [
+    "probability-distributions",
+    "statistics"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A random variable assigns a number to each outcome. A discrete one has a probability mass function, and a continuous one has a density that integrates to 1. Expectation is its long-run average, and variance measures its spread.",
+   "why": "Average-case running time and expected load are expectations of random variables.",
+   "mental": "Expectation is the balance point of the distribution. Variance says how far the weight sits from it.",
+   "points": [
+    "E[X] = Σ x·p(x), or ∫ x·f(x) dx.",
+    "Linearity: E[aX + bY] = aE[X] + bE[Y], even when X and Y are dependent.",
+    "Var(X) = E[X²] − (E[X])², and Var(aX + b) = a²Var(X).",
+    "For independent X and Y, Var(X + Y) = Var(X) + Var(Y).",
+    "Covariance is E[XY] − E[X]E[Y]. Independence implies zero covariance, but not the reverse.",
+    "An indicator variable has expectation equal to the probability of its event."
+   ],
+   "steps": [
+    "n people drop their hats and each picks one up at random.",
+    "Let Xᵢ = 1 if person i gets their own hat, so E[Xᵢ] = 1/n.",
+    "By linearity the expected number of matches is n·(1/n) = 1, whatever n is."
+   ],
+   "usage": [
+    "Average-case analysis of quicksort and hashing",
+    "Risk and load estimates"
+   ],
+   "mistakes": [
+    "Requiring independence before using linearity of expectation.",
+    "Writing Var(2X) = 2Var(X). It is 4Var(X)."
+   ],
+   "interview": [
+    {
+     "q": "What is the expected value of a fair die, and its variance?",
+     "a": "3.5, and 91/6 − 12.25 = 35/12, about 2.92.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can a density function exceed 1?",
+     "a": "Yes. Only its integral is a probability. The uniform density on [0, 0.5] is 2.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "probability-distributions",
+   "section": "engineering-math",
+   "title": "Probability Distributions",
+   "summary": "The uniform, binomial, Poisson, exponential, and normal patterns that keep recurring.",
+   "level": "intermediate",
+   "prereqs": [
+    "random-variables"
+   ],
+   "related": [
+    "statistics"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A probability distribution describes how likely each value of a random variable is. A few standard ones cover most practical cases, each arising from a recognizable situation.",
+   "why": "Naming the right distribution gives you its mean, variance, and formulas immediately.",
+   "mental": "Match the story to the shape: count of successes, wait until an event, count in an interval, or sum of many small effects.",
+   "points": [
+    "Binomial(n, p): successes in n trials. Mean np, variance np(1 − p).",
+    "Geometric(p): trials up to the first success. Mean 1/p.",
+    "Poisson(λ): events in a fixed interval. P(k) = e^(−λ)λᵏ/k!, with mean and variance both λ.",
+    "Uniform on [a, b]: mean (a + b)/2, variance (b − a)²/12.",
+    "Exponential(λ): waiting time between Poisson events. Mean 1/λ, variance 1/λ², and it is memoryless.",
+    "Normal(μ, σ²): about 68%, 95%, and 99.7% of values lie within 1, 2, and 3 standard deviations."
+   ],
+   "steps": [
+    "A server averages 3 requests per second, arriving as a Poisson process.",
+    "The probability of a second with no requests is e^(−3) ≈ 0.050.",
+    "The average gap between requests is 1/3 second."
+   ],
+   "usage": [
+    "Modeling arrivals and failures",
+    "Queueing and capacity planning"
+   ],
+   "mistakes": [
+    "Using the binomial when trials are not independent, as in sampling without replacement from a small group.",
+    "Mixing the rate λ with the mean 1/λ for the exponential."
+   ],
+   "interview": [
+    {
+     "q": "What does memoryless mean?",
+     "a": "P(X > s + t | X > s) = P(X > t): having waited already does not change the remaining wait.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When does the Poisson approximate the binomial?",
+     "a": "When n is large and p is small, with λ = np.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "statistics",
+   "section": "engineering-math",
+   "title": "Mean, Median, Mode, and Standard Deviation",
+   "summary": "Summaries of a data set: where its center is and how spread out it is.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "random-variables",
+    "probability-distributions"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The mean is the arithmetic average, the median is the middle value after sorting, and the mode is the most frequent value. The standard deviation is the square root of the average squared distance from the mean.",
+   "why": "Benchmarks and monitoring reports are summaries. The wrong one can hide the behavior that matters.",
+   "mental": "The mean is a see-saw's balance point, dragged by one heavy outlier. The median only counts how many sit on each side.",
+   "points": [
+    "For an even number of values, the median is the average of the two middle ones.",
+    "Adding c to every value shifts the mean by c and leaves the standard deviation unchanged.",
+    "Multiplying every value by k multiplies the mean by k and the standard deviation by |k|.",
+    "Population variance divides by n. The unbiased sample variance divides by n − 1.",
+    "The mean minimizes the sum of squared deviations, and the median minimizes the sum of absolute deviations."
+   ],
+   "steps": [
+    "The mean is the arithmetic average, the median is the middle value after sorting, and the mode is the most frequent value.",
+    "Response times of 10, 12, 12, 14, and 102 ms have a mean of 30, a median of 12, and a mode of 12.",
+    "One slow request more than doubled the mean and left the median alone."
+   ],
+   "usage": [
+    "Latency and benchmark reports",
+    "Exploring data before modeling"
+   ],
+   "mistakes": [
+    "Averaging averages from groups of different sizes without weighting.",
+    "Finding the median without sorting first."
+   ],
+   "interview": [
+    {
+     "q": "Why do latency reports use percentiles?",
+     "a": "Latency is skewed, and the mean hides the slow tail that some users experience.",
+     "level": "beginner"
+    },
+    {
+     "q": "If every value in a data set is equal, what is the standard deviation?",
+     "a": "Zero.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "vector-spaces",
+   "section": "engineering-math",
+   "title": "Vector Spaces and Basis",
+   "summary": "Spaces built from adding and scaling vectors, and the smallest set of directions that describes them.",
+   "level": "intermediate",
+   "prereqs": [
+    "matrices"
+   ],
+   "related": [
+    "rank-nullity",
+    "linear-equations"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A vector space is a set of vectors closed under addition and scaling. The span of some vectors is everything their combinations can reach. A basis is a set that spans the space with no redundant member, and the number of vectors in it is the dimension.",
+   "why": "Word embeddings, images, and feature rows are all vectors. Dimension tells you how much independent information they carry.",
+   "mental": "Directions on a flat map need only \"east\" and \"north\". Adding \"northeast\" gives no new reach, because you can already get there.",
+   "points": [
+    "Vectors are independent if only the all-zero combination gives the zero vector.",
+    "Every basis of a space has the same number of vectors.",
+    "Coordinates in a given basis are unique.",
+    "A subspace must contain the zero vector and be closed under addition and scaling.",
+    "In n dimensions, any set of more than n vectors is dependent.",
+    "dim(U + W) = dim U + dim W − dim(U ∩ W)."
+   ],
+   "steps": [
+    "Take the vectors (1, 2, 0), (0, 1, 1), and (1, 3, 1).",
+    "The third is the sum of the first two, so it adds nothing new.",
+    "The first two are not multiples of each other, so they are independent.",
+    "They form a basis of the span, which is a plane of dimension 2.",
+    "Now write (2, 7, 3) as a combination of the two basis vectors.",
+    "The first entry forces 2 of the first vector, and the last forces 3 of the second.",
+    "The middle entry checks out as 4 + 3 = 7, so the coordinates are 2 and 3."
+   ],
+   "usage": [
+    "Embeddings and feature spaces in machine learning",
+    "Coordinate systems in graphics and robotics"
+   ],
+   "mistakes": [
+    "Calling any plane or line a subspace. One that misses the origin is not.",
+    "Checking vectors only in pairs. Three vectors can be dependent even if no two are multiples of each other."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a spanning set and a basis?",
+     "a": "A spanning set reaches everything but may contain extras. A basis reaches everything with none to spare.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can 2 vectors span a 3-dimensional space?",
+     "a": "No. They reach at most a plane, because a basis needs exactly 3 vectors.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Is (1, 0, 0) in the same plane? The first entry forces 1 copy of (1, 2, 0), and the last entry forces 0 copies of (0, 1, 1). The middle entry would then be 2, not 0. So (1, 0, 0) lies outside the plane, and adding it to the two vectors gives a basis of the whole 3-dimensional space."
+    }
+   ]
+  },
+  {
+   "slug": "rank-nullity",
+   "section": "engineering-math",
+   "title": "Rank, Null Space, and Nullity",
+   "summary": "How many directions a matrix keeps, how many it crushes to zero, and why they add up.",
+   "level": "intermediate",
+   "prereqs": [
+    "vector-spaces",
+    "linear-equations"
+   ],
+   "related": [
+    "matrices",
+    "singular-value-decomposition"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The rank of a matrix is the dimension of the space its columns span. The null space is the set of vectors that the matrix sends to zero, and its dimension is the nullity. The rank–nullity theorem says that rank plus nullity equals the number of columns.",
+   "why": "Rank shows whether data columns are redundant and whether a system has one solution or many. Low rank is also what makes compression and recommendation models work.",
+   "mental": "A projector turns a 3-dimensional object into a flat shadow. Two directions survive, which is the rank. One direction disappears, which is the nullity.",
+   "points": [
+    "The row rank always equals the column rank.",
+    "Each pivot column adds 1 to the rank, and each free column adds 1 to the nullity.",
+    "Ax = 0 has a non-zero solution exactly when the rank is less than the number of columns.",
+    "If p solves Ax = b, every solution is p plus a vector from the null space.",
+    "For an m × n matrix, the null space of Aᵀ has dimension m − rank.",
+    "An n × n matrix is invertible exactly when its nullity is 0."
+   ],
+   "steps": [
+    "Take the rows (1, 2, 1, 0), (2, 4, 0, 2), and (3, 6, 1, 2).",
+    "The third row is the sum of the first two, so it reduces to zero.",
+    "Subtract twice the first row from the second to get (0, 0, −2, 2).",
+    "Two non-zero rows remain, with pivots in columns 1 and 3, so the rank is 2.",
+    "There are 4 columns, so the nullity is 4 − 2 = 2.",
+    "The equations say that x₃ equals x₄, and x₁ equals −2x₂ − x₃.",
+    "The null space basis is (−2, 1, 0, 0) and (−1, 0, 1, 1)."
+   ],
+   "usage": [
+    "Finding redundant features in a data set",
+    "Counting free variables in a system of equations"
+   ],
+   "mistakes": [
+    "Subtracting the rank from the number of rows to get the nullity. Use the number of columns.",
+    "Taking the column space from the reduced matrix. Use the pivot columns of the original matrix."
+   ],
+   "interview": [
+    {
+     "q": "Can a 3 × 5 matrix have nullity 1?",
+     "a": "No. Its rank is at most 3, so its nullity is at least 2.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does nullity 0 say about Ax = b?",
+     "a": "There is at most one solution for each b, because no non-zero vector is crushed to zero.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 5 × 7 matrix has rank 4. Its nullity is 7 − 4 = 3, so Ax = 0 has 3 free variables. The columns span a 4-dimensional part of a 5-dimensional space, so some right-hand sides b have no solution. The null space of Aᵀ has dimension 5 − 4 = 1."
+    }
+   ]
+  },
+  {
+   "slug": "orthogonality-projections",
+   "section": "engineering-math",
+   "title": "Orthogonality and Projections",
+   "summary": "Perpendicular vectors, and how to find the closest point on a line or in a subspace.",
+   "level": "intermediate",
+   "prereqs": [
+    "vector-spaces"
+   ],
+   "related": [
+    "least-squares",
+    "eigenvalues"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "Two vectors are orthogonal if their dot product is 0. The projection of b onto a is the multiple of a that is closest to b, and it equals (a·b / a·a) a. The leftover error is always orthogonal to a.",
+   "why": "Search engines compare vectors by angle, and regression finds the closest fit by projection. Orthogonal directions also keep numerical errors from growing.",
+   "mental": "Shine a light straight down on a stick. Its shadow on the ground is the projection, and the light ray from tip to shadow meets the ground at a right angle.",
+   "points": [
+    "a·b = |a||b| cos θ, so the dot product measures alignment.",
+    "Non-zero vectors that are orthogonal in pairs are independent.",
+    "Gram–Schmidt turns any basis into an orthogonal one by subtracting projections.",
+    "An orthogonal matrix has QᵀQ = I, so its inverse is its transpose and it preserves lengths.",
+    "A projection matrix satisfies P² = P, since projecting twice changes nothing.",
+    "The projection onto the columns of A is A(AᵀA)⁻¹Aᵀ b when those columns are independent."
+   ],
+   "steps": [
+    "Project b = (3, 4) onto the direction a = (2, 1).",
+    "The dot product a·b is 6 + 4 = 10, and a·a is 4 + 1 = 5.",
+    "The scale factor is 10 / 5 = 2.",
+    "The projection is 2 × (2, 1) = (4, 2).",
+    "The error is b minus the projection, which is (−1, 2).",
+    "Its dot product with a is −2 + 2 = 0, so it is orthogonal.",
+    "Squared lengths agree with Pythagoras: 25 = 20 + 5."
+   ],
+   "usage": [
+    "Cosine similarity in search and recommendations",
+    "Least-squares fitting and QR factorization"
+   ],
+   "mistakes": [
+    "Dividing by |a| instead of a·a in the projection formula.",
+    "Calling a matrix orthogonal because its columns are perpendicular. They must also have length 1."
+   ],
+   "interview": [
+    {
+     "q": "What is the closest multiple of a to b?",
+     "a": "The projection (a·b / a·a) a. Any other multiple is farther away.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why do orthogonal matrices suit numerical work?",
+     "a": "They keep lengths unchanged, so they do not magnify rounding errors.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Make (1, 1, 0) and (2, 0, 1) orthogonal with Gram–Schmidt. Keep u = (1, 1, 0). The scale factor for the second vector is (2 + 0 + 0)/(1 + 1 + 0) = 1. Subtract 1 × u to get (1, −1, 1). The dot product with u is 1 − 1 + 0 = 0, so the two vectors are orthogonal."
+    }
+   ]
+  },
+  {
+   "slug": "singular-value-decomposition",
+   "section": "engineering-math",
+   "title": "Singular Value Decomposition",
+   "summary": "Split any matrix into a rotation, a stretch, and another rotation, ordered by importance.",
+   "level": "advanced",
+   "prereqs": [
+    "eigenvalues",
+    "orthogonality-projections"
+   ],
+   "related": [
+    "dimensionality-reduction",
+    "rank-nullity"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "Every real matrix can be written as A = UΣVᵀ. U and V are orthogonal, and Σ is diagonal with non-negative entries called singular values, listed from largest to smallest. Keeping only the largest ones gives the best low-rank approximation of A.",
+   "why": "It powers principal component analysis, image compression, and recommendation systems. It also reveals when a system of equations is close to breaking down.",
+   "mental": "A matrix turns a circle into an ellipse. The singular values are the half-lengths of the ellipse's axes, and U gives their directions.",
+   "points": [
+    "The singular values are the square roots of the eigenvalues of AᵀA.",
+    "The rank equals the number of non-zero singular values.",
+    "The squared singular values add up to the sum of all squared entries of A.",
+    "For a square matrix, the product of the singular values is |det A|.",
+    "Eckart–Young: keeping the k largest singular values gives the closest rank-k matrix.",
+    "The condition number is the largest singular value over the smallest."
+   ],
+   "steps": [
+    "Take the matrix A with rows (3, 0) and (4, 5).",
+    "Multiply the transpose by A to get rows (25, 20) and (20, 25).",
+    "Its eigenvalues are 25 + 20 = 45 and 25 − 20 = 5.",
+    "Their square roots, about 6.708 and 2.236, are the singular values.",
+    "Check: their product is 15, which matches the determinant 3 × 5.",
+    "The squared entries of A are 9, 16, and 25, which add to 50, or 45 + 5.",
+    "Keeping only the larger value preserves 45 / 50, or 90%, of that total."
+   ],
+   "usage": [
+    "Image compression and noise removal",
+    "Recommendation systems and latent topics in text"
+   ],
+   "mistakes": [
+    "Confusing singular values with eigenvalues. Singular values are never negative and exist for rectangular matrices too.",
+    "Forgetting the square root after finding the eigenvalues of AᵀA."
+   ],
+   "interview": [
+    {
+     "q": "What are the singular values of a diagonal matrix with entries 2 and −3?",
+     "a": "3 and 2: the absolute values, sorted from largest to smallest.",
+     "level": "advanced"
+    },
+    {
+     "q": "How is it related to principal component analysis?",
+     "a": "Center the data so that each column has mean 0. The columns of V are then the principal directions.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 1000 × 800 grayscale image stores 800,000 numbers. A rank-20 approximation stores 20 columns of length 1000, 20 rows of length 800, and 20 singular values. That is 20 × (1000 + 800 + 1) = 36,020 numbers, or about 4.5% of the original."
+    }
+   ]
+  },
+  {
+   "slug": "positive-definite-matrices",
+   "section": "engineering-math",
+   "title": "Positive Definite Matrices and Quadratic Forms",
+   "summary": "Symmetric matrices whose quadratic form is always positive, shaped like an upward bowl.",
+   "level": "advanced",
+   "prereqs": [
+    "eigenvalues"
+   ],
+   "related": [
+    "partial-derivatives",
+    "maxima-minima"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A quadratic form is an expression xᵀAx, such as 2x² + 2xy + 3y², with a symmetric matrix A. The matrix is positive definite if the form is positive for every non-zero vector. The graph is then a bowl with a single lowest point.",
+   "why": "Optimizers check this property to confirm that a point is a minimum. Covariance matrices and many kernel matrices have it or nearly have it.",
+   "mental": "Positive definite is a bowl, negative definite is a dome, and indefinite is a saddle that rises one way and falls another.",
+   "points": [
+    "All eigenvalues are positive exactly when a symmetric matrix is positive definite.",
+    "Sylvester's test: every leading principal minor is positive.",
+    "The coefficient of xy is split in half between the two off-diagonal entries.",
+    "Positive semidefinite allows the value 0 for some non-zero vectors, as AᵀA may do.",
+    "A positive definite matrix has a Cholesky factorization A = LLᵀ, which is about twice as fast as LU.",
+    "One positive and one negative eigenvalue make the matrix indefinite."
+   ],
+   "steps": [
+    "Take the form 2x² + 2xy + 3y².",
+    "Its matrix has rows (2, 1) and (1, 3), splitting the 2xy evenly.",
+    "The first minor is 2, which is positive.",
+    "The determinant is 2 × 3 − 1 × 1 = 5, which is also positive.",
+    "Both tests pass, so the matrix is positive definite.",
+    "Completing the square gives 2(x + y/2)² + 2.5y², a sum of positive terms.",
+    "At (1, −1) the form is 2 − 2 + 3 = 3, which is positive as promised."
+   ],
+   "usage": [
+    "Second-order tests in optimization",
+    "Covariance matrices and Gaussian models"
+   ],
+   "mistakes": [
+    "Putting the whole xy coefficient in both off-diagonal places instead of half in each.",
+    "Assuming that positive entries make a matrix positive definite. [[1, 3], [3, 2]] has only positive entries and is indefinite."
+   ],
+   "interview": [
+    {
+     "q": "Why is AᵀA always positive semidefinite?",
+     "a": "xᵀAᵀAx is the squared length of Ax, which is never negative.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does a positive definite Hessian at a critical point mean?",
+     "a": "The point is a strict local minimum.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Classify x² + 6xy + 2y². Its matrix is [[1, 3], [3, 2]] with determinant 2 − 9 = −7. A negative determinant means that the two eigenvalues have opposite signs, so the form is indefinite. At (1, 0) it equals 1, and at (1, −1) it equals 1 − 6 + 2 = −3."
+    }
+   ]
+  },
+  {
+   "slug": "derivatives",
+   "section": "engineering-math",
+   "title": "Derivatives and the Chain Rule",
+   "summary": "The rate at which an output changes with its input, and the rules for finding it.",
+   "level": "beginner",
+   "prereqs": [
+    "limits-continuity"
+   ],
+   "related": [
+    "maxima-minima",
+    "taylor-series",
+    "backpropagation"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The derivative of f at a point is the slope of its graph there: the limit of (f(x + h) − f(x))/h as h shrinks to 0. A few rules cover sums, products, quotients, and nested functions. The chain rule handles nesting by multiplying the rates.",
+   "why": "Training a neural network means computing derivatives through many nested layers. The backpropagation algorithm is the chain rule applied efficiently.",
+   "mental": "Zoom in on a smooth curve until it looks straight. The slope of that straight line is the derivative.",
+   "points": [
+    "Power rule: the derivative of xⁿ is n·xⁿ⁻¹.",
+    "Product rule: (fg)′ = f′g + fg′.",
+    "Quotient rule: (f/g)′ = (f′g − fg′)/g².",
+    "Chain rule: the derivative of f(g(x)) is f′(g(x)) × g′(x).",
+    "eˣ is its own derivative, and the derivative of ln x is 1/x for x > 0.",
+    "The derivative of sin x is cos x, and of cos x is −sin x, with x in radians."
+   ],
+   "steps": [
+    "Find the derivative of (3x + 1)² at x = 2.",
+    "The inner function is 3x + 1, which equals 7 at x = 2.",
+    "The outer function squares its input, so its slope at 7 is 2 × 7 = 14.",
+    "The inner function has slope 3.",
+    "Multiply the two slopes: 14 × 3 = 42.",
+    "Check with a small step: at x = 2.01 the value is 49.4209.",
+    "The rise of 0.4209 over 0.01 is about 42.1, close to 42."
+   ],
+   "usage": [
+    "Backpropagation in neural networks",
+    "Rates of change in physics engines and animation"
+   ],
+   "mistakes": [
+    "Forgetting the inner derivative in the chain rule.",
+    "Multiplying the derivatives of two factors to get the derivative of their product."
+   ],
+   "interview": [
+    {
+     "q": "What does a derivative of 0 tell you?",
+     "a": "The graph is momentarily flat. The point may be a maximum, a minimum, or neither, as with x³ at 0.",
+     "level": "beginner"
+    },
+    {
+     "q": "Differentiate x² ln x.",
+     "a": "By the product rule it is 2x ln x + x² × (1/x) = 2x ln x + x.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The sigmoid function is s(x) = 1/(1 + e⁻ˣ). Its derivative simplifies to s(x)(1 − s(x)). At x = 0 the value is 0.5, so the slope is 0.5 × 0.5 = 0.25, which is the largest slope it ever has. At x = 5 the slope is only about 0.0066, which is why deep sigmoid networks learn slowly."
+    }
+   ]
+  },
+  {
+   "slug": "taylor-series",
+   "section": "engineering-math",
+   "title": "Taylor Series",
+   "summary": "Replace a complicated function by a polynomial that matches its value and slopes at one point.",
+   "level": "intermediate",
+   "prereqs": [
+    "derivatives"
+   ],
+   "related": [
+    "maxima-minima",
+    "interpolation",
+    "floating-point"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The Taylor series of f around a is the sum of f⁽ⁿ⁾(a)(x − a)ⁿ/n! over n = 0, 1, 2, and so on. Cutting it off gives a polynomial that is very accurate near a. When a = 0 it is also called the Maclaurin series.",
+   "why": "Processors and math libraries evaluate functions such as sine and exponential with polynomials. Taylor error terms also explain how fast numerical methods converge.",
+   "mental": "Copy a curve near one point. First match its height, then its slope, then its bend. Each extra term makes the copy good for a longer stretch.",
+   "points": [
+    "eˣ = 1 + x + x²/2! + x³/3! + … for every x.",
+    "sin x = x − x³/3! + x⁵/5! − …, and cos x = 1 − x²/2! + x⁴/4! − ….",
+    "1/(1 − x) = 1 + x + x² + … only when |x| < 1.",
+    "ln(1 + x) = x − x²/2 + x³/3 − … for −1 < x ≤ 1.",
+    "The first dropped term is usually a good estimate of the error close to a."
+   ],
+   "steps": [
+    "Estimate e to the power 0.2 from its series around 0.",
+    "The first two terms give 1 + 0.2 = 1.2.",
+    "Add 0.2² / 2, which is 0.02, to reach 1.22.",
+    "Add 0.2³ / 6, which is about 0.00133, to reach 1.22133.",
+    "The true value is about 1.22140, so the error is about 0.00007.",
+    "The next term, 0.2⁴ / 24, is also about 0.00007, as expected."
+   ],
+   "usage": [
+    "Evaluating sine, exponential, and logarithm in software",
+    "Error analysis of numerical methods"
+   ],
+   "mistakes": [
+    "Forgetting the factorials in the denominators.",
+    "Using a series far from its center or outside its range of convergence."
+   ],
+   "interview": [
+    {
+     "q": "Why is sin x ≈ x for small x?",
+     "a": "The next term is x³/6, which is tiny when x is small. At x = 0.1 it is about 0.00017.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does the sine series have only odd powers?",
+     "a": "Sine is an odd function: sin(−x) = −sin x. Even powers would break that symmetry.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Estimate sin 0.5 with x in radians. Two terms give 0.5 − 0.125/6 ≈ 0.47917. Adding 0.03125/120 ≈ 0.00026 gives 0.47943. The true value is about 0.47943, so three terms are accurate to about 0.000002."
+    }
+   ]
+  },
+  {
+   "slug": "partial-derivatives",
+   "section": "engineering-math",
+   "title": "Partial Derivatives and the Gradient",
+   "summary": "Slopes of a function of several variables, collected into a vector that points uphill.",
+   "level": "intermediate",
+   "prereqs": [
+    "derivatives"
+   ],
+   "related": [
+    "gradient-descent",
+    "lagrange-multipliers",
+    "positive-definite-matrices"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A partial derivative measures how a function changes when one variable moves and the others stay fixed. The gradient is the vector of all partial derivatives. It points in the direction of steepest increase, and its length is the slope in that direction.",
+   "why": "A model with a million weights has a loss function of a million variables. Gradients tell the training process how to change each weight.",
+   "mental": "Stand on a hillside in fog. The gradient is an arrow at your feet that points straight uphill, and it is longer where the slope is steeper.",
+   "points": [
+    "To find ∂f/∂x, treat every other variable as a constant.",
+    "The rate of change along a unit vector u is ∇f · u.",
+    "The gradient is perpendicular to the contour line through the point.",
+    "Steepest descent is the direction −∇f.",
+    "At a smooth interior maximum or minimum the gradient is 0.",
+    "The Hessian holds the second derivatives. Its order of differentiation does not matter when they are continuous."
+   ],
+   "steps": [
+    "Take f = x² + 3xy + y² at the point (1, 2), where f is 11.",
+    "Hold y fixed: the slope in x is 2x + 3y, which is 8.",
+    "Hold x fixed: the slope in y is 3x + 2y, which is 7.",
+    "The gradient is (8, 7), and its length is about 10.63.",
+    "Move both variables by 0.01 and the predicted rise is 0.08 + 0.07 = 0.15.",
+    "The true value at (1.01, 2.01) is 11.1505, a rise of 0.1505."
+   ],
+   "usage": [
+    "Training machine learning models",
+    "Edge detection in images"
+   ],
+   "mistakes": [
+    "Differentiating the other variables instead of holding them fixed.",
+    "Thinking a zero gradient always means a minimum. It may be a maximum or a saddle point."
+   ],
+   "interview": [
+    {
+     "q": "In which directions does f not change to first order?",
+     "a": "Those perpendicular to the gradient, which run along the contour line.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you test a critical point of two variables?",
+     "a": "Use D = f_xx f_yy − f_xy². If D > 0, it is a minimum when f_xx > 0 and a maximum when f_xx < 0. If D < 0, it is a saddle. If D = 0, the test is inconclusive.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the lowest point of f = x² + y² − 4x − 6y + 15. The partial derivatives are 2x − 4 and 2y − 6, and both are 0 at (2, 3). The Hessian is [[2, 0], [0, 2]], which is positive definite, so this is a minimum. The value there is 4 + 9 − 8 − 18 + 15 = 2."
+    }
+   ]
+  },
+  {
+   "slug": "lagrange-multipliers",
+   "section": "engineering-math",
+   "title": "Lagrange Multipliers",
+   "summary": "Find the best value of a function when the variables must satisfy an equation.",
+   "level": "advanced",
+   "prereqs": [
+    "partial-derivatives"
+   ],
+   "related": [
+    "linear-programming",
+    "support-vector-machines"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "To optimize f subject to g = c, look for points where the gradient of f is a multiple of the gradient of g. That multiple, λ, is the Lagrange multiplier. Solving ∇f = λ∇g together with the constraint gives the candidate points.",
+   "why": "Most real optimization has limits such as budget, power, or total probability. Support vector machines and many allocation rules are derived this way.",
+   "mental": "Walk along a fixed trail on a hill. At the highest point of the trail, the trail is tangent to a contour line, so the two gradients line up.",
+   "points": [
+    "The conditions are ∇f = λ∇g and g = c.",
+    "λ estimates how much the best value changes per unit increase in c.",
+    "Compare f at every candidate point to tell the maximum from the minimum.",
+    "With several constraints, use one multiplier for each.",
+    "The method needs ∇g ≠ 0 at the solution.",
+    "For inequality limits, the KKT conditions extend the idea."
+   ],
+   "steps": [
+    "Maximize xy when x + 2y must equal 20.",
+    "The gradient of xy is (y, x), and the gradient of the constraint is (1, 2).",
+    "Matching them gives y = λ and x = 2λ.",
+    "Put these into the constraint: 2λ + 2λ = 20, so λ is 5.",
+    "Then x is 10, y is 5, and the best value is 50.",
+    "Raise the limit to 21 and the best value becomes 55.125.",
+    "That is a gain of about 5, just as λ predicted."
+   ],
+   "usage": [
+    "Allocating a fixed budget or power supply",
+    "Deriving support vector machines and maximum-entropy models"
+   ],
+   "mistakes": [
+    "Solving ∇f = λ∇g and forgetting to use the constraint itself.",
+    "Setting ∇f = 0. A constrained best point usually has a non-zero gradient."
+   ],
+   "interview": [
+    {
+     "q": "What does λ = 0 mean?",
+     "a": "The constraint costs nothing to first order. The point is also a critical point of f without the constraint.",
+     "level": "advanced"
+    },
+    {
+     "q": "Which distribution on n outcomes has the most entropy?",
+     "a": "The uniform one. Maximizing entropy with the probabilities summing to 1 makes every probability 1/n.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the point on the line 3x + 4y = 25 closest to the origin. Minimize x² + y². The conditions are 2x = 3λ and 2y = 4λ, so x = 1.5λ and y = 2λ. The constraint gives 4.5λ + 8λ = 25, so λ = 2. The point is (3, 4), at distance √(9 + 16) = 5."
+    }
+   ]
+  },
+  {
+   "slug": "differential-equations",
+   "section": "engineering-math",
+   "title": "Differential Equations Basics",
+   "summary": "Equations about rates of change, whose solutions are whole functions rather than numbers.",
+   "level": "intermediate",
+   "prereqs": [
+    "derivatives",
+    "integration"
+   ],
+   "related": [
+    "recurrence-relations",
+    "numerical-integration"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A differential equation relates an unknown function to its derivatives. A first-order equation needs one starting value to fix the solution, and a second-order equation needs two. Many simple ones can be solved exactly, and the rest are solved step by step on a computer.",
+   "why": "Physics engines, circuit simulators, epidemic models, and load forecasts all describe how a state changes and then work out where it goes.",
+   "mental": "Picture a field of small arrows showing which way to drift at each point. Drop a leaf at the starting value, and its path is the solution.",
+   "points": [
+    "Separable: gather y on one side and x on the other, then integrate both.",
+    "dy/dt = ky has the solution y = y₀e^(kt), which grows if k > 0 and decays if k < 0.",
+    "For y′ + p(x)y = q(x), multiply by the integrating factor e^(∫p dx).",
+    "For ay″ + by′ + cy = 0, solve ar² + br + c = 0. Distinct real roots give y = Ae^(r₁t) + Be^(r₂t).",
+    "Complex roots mean oscillation.",
+    "Euler's method steps forward: y_new = y + h × slope."
+   ],
+   "steps": [
+    "Coffee at 90 degrees cools in a room at 20 degrees.",
+    "The gap to the room starts at 70 and shrinks at 10% of itself per minute.",
+    "So the gap after t minutes is 70 times e to the power −0.1t.",
+    "After 10 minutes the gap is 70 × 0.368, or about 25.8 degrees.",
+    "The coffee is then at about 45.8 degrees.",
+    "It reaches 40 degrees when the gap is 20, a fraction 2/7 of the start.",
+    "That takes 10 × ln 3.5, or about 12.5 minutes."
+   ],
+   "usage": [
+    "Physics simulation and game engines",
+    "Modeling growth, decay, and queues"
+   ],
+   "mistakes": [
+    "Dropping the constant of integration, or adding it only after solving for y.",
+    "Taking large steps in Euler's method. Errors build up and the result can even blow up."
+   ],
+   "interview": [
+    {
+     "q": "What is the half-life when dy/dt = −ky?",
+     "a": "ln 2 / k, about 0.693/k. It does not depend on the starting amount.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why are numerical methods needed?",
+     "a": "Most differential equations have no formula in terms of standard functions.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Solve y″ − 3y′ + 2y = 0 with y(0) = 0 and y′(0) = 1. The roots of r² − 3r + 2 are 1 and 2, so y = Aeᵗ + Be²ᵗ. The starting values give A + B = 0 and A + 2B = 1, so B = 1 and A = −1. The answer is y = e²ᵗ − eᵗ."
+    }
+   ]
+  },
+  {
+   "slug": "central-limit-theorem",
+   "section": "engineering-math",
+   "title": "The Normal Distribution and Central Limit Theorem",
+   "summary": "Averages of many independent values follow a bell curve, whatever the original distribution.",
+   "level": "intermediate",
+   "prereqs": [
+    "probability-distributions"
+   ],
+   "related": [
+    "hypothesis-testing",
+    "statistics"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The normal distribution is the bell curve set by its mean μ and standard deviation σ. The central limit theorem says that the average of n independent values from the same distribution becomes approximately normal as n grows. It needs a finite variance. The average has mean μ and standard deviation σ/√n.",
+   "why": "It lets you put error bars on benchmarks, polls, and experiments without knowing the shape of the underlying data.",
+   "mental": "Roll one die and every face is equally likely. Average many dice, and extreme results need nearly every die to agree, so results pile up in the middle.",
+   "points": [
+    "Standardize with z = (x − μ)/σ to compare any normal value with a table.",
+    "About 68%, 95%, and 99.7% of values lie within 1, 2, and 3 standard deviations.",
+    "The standard error of an average is σ/√n.",
+    "Four times the data gives half the error.",
+    "A sum of n independent values has mean nμ and standard deviation σ√n.",
+    "Strongly skewed data needs a larger n before the bell shape appears."
+   ],
+   "steps": [
+    "Response times average 200 ms with a standard deviation of 40 ms.",
+    "You record 64 independent requests and take their average.",
+    "The standard error is 40 / √64 = 5 ms.",
+    "How likely is an average above 210 ms?",
+    "That is 10 / 5 = 2 standard errors above the mean.",
+    "A normal curve has about 2.3% of its area beyond 2.",
+    "So an average above 210 ms happens about 2.3% of the time."
+   ],
+   "usage": [
+    "Error bars for benchmarks and A/B tests",
+    "Modeling noise in sensors and measurements"
+   ],
+   "mistakes": [
+    "Thinking that the raw data becomes normal. Only the average or the sum does.",
+    "Using σ where the standard error σ/√n is needed."
+   ],
+   "interview": [
+    {
+     "q": "How much more data cuts the error to a third?",
+     "a": "Nine times as much, because the error falls with the square root of n.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When does the theorem fail?",
+     "a": "When values are strongly dependent, or when the variance is infinite, as with some heavy-tailed data.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Flip a fair coin 100 times. How likely are 60 or more heads? The mean is 50 and the standard deviation is √(100 × 0.5 × 0.5) = 5. Heads come in whole numbers, so use 59.5 as the cutoff: z = 9.5/5 = 1.9, which gives about 2.9%. The exact probability is about 2.8%."
+    }
+   ]
+  },
+  {
+   "slug": "joint-distributions",
+   "section": "engineering-math",
+   "title": "Joint Distributions, Covariance, and Correlation",
+   "summary": "How two random quantities behave together, and a single number for how strongly they move together.",
+   "level": "intermediate",
+   "prereqs": [
+    "random-variables"
+   ],
+   "related": [
+    "least-squares",
+    "bayesian-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A joint distribution gives the probability of each pair of values. Summing out one variable gives the marginal distribution of the other. Covariance is E[XY] − E[X]E[Y], and correlation rescales it to a number from −1 to 1.",
+   "why": "Features in a data set are rarely independent. Correlation helps to find duplicated features, and joint distributions are the basis of probabilistic models.",
+   "mental": "Fill a grid with sand, one square for each pair of values. Push the sand to the edge and the piles are the marginals. Look along one row and you see a conditional distribution.",
+   "points": [
+    "Marginal: P(X = x) is the sum of P(X = x, Y = y) over all y.",
+    "Conditional: divide the joint probability by the marginal of the known value.",
+    "X and Y are independent exactly when every joint probability is the product of its marginals.",
+    "Correlation is Cov(X, Y)/(σ_X σ_Y).",
+    "Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y).",
+    "Correlation is ±1 only when one variable is a linear function of the other."
+   ],
+   "steps": [
+    "Pairs (0,0), (0,1), (1,0), and (1,1) have probabilities 0.4, 0.1, 0.2, and 0.3.",
+    "The chance that X is 1 is 0.2 + 0.3 = 0.5.",
+    "The chance that Y is 1 is 0.1 + 0.3 = 0.4.",
+    "The product XY is 1 only for the last pair, so its mean is 0.3.",
+    "The covariance is 0.3 − 0.5 × 0.4 = 0.1.",
+    "The variances are 0.25 and 0.24, so the correlation is about 0.41.",
+    "The correlation is positive, so the two tend to be 1 together."
+   ],
+   "usage": [
+    "Selecting features and spotting redundant ones",
+    "Portfolio risk and sensor fusion"
+   ],
+   "mistakes": [
+    "Reading zero correlation as independence.",
+    "Reading correlation as cause. A third factor may drive both variables."
+   ],
+   "interview": [
+    {
+     "q": "Does the correlation change when X is converted from Celsius to Fahrenheit?",
+     "a": "No. Shifting a variable or multiplying it by a positive number leaves the correlation unchanged, although the covariance does change.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the covariance of X with itself?",
+     "a": "The variance of X.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let X be −1, 0, or 1 with equal probability, and let Y = X². Then E[X] = 0 and E[XY] = E[X³] = 0, so the covariance is 0. Yet Y is completely determined by X. Zero correlation rules out a linear trend, not every kind of dependence."
+    }
+   ]
+  },
+  {
+   "slug": "hypothesis-testing",
+   "section": "engineering-math",
+   "title": "Hypothesis Testing and Confidence Intervals",
+   "summary": "Decide whether a difference is real or just noise, and state how uncertain an estimate is.",
+   "level": "intermediate",
+   "prereqs": [
+    "central-limit-theorem"
+   ],
+   "related": [
+    "statistics",
+    "model-evaluation"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A hypothesis test starts by assuming that nothing has changed, which is the null hypothesis. The p-value is the probability of data at least this extreme if that assumption is true. A confidence interval gives a range of plausible values, built so that 95% of such intervals would contain the true value.",
+   "why": "A/B tests, benchmarks, and model comparisons all show differences by chance. Testing keeps teams from shipping noise.",
+   "mental": "A court presumes innocence and convicts only on strong evidence. An acquittal does not prove innocence. In the same way, failing to reject the null does not prove it.",
+   "points": [
+    "Reject the null hypothesis when the p-value is below the level α chosen in advance.",
+    "A type I error is a false alarm, with probability α when the null is true. A type II error is a missed effect.",
+    "Power is the probability of detecting a real effect, and it grows with the sample size.",
+    "A 95% interval for a mean is about the estimate ± 1.96 standard errors.",
+    "For small samples with unknown σ, use the t distribution.",
+    "Running many tests at 5% will produce false alarms by chance."
+   ],
+   "steps": [
+    "An old page converts 10% of visitors, and a new page converts 124 of 1000.",
+    "Assume that nothing changed, so the true rate is still 0.10.",
+    "The standard error is √(0.1 × 0.9 / 1000), about 0.0095.",
+    "The observed rate is 0.024 higher, which is about 2.53 standard errors.",
+    "A gap that large in either direction has probability about 0.011.",
+    "That is below 0.05, so reject the idea that nothing changed."
+   ],
+   "usage": [
+    "A/B testing of product changes",
+    "Comparing benchmark runs and models"
+   ],
+   "mistakes": [
+    "Saying that the p-value is the probability that the null hypothesis is true.",
+    "Checking the results every day and stopping as soon as p falls below 0.05. This raises the false alarm rate."
+   ],
+   "interview": [
+    {
+     "q": "What does a 95% confidence level mean?",
+     "a": "If you repeated the whole study many times, about 95% of the intervals you built would contain the true value.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Is a statistically significant result always important?",
+     "a": "No. With enough data, even a tiny and useless difference becomes significant. Look at its size too.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "In a poll of 1000 people, 55% say yes. The standard error is √(0.55 × 0.45/1000) ≈ 0.0157. The 95% interval is 0.55 ± 1.96 × 0.0157, which runs from about 51.9% to 58.1%. The whole interval lies above 50%, so a majority is well supported."
+    }
+   ]
+  },
+  {
+   "slug": "least-squares",
+   "section": "engineering-math",
+   "title": "The Math of Linear Regression",
+   "summary": "The line that makes the total squared error as small as possible, found with exact formulas.",
+   "level": "intermediate",
+   "prereqs": [
+    "orthogonality-projections",
+    "joint-distributions"
+   ],
+   "related": [
+    "linear-regression",
+    "model-evaluation"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "Least squares fits y ≈ a + bx by minimizing the sum of squared vertical errors. Setting the derivatives to zero gives the slope b = Sxy/Sxx and the intercept a = ȳ − b·x̄. In matrix form, the best weights solve the normal equations XᵀXw = Xᵀy.",
+   "why": "It is the simplest prediction model and the baseline for all the others. Its formula shows exactly when a fit is unstable or misleading.",
+   "mental": "Tie each data point to a rigid rod with a vertical spring. The rod settles where the total spring energy is lowest, and that energy is the squared error.",
+   "points": [
+    "Sxy is the sum of (x − x̄)(y − ȳ), and Sxx is the sum of (x − x̄)².",
+    "The fitted line always passes through (x̄, ȳ).",
+    "With an intercept, the errors add up to 0.",
+    "R² = 1 − SSE/SST is the share of variation in y that the line explains.",
+    "The fit is a projection of y onto the column space of X.",
+    "If the columns of X are dependent, XᵀX has no inverse and the weights are not unique."
+   ],
+   "steps": [
+    "Fit a line to the points (1, 2), (2, 3), (3, 5), and (4, 6).",
+    "The average x is 2.5 and the average y is 4.",
+    "Multiply the deviations pair by pair and add: 3 + 0.5 + 0.5 + 3 = 7.",
+    "The squared x deviations add to 2.25 + 0.25 + 0.25 + 2.25 = 5.",
+    "The slope is 7 / 5 = 1.4, so the intercept is 4 − 3.5 = 0.5.",
+    "The errors are 0.1, −0.3, 0.3, and −0.1, which add to 0.",
+    "Their squares add to 0.2, against a total of 10, so R² is 0.98."
+   ],
+   "usage": [
+    "Forecasting load, cost, and demand",
+    "Baseline models in machine learning"
+   ],
+   "mistakes": [
+    "Predicting far outside the range of the data and trusting the line.",
+    "Ignoring outliers. Squaring gives a single distant point a large pull."
+   ],
+   "interview": [
+    {
+     "q": "Why square the errors instead of adding them?",
+     "a": "Positive and negative errors would cancel. Squares cannot cancel, and they give a smooth problem with an exact solution.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How is the slope related to correlation?",
+     "a": "b = r × s_y/s_x, so the slope has the same sign as the correlation r.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Fit a line through the origin, y ≈ bx, to (1, 2), (2, 3), and (3, 5). Minimizing the squared error gives b = Σxy/Σx² = (2 + 6 + 15)/(1 + 4 + 9) = 23/14 ≈ 1.643. The prediction at x = 4 is about 6.57."
+    }
+   ]
+  },
+  {
+   "slug": "markov-chains",
+   "section": "engineering-math",
+   "title": "Markov Chains",
+   "summary": "Random movement between states where only the current state affects what happens next.",
+   "level": "intermediate",
+   "prereqs": [
+    "conditional-probability",
+    "matrices"
+   ],
+   "related": [
+    "eigenvalues",
+    "reinforcement-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A Markov chain is a set of states with fixed probabilities of moving from each state to each other state. The next step depends only on the present state, not on how you got there. Many chains settle into long-run proportions called the stationary distribution.",
+   "why": "Web page ranking, queue analysis, text generation, and reliability models are all built on Markov chains.",
+   "mental": "A frog hops between lily pads. Each pad has its own weighted die that picks the next pad, and the frog remembers nothing.",
+   "points": [
+    "Each row of the transition matrix P sums to 1.",
+    "The distribution after n steps is the starting row vector times Pⁿ.",
+    "A stationary distribution satisfies πP = π, so it is an eigenvector with eigenvalue 1.",
+    "If a finite chain can go from every state to every other and is not periodic, it converges to one stationary distribution.",
+    "An absorbing state is never left once it is entered.",
+    "For an irreducible finite chain, the average return time to state i is 1/πᵢ."
+   ],
+   "steps": [
+    "An up server stays up with probability 0.9, and a down server recovers with probability 0.5.",
+    "Start with the server up. After one hour it is up with probability 0.9.",
+    "After two hours, add both routes: 0.9 × 0.9 + 0.1 × 0.5 = 0.86.",
+    "In the long run, the flow down must equal the flow up.",
+    "So 0.1 × up equals 0.5 × down, which means up is 5 times down.",
+    "The two shares add to 1, so the server is up 5/6 of the time.",
+    "That is about 83.3%, whatever state it started in."
+   ],
+   "usage": [
+    "Ranking web pages with random surfing",
+    "Reliability and queue models"
+   ],
+   "mistakes": [
+    "Mixing up rows and columns. Check whether the rows or the columns sum to 1 before multiplying.",
+    "Assuming that every chain settles. One that alternates between two states never does."
+   ],
+   "interview": [
+    {
+     "q": "What is the Markov property?",
+     "a": "Given the present state, the future does not depend on the past.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How can a process with memory become a Markov chain?",
+     "a": "Put the needed history into the state. For example, let the state be the last two words instead of one.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A gambler has $2 and bets $1 on fair coin flips until reaching $5 or $0. Let p(i) be the chance of reaching $5 from $i. Then p(i) is the average of p(i − 1) and p(i + 1), with p(0) = 0 and p(5) = 1. The values rise in a straight line, so p(2) = 2/5 = 40%."
+    }
+   ]
+  },
+  {
+   "slug": "information-entropy",
+   "section": "engineering-math",
+   "title": "Information Theory and Entropy",
+   "summary": "Measure surprise in bits, and learn the limit on how far data can be compressed.",
+   "level": "intermediate",
+   "prereqs": [
+    "random-variables"
+   ],
+   "related": [
+    "huffman-coding",
+    "decision-trees"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "An event with probability p carries −log₂ p bits of information, so rare events say more. Entropy H is the average information of a source, the sum of −p·log₂ p over its outcomes. No lossless code can use fewer bits per symbol than the entropy on average.",
+   "why": "Compression, decision tree splits, and the cross-entropy loss used to train classifiers all come from this one formula.",
+   "mental": "Play a game of yes-or-no questions. Entropy is about the number of questions you need on average when you ask the best ones.",
+   "points": [
+    "H = 0 when the outcome is certain.",
+    "With n outcomes, H is at most log₂ n, reached when all are equally likely.",
+    "The best prefix code has an average length L with H ≤ L < H + 1.",
+    "For independent X and Y, H(X, Y) = H(X) + H(Y).",
+    "Information gain is the drop in entropy after learning something.",
+    "Cross-entropy is at least the entropy, and equals it only when the model matches the data."
+   ],
+   "steps": [
+    "Four symbols appear with probabilities 1/2, 1/4, 1/8, and 1/8.",
+    "Their information contents are 1, 2, 3, and 3 bits.",
+    "Weight each by its probability: 0.5 + 0.5 + 0.375 + 0.375.",
+    "The entropy is 1.75 bits per symbol.",
+    "Use the codes 0, 10, 110, and 111, with lengths 1, 2, 3, and 3.",
+    "Their average length is also 1.75, so this code is optimal.",
+    "A fixed 2-bit code would waste 0.25 bits on every symbol."
+   ],
+   "usage": [
+    "Data compression formats",
+    "Decision tree splits and classifier loss functions"
+   ],
+   "mistakes": [
+    "Forgetting to weight each surprise by its probability.",
+    "Thinking that entropy measures meaning. Random noise has high entropy and says nothing useful."
+   ],
+   "interview": [
+    {
+     "q": "Which has more entropy, a fair coin or a fair die?",
+     "a": "The die: log₂ 6 ≈ 2.585 bits, against 1 bit for the coin.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can't you compress a file that is already well compressed?",
+     "a": "Its bits are close to uniformly random, so its entropy is already near its length.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A coin lands heads 90% of the time. Its entropy is −0.9 log₂ 0.9 − 0.1 log₂ 0.1 ≈ 0.137 + 0.332 = 0.469 bits. A thousand flips carry about 469 bits of information, so a good compressor can store them in less than half of the 1000 bits that a plain encoding needs."
+    }
+   ]
+  },
+  {
+   "slug": "root-finding",
+   "section": "engineering-math",
+   "title": "Root Finding: Bisection and Newton's Method",
+   "summary": "Solve f(x) = 0 by closing in on the answer, slowly and safely or quickly with care.",
+   "level": "intermediate",
+   "prereqs": [
+    "derivatives"
+   ],
+   "related": [
+    "taylor-series",
+    "binary-search"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "Many equations have no formula for their solution, so computers improve a guess step by step. Bisection halves an interval that is known to contain a root. Newton's method follows the tangent line down to zero: x_new = x − f(x)/f′(x).",
+   "why": "Square roots, interest rates, and collision times are computed this way. Knowing how fast each method converges tells you how many steps to allow.",
+   "mental": "Bisection is binary search on a number line. Newton's method slides down the tangent line to the ground, climbs back to the curve, and slides again.",
+   "points": [
+    "Bisection needs a continuous f with opposite signs at the two ends.",
+    "Bisection gains one binary digit per step, so n steps shrink the interval by 2ⁿ.",
+    "Newton's method roughly doubles the correct digits each step when it is close to a simple root.",
+    "Newton's method fails when f′ is 0 and may diverge from a poor start.",
+    "The secant method replaces f′ with the slope through the last two points."
+   ],
+   "steps": [
+    "Find the square root of 10 by solving x² − 10 = 0.",
+    "The derivative is 2x. Start with the guess 3.",
+    "At 3 the function is −1 and the slope is 6.",
+    "The new guess is 3 + 1/6, about 3.16667.",
+    "There the function is about 0.02778 and the slope is about 6.33333.",
+    "Subtract 0.00439 to get about 3.16228.",
+    "The true root is 3.16228 to five places, after only two steps."
+   ],
+   "usage": [
+    "Square root and division routines",
+    "Ray and surface intersections in graphics"
+   ],
+   "mistakes": [
+    "Starting bisection on an interval where f has the same sign at both ends.",
+    "Stopping only when f(x) is exactly 0. Rounding may never allow it, so use a tolerance."
+   ],
+   "interview": [
+    {
+     "q": "How many bisection steps shrink an interval of length 1 below 10⁻⁶?",
+     "a": "20, because 2²⁰ = 1,048,576 is the first power of 2 above a million.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do solvers combine the two methods?",
+     "a": "They keep a bracket like bisection for safety, and take the fast step whenever it stays inside.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the same root with bisection on the interval from 3 to 4. The middle, 3.5, gives 12.25, which is above 10, so keep 3 to 3.5. The middle, 3.25, gives 10.5625, so keep 3 to 3.25. The middle, 3.125, gives 9.765625, so keep 3.125 to 3.25. After three steps the answer is only known to within 0.125."
+    }
+   ]
+  },
+  {
+   "slug": "interpolation",
+   "section": "engineering-math",
+   "title": "Interpolation",
+   "summary": "Build a curve that passes exactly through given points, then read values in between.",
+   "level": "intermediate",
+   "prereqs": [
+    "vector-spaces",
+    "taylor-series"
+   ],
+   "related": [
+    "numerical-integration",
+    "image-processing"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "Interpolation finds a function that matches the data at every given point. Through n + 1 points with different x values there is exactly one polynomial of degree at most n. Lagrange's formula and Newton's divided differences are two ways to write that same polynomial.",
+   "why": "Image resizing, animation, and lookup tables all need values between known samples.",
+   "mental": "Thread a flexible ruler through pins on a board. The ruler must touch every pin, and you read off its height anywhere between them.",
+   "points": [
+    "Linear interpolation: y = y₀ + (x − x₀)(y₁ − y₀)/(x₁ − x₀).",
+    "Newton's form lets you add a new point without starting over.",
+    "Lagrange's form adds one term per point, each equal to that y at its own x and 0 at the other given x values.",
+    "Runge's phenomenon: high-degree polynomials on evenly spaced points can swing wildly near the ends.",
+    "Splines join low-degree pieces smoothly and avoid those swings."
+   ],
+   "steps": [
+    "Find the parabola through (0, 1), (1, 3), and (3, 13).",
+    "The slope between the first two points is 2 / 1 = 2.",
+    "The slope between the last two points is 10 / 2 = 5.",
+    "The second difference is (5 − 2) / (3 − 0) = 1.",
+    "The polynomial is 1 + 2x + x(x − 1), which simplifies to x² + x + 1.",
+    "At x = 2 it gives 4 + 2 + 1 = 7.",
+    "Check at x = 3: 9 + 3 + 1 is 13, as required."
+   ],
+   "usage": [
+    "Resizing images and smoothing animations",
+    "Lookup tables in embedded software"
+   ],
+   "mistakes": [
+    "Using the polynomial outside the range of the data. That is extrapolation, and errors grow quickly.",
+    "Adding more and more evenly spaced points to one polynomial and expecting better accuracy."
+   ],
+   "interview": [
+    {
+     "q": "How is interpolation different from regression?",
+     "a": "Interpolation passes through every point exactly. Regression allows errors in order to capture the overall trend.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What degree of polynomial do 5 points need?",
+     "a": "At most 4. It may be lower if the points happen to fit a simpler curve.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A table lists 68 at input 20 and 86 at input 30. Estimate the value at 24. The slope is 18/10 = 1.8, so the estimate is 68 + 4 × 1.8 = 75.2."
+    }
+   ]
+  },
+  {
+   "slug": "numerical-integration",
+   "section": "engineering-math",
+   "title": "Numerical Integration",
+   "summary": "Approximate the area under a curve by adding simple shapes over small strips.",
+   "level": "intermediate",
+   "prereqs": [
+    "integration",
+    "interpolation"
+   ],
+   "related": [
+    "differential-equations"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "When an integral has no neat formula, split the interval into strips of width h and approximate the curve on each one. The trapezoidal rule uses straight lines, and Simpson's rule uses parabolas over pairs of strips.",
+   "why": "Probabilities, light in rendered scenes, and physical quantities are often integrals that only a computer can evaluate.",
+   "mental": "Cover the area under a hill with planks. Flat-topped planks leave gaps, slanted tops fit better, and curved tops fit better still.",
+   "points": [
+    "Trapezoidal rule: (h/2)(f₀ + 2f₁ + 2f₂ + … + fₙ), with error proportional to h².",
+    "Simpson's rule: (h/3)(f₀ + 4f₁ + 2f₂ + 4f₃ + … + fₙ), with error proportional to h⁴.",
+    "Simpson's rule needs an even number of strips.",
+    "Simpson's rule is exact for polynomials up to degree 3.",
+    "The trapezoidal rule overestimates when the curve bends upward and underestimates when it bends downward.",
+    "In many dimensions, random sampling (Monte Carlo) works better than grids."
+   ],
+   "steps": [
+    "Integrate 1/(1 + x) from 0 to 1 using two strips of width 0.5.",
+    "The heights at 0, 0.5, and 1 are 1, 0.6667, and 0.5.",
+    "The trapezoidal rule gives 0.25 × (1 + 1.3333 + 0.5), about 0.7083.",
+    "Simpson's rule gives (0.5 / 3) × (1 + 2.6667 + 0.5), about 0.6944.",
+    "The exact answer is ln 2, about 0.6931.",
+    "The errors are about 0.0152 and 0.0013.",
+    "Simpson's rule is over ten times closer with the same three heights."
+   ],
+   "usage": [
+    "Computing probabilities from density functions",
+    "Light transport in ray-traced images"
+   ],
+   "mistakes": [
+    "Using Simpson's rule with an odd number of strips.",
+    "Giving the end heights the same weight as the inner ones."
+   ],
+   "interview": [
+    {
+     "q": "What happens to the trapezoidal error when h is halved?",
+     "a": "It falls to about a quarter, because it is proportional to h².",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does Monte Carlo suit high dimensions?",
+     "a": "Its error falls like 1/√N for N samples, whatever the dimension. A grid needs exponentially more points as dimensions are added.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Integrate x³ from 0 to 2 with two strips of width 1. The heights are 0, 1, and 8. The trapezoidal rule gives 0.5 × (0 + 2 + 8) = 5. Simpson's rule gives (1/3) × (0 + 4 + 8) = 4, which is exact, because the curve is a cubic."
+    }
+   ]
+  },
+  {
+   "slug": "linear-programming",
+   "section": "engineering-math",
+   "title": "Linear Programming",
+   "summary": "Maximize or minimize a linear goal while obeying linear limits.",
+   "level": "advanced",
+   "prereqs": [
+    "linear-equations"
+   ],
+   "related": [
+    "lagrange-multipliers",
+    "knapsack"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A linear program has decision variables, a linear objective, and linear inequality constraints. The allowed points form a region with flat sides. If a best value exists and the region has a corner, then some corner attains it.",
+   "why": "Scheduling, routing, network flow, and resource allocation can be written this way, and mature solvers handle millions of variables.",
+   "mental": "Slide a straight ruler across a polygon in the direction of more profit. The last point it touches is a corner, or a whole edge if there is a tie.",
+   "points": [
+    "With two variables, list the corners and compare the objective at each one.",
+    "The simplex method walks from corner to better corner.",
+    "Simplex is fast in practice but exponential in the worst case. Interior-point methods run in polynomial time.",
+    "A linear program may be infeasible, unbounded, or have several optimal solutions.",
+    "Duality: the best value of the dual problem equals the best value of the original, when one exists.",
+    "Requiring whole numbers gives integer programming, which is NP-hard in general."
+   ],
+   "steps": [
+    "Maximize 50x + 40y with x + y at most 10 and 2x + y at most 16.",
+    "Both variables must also be at least 0.",
+    "The two limits meet where x is 6 and y is 4.",
+    "The corners are (0, 0), (8, 0), (6, 4), and (0, 10).",
+    "Their profits are 0, 400, 460, and 400.",
+    "The best plan is x = 6 and y = 4, with profit 460.",
+    "Raising the first limit to 11 gives 490, so one extra unit is worth 30."
+   ],
+   "usage": [
+    "Production planning and crew scheduling",
+    "Network flow and resource allocation in data centers"
+   ],
+   "mistakes": [
+    "Rounding the answer to whole numbers and calling it the best integer plan. It may break a limit or miss a better point.",
+    "Listing corners that violate one of the other constraints."
+   ],
+   "interview": [
+    {
+     "q": "Why is it enough to check corners?",
+     "a": "A linear objective has no bumps inside the region. When a best value exists, moving in a direction that does not lower it leads to the boundary and finally to a corner.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is a shadow price?",
+     "a": "The change in the best value when one limit is relaxed by one unit. It is the value of that constraint's dual variable.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Minimize 2x + 3y with x + y ≥ 4, x + 3y ≥ 6, and x, y ≥ 0. The two lines meet at (3, 1). The corners are (6, 0) with cost 12, (3, 1) with cost 6 + 3 = 9, and (0, 4) with cost 12. The minimum is 9 at (3, 1)."
+    }
+   ]
+  },
+  {
+   "slug": "complex-numbers",
+   "section": "engineering-math",
+   "title": "Complex Numbers",
+   "summary": "Numbers with a second part that turns multiplication into rotation.",
+   "level": "beginner",
+   "prereqs": [
+    "math-functions",
+    "matrices"
+   ],
+   "related": [
+    "fourier-transform",
+    "eigenvalues",
+    "taylor-series"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A complex number has the form a + bi, where i is a number whose square is -1. You can draw it as a point in a plane, with a on the horizontal axis and b on the vertical one. It can also be given by its distance from zero and its angle.",
+   "why": "Some equations, such as x^2 + 1 = 0, have no solution among ordinary numbers. Complex numbers solve them and make waves and rotations easy to compute.",
+   "mental": "A map with an east-west and a north-south direction. Multiplying by i is a quarter turn to the left.",
+   "points": [
+    "Add part by part: (a + bi) + (c + di) = (a + c) + (b + d)i.",
+    "Multiply as usual and replace i^2 with -1: (a + bi)(c + di) = (ac - bd) + (ad + bc)i.",
+    "The size is |z| = sqrt(a^2 + b^2). The conjugate a - bi satisfies z times its conjugate = |z|^2.",
+    "To divide, multiply top and bottom by the conjugate of the bottom.",
+    "Euler's formula: e^(it) = cos t + i sin t, so every number can be written as r e^(it).",
+    "When you multiply, sizes multiply and angles add. A polynomial of degree n has n complex roots, counted with repeats."
+   ],
+   "steps": [
+    "A number is drawn as a point in the plane",
+    "Its distance from zero is the size",
+    "Its direction is the angle",
+    "A second number is multiplied in",
+    "The two sizes are multiplied",
+    "The two angles are added",
+    "The product is a scaled and turned point"
+   ],
+   "usage": [
+    "Signals and electrical circuits",
+    "Rotations in 2D graphics"
+   ],
+   "mistakes": [
+    "Forgetting the sign: i^2 = -1, so (2i)(3i) = -6.",
+    "Taking atan(b / a) as the angle without checking the quadrant. The points 1 + i and -1 - i would get the same angle."
+   ],
+   "interview": [
+    {
+     "q": "Are complex numbers less real than others?",
+     "a": "No. They are pairs of ordinary numbers with a useful multiplication rule.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can you say which of two complex numbers is larger?",
+     "a": "Not in a way that fits the usual rules of arithmetic. You can compare only their sizes.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find (1 + i)^8. The size of 1 + i is sqrt(2), and its angle is 45 degrees. The eighth power has size sqrt(2)^8 = 16 and angle 8 x 45 = 360 degrees, a full turn. So the result is 16. Check by squaring: (1 + i)^2 = 2i, (2i)^2 = -4, and (-4)^2 = 16."
+    }
+   ]
+  },
+  {
+   "slug": "fourier-transform",
+   "section": "engineering-math",
+   "title": "The Fourier Transform",
+   "summary": "Splitting a signal into the pure waves that add up to it.",
+   "level": "advanced",
+   "prereqs": [
+    "complex-numbers",
+    "integration",
+    "divide-and-conquer"
+   ],
+   "related": [
+    "speech-recognition",
+    "modulation",
+    "image-processing"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "The Fourier transform takes a signal in time and tells how much of each frequency it contains. The discrete Fourier transform, or DFT, does this for a list of N samples, and the fast Fourier transform, or FFT, is a quick way to compute the DFT.",
+   "why": "Many problems are hard in time and easy in frequency. Removing a hum, compressing an image, and fast multiplication all use this step.",
+   "mental": "Tasting a soup and writing down the recipe: how much salt, how much pepper, how much of each spice.",
+   "points": [
+    "DFT: X[k] = the sum over n of x[n] e^(-2 pi i k n / N). The inverse uses + in the exponent and divides by N.",
+    "X[k] is a complex number. Its size gives the strength of the wave, and its angle gives the shift.",
+    "Bin k stands for the frequency k x fs / N, where fs is the number of samples per second.",
+    "Sampling must be faster than twice the highest frequency. Otherwise high tones appear as false low ones, called aliasing.",
+    "Convolution in time becomes multiplication in frequency. That is why large filters use the FFT.",
+    "The FFT splits the samples into even and odd positions and needs O(N log N) steps instead of O(N^2)."
+   ],
+   "steps": [
+    "The signal is measured at regular times",
+    "The samples are split into even and odd positions",
+    "Each half is transformed the same way",
+    "The halves are combined with rotating factors",
+    "Each output shows one frequency",
+    "Unwanted frequencies are set to zero",
+    "The inverse transform returns the cleaned signal"
+   ],
+   "complexity": {
+    "time": "O(N log N) with the FFT",
+    "space": "O(N)",
+    "tradeoffs": [
+     "Longer windows give finer frequencies but blur the timing"
+    ]
+   },
+   "usage": [
+    "Audio and radio processing",
+    "Image compression and medical scanners"
+   ],
+   "mistakes": [
+    "Reading bin numbers as hertz without multiplying by fs / N.",
+    "Cutting a piece out of a wave without a window function, which smears one tone over many bins."
+   ],
+   "interview": [
+    {
+     "q": "What does X[0] mean?",
+     "a": "The sum of all samples. Divided by N it is the average level.",
+     "level": "advanced"
+    },
+    {
+     "q": "How can you tell apart two close frequencies?",
+     "a": "Record for longer. The bins are fs / N apart, so more samples give finer steps.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take the samples 1, 0, -1, 0. X[0] is their sum, 0. X[1] = 1 - (-1) = 2, because the factor at n = 2 is -1. X[2] = 1 - 1 = 0. X[3] = 2. Only bins 1 and 3 are nonzero, and bin 3 is the mirror of bin 1. So the signal is one wave that turns once in four samples: a cosine with height (2 + 2) / 4 = 1."
+    }
+   ]
+  },
+  {
+   "slug": "vector-calculus",
+   "section": "engineering-math",
+   "title": "Vector Calculus: Divergence, Curl, and Flux",
+   "summary": "Describing flow, spin, and change in fields that fill space.",
+   "level": "advanced",
+   "prereqs": [
+    "partial-derivatives",
+    "integration",
+    "vector-spaces"
+   ],
+   "related": [
+    "lagrange-multipliers",
+    "optical-flow",
+    "differential-equations"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A vector field puts an arrow at every point, such as wind speed on a map. Vector calculus measures such fields: divergence tells how much flows out of a point, curl tells how much the flow turns around it, and integrals add effects along a line or through a surface.",
+   "why": "Fluids, electricity, and simulated smoke all follow equations written with these tools. The gradient used in machine learning belongs to the same family.",
+   "mental": "Watch leaves on water. If they spread from one spot, there is a source. If a tiny paddle wheel spins, the flow has curl.",
+   "points": [
+    "The gradient of a scalar field points in the direction of fastest increase.",
+    "Divergence of F = (P, Q) in the plane is dP/dx + dQ/dy. It is a number at each point.",
+    "The curl of a flat field is dQ/dx - dP/dy. In 3D it is a vector along the spin axis.",
+    "A line integral adds the part of the field along a path. For a gradient field it depends only on the end points.",
+    "The divergence theorem: the total flow out through a closed border equals the divergence added up inside.",
+    "Green's theorem, and Stokes' theorem in 3D, link the circulation around a border to the curl inside."
+   ],
+   "steps": [
+    "A field gives an arrow at every point",
+    "Draw a tiny box around one point",
+    "Compare what flows in and out",
+    "The difference per area is the divergence",
+    "Tile a region with such boxes",
+    "Flows across shared walls cancel",
+    "Only the flow through the outer border remains"
+   ],
+   "usage": [
+    "Fluid and smoke simulation",
+    "Electromagnetism"
+   ],
+   "mistakes": [
+    "Mixing up the types. The gradient takes a number field and gives vectors, and divergence takes vectors and gives a number.",
+    "Forgetting that the normal must point outward on a closed border."
+   ],
+   "interview": [
+    {
+     "q": "What does zero divergence mean for water?",
+     "a": "As much flows in as out at every point, so the water is neither squeezed nor created.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does zero curl tell you?",
+     "a": "In a region without holes, the field is the gradient of some function, so its line integrals do not depend on the path.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let F = (x^2, xy) on the unit square. The divergence is 2x + x = 3x. Its integral over the square is 3 x 1/2 = 1.5. Check with the border: the right side x = 1 has outflow 1. The left side has 0. The top y = 1 has the integral of x, 0.5. The bottom has 0. The total is 1.5, the same."
+    }
+   ]
+  },
+  {
+   "slug": "convex-optimization",
+   "section": "engineering-math",
+   "title": "Convex Optimization",
+   "summary": "Problems shaped like a bowl, where any local lowest point is the lowest of all.",
+   "level": "advanced",
+   "prereqs": [
+    "derivatives",
+    "positive-definite-matrices",
+    "lagrange-multipliers"
+   ],
+   "related": [
+    "linear-programming",
+    "gradient-descent",
+    "support-vector-machines"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A set is convex if the line between any two of its points stays inside. A function is convex if the line between two points on its graph never lies below the graph. Minimizing a convex function over a convex set has no false bottoms.",
+   "why": "For general functions, an optimizer can get stuck. If you can show that a problem is convex, reliable solvers find the best answer and can prove it.",
+   "mental": "A smooth bowl compared with an egg carton. A ball in the bowl always rolls to the one lowest spot.",
+   "points": [
+    "For a function of one variable, a second derivative that is never negative means convex. For many variables, the Hessian must be positive semidefinite.",
+    "Sums of convex functions with nonnegative weights and the maximum of convex functions are convex.",
+    "For a differentiable convex function with no constraints, gradient zero is enough for a global minimum.",
+    "If the slope changes at most at rate L, gradient descent with step 1/L never goes uphill.",
+    "The dual problem gives a lower bound. When the gap is zero, the answer is proved to be best.",
+    "The KKT conditions extend Lagrange multipliers to inequality constraints."
+   ],
+   "steps": [
+    "Write down the goal and the limits",
+    "Check that the goal and the set are convex",
+    "Start from any allowed point",
+    "Move a step downhill",
+    "If the step leaves the set, project back",
+    "Repeat until the slope is almost zero",
+    "The point reached is the best everywhere"
+   ],
+   "usage": [
+    "Fitting regression models and support vector machines",
+    "Planning in finance, energy, and control"
+   ],
+   "mistakes": [
+    "Assuming that a neural network loss is convex. It is not, so the guarantees do not apply.",
+    "Using a step larger than 2/L, which makes the steps jump farther away each time."
+   ],
+   "interview": [
+    {
+     "q": "Can a convex function have several lowest points?",
+     "a": "Yes, if it has a flat bottom. They all have the same value and form a convex set. A strictly convex function has at most one.",
+     "level": "advanced"
+    },
+    {
+     "q": "Is every linear program convex?",
+     "a": "Yes. The goal is linear, and the limits form a convex shape with flat sides.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Minimize f(x) = x^2 - 4x + 7. The second derivative is 2, so f is convex and L = 2. Start at x = 10, where the slope is 16. A step of 1/L = 0.5 gives 10 - 0.5 x 16 = 2, where the slope is 0. The minimum value is 4 - 8 + 7 = 3. With the limit x >= 5, the best point is the border x = 5, with value 12."
+    }
+   ]
+  },
+  {
+   "slug": "condition-numbers",
+   "section": "engineering-math",
+   "title": "Norms and Condition Numbers",
+   "summary": "Measuring the size of vectors and how strongly a problem magnifies small errors.",
+   "level": "advanced",
+   "prereqs": [
+    "linear-equations",
+    "floating-point",
+    "singular-value-decomposition"
+   ],
+   "related": [
+    "lu-decomposition",
+    "least-squares",
+    "root-finding"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A norm is a rule that gives a vector or matrix a size. The condition number of a matrix tells how much a small relative change in the input can grow in the solution of Ax = b. A large value means that the problem itself is sensitive.",
+   "why": "Computers round every number. A program can be correct and still give a useless answer because the problem magnifies tiny errors.",
+   "mental": "Two nearly parallel lines. Move one a hair's width, and the crossing point jumps far away.",
+   "points": [
+    "For a vector, the 1-norm adds absolute values, the 2-norm is the usual length, and the max norm takes the largest absolute value.",
+    "The norm of a matrix is the largest factor by which it can stretch a vector.",
+    "The condition number is k(A) = ||A|| x ||A^-1||. It is at least 1 in these norms. In the 2-norm it is the largest singular value divided by the smallest.",
+    "Relative error in x <= k(A) x relative error in b.",
+    "Rule of thumb: with k = 10^t, you lose about t decimal digits. Double precision has about 16.",
+    "A small determinant does not mean a badly conditioned matrix. 0.001 times the identity has condition number 1."
+   ],
+   "steps": [
+    "The data is stored with tiny rounding errors",
+    "The solver treats it as exact",
+    "The matrix is nearly singular",
+    "Small input changes move the solution a lot",
+    "The condition number measures this growth",
+    "Digits beyond the limit are meaningless",
+    "Rescaling or a better formula reduces the loss"
+   ],
+   "usage": [
+    "Judging whether a computed solution can be trusted",
+    "Designing stable fitting methods"
+   ],
+   "mistakes": [
+    "Checking a solution only by a small residual. For an ill-conditioned matrix, a wrong x can still give a small Ax - b.",
+    "Solving least squares through A^T A without need. It squares the condition number."
+   ],
+   "interview": [
+    {
+     "q": "Is a high condition number the fault of the algorithm?",
+     "a": "No. It belongs to the problem. A bad algorithm can add further errors on top.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is the best possible condition number?",
+     "a": "1. Orthogonal matrices reach it in the 2-norm, because they keep all lengths.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Solve x + y = 2 and x + 1.0001y = 2.0001. The answer is x = 1, y = 1. Change the last number to 2.0002, a change of only 0.005 percent. Now y = 2 and x = 0. In the max norm, ||A|| = 2.0001 and ||A^-1|| = 20001, so the condition number is about 40,000."
+    }
+   ]
+  },
+  {
+   "slug": "queueing-theory",
+   "section": "engineering-math",
+   "title": "Stochastic Processes and Queues",
+   "summary": "Predicting waiting times when arrivals and service times are random.",
+   "level": "advanced",
+   "prereqs": [
+    "markov-chains",
+    "probability-distributions"
+   ],
+   "related": [
+    "capacity-estimation",
+    "cpu-scheduling",
+    "load-balancing"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "A stochastic process is a quantity that changes randomly over time. Queueing theory studies one kind: customers arrive, wait, are served, and leave. From the arrival rate and the service rate it predicts how long the line and the wait will be.",
+   "why": "Waiting time does not grow evenly with load. It explodes near full use, which is why a server at 95 percent feels far slower than one at 50 percent.",
+   "mental": "One cash desk in a shop. When it is nearly always busy, a single slow customer creates a line that takes ages to vanish.",
+   "points": [
+    "In a Poisson process with rate r, the count in time t has mean rt, and the gaps between events follow an exponential distribution with mean 1/r.",
+    "Utilization is rho = arrival rate / service rate. A single queue is stable only if rho is below 1.",
+    "M/M/1 means Poisson arrivals, exponential service times, and one server. Its average number in the system is L = rho / (1 - rho).",
+    "Little's law: L = arrival rate x average time in the system. It holds for almost any stable system.",
+    "The average time in an M/M/1 system is W = 1 / (service rate - arrival rate).",
+    "Less variation in arrivals or service means shorter lines at the same load. One shared line beats separate ones."
+   ],
+   "steps": [
+    "Customers arrive at random moments",
+    "A free server takes the next one",
+    "If none is free, the customer waits",
+    "Bursts make the line grow",
+    "Quiet moments let it shrink",
+    "Higher load leaves fewer quiet moments",
+    "Near full load the wait grows without limit"
+   ],
+   "usage": [
+    "Sizing servers and call centers",
+    "Studying network routers"
+   ],
+   "mistakes": [
+    "Planning for 100 percent use. The formulas show an endless line.",
+    "Using averages only. Users notice the slowest answers, so look at high percentiles too."
+   ],
+   "interview": [
+    {
+     "q": "Does Little's law need Poisson arrivals?",
+     "a": "No. It needs only a stable system and long-run averages.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why does doubling the speed of a server more than halve the wait at high load?",
+     "a": "It halves the service time and also brings the load far away from full use.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Requests arrive at 8 per second, and a server can finish 10 per second. Then rho = 0.8, L = 0.8 / 0.2 = 4 requests, and W = 1 / (10 - 8) = 0.5 s. Little's law agrees: 8 x 0.5 = 4. Service alone takes 0.1 s, so 0.4 s is waiting. At 9 requests per second, W doubles to 1 s."
+    }
+   ]
+  },
+  {
+   "slug": "maximum-likelihood",
+   "section": "engineering-math",
+   "title": "Maximum Likelihood Estimation",
+   "summary": "Choosing the parameter values that make the observed data most probable.",
+   "level": "intermediate",
+   "prereqs": [
+    "probability-distributions",
+    "derivatives"
+   ],
+   "related": [
+    "least-squares",
+    "naive-bayes",
+    "logistic-regression"
+   ],
+   "tags": [
+    "core-concept",
+    "engineering-math"
+   ],
+   "what": "Maximum likelihood estimation picks the settings of a probability model under which the data you saw would have been most likely. The likelihood is the probability of the data, read as a function of the unknown parameter.",
+   "why": "It gives one recipe for fitting almost any model. The usual losses for linear and logistic regression are special cases of it.",
+   "mental": "A detective with several suspects asks: under which story would these clues be least surprising?",
+   "points": [
+    "For independent data, the likelihood is the product of the probabilities of the single observations.",
+    "Take the logarithm. The product becomes a sum, and the best parameter does not change.",
+    "Set the derivative of the log-likelihood to zero and check that the point is a maximum.",
+    "Results: the coin's chance is heads / flips, the normal mean is the sample average, and the exponential rate is 1 / average.",
+    "The estimate of a normal variance divides by n and is slightly too small on average. Dividing by n - 1 corrects this.",
+    "With little data the estimate can be extreme. Adding a prior belief gives the MAP estimate, which acts like regularization."
+   ],
+   "steps": [
+    "Choose a model with an unknown parameter",
+    "Write the probability of each observation",
+    "Multiply them to get the likelihood",
+    "Take the logarithm to get a sum",
+    "Find where the slope is zero",
+    "Check that this is the highest point",
+    "Use that parameter for predictions"
+   ],
+   "usage": [
+    "Fitting statistical and machine learning models",
+    "Estimating failure rates"
+   ],
+   "mistakes": [
+    "Reading the likelihood as the probability that the parameter is right. That needs a prior and Bayes' theorem.",
+    "Trusting an estimate of 0 because an event was not seen in a small sample."
+   ],
+   "interview": [
+    {
+     "q": "Why does squared error appear in regression?",
+     "a": "If the errors follow a normal distribution with equal spread, the log-likelihood is a constant minus a multiple of the sum of squared errors.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is the log used in programs?",
+     "a": "A product of thousands of small numbers becomes zero in floating point, while a sum of logs stays usable.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A coin shows 7 heads in 10 flips. The log-likelihood is 7 ln p + 3 ln(1 - p). Its slope 7/p - 3/(1 - p) is zero when 7(1 - p) = 3p, so p = 0.7. Compare the likelihoods p^7 (1 - p)^3: at p = 0.7 it is 0.00222, and at p = 0.5 it is 0.00098. The data is more than twice as likely under 0.7."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "matrices",
+   "type": "number",
+   "q": "A is a 5 × 7 matrix of rank 4. What is the dimension of the null space of A plus the dimension of the null space of Aᵀ?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Rank–nullity uses the number of columns. A has 7 columns, so its null space has dimension 7 − 4 = 3. Aᵀ has 5 columns and the same rank 4, so its null space has dimension 5 − 4 = 1. The total is 3 + 1 = 4."
+  },
+  {
+   "topic": "matrices",
+   "type": "many",
+   "q": "A and B are real n × n matrices. Which statements are always true?",
+   "options": [
+    "If AB = 0, then rank A + rank B ≤ n",
+    "If A² = 0, then A = 0",
+    "If A is skew-symmetric and n is odd, then A is singular",
+    "(A + B)² = A² + 2AB + B²"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "If AB = 0, the columns of B lie in the null space of A, so rank B ≤ n − rank A. For a skew-symmetric A of odd order, det A = det(Aᵀ) = det(−A) = −det A, so det A = 0. The matrix with rows (0, 1) and (0, 0) squares to 0 without being 0. The square expansion needs AB = BA. So the rank inequality and the singular skew-symmetric claim are the true ones."
+  },
+  {
+   "topic": "matrices",
+   "type": "number",
+   "q": "A 5 × 5 matrix has entries aᵢⱼ = i + j for i, j = 1 to 5. What is its rank?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "Every row is i · (1, 1, 1, 1, 1) + (1, 2, 3, 4, 5). So all rows are combinations of two fixed vectors and the rank is at most 2. The first two rows, (2, 3, 4, 5, 6) and (3, 4, 5, 6, 7), are not multiples of each other. The rank is 2."
+  },
+  {
+   "topic": "determinants",
+   "type": "number",
+   "q": "A is a 3 × 3 matrix with det A = 2. What is det(2 · adj(A) · A⁻¹)?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "Pulling the factor 2 out of a 3 × 3 determinant gives 2³ = 8. Also det(adj A) = (det A)² = 4 and det(A⁻¹) = 1/2. The product is 8 · 4 · 1/2 = 16."
+  },
+  {
+   "topic": "determinants",
+   "type": "number",
+   "q": "A 4 × 4 matrix has 5 in every diagonal position and 2 everywhere else. What is its determinant?",
+   "answer": [
+    297,
+    297
+   ],
+   "solution": "The matrix is 3I + 2J, where J is the all-ones matrix. J has eigenvalues 4, 0, 0, 0, so this matrix has eigenvalues 11, 3, 3, 3. The determinant is 11 · 27 = 297."
+  },
+  {
+   "topic": "determinants",
+   "type": "number",
+   "q": "A 3 × 3 matrix with rows R₁, R₂, R₃ has determinant 5. What is the determinant of the matrix with rows R₁ + 2R₂, R₂ + R₃, R₃ + R₁ (in that order)?",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "The new matrix is CA, where C has rows (1, 2, 0), (0, 1, 1), (1, 0, 1). Its determinant is 1 · (1 − 0) − 2 · (0 − 1) = 3. So the answer is 3 · 5 = 15. The value is not unchanged, because the new rows are formed from the old rows all at once and not by successive row operations."
+  },
+  {
+   "topic": "linear-equations",
+   "type": "one",
+   "q": "Consider the system\nx + y + z = 3\nx + 2y + 3z = 4\nx + 4y + kz = m\nFor which values does it have no solution?",
+   "options": [
+    "k = 7, m = 5",
+    "k = 7, m = 6",
+    "k = 6, m = 6",
+    "k = 5, m = 5"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Subtracting the first equation from the others gives y + 2z = 1 and 3y + (k − 1)z = m − 3. Subtracting 3 times the first of these gives (k − 7)z = m − 6. There is no solution when k = 7 and m ≠ 6. With k = 7 and m = 6 there are infinitely many, and with any other k the solution is unique. The answer is k = 7, m = 5."
+  },
+  {
+   "topic": "linear-equations",
+   "type": "many",
+   "q": "A is an m × n real matrix. Which statements are always true?",
+   "options": [
+    "If m < n, then Ax = 0 has a non-zero solution",
+    "If m < n, then Ax = b has a solution for every b",
+    "If Ax = b has exactly one solution for some b, then Ax = 0 has only the zero solution",
+    "If rank A = m, then Ax = b has a solution for every b"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "If m < n, the rank is at most m, so the null space has dimension at least n − m > 0. A unique solution means nothing non-zero can be added from the null space, so it is {0}. If rank A = m, the columns span the whole m-dimensional space, so every b is reachable. But m < n alone does not guarantee a solution: two contradictory equations in three unknowns have none."
+  },
+  {
+   "topic": "linear-equations",
+   "type": "number",
+   "q": "A consistent system of 5 linear equations in 7 unknowns over the two-element field {0, 1} (addition is XOR) has a coefficient matrix of rank 4. How many solutions does it have?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "The solution set is one particular solution plus any vector of the null space. The null space has dimension 7 − 4 = 3. Over a field with 2 elements it has 2³ = 8 vectors. The answer is 8, not infinitely many as it would be over the real numbers."
+  },
+  {
+   "topic": "lu-decomposition",
+   "type": "number",
+   "q": "Doolittle’s method (1s on the diagonal of L, no row swaps) factors the matrix with rows (2, 1, 3), (4, 5, 7), (6, 9, 15) as LU. What is the entry in row 3, column 3 of U?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "The multipliers for the first column are 2 and 3. Row 2 becomes (0, 3, 1) and row 3 becomes (0, 6, 6). The next multiplier is 6/3 = 2, so row 3 becomes (0, 0, 6 − 2 · 1). The entry is 4."
+  },
+  {
+   "topic": "lu-decomposition",
+   "type": "one",
+   "q": "Which matrix cannot be written as LU, with L lower triangular and U upper triangular, without swapping rows?",
+   "options": [
+    "Rows (0, 1) and (1, 1)",
+    "Rows (1, 2) and (2, 4)",
+    "Rows (2, 0) and (0, 0)",
+    "Rows (0, 1) and (0, 1)"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The top-left entry of LU is l₁₁u₁₁. For rows (0, 1) and (1, 1) this must be 0, so l₁₁ = 0 or u₁₁ = 0. If l₁₁ = 0, the whole first row is 0, and if u₁₁ = 0, the whole first column is 0; both are false here. The other matrices are singular but still factor, since singular does not mean that LU fails. The answer is rows (0, 1) and (1, 1)."
+  },
+  {
+   "topic": "lu-decomposition",
+   "type": "number",
+   "q": "Elimination on a 3 × 3 matrix A uses exactly three row swaps and gives PA = LU, where L has 1s on its diagonal and U has diagonal entries 2, −3, 4. What is det A?",
+   "answer": [
+    24,
+    24
+   ],
+   "solution": "det(LU) = 1 · (2 · (−3) · 4) = −24. Each swap changes the sign, so det P = (−1)³ = −1. Then −det A = −24, so det A = 24."
+  },
+  {
+   "topic": "eigenvalues",
+   "type": "one",
+   "q": "A 3 × 3 matrix A has eigenvalues 1, 2 and −3. Which expression equals A³?",
+   "options": [
+    "7A + 6I",
+    "6I − 7A",
+    "6A − 7I",
+    "7A − 6I"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The characteristic polynomial is (λ − 1)(λ − 2)(λ + 3) = λ³ − 7λ + 6; the λ² term vanishes because the trace is 0. By the Cayley–Hamilton theorem, A³ − 7A + 6I = 0. So A³ = 7A − 6I. Check with λ = 2: 14 − 6 = 8 = 2³."
+  },
+  {
+   "topic": "eigenvalues",
+   "type": "many",
+   "q": "Which of these 2 × 2 matrices can be diagonalized using real numbers only?",
+   "options": [
+    "Rows (2, 1) and (0, 2)",
+    "Rows (2, 1) and (0, 3)",
+    "Rows (0, −1) and (1, 0)",
+    "Rows (1, 2) and (2, 1)"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Rows (2, 1) and (0, 3) give distinct real eigenvalues 2 and 3, so that matrix is diagonalizable. Rows (1, 2) and (2, 1) form a symmetric matrix, which always is. Rows (2, 1) and (0, 2) give eigenvalue 2 twice but only one independent eigenvector. Rows (0, −1) and (1, 0) form a 90° rotation with eigenvalues ±i, which are not real."
+  },
+  {
+   "topic": "eigenvalues",
+   "type": "number",
+   "q": "A 5 × 5 matrix has 3 in every diagonal position and 1 everywhere else. What is its largest eigenvalue?",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "The matrix is 2I + J, where J is the all-ones matrix. J has eigenvalues 5, 0, 0, 0, 0. Adding 2I shifts every eigenvalue by 2, giving 7, 2, 2, 2, 2. The largest is 7, with the all-ones eigenvector."
+  },
+  {
+   "topic": "limits-continuity",
+   "type": "number",
+   "q": "What is the limit of (cos x)^(1/x²) as x → 0? Round to two decimal places.",
+   "answer": [
+    0.6,
+    0.61
+   ],
+   "solution": "This is a 1^∞ form, so the limit is e raised to lim (cos x − 1)/x². Since cos x ≈ 1 − x²/2 near 0, that exponent is −1/2. The limit is e^(−1/2) ≈ 0.61."
+  },
+  {
+   "topic": "limits-continuity",
+   "type": "one",
+   "q": "Let f(x) = x² sin(1/x) for x ≠ 0 and f(0) = 0. Which statement is true?",
+   "options": [
+    "f is not continuous at 0",
+    "f is continuous but not differentiable at 0",
+    "f is differentiable at 0, but f′ is not continuous at 0",
+    "f′ exists everywhere and is continuous at 0"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "From the definition, (f(h) − f(0))/h = h sin(1/h), which goes to 0, so f′(0) = 0 exists. For x ≠ 0, f′(x) = 2x sin(1/x) − cos(1/x). The term cos(1/x) keeps oscillating as x → 0, so f′ has no limit there. So f is differentiable at 0, but f′ is not continuous at 0."
+  },
+  {
+   "topic": "limits-continuity",
+   "type": "number",
+   "q": "Let f(x) = ax² + 1 for x ≤ 2 and f(x) = bx − 3 for x > 2. If f is differentiable at x = 2, what is a + b?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Continuity at 2 requires 4a + 1 = 2b − 3. Equal slopes require 4a = b. Substituting gives b + 1 = 2b − 3, so b = 4 and a = 1. Then a + b = 5."
+  },
+  {
+   "topic": "maxima-minima",
+   "type": "number",
+   "q": "What is the maximum value of f(x) = x³ − 6x² + 9x + 2 on the interval [0, 5]?",
+   "answer": [
+    22,
+    22
+   ],
+   "solution": "f′(x) = 3(x − 1)(x − 3), so the critical points are 1 and 3, with f(1) = 6 and f(3) = 2. The endpoints give f(0) = 2 and f(5) = 125 − 150 + 45 + 2 = 22. The maximum is 22, at an endpoint. Stopping at the local maximum value 6 is the usual mistake."
+  },
+  {
+   "topic": "maxima-minima",
+   "type": "one",
+   "q": "Let f(x) = |x|^(2/3) on [−1, 1]. Which statement is true?",
+   "options": [
+    "Rolle’s theorem guarantees a point c in (−1, 1) with f′(c) = 0",
+    "f has its minimum at x = 0 even though f′(0) does not exist",
+    "f has no minimum because f′(x) is never 0",
+    "x = 0 is a point of inflection, not an extreme point"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "f(x) ≥ 0 everywhere and f(0) = 0, so the minimum is at 0. The difference quotient there is unbounded, so f′(0) does not exist. Rolle’s theorem needs differentiability on the whole open interval, so it does not apply even though f(−1) = f(1). Critical points include places where the derivative is missing. The answer is that f has its minimum at x = 0 even though f′(0) does not exist."
+  },
+  {
+   "topic": "maxima-minima",
+   "type": "number",
+   "q": "A function f has derivative f′(x) = x(x − 1)²(x − 2)³ for all real x. How many local extreme points does f have?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "A local extreme point needs f′ to change sign. The factors x and (x − 2)³ change sign at 0 and 2, because their powers are odd. The factor (x − 1)² does not change sign, so x = 1 is not an extreme point. The answer is 2: a maximum at 0 and a minimum at 2."
+  },
+  {
+   "topic": "integration",
+   "type": "number",
+   "q": "What is the value of ∫₀⁴ √x / (√x + √(4 − x)) dx?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "Call the integral I. Replacing x by 4 − x gives ∫₀⁴ √(4 − x) / (√(4 − x) + √x) dx, which is also I. Adding the two forms gives 2I = ∫₀⁴ 1 dx = 4. So I = 2."
+  },
+  {
+   "topic": "integration",
+   "type": "number",
+   "q": "What is the value of ∫ from −1 to 1 of (x³ cos x + |x| + x²) dx? Round to two decimal places.",
+   "answer": [
+    1.66,
+    1.67
+   ],
+   "solution": "x³ cos x is odd, so it contributes 0 over a symmetric interval. |x| and x² are even, so they contribute 2 · 1/2 = 1 and 2 · 1/3 = 2/3. The total is 5/3 ≈ 1.67."
+  },
+  {
+   "topic": "integration",
+   "type": "one",
+   "q": "Let F(x) = ∫₀^(x²) e^(−t²) dt. What is F′(x)?",
+   "options": [
+    "e^(−x⁴)",
+    "2x e^(−x⁴)",
+    "2x e^(−x²)",
+    "−2x e^(−x²)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The upper limit is u = x², so F′(x) = e^(−u²) · du/dx by the chain rule. Here u² = x⁴ and du/dx = 2x. So F′(x) = 2x e^(−x⁴). The choice e^(−x⁴) forgets the derivative of the upper limit."
+  },
+  {
+   "topic": "conditional-probability",
+   "type": "number",
+   "q": "Machine A makes 60% of all boxes and machine B makes 40%. Each item from A is defective with probability 0.02 and each item from B with probability 0.06, independently. A box holds items from one machine only. Two items from a random box are both defective. What is the probability that the box came from B? Round to two decimal places.",
+   "answer": [
+    0.85,
+    0.86
+   ],
+   "solution": "Both items come from the same machine, so the likelihoods are 0.02² = 0.0004 for A and 0.06² = 0.0036 for B. The joint probabilities are 0.6 · 0.0004 = 0.00024 and 0.4 · 0.0036 = 0.00144. By Bayes’ theorem, the answer is 0.00144/0.00168 ≈ 0.86. Using the single-item value 0.67 ignores the second defect."
+  },
+  {
+   "topic": "conditional-probability",
+   "type": "many",
+   "q": "Two fair dice are rolled. A is “the first is even”, B is “the second is even” and C is “the sum is even”. Which statements are true?",
+   "options": [
+    "A and C are independent",
+    "A, B and C are mutually independent",
+    "P(C | A ∩ B) = 1",
+    "A and C are mutually exclusive"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "P(A) = P(C) = 1/2 and P(A ∩ C) = P(both even) = 1/4, so A and C are independent. If both dice are even, the sum is certainly even, so P(C | A ∩ B) = 1. That differs from P(C) = 1/2, so the three events are not mutually independent even though every pair is independent. A and C can happen together, so they are not mutually exclusive."
+  },
+  {
+   "topic": "conditional-probability",
+   "type": "number",
+   "q": "Two fair dice are rolled, and you are told that at least one of them shows a 6. What is the probability that the sum is at least 10? Round to two decimal places.",
+   "answer": [
+    0.45,
+    0.46
+   ],
+   "solution": "There are 11 equally likely outcomes with at least one 6, not 6 or 12. Of these, the sum is at least 10 for (4, 6), (6, 4), (5, 6), (6, 5) and (6, 6). The probability is 5/11 ≈ 0.45."
+  },
+  {
+   "topic": "random-variables",
+   "type": "number",
+   "q": "Five keys are hashed independently and uniformly into 4 buckets. What is the expected number of empty buckets? Round to two decimal places.",
+   "answer": [
+    0.94,
+    0.95
+   ],
+   "solution": "Use one indicator variable per bucket. A given bucket is empty with probability (3/4)⁵ = 243/1024 ≈ 0.2373. By linearity of expectation the answer is 4 · 0.2373 ≈ 0.95. The indicators are dependent, but linearity does not need independence."
+  },
+  {
+   "topic": "random-variables",
+   "type": "number",
+   "q": "Var(X) = 4, Var(Y) = 9 and Cov(X, Y) = −2. What is Var(2X − Y + 7)?",
+   "answer": [
+    33,
+    33
+   ],
+   "solution": "The constant 7 does not affect the variance. Var(2X − Y) = 4 Var(X) + Var(Y) − 4 Cov(X, Y). That is 16 + 9 + 8 = 33. Ignoring the covariance would give 25, which is only right for uncorrelated variables."
+  },
+  {
+   "topic": "random-variables",
+   "type": "many",
+   "q": "X takes the values −1, 0 and 1 with equal probability, and Y = X². Which statements are true?",
+   "options": [
+    "Cov(X, Y) = 0",
+    "X and Y are independent",
+    "E[XY] = E[X] · E[Y]",
+    "Var(X + Y) = Var(X) + Var(Y)"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "E[X] = 0 and E[XY] = E[X³] = 0, so E[XY] = E[X] · E[Y] and the covariance is 0. The variance of the sum has the extra term 2 Cov(X, Y), which is 0, so the variances add. But Y is determined by X: P(X = 0, Y = 1) = 0 while P(X = 0)P(Y = 1) = 2/9. So X and Y are not independent, and the other three statements are true."
+  },
+  {
+   "topic": "probability-distributions",
+   "type": "number",
+   "q": "Requests reach a server as a Poisson process with an average of 4 per minute. What is the probability that at least 2 requests arrive in a given 30-second interval? Round to two decimal places.",
+   "answer": [
+    0.59,
+    0.6
+   ],
+   "solution": "The mean for half a minute is λ = 2, not 4. P(0) + P(1) = e^(−2)(1 + 2) = 3e^(−2) ≈ 0.406. So P(at least 2) ≈ 1 − 0.406 = 0.59."
+  },
+  {
+   "topic": "probability-distributions",
+   "type": "one",
+   "q": "The life of a component is exponentially distributed with mean 10 hours. It has already worked for 15 hours. What is the probability that it works for at least 10 more hours?",
+   "options": [
+    "e^(−2.5)",
+    "e^(−1.5)",
+    "e^(−1)",
+    "1 − e^(−1)"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The exponential distribution is memoryless, so the 15 hours already worked do not matter. The probability is P(X > 10) = e^(−10/10) = e^(−1). The value e^(−2.5) is the probability that a new component lasts 25 hours, which ignores the given condition. The answer is e^(−1)."
+  },
+  {
+   "topic": "probability-distributions",
+   "type": "number",
+   "q": "A binomial random variable has mean 6 and variance 4.2. How many trials does it count?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "The mean is np = 6 and the variance is np(1 − p) = 4.2. Dividing gives 1 − p = 0.7, so p = 0.3. Then n = 6/0.3 = 20."
+  },
+  {
+   "topic": "statistics",
+   "type": "number",
+   "q": "Group P has 4 values with mean 10 and population variance 4. Group Q has 6 values with mean 20 and population variance 9. What is the population variance of all 10 values together?",
+   "answer": [
+    31,
+    31
+   ],
+   "solution": "The combined mean is (40 + 120)/10 = 16. The average variance inside the groups is (4 · 4 + 6 · 9)/10 = 7. The spread between the group means adds (4 · 6² + 6 · 4²)/10 = 24. The total is 7 + 24 = 31. Averaging the two variances misses the gap between the means."
+  },
+  {
+   "topic": "statistics",
+   "type": "one",
+   "q": "For the data 1, 2, 4, 10, 13, let a be the number that minimizes Σ|xᵢ − a| and b the number that minimizes Σ(xᵢ − b)². What are a and b?",
+   "options": [
+    "a = 6, b = 4",
+    "a = 4, b = 4",
+    "a = 6, b = 6",
+    "a = 4, b = 6"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The sum of absolute deviations is smallest at the median, which is 4. The sum of squared deviations is smallest at the mean, which is 30/5 = 6. So a = 4, b = 6. The two are often swapped by mistake."
+  },
+  {
+   "topic": "statistics",
+   "type": "many",
+   "q": "A data set has mean 10, median 9 and standard deviation 3. Every value x is replaced by 5 − 2x. Which statements about the new data are true?",
+   "options": [
+    "The mean is −15",
+    "The median is −13",
+    "The standard deviation is −6",
+    "The standard deviation is 6"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "The mean becomes 5 − 20 = −15. Multiplying by a negative number reverses the order, but the middle value stays in the middle, so the median becomes 5 − 18 = −13. The standard deviation is multiplied by |−2| and is not affected by adding 5, so it is 6. A standard deviation can never be negative."
+  },
+  {
+   "topic": "vector-spaces",
+   "type": "number",
+   "q": "For which value of k are the vectors (1, 2, 3), (2, 1, 0), and (4, 5, k) linearly dependent?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "The first two vectors are independent, so the third must be a combination of them: a + 2b = 4 and 2a + b = 5. This gives a = 2 and b = 1. The last entry is then 3 × 2 + 0 × 1 = 6, so k = 6."
+  },
+  {
+   "topic": "vector-spaces",
+   "type": "many",
+   "q": "Which of these sets of points (x, y, z) are subspaces of 3-dimensional space?",
+   "options": [
+    "All points with x + y + z = 0",
+    "All points with x + y = 1",
+    "All points with xy = 0",
+    "All points with x = 2y and z = 0"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "The sets x + y + z = 0 and x = 2y with z = 0 are a plane and a line through the origin, and both are closed under addition and scaling. The set x + y = 1 does not contain the origin. The set xy = 0 contains (1, 0, 0) and (0, 1, 0), but their sum (1, 1, 0) has xy = 1, so it is not closed under addition."
+  },
+  {
+   "topic": "rank-nullity",
+   "type": "number",
+   "q": "A is a 6 × 9 matrix whose null space has dimension 5. What is the dimension of the null space of Aᵀ?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "A has 9 columns, so its rank is 9 − 5 = 4. The rank of Aᵀ is also 4, and Aᵀ has 6 columns. Its null space has dimension 6 − 4 = 2."
+  },
+  {
+   "topic": "rank-nullity",
+   "type": "one",
+   "q": "The matrix with rows (1, 2, 3), (2, k, 6), and (3, 6, 9) depends on a number k. What is its rank?",
+   "options": [
+    "2 when k = 4, and 3 for every other k",
+    "1 when k = 4, and 2 for every other k",
+    "1 for every k",
+    "2 for every k"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Row 3 is always 3 times row 1, so the rank is at most 2. Subtracting 2 × row 1 from row 2 gives (0, k − 4, 0). This is zero exactly when k = 4, which leaves one independent row. For any other k there are two."
+  },
+  {
+   "topic": "orthogonality-projections",
+   "type": "number",
+   "q": "How far is the point (1, 2, 6) from the line through the origin in the direction (1, 1, 1)? Give the distance to two decimal places.",
+   "answer": [
+    3.73,
+    3.75
+   ],
+   "solution": "The scale factor is (1 + 2 + 6)/(1 + 1 + 1) = 3, so the closest point on the line is (3, 3, 3). The error is (−2, −1, 3), which is orthogonal to (1, 1, 1). Its length is √(4 + 1 + 9) = √14 ≈ 3.74."
+  },
+  {
+   "topic": "orthogonality-projections",
+   "type": "many",
+   "q": "Q is a real square matrix with QᵀQ = I. Which statements must be true?",
+   "options": [
+    "The determinant of Q is 1",
+    "Qx has the same length as x for every vector x",
+    "The inverse of Q is its transpose",
+    "Q is symmetric"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "The squared length of Qx is xᵀQᵀQx = xᵀx, so lengths are preserved. QᵀQ = I for a square matrix says directly that Qᵀ is the inverse. The determinant may be −1, as for a reflection. A rotation by 90 degrees is orthogonal but not symmetric."
+  },
+  {
+   "topic": "singular-value-decomposition",
+   "type": "number",
+   "q": "What is the largest singular value of the matrix with rows (2, 4) and (1, 2)?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "The first row is twice the second, so the rank is 1 and only one singular value is non-zero. The squared singular values add up to the sum of the squared entries: 4 + 16 + 1 + 4 = 25. So the only non-zero singular value is √25 = 5."
+  },
+  {
+   "topic": "singular-value-decomposition",
+   "type": "one",
+   "q": "A matrix has singular values 12, 5, 2, and 1. You keep only the two largest. About what share of the sum of squared entries is kept?",
+   "options": [
+    "97%",
+    "89%",
+    "85%",
+    "83%"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The sum of squared entries equals the sum of squared singular values: 144 + 25 + 4 + 1 = 174. The part kept is 144 + 25 = 169, and 169/174 ≈ 0.971. Using the values without squaring gives 17/20 = 85%, which is not the right measure."
+  },
+  {
+   "topic": "positive-definite-matrices",
+   "type": "number",
+   "q": "What is the smallest whole number k for which the matrix with rows (k, 3) and (3, 4) is positive definite?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "Both leading minors must be positive: k > 0 and 4k − 9 > 0. The second gives k > 2.25, so the smallest whole number is 3. The determinant is then 12 − 9 = 3."
+  },
+  {
+   "topic": "positive-definite-matrices",
+   "type": "one",
+   "q": "At a point where the gradient of f is zero, the Hessian matrix has rows (2, 3) and (3, 4). What kind of point is it?",
+   "options": [
+    "A local minimum",
+    "A local maximum",
+    "A saddle point",
+    "The second-derivative test cannot decide"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The determinant is 2 × 4 − 3 × 3 = −1. A negative determinant means one positive and one negative eigenvalue, so f rises in one direction and falls in another. The positive diagonal entries are not enough to make it a minimum."
+  },
+  {
+   "topic": "derivatives",
+   "type": "number",
+   "q": "Let f(x) = ln(x² + 1). What is f′(3)?",
+   "answer": [
+    0.599,
+    0.601
+   ],
+   "solution": "The outer function is ln u, with derivative 1/u, and the inner function is u = x² + 1, with derivative 2x. So f′(x) = 2x/(x² + 1). At x = 3 this is 6/10 = 0.6."
+  },
+  {
+   "topic": "derivatives",
+   "type": "one",
+   "q": "Let y(x) = g(h(x)), with h(2) = 5, h′(2) = 3, g′(5) = 4, and g′(2) = 7. What is y′(2)?",
+   "options": [
+    "21",
+    "12",
+    "28",
+    "7"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The chain rule gives y′(2) = g′(h(2)) × h′(2) = g′(5) × 3 = 4 × 3 = 12. Using g′(2) instead of g′(5) gives the wrong answer 21, because the outer slope must be taken at the inner value."
+  },
+  {
+   "topic": "taylor-series",
+   "type": "number",
+   "q": "What is the coefficient of x⁴ in the Maclaurin series of cos(2x)? Give two decimal places.",
+   "answer": [
+    0.66,
+    0.67
+   ],
+   "solution": "The series is cos u = 1 − u²/2! + u⁴/4! − …. With u = 2x, the x⁴ term is 16x⁴/24. The coefficient is 16/24 = 2/3 ≈ 0.67."
+  },
+  {
+   "topic": "taylor-series",
+   "type": "one",
+   "q": "Which polynomial best matches ln(1 + x) for x close to 0?",
+   "options": [
+    "x − x²/2! + x³/3!",
+    "1 + x + x²/2 + x³/3",
+    "x + x²/2 + x³/3",
+    "x − x²/2 + x³/3"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The derivatives of ln(1 + x) at 0 are 1, −1, and 2, starting with the first. Dividing by 1!, 2!, and 3! gives 1, −1/2, and 1/3, and the value at 0 is ln 1 = 0. The denominators are 2 and 3, not factorials. The polynomial x + x²/2 + x³/3 starts the series of −ln(1 − x)."
+  },
+  {
+   "topic": "partial-derivatives",
+   "type": "number",
+   "q": "What is the largest possible rate of increase of f(x, y) = x²y at the point (1, 2), measured per unit of distance? Give two decimal places.",
+   "answer": [
+    4.12,
+    4.13
+   ],
+   "solution": "The partial derivatives are 2xy and x², which equal 4 and 1 at the point (1, 2). The largest rate of increase is the length of the gradient: √(16 + 1) = √17 ≈ 4.12."
+  },
+  {
+   "topic": "partial-derivatives",
+   "type": "one",
+   "q": "Let f(x, y) = x² − 4xy + y³. Starting at (3, 1), in which direction does f decrease fastest?",
+   "options": [
+    "(2, −9)",
+    "(9, 2)",
+    "(−2, 9)",
+    "(−2, −9)"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The gradient is (2x − 4y, −4x + 3y²). At (3, 1) it is (6 − 4, −12 + 3) = (2, −9). The fastest decrease is in the opposite direction, (−2, 9). The direction (9, 2) is perpendicular to the gradient, so f does not change to first order that way."
+  },
+  {
+   "topic": "lagrange-multipliers",
+   "type": "number",
+   "q": "What is the largest value of x + 2y when x² + y² = 20?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "The conditions are 1 = 2λx and 2 = 2λy, so y = 2x. The constraint gives x² + 4x² = 20, so x = ±2. The point (2, 4) gives 2 + 8 = 10, and (−2, −4) gives −10. The maximum is 10."
+  },
+  {
+   "topic": "lagrange-multipliers",
+   "type": "one",
+   "q": "A company's best profit is 900 when its budget is exactly 100, and the Lagrange multiplier of the budget constraint is 4. About what is the best profit with a budget of 102?",
+   "options": [
+    "908",
+    "904",
+    "918",
+    "936"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The multiplier is the rate at which the best value changes as the limit grows. Raising the limit by 2 adds about 2 × 4 = 8, so the best profit is about 908. The estimate is reliable only for small changes."
+  },
+  {
+   "topic": "differential-equations",
+   "type": "number",
+   "q": "A quantity follows dN/dt = −0.2N, with t in minutes. After how many minutes is one quarter of the starting amount left? Give two decimal places.",
+   "answer": [
+    6.92,
+    6.94
+   ],
+   "solution": "The solution is N = N₀e^(−0.2t). Setting e^(−0.2t) = 1/4 gives t = ln 4/0.2 ≈ 1.3863/0.2 ≈ 6.93 minutes. This is two half-lives of about 3.47 minutes each."
+  },
+  {
+   "topic": "differential-equations",
+   "type": "one",
+   "q": "Use Euler's method with step 0.5 on y′ = x + y, y(0) = 1. What is the estimate of y(1)?",
+   "options": [
+    "2.5",
+    "2.25",
+    "3.0",
+    "2.0"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "At x = 0 the slope is 0 + 1 = 1, so y becomes 1 + 0.5 × 1 = 1.5. At x = 0.5 the slope is 0.5 + 1.5 = 2, so y becomes 1.5 + 0.5 × 2 = 2.5. The exact value is 2e − 2 ≈ 3.44, so this step is far too large for good accuracy."
+  },
+  {
+   "topic": "central-limit-theorem",
+   "type": "number",
+   "q": "A batch runs 36 independent tasks one after another. Each takes 5 minutes on average with a standard deviation of 2 minutes. What is the standard deviation of the total time, in minutes?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "For independent tasks the variances add: 36 × 2² = 144. The standard deviation of the total is √144 = 12 minutes. Multiplying 2 by 36 would be right only if every task ran long or short together."
+  },
+  {
+   "topic": "central-limit-theorem",
+   "type": "one",
+   "q": "An average of 50 independent measurements has a standard error of 6 ms. About how many measurements in total are needed to bring the standard error down to 2 ms?",
+   "options": [
+    "150",
+    "450",
+    "100",
+    "300"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The standard error is σ/√n, so cutting it to a third needs 3² = 9 times as many measurements. That is 9 × 50 = 450. Tripling the count to 150 would only reduce the error to about 3.5 ms."
+  },
+  {
+   "topic": "joint-distributions",
+   "type": "number",
+   "q": "X has variance 4, Y has variance 9, and their correlation is 0.5. What is the variance of X − Y?",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "The covariance is 0.5 × 2 × 3 = 3. For a difference, Var(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y) = 4 + 9 − 6 = 7."
+  },
+  {
+   "topic": "joint-distributions",
+   "type": "many",
+   "q": "X and Y are random variables with finite, non-zero variances. Which statements are always true?",
+   "options": [
+    "If X and Y are independent, their covariance is 0",
+    "If the correlation of X and Y is 0, they are independent",
+    "The correlation of X and −3X + 2 is −1",
+    "The covariance of X with itself is the variance of X"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Independence makes E[XY] = E[X]E[Y], so the covariance is 0. A linear function with negative slope gives correlation −1. Cov(X, X) = E[X²] − E[X]², which is the variance. Zero correlation does not imply independence: with X equally likely to be −1, 0, or 1, X and X² have correlation 0 but are dependent."
+  },
+  {
+   "topic": "hypothesis-testing",
+   "type": "one",
+   "q": "A test of \"the new page performs the same as the old one\" gives a p-value of 0.03. What does that mean?",
+   "options": [
+    "The probability that the pages perform the same is 0.03",
+    "The new page is better with probability 0.97",
+    "If the pages perform the same, a result at least this extreme has probability 0.03",
+    "The new page is 3% better than the old one"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A p-value is computed by assuming that the null hypothesis is true, so it is a probability about data and not about the hypothesis. It says nothing directly about how likely the null is, and it does not measure the size of the improvement."
+  },
+  {
+   "topic": "hypothesis-testing",
+   "type": "number",
+   "q": "Measurements have a known standard deviation of 15. How many independent measurements are needed at least for a 95% confidence interval for the mean of the form estimate ± 3 or narrower? Use the multiplier 1.96.",
+   "answer": [
+    97,
+    97
+   ],
+   "solution": "The margin is 1.96 × 15/√n, and it must be at most 3. So √n ≥ 1.96 × 15/3 = 9.8, and n ≥ 96.04. Since n is a whole number, round up to 97."
+  },
+  {
+   "topic": "least-squares",
+   "type": "number",
+   "q": "Fit the least-squares line with an intercept to the points (0, 1), (1, 2), and (2, 6). What does the line predict at x = 4?",
+   "answer": [
+    10.49,
+    10.51
+   ],
+   "solution": "The averages are x̄ = 1 and ȳ = 3. Sxy = (−1)(−2) + 0 × (−1) + 1 × 3 = 5, and Sxx = 1 + 0 + 1 = 2, so the slope is 2.5. The line passes through (1, 3), so at x = 4 it predicts 3 + 2.5 × 3 = 10.5."
+  },
+  {
+   "topic": "least-squares",
+   "type": "many",
+   "q": "A line with an intercept is fitted by least squares to points whose x values are not all equal. Which statements are always true?",
+   "options": [
+    "The line passes through at least one data point",
+    "Moving one distant point cannot change the slope",
+    "The errors add up to 0",
+    "The line passes through the point of averages"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "Setting the derivative with respect to the intercept to zero makes the errors add up to 0. That is the same as saying that the line passes through (x̄, ȳ). The line can miss every data point, as it does for (1, 2), (2, 3), (3, 5), and (4, 6). Squared errors give distant points a strong pull on the slope."
+  },
+  {
+   "topic": "markov-chains",
+   "type": "number",
+   "q": "A process moves from state A to B with probability 0.3 per step, and from B to A with probability 0.6 per step. Otherwise it stays put. In the long run, what fraction of the time is it in A? Give two decimal places.",
+   "answer": [
+    0.66,
+    0.67
+   ],
+   "solution": "In the long run the flow from A to B equals the flow from B to A: 0.3a = 0.6b, so a = 2b. With a + b = 1, a = 2/3 ≈ 0.67."
+  },
+  {
+   "topic": "markov-chains",
+   "type": "one",
+   "q": "From A, a chain stays in A with probability 0.5 and moves to B with probability 0.5. From B, it moves to A with probability 0.2 and stays with probability 0.8. It starts in A. What is the probability of being in A after two steps?",
+   "options": [
+    "0.25",
+    "0.29",
+    "0.50",
+    "0.35"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "There are two routes back to A. Staying twice has probability 0.5 × 0.5 = 0.25. Going to B and returning has probability 0.5 × 0.2 = 0.10. The total is 0.35. The value 0.29 is the long-run share 0.2/0.7, not the two-step probability."
+  },
+  {
+   "topic": "information-entropy",
+   "type": "number",
+   "q": "A source sends one symbol with probability 1/2 and eight other symbols with probability 1/16 each. What is its entropy in bits per symbol?",
+   "answer": [
+    2.5,
+    2.5
+   ],
+   "solution": "The common symbol carries 1 bit, and each rare symbol carries log₂ 16 = 4 bits. Weighting by probability gives 1/2 × 1 + 8 × (1/16) × 4 = 0.5 + 2 = 2.5 bits."
+  },
+  {
+   "topic": "information-entropy",
+   "type": "one",
+   "q": "Which set of outcome probabilities has the largest entropy?",
+   "options": [
+    "1/3, 1/3, 1/3",
+    "1/2, 1/4, 1/4",
+    "1/4, 1/4, 1/4, 1/4",
+    "0.97, 0.01, 0.01, 0.01"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Four equally likely outcomes give log₂ 4 = 2 bits. Three equally likely outcomes give log₂ 3 ≈ 1.585 bits. The set 1/2, 1/4, 1/4 gives 0.5 + 0.5 + 0.5 = 1.5 bits. The set with 0.97 is nearly certain and gives only about 0.24 bits, even though it has four outcomes."
+  },
+  {
+   "topic": "root-finding",
+   "type": "number",
+   "q": "Apply one step of Newton's method to x³ − 20 = 0 starting from x = 3. What is the new estimate? Give two decimal places.",
+   "answer": [
+    2.735,
+    2.745
+   ],
+   "solution": "At x = 3 the function is 27 − 20 = 7, and its derivative 3x² is 27. The new estimate is 3 − 7/27 ≈ 2.7407. The true cube root of 20 is about 2.7144, so one step has come close."
+  },
+  {
+   "topic": "root-finding",
+   "type": "number",
+   "q": "Bisection starts with an interval of length 1 that contains a root. How many halvings are needed before the interval has length at most 0.001?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "After n halvings the length is 1/2ⁿ. We need 2ⁿ ≥ 1000. Since 2⁹ = 512 is too small and 2¹⁰ = 1024 is enough, 10 halvings are needed."
+  },
+  {
+   "topic": "interpolation",
+   "type": "number",
+   "q": "The parabola through (1, 1), (2, 5), and (4, 19) is used to estimate the value at x = 3. What is the estimate?",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "The slopes between neighboring points are (5 − 1)/1 = 4 and (19 − 5)/2 = 7. The second difference is (7 − 4)/(4 − 1) = 1. The polynomial is 1 + 4(x − 1) + (x − 1)(x − 2). At x = 3 this is 1 + 8 + 2 = 11."
+  },
+  {
+   "topic": "interpolation",
+   "type": "one",
+   "q": "You have 20 data points with different x values. Which statement about polynomials through all of them is true?",
+   "options": [
+    "There is exactly one of degree at most 19",
+    "There is exactly one of degree at most 20",
+    "There may be none of degree at most 19",
+    "There are infinitely many of degree at most 19"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Through n + 1 points with different x values there is exactly one polynomial of degree at most n, and here n = 19. If degree 20 is allowed, there are infinitely many, because you can add any multiple of the product (x − x₁)(x − x₂)…(x − x₂₀), which is zero at every given point."
+  },
+  {
+   "topic": "numerical-integration",
+   "type": "number",
+   "q": "A function has the values 1, 3, 4, 2, 0 at x = 0, 1, 2, 3, 4. Use Simpson's rule on all five values to estimate its integral from 0 to 4. Give two decimal places.",
+   "answer": [
+    9.66,
+    9.67
+   ],
+   "solution": "With h = 1, Simpson's rule uses the weights 1, 4, 2, 4, 1. The weighted sum is 1 + 12 + 8 + 8 + 0 = 29, and 29/3 ≈ 9.67."
+  },
+  {
+   "topic": "numerical-integration",
+   "type": "one",
+   "q": "You halve the strip width h in the composite Simpson's rule for a smooth function. The error usually falls by about what factor?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The error of the composite Simpson's rule is proportional to h⁴ for a smooth function. Halving h divides it by 2⁴ = 16. A factor of 4 is what the trapezoidal rule gives, since its error is proportional to h²."
+  },
+  {
+   "topic": "linear-programming",
+   "type": "number",
+   "q": "Maximize 3x + 2y subject to x + 2y ≤ 14, 3x + y ≤ 17, x ≥ 0, and y ≥ 0. What is the maximum value?",
+   "answer": [
+    22,
+    22
+   ],
+   "solution": "The two lines meet where x = 4 and y = 5. The corners are (0, 0), (17/3, 0), (4, 5), and (0, 7). The objective gives 0, 17, 22, and 14. The maximum is 22 at (4, 5)."
+  },
+  {
+   "topic": "linear-programming",
+   "type": "many",
+   "q": "Which statements about linear programs are true?",
+   "options": [
+    "Rounding an optimal solution to whole numbers always gives the best whole-number solution",
+    "A maximization problem can be feasible and still have no finite maximum",
+    "Two different points can both be optimal",
+    "If a program with constraints x, y ≥ 0 has an optimal solution, some corner is optimal"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "If the region is open in the direction of improvement, the objective grows without limit. When the objective is parallel to an edge, every point on that edge can be optimal. With x, y ≥ 0 a non-empty region always has a corner, so an existing optimum is attained at one. Rounding may break a constraint or miss a better whole-number point."
+  },
+  {
+   "topic": "complex-numbers",
+   "type": "number",
+   "q": "What is the size of the complex number 5 - 12i?",
+   "answer": [
+    12.999,
+    13.001
+   ],
+   "solution": "sqrt(25 + 144) = sqrt(169) = 13."
+  },
+  {
+   "topic": "complex-numbers",
+   "type": "one",
+   "q": "What is (2 + 3i)(1 - i)?",
+   "options": [
+    "2 - 3i",
+    "-1 + i",
+    "5 - i",
+    "5 + i"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "2 - 2i + 3i - 3i^2 = 2 + i + 3 = 5 + i."
+  },
+  {
+   "topic": "fourier-transform",
+   "type": "number",
+   "q": "A signal is sampled 8000 times per second, and a 400-point DFT is taken. What frequency in hertz does bin 22 stand for?",
+   "answer": [
+    440,
+    440
+   ],
+   "solution": "Bins are 8000 / 400 = 20 Hz apart, and 22 x 20 = 440 Hz."
+  },
+  {
+   "topic": "fourier-transform",
+   "type": "number",
+   "q": "What is the lowest sampling rate limit in kHz that must be exceeded to capture tones up to 15 kHz?",
+   "answer": [
+    30,
+    30
+   ],
+   "solution": "The rate must be more than twice the highest frequency, so more than 30 kHz."
+  },
+  {
+   "topic": "vector-calculus",
+   "type": "number",
+   "q": "What is the divergence of F = (3x, 5y) at any point?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "d(3x)/dx + d(5y)/dy = 3 + 5 = 8."
+  },
+  {
+   "topic": "vector-calculus",
+   "type": "number",
+   "q": "What is the curl dQ/dx - dP/dy of the plane field F = (-2y, 4x)?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "dQ/dx = 4 and dP/dy = -2, so the curl is 4 - (-2) = 6."
+  },
+  {
+   "topic": "convex-optimization",
+   "type": "one",
+   "q": "Which function is convex on all real numbers?",
+   "options": [
+    "x^2 + 3x",
+    "x^3",
+    "sin x",
+    "-x^2"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The second derivative of x^2 + 3x is 2, which is never negative. The others have a negative second derivative somewhere."
+  },
+  {
+   "topic": "convex-optimization",
+   "type": "number",
+   "q": "Minimize f(x) = 3x^2 - 12x + 5. What is the lowest value?",
+   "answer": [
+    -7.001,
+    -6.999
+   ],
+   "solution": "The slope 6x - 12 is zero at x = 2. Then f(2) = 12 - 24 + 5 = -7."
+  },
+  {
+   "topic": "condition-numbers",
+   "type": "number",
+   "q": "A matrix has largest singular value 50 and smallest singular value 0.2. What is its condition number in the 2-norm?",
+   "answer": [
+    249.999,
+    250.001
+   ],
+   "solution": "50 / 0.2 = 250."
+  },
+  {
+   "topic": "condition-numbers",
+   "type": "one",
+   "q": "What are the 1-norm, 2-norm, and max norm of (3, -4)?",
+   "options": [
+    "-1, 5, 3",
+    "7, 5, 4",
+    "7, 25, 4",
+    "5, 7, 4"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "|3| + |-4| = 7, sqrt(9 + 16) = 5, and the largest absolute value is 4."
+  },
+  {
+   "topic": "queueing-theory",
+   "type": "number",
+   "q": "Customers arrive at 6 per hour, and service runs at 10 per hour (M/M/1). What is the average number in the system?",
+   "answer": [
+    1.499,
+    1.501
+   ],
+   "solution": "rho = 6 / 10 = 0.6, and L = 0.6 / (1 - 0.6) = 1.5."
+  },
+  {
+   "topic": "queueing-theory",
+   "type": "number",
+   "q": "A shop has 30 customers inside on average, and 120 arrive per hour. How many minutes does a customer stay on average?",
+   "answer": [
+    14.999,
+    15.001
+   ],
+   "solution": "Little's law gives W = L / rate = 30 / 120 = 0.25 hours, which is 15 minutes."
+  },
+  {
+   "topic": "maximum-likelihood",
+   "type": "number",
+   "q": "Waiting times of 2, 3, and 7 minutes follow an exponential distribution. What is the maximum likelihood estimate of the rate per minute?",
+   "answer": [
+    0.249,
+    0.251
+   ],
+   "solution": "The rate is 1 / average = 3 / 12 = 0.25 per minute."
+  },
+  {
+   "topic": "maximum-likelihood",
+   "type": "one",
+   "q": "Why does taking the logarithm not change the best parameter?",
+   "options": [
+    "The logarithm is always positive",
+    "It removes the data",
+    "The logarithm always increases with its input",
+    "It makes all values equal"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A larger likelihood always has a larger logarithm, so both peak at the same parameter."
+  }
+ ],
+ "links": {
+  "matrices": [
+   {
+    "title": "Matrix (mathematics)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Matrix_(mathematics)"
+   },
+   {
+    "title": "Lecture 3: Multiplication and inverse matrices",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/"
+   }
+  ],
+  "determinants": [
+   {
+    "title": "Determinant",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Determinant"
+   },
+   {
+    "title": "Lecture 18: Properties of determinants",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/"
+   }
+  ],
+  "linear-equations": [
+   {
+    "title": "System of linear equations",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/System_of_linear_equations"
+   },
+   {
+    "title": "Lecture 2: Elimination with matrices",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/"
+   }
+  ],
+  "lu-decomposition": [
+   {
+    "title": "LU decomposition",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/LU_decomposition"
+   },
+   {
+    "title": "Lecture 4: Factorization into A = LU",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/"
+   }
+  ],
+  "eigenvalues": [
+   {
+    "title": "Eigenvalues and eigenvectors",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors"
+   },
+   {
+    "title": "Lecture 21: Eigenvalues and eigenvectors",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/"
+   }
+  ],
+  "limits-continuity": [
+   {
+    "title": "Limit of a function",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Limit_of_a_function"
+   },
+   {
+    "title": "Continuity",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity"
+   },
+   {
+    "title": "The Limit of a Function",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function"
+   }
+  ],
+  "maxima-minima": [
+   {
+    "title": "Maximum and minimum",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Maximum_and_minimum"
+   },
+   {
+    "title": "Maxima and Minima",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima"
+   },
+   {
+    "title": "The Mean Value Theorem",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+   }
+  ],
+  "integration": [
+   {
+    "title": "Integral",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Integral"
+   },
+   {
+    "title": "The Definite Integral",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral"
+   },
+   {
+    "title": "The Fundamental Theorem of Calculus",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+   }
+  ],
+  "conditional-probability": [
+   {
+    "title": "Conditional probability",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Conditional_probability"
+   },
+   {
+    "title": "Lecture 19: Conditional Probability",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-19-conditional-probability/"
+   },
+   {
+    "title": "Terminology",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology"
+   }
+  ],
+  "random-variables": [
+   {
+    "title": "Random variable",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Random_variable"
+   },
+   {
+    "title": "Lecture 21: Random Variables",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-21-random-variables/"
+   }
+  ],
+  "probability-distributions": [
+   {
+    "title": "Probability distribution",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Probability_distribution"
+   },
+   {
+    "title": "Binomial Distribution",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution"
+   },
+   {
+    "title": "The Standard Normal Distribution",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"
+   }
+  ],
+  "statistics": [
+   {
+    "title": "Descriptive statistics",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Descriptive_statistics"
+   },
+   {
+    "title": "Measures of the Center of the Data",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+   },
+   {
+    "title": "Measures of the Spread of the Data",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+   }
+  ],
+  "vector-spaces": [
+   {
+    "title": "Vector space",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vector_space"
+   },
+   {
+    "title": "Lecture 9: Independence, basis, and dimension",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/"
+   }
+  ],
+  "rank-nullity": [
+   {
+    "title": "Rank–nullity theorem",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem"
+   },
+   {
+    "title": "Lecture 7: Solving Ax = 0: pivot variables, special solutions",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/"
+   },
+   {
+    "title": "Lecture 10: The four fundamental subspaces",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/"
+   }
+  ],
+  "orthogonality-projections": [
+   {
+    "title": "Projection (linear algebra)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Projection_(linear_algebra)"
+   },
+   {
+    "title": "Lecture 15: Projections onto subspaces",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/"
+   },
+   {
+    "title": "Lecture 14: Orthogonal vectors and subspaces",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/"
+   }
+  ],
+  "singular-value-decomposition": [
+   {
+    "title": "Singular value decomposition",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Singular_value_decomposition"
+   },
+   {
+    "title": "Lecture 29: Singular value decomposition",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/"
+   }
+  ],
+  "positive-definite-matrices": [
+   {
+    "title": "Definite matrix",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Definite_matrix"
+   },
+   {
+    "title": "Lecture 27: Positive definite matrices and minima",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/"
+   }
+  ],
+  "derivatives": [
+   {
+    "title": "Derivative",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Derivative"
+   },
+   {
+    "title": "Defining the Derivative",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"
+   },
+   {
+    "title": "The Chain Rule",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+   }
+  ],
+  "taylor-series": [
+   {
+    "title": "Taylor series",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taylor_series"
+   },
+   {
+    "title": "Taylor and Maclaurin Series",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series"
+   }
+  ],
+  "partial-derivatives": [
+   {
+    "title": "Partial derivative",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Partial_derivative"
+   },
+   {
+    "title": "Partial Derivatives",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives"
+   },
+   {
+    "title": "Directional Derivatives and the Gradient",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient"
+   }
+  ],
+  "lagrange-multipliers": [
+   {
+    "title": "Lagrange multiplier",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lagrange_multiplier"
+   },
+   {
+    "title": "Lagrange Multipliers",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers"
+   }
+  ],
+  "differential-equations": [
+   {
+    "title": "Ordinary differential equation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ordinary_differential_equation"
+   },
+   {
+    "title": "Basics of Differential Equations",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations"
+   }
+  ],
+  "central-limit-theorem": [
+   {
+    "title": "Central limit theorem",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Central_limit_theorem"
+   },
+   {
+    "title": "The Central Limit Theorem for Sample Means (Averages)",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages"
+   }
+  ],
+  "joint-distributions": [
+   {
+    "title": "Joint probability distribution",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Joint_probability_distribution"
+   },
+   {
+    "title": "Mean Vector and Covariance Matrix",
+    "site": "NIST",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc541.htm"
+   }
+  ],
+  "hypothesis-testing": [
+   {
+    "title": "Statistical hypothesis test",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+   },
+   {
+    "title": "Null and Alternative Hypotheses",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/9-1-null-and-alternative-hypotheses"
+   },
+   {
+    "title": "What are statistical tests?",
+    "site": "NIST",
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm"
+   }
+  ],
+  "least-squares": [
+   {
+    "title": "Linear least squares",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Linear_least_squares"
+   },
+   {
+    "title": "Lecture 16: Projection matrices and least squares",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/"
+   },
+   {
+    "title": "The Regression Equation",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/12-3-the-regression-equation"
+   }
+  ],
+  "markov-chains": [
+   {
+    "title": "Markov chain",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Markov_chain"
+   },
+   {
+    "title": "Markov Chains explained visually",
+    "site": "Setosa",
+    "url": "https://setosa.io/ev/markov-chains/"
+   },
+   {
+    "title": "Lecture 24: Markov matrices; fourier series",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/"
+   }
+  ],
+  "information-entropy": [
+   {
+    "title": "Entropy (information theory)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Entropy_(information_theory)"
+   },
+   {
+    "title": "Entropy",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/entropy-2-49-/"
+   },
+   {
+    "title": "Entropy, Cross-Entropy, and KL Divergence",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_mdl-information-theory/mdl-information-theory.html"
+   }
+  ],
+  "root-finding": [
+   {
+    "title": "Root-finding algorithm",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Root-finding_algorithm"
+   },
+   {
+    "title": "Newton's method for finding roots",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/num_methods/roots_newton.html"
+   },
+   {
+    "title": "Newton’s Method",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method"
+   }
+  ],
+  "interpolation": [
+   {
+    "title": "Interpolation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Interpolation"
+   },
+   {
+    "title": "Interpolation (scipy.interpolate)",
+    "site": "SciPy docs",
+    "url": "https://docs.scipy.org/doc/scipy/tutorial/interpolate.html"
+   }
+  ],
+  "numerical-integration": [
+   {
+    "title": "Numerical integration",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Numerical_integration"
+   },
+   {
+    "title": "Numerical Integration",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+   },
+   {
+    "title": "Integration by Simpson's formula",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/num_methods/simpson-integration.html"
+   }
+  ],
+  "linear-programming": [
+   {
+    "title": "Linear programming",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Linear_programming"
+   },
+   {
+    "title": "Lecture 15: Linear Programming: LP, reductions, Simplex",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-15-linear-programming-lp-reductions-simplex/"
+   }
+  ]
+ }
+}

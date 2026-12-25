@@ -1,0 +1,1018 @@
+{
+ "lessons": [
+  {
+   "slug": "cpp-from-c",
+   "section": "learn-cpp",
+   "title": "C++: From C to C++",
+   "summary": "Streams, std::string, std::vector, auto, overloads, and the range-based for loop.",
+   "level": "beginner",
+   "prereqs": [
+    "c-first-program"
+   ],
+   "related": [
+    "cpp-references-const",
+    "cpp",
+    "c-arrays-strings"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "C++ grew out of C and keeps its basic syntax, types, and compile-and-link model. It adds a large standard library and language features that let types manage themselves. Modern C++ code often looks quite different from C code that does the same job.",
+   "why": "If you write C++ as if it were C, you do by hand what the library does safely. Starting with string, vector, and the range-based for loop removes whole groups of memory bugs.",
+   "mental": "C is a set of sharp hand tools. C++ is the same workshop with power tools added, and most of them have guards.",
+   "points": [
+    "#include <iostream> gives std::cout, and the << operator writes values without format codes.",
+    "Library names live in the namespace std, so write std::string or a using declaration.",
+    "std::string grows by itself, frees its own memory, and compares text with ==.",
+    "std::vector is a resizable array that knows its size().",
+    "auto lets the compiler take the type from the initializer.",
+    "A range-based for loop visits every element without an index. Add & to avoid copying or to change elements.",
+    "Functions may share a name if their parameter lists differ. This is called overloading."
+   ],
+   "steps": [
+    "The vector langs starts with two strings.",
+    "push_back adds a third string at the end.",
+    "The loop visits each string by reference and adds up the lengths.",
+    "The output lists C, C++, and Rust with their lengths.",
+    "The total of 1, 3, and 4 is 8.",
+    "The call describe(8) picks the version for int.",
+    "The call describe(name) picks the version for text."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "Strings, vectors, and overloads",
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\n\nstd::string describe(int n) {\n    return \"int \" + std::to_string(n);\n}\nstd::string describe(const std::string& s) {\n    return \"text \" + s;\n}\n\nint main() {\n    std::vector<std::string> langs{\"C\", \"C++\"};\n    langs.push_back(\"Rust\");\n\n    std::size_t total = 0;\n    for (const auto& s : langs) {\n        std::cout << s << ' ' << s.size() << '\\n';\n        total += s.size();\n    }\n    std::cout << \"total \" << total << '\\n';\n\n    std::string name = \"Ada\";\n    std::cout << describe(8) << '\\n';\n    std::cout << describe(name) << '\\n';\n}\n\n// Output:\n// C 1\n// C++ 3\n// Rust 4\n// total 8\n// int 8\n// text Ada"
+   },
+   "usage": [
+    "Existing C libraries can be called from C++ through headers that use extern \"C\", so projects can move over step by step.",
+    "Desktop programs, game engines, and browsers use C++ where speed matters and the code base is large."
+   ],
+   "mistakes": [
+    "Writing using namespace std; in a header. Every file that includes it gets all those names and possible clashes.",
+    "Expecting v[i] to check the index. operator[] does no required check, while at() throws an exception.",
+    "Writing for (auto s : langs) when the elements are large. Each pass copies an element."
+   ],
+   "interview": [
+    {
+     "q": "Is every C program a valid C++ program?",
+     "a": "No. For example, C++ needs a cast to convert void* to another object pointer, and it reserves extra words such as class and new.",
+     "level": "beginner"
+    },
+    {
+     "q": "How does the compiler choose between overloaded functions?",
+     "a": "It compares the argument types with each parameter list and picks the best match. If no single best match exists, the call is an error.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does auto make C++ dynamically typed?",
+     "a": "No. The type is worked out at compile time from the initializer and never changes afterwards.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-references-const",
+   "section": "learn-cpp",
+   "title": "C++: References and const",
+   "summary": "Another name for an object, and a promise not to change it.",
+   "level": "beginner",
+   "prereqs": [
+    "cpp-from-c"
+   ],
+   "related": [
+    "cpp-classes-raii",
+    "c-pointers",
+    "pointers"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "A reference is another name for an existing object. It must be initialized when it is declared, and it cannot later refer to something else. const marks an object, or one route to an object, as read-only, and the compiler enforces it.",
+   "why": "Together they give the normal C++ way to pass data: a const reference for reading without a copy, and a plain reference for changing the caller's object.",
+   "mental": "A reference is a nickname. Whatever you do to the nickname happens to the person. A const reference is a window: you can look but not touch.",
+   "points": [
+    "int& r = x; makes r an alias for x. Assigning to r assigns to x.",
+    "There is no null reference in a valid program, so no null check is needed.",
+    "References are not objects. You cannot have an array of references or a pointer to a reference.",
+    "Pass small types such as int by value, and larger inputs by const reference.",
+    "A const reference can bind to a temporary and extends its lifetime. A plain reference to a non-const type cannot bind to one.",
+    "A member function marked const may be called on const objects and may not change ordinary members.",
+    "Never return a reference to a local variable. It would dangle."
+   ],
+   "steps": [
+    "score starts at 10, and alias becomes another name for it.",
+    "Adding 5 through alias changes score to 15.",
+    "Assigning other to alias copies the value 40 into score.",
+    "Changing score to 41 does not affect other.",
+    "add_bang receives text by reference and changes the original string.",
+    "length receives it by const reference, so nothing is copied, and returns 3."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "Aliases and const parameters",
+    "code": "#include <iostream>\n#include <string>\n\nvoid add_bang(std::string& s) {        // may change the caller's string\n    s += '!';\n}\n\nstd::size_t length(const std::string& s) {\n    // s += '?';                       // error: s is const here\n    return s.size();\n}\n\nint main() {\n    int score = 10;\n    int other = 40;\n    int& alias = score;\n    alias += 5;\n    std::cout << score << '\\n';\n\n    alias = other;                     // copies a value, does not rebind\n    score++;\n    std::cout << score << ' ' << other << '\\n';\n\n    std::string text = \"hi\";\n    add_bang(text);\n    std::cout << text << ' ' << length(text) << '\\n';\n}\n\n// Output:\n// 15\n// 41 40\n// hi! 3"
+   },
+   "usage": [
+    "Library functions take large inputs, such as strings and images, by const reference to avoid copying them.",
+    "Operators such as += return a reference to the object so that calls can be chained."
+   ],
+   "mistakes": [
+    "Returning a reference to a local variable. Using it is undefined behavior.",
+    "Keeping a reference to a vector element and then calling push_back. The vector may move its elements, which leaves the reference dangling.",
+    "Leaving const off a parameter that is only read. Callers then cannot pass const objects or temporaries."
+   ],
+   "interview": [
+    {
+     "q": "How does a reference differ from a pointer?",
+     "a": "A reference must be bound when it is created, cannot be rebound, and has no null value. A pointer can be null, can change target, and needs * to reach the object.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why can a const reference bind to a temporary?",
+     "a": "The language allows it and extends the life of the temporary to that of the reference. This lets functions accept both variables and expressions.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does const after a member function name mean?",
+     "a": "The function treats the object as const. It can be called on const objects and cannot change ordinary data members.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-classes-raii",
+   "section": "learn-cpp",
+   "title": "C++: Classes, Constructors, and RAII",
+   "summary": "Tie each resource to an object so that cleanup always happens.",
+   "level": "intermediate",
+   "prereqs": [
+    "cpp-references-const",
+    "c-structs-unions"
+   ],
+   "related": [
+    "cpp-smart-pointers-move",
+    "classes-objects",
+    "encapsulation"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "A class bundles data with the functions that work on it. A constructor sets the object up, and a destructor runs when its life ends. RAII, short for resource acquisition is initialization, takes a resource in a constructor and releases it in the destructor.",
+   "why": "Cleanup code that you must remember is cleanup code that gets skipped on an early return or an exception. A destructor runs on every path out of the scope.",
+   "mental": "Think of a hotel room where the lights turn off when you leave with the key card. You do not need to remember, because leaving does it.",
+   "points": [
+    "Members of a class are private by default. Members of a struct are public by default.",
+    "The member initializer list, after the colon, initializes members before the constructor body runs.",
+    "Members are initialized in the order they are declared, not the order in the list.",
+    "Local objects are destroyed in reverse order of construction.",
+    "Mark constructors that take one argument explicit, to avoid surprise conversions.",
+    "Destructors should not let exceptions escape. They are noexcept by default.",
+    "Rule of zero: if every member cleans up after itself, write no destructor or copy functions at all."
+   ],
+   "steps": [
+    "main opens an inner block and constructs a, then b.",
+    "Each constructor prints an open message with its name.",
+    "The program prints working inside the block.",
+    "The block ends, so b is destroyed first and then a.",
+    "work constructs c and then throws an exception.",
+    "While the stack unwinds, the destructor of c still runs.",
+    "The handler in main prints the error text last."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "Destructors run on every path",
+    "code": "#include <iostream>\n#include <stdexcept>\n#include <string>\n#include <utility>\n\nclass Guard {\npublic:\n    explicit Guard(std::string name) : name_(std::move(name)) {\n        std::cout << \"open \" << name_ << '\\n';\n    }\n    ~Guard() { std::cout << \"close \" << name_ << '\\n'; }\n    Guard(const Guard&) = delete;             // no copies\n    Guard& operator=(const Guard&) = delete;\nprivate:\n    std::string name_;\n};\nvoid work() {\n    Guard c(\"c\");\n    throw std::runtime_error(\"failed\");\n}\nint main() {\n    { Guard a(\"a\"), b(\"b\"); std::cout << \"working\\n\"; }\n    try { work(); }\n    catch (const std::exception& e) { std::cout << e.what() << '\\n'; }\n}\n\n// Output:\n// open a\n// open b\n// working\n// close b\n// close a\n// open c\n// close c\n// failed"
+   },
+   "usage": [
+    "std::fstream closes its file, std::vector frees its memory, and std::lock_guard unlocks its mutex, all in destructors.",
+    "Database and graphics code wraps connections and handles in small classes so that errors cannot leak them."
+   ],
+   "mistakes": [
+    "Writing Guard g(); and expecting an object. That line declares a function, so use Guard g; or braces.",
+    "Defining a destructor that frees memory but leaving the default copy functions. Two copies then free the same block.",
+    "Assigning members in the constructor body instead of using the initializer list. const members and references cannot be set that way."
+   ],
+   "interview": [
+    {
+     "q": "What is RAII?",
+     "a": "A resource is acquired in a constructor and released in the destructor, so its life matches the life of an object. It works with early returns and exceptions.",
+     "level": "beginner"
+    },
+    {
+     "q": "In what order are members constructed and destroyed?",
+     "a": "They are constructed in the order of declaration in the class and destroyed in the reverse order.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What are the rules of three, five, and zero?",
+     "a": "If a class needs a custom destructor or copy function, it likely needs all three, or all five with the move functions. The rule of zero says to use members that manage themselves and define none.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-smart-pointers-move",
+   "section": "learn-cpp",
+   "title": "C++: Smart Pointers and Move Semantics",
+   "summary": "Own heap objects with unique_ptr or shared_ptr, and transfer them by moving.",
+   "level": "intermediate",
+   "prereqs": [
+    "cpp-classes-raii",
+    "c-dynamic-memory"
+   ],
+   "related": [
+    "cpp-exceptions-concurrency",
+    "rust-ownership",
+    "memory-allocation"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "A smart pointer is an object that owns another object and deletes it at the right time. std::unique_ptr is the only owner, and std::shared_ptr counts several owners. Moving transfers a resource from one object to another instead of copying it.",
+   "why": "Owning raw pointers leak and get deleted twice. Smart pointers put the ownership in the type, and moves keep transfers cheap even for large objects.",
+   "mental": "unique_ptr is a single house key that you can hand over but not duplicate. shared_ptr is a room where the last person to leave turns off the light.",
+   "points": [
+    "Create owners with std::make_unique and std::make_shared rather than with new.",
+    "unique_ptr cannot be copied. Use std::move to transfer ownership.",
+    "After a move from a unique_ptr, the source is null.",
+    "For most library types, a moved-from object is valid but its value is unspecified. Assign a new value before you rely on it.",
+    "std::move moves nothing by itself. It is a cast that allows the move constructor or move assignment to be chosen.",
+    "shared_ptr deletes the object when the last owner goes away. use_count reports how many owners there are.",
+    "Two shared_ptrs that point at each other never reach zero. Break the cycle with std::weak_ptr."
+   ],
+   "steps": [
+    "make_unique creates a Job on the heap, owned by a.",
+    "std::move hands the Job to b, and a becomes null.",
+    "The output shows that a is empty and b holds job 1.",
+    "consume takes ownership, prints the id, and destroys the Job on return.",
+    "make_shared creates job 2 with one owner.",
+    "A second shared pointer in the block raises the count to 2.",
+    "After the block the count is 1, and the Job is destroyed when main ends."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "Moving and sharing ownership",
+    "code": "#include <iostream>\n#include <memory>\n#include <utility>\n\nstruct Job {\n    int id;\n    explicit Job(int n) : id(n) {}\n    ~Job() { std::cout << \"~Job \" << id << '\\n'; }\n};\n\nvoid consume(std::unique_ptr<Job> p) {     // takes ownership\n    std::cout << \"consume \" << p->id << '\\n';\n}\n\nint main() {\n    auto a = std::make_unique<Job>(1);\n    std::unique_ptr<Job> b = std::move(a);\n    std::cout << (a ? \"a full\" : \"a empty\") << \", b \" << b->id << '\\n';\n    consume(std::move(b));\n\n    auto s = std::make_shared<Job>(2);\n    {\n        auto t = s;                        // second owner\n        std::cout << \"owners \" << s.use_count() << '\\n';\n    }\n    std::cout << \"owners \" << s.use_count() << '\\n';\n}\n\n// Output:\n// a empty, b 1\n// consume 1\n// ~Job 1\n// owners 2\n// owners 1\n// ~Job 2"
+   },
+   "usage": [
+    "Factory functions return a unique_ptr, which tells the caller plainly that it now owns the object.",
+    "Caches hold a weak_ptr to an item so that the cache itself does not keep the item alive."
+   ],
+   "mistakes": [
+    "Creating two shared_ptrs from the same raw pointer. Each has its own count, so the object is deleted twice.",
+    "Writing return std::move(local);. It is usually unnecessary and can block the compiler from removing the copy.",
+    "Dereferencing a unique_ptr after moving from it. It is null at that point."
+   ],
+   "interview": [
+    {
+     "q": "When do you pick shared_ptr over unique_ptr?",
+     "a": "Only when several parts of the program truly share ownership and no single one lives longest. unique_ptr is the default because it is simpler and cheaper.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does std::move do?",
+     "a": "It casts its argument to an rvalue reference. The actual transfer happens in the move constructor or move assignment that is then chosen.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why mark a move constructor noexcept?",
+     "a": "std::vector moves elements during reallocation only if the move cannot throw, or if copying is not possible. Otherwise it copies them to keep its strong guarantee.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-templates",
+   "section": "learn-cpp",
+   "title": "C++: Templates and Concepts",
+   "summary": "Write code once for many types, and state what those types must support.",
+   "level": "intermediate",
+   "prereqs": [
+    "cpp-classes-raii"
+   ],
+   "related": [
+    "cpp-stl-containers-algorithms",
+    "rust-traits-generics",
+    "java-generics-collections"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "A template is a pattern for a function or a class with one or more types or values left open. The compiler fills in the pattern for each set of arguments you use, which is called instantiation. Since C++20, a concept can state what a type argument must support.",
+   "why": "Without templates you would write the same container or algorithm again for each type. The whole standard library of containers and algorithms rests on them.",
+   "mental": "A template is a cookie cutter, and types are the dough. Each kind of dough gives a real cookie, and the cutter itself is never eaten.",
+   "points": [
+    "Function template arguments are usually deduced from the call, so largest(3, 9) needs no angle brackets.",
+    "If two arguments give different types for the same parameter, deduction fails.",
+    "Each distinct set of arguments produces its own code, checked by the compiler.",
+    "Template definitions normally go in headers, because the compiler needs the body when it instantiates them.",
+    "A template parameter can also be a value, such as the size N in std::array<T, N>.",
+    "A requires clause or a concept name rejects unsuitable types with a clear message."
+   ],
+   "steps": [
+    "largest(3, 9) deduces int and returns 9.",
+    "largest with two strings deduces std::string and returns pear.",
+    "Stack<int, 3> creates a class with room for three integers.",
+    "Three pushes succeed, and the fourth returns false.",
+    "pop returns the last value pushed, which is 30.",
+    "average accepts integers and returns 2.5."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "Function, class, and constrained templates",
+    "code": "#include <array>\n#include <concepts>\n#include <iostream>\n#include <string>\n\ntemplate <typename T>\nT largest(T a, T b) { return b > a ? b : a; }\ntemplate <typename T, std::size_t N>\nclass Stack {\npublic:\n    bool push(const T& v) {\n        if (n_ == N) return false;\n        data_[n_++] = v;\n        return true;\n    }\n    T pop() { return data_[--n_]; }     // caller checks for empty\nprivate:\n    std::array<T, N> data_{};\n    std::size_t n_ = 0;\n};\ntemplate <std::integral T>              // whole-number types only\ndouble average(T a, T b) { return (a + b) / 2.0; }\nint main() {\n    std::cout << largest(3, 9) << ' '\n              << largest(std::string(\"fig\"), std::string(\"pear\")) << '\\n';\n    Stack<int, 3> s;\n    s.push(10); s.push(20); s.push(30);\n    std::cout << std::boolalpha << s.push(40) << ' ' << s.pop() << '\\n';\n    std::cout << average(2, 3) << '\\n';\n}\n\n// Output:\n// 9 pear\n// false 30\n// 2.5"
+   },
+   "usage": [
+    "std::vector<T> and std::sort work with any suitable type because they are templates.",
+    "Numeric libraries use templates to run the same algorithm on float, double, or a custom number type."
+   ],
+   "mistakes": [
+    "Putting a template body in a .cpp file and using it from another file. The linker then cannot find the instantiation.",
+    "Calling largest(1, 2.5). T would have to be both int and double, so deduction fails.",
+    "Assuming a template is fully checked when it is written. Code that depends on T is checked only for the types you use."
+   ],
+   "interview": [
+    {
+     "q": "What is template instantiation?",
+     "a": "The compiler creates a real function or class from the template by putting in specific arguments. Each distinct set gives a separate entity.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What problem do concepts solve?",
+     "a": "They state requirements in the interface. An unsuitable type is rejected at the call with a readable message, not deep inside the template body.",
+     "level": "advanced"
+    },
+    {
+     "q": "Do templates cost anything at run time?",
+     "a": "There is no dispatch cost, because the code is generated for exact types. The price is longer compile times and possibly a larger program.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-stl-containers-algorithms",
+   "section": "learn-cpp",
+   "title": "C++: Standard Containers and Algorithms",
+   "summary": "vector, map, and unordered_map, and the algorithms that work on iterators.",
+   "level": "intermediate",
+   "prereqs": [
+    "cpp-templates"
+   ],
+   "related": [
+    "cpp-lambdas",
+    "hash-tables",
+    "sorting",
+    "big-o"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "The standard library offers containers that store data and algorithms that work on it. Iterators connect the two. They mark positions in a sequence, so one algorithm can serve many containers.",
+   "why": "These parts are tested, fast, and known to every C++ programmer. Choosing the right container is often the biggest speed decision in a program.",
+   "mental": "Containers are different kinds of shelves, algorithms are workers, and iterators are the two bookmarks that show a worker where to start and stop.",
+   "points": [
+    "std::vector stores elements next to each other. Use it unless you have a reason not to.",
+    "std::map keeps keys sorted, and lookups take logarithmic time.",
+    "std::unordered_map uses hashing. Lookups take constant time on average and linear time in the worst case.",
+    "A range runs from begin() up to end(), and end() is one place past the last element.",
+    "std::sort needs random-access iterators, so it works on vector but not on list.",
+    "map[key] inserts a default value when the key is missing. Use find or contains to look without inserting.",
+    "Growing a vector can invalidate every iterator and reference into it."
+   ],
+   "steps": [
+    "The vector v starts with five numbers in mixed order.",
+    "sort arranges them as 1, 2, 2, 5, 9.",
+    "unique moves the repeated 2 out of the way, and erase drops the leftover.",
+    "accumulate adds the remaining 1, 2, 5, and 9 to give 17.",
+    "lower_bound finds the first value not less than 3, which is 5.",
+    "The map counts letters of banana, and prints them in key order."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "Sort, search, and count",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <numeric>\n#include <string>\n#include <vector>\n\nint main() {\n    std::vector<int> v{5, 2, 9, 1, 2};\n    std::sort(v.begin(), v.end());\n    v.erase(std::unique(v.begin(), v.end()), v.end());\n    for (int x : v) std::cout << x << ' ';\n    std::cout << \"sum \" << std::accumulate(v.begin(), v.end(), 0) << '\\n';\n\n    auto it = std::lower_bound(v.begin(), v.end(), 3);\n    std::cout << *it << \" at \" << (it - v.begin()) << '\\n';\n\n    std::map<char, int> count;\n    for (char c : std::string(\"banana\")) ++count[c];\n    for (const auto& [letter, n] : count)\n        std::cout << letter << n << ' ';\n    std::cout << '\\n' << std::boolalpha << count.contains('z') << '\\n';\n}\n\n// Output:\n// 1 2 5 9 sum 17\n// 5 at 2\n// a3 b1 n2\n// false"
+   },
+   "usage": [
+    "Log tools count events in an unordered_map and then copy the totals to a vector to sort them.",
+    "Schedulers use std::priority_queue to pick the next task."
+   ],
+   "mistakes": [
+    "Calling std::remove and expecting the vector to shrink. It returns a new logical end, and erase must finish the job.",
+    "Erasing from a vector inside a loop and then using the old iterator. Use the iterator that erase returns, or std::erase_if.",
+    "Testing if (m[key]) to see whether a key exists. That inserts the key."
+   ],
+   "interview": [
+    {
+     "q": "When would you choose map over unordered_map?",
+     "a": "When you need keys in order, range queries, or a guaranteed logarithmic worst case. unordered_map is usually faster for plain lookups.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why is push_back on a vector amortized constant time?",
+     "a": "The capacity grows by a constant factor, so moving elements to a larger block is rare enough that the average cost per insertion is constant.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What must a comparator for std::sort guarantee?",
+     "a": "A strict weak ordering. In particular comp(a, a) must be false, so using <= is a bug that leads to undefined behavior.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-inheritance-virtual",
+   "section": "learn-cpp",
+   "title": "C++: Inheritance and Virtual Functions",
+   "summary": "Derived classes, dynamic dispatch, abstract classes, and virtual destructors.",
+   "level": "intermediate",
+   "prereqs": [
+    "cpp-smart-pointers-move"
+   ],
+   "related": [
+    "inheritance",
+    "polymorphism",
+    "java-inheritance-interfaces"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "A derived class builds on a base class and can replace the behavior of its virtual functions. When you call a virtual function through a base pointer or reference, the program runs the version that belongs to the real object. This choice is made at run time and is called dynamic dispatch.",
+   "why": "It lets you write code against one interface and add new types later without touching that code. The rules on destructors and slicing are easy to get wrong.",
+   "mental": "A base reference is a universal remote. You press the same play button, and the device in front of you decides what happens.",
+   "points": [
+    "Only functions marked virtual in the base are chosen by the real type of the object.",
+    "Write override on every replacement. The compiler then reports a signature that does not match.",
+    "A pure virtual function, written = 0, makes the class abstract, so no objects of it can be created.",
+    "Give a base class a public virtual destructor if objects are deleted through base pointers.",
+    "Copying a derived object into a base object keeps only the base part. This is slicing.",
+    "Constructors run from base to derived, and destructors run from derived to base.",
+    "Use public inheritance only when the derived type can stand in for the base type."
+   ],
+   "steps": [
+    "The vector holds two pointers of type Shape, a Square and a Circle.",
+    "For the Square, area runs the Square version and gives 9.",
+    "label is not virtual, so both calls run the Shape version.",
+    "For the Circle, area runs the Circle version and gives 12.",
+    "describe uses a reference, so dynamic dispatch still works inside it.",
+    "When main ends, the virtual destructor destroys each object correctly."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "One interface, two shapes",
+    "code": "#include <iostream>\n#include <memory>\n#include <vector>\n\nstruct Shape {\n    virtual ~Shape() = default;\n    virtual int area() const = 0;                 // pure virtual\n    const char* label() const { return \"shape\"; } // not virtual\n};\n\nstruct Square : Shape {\n    int side;\n    explicit Square(int s) : side(s) {}\n    int area() const override { return side * side; }\n    const char* label() const { return \"square\"; } // only hides\n};\nstruct Circle : Shape {\n    int r;\n    explicit Circle(int n) : r(n) {}\n    int area() const override { return 3 * r * r; } // rough pi\n};\nvoid describe(const Shape& s) {\n    std::cout << s.label() << ' ' << s.area() << '\\n';\n}\n\nint main() {\n    std::vector<std::unique_ptr<Shape>> all;\n    all.push_back(std::make_unique<Square>(3));\n    all.push_back(std::make_unique<Circle>(2));\n    for (const auto& p : all) describe(*p);\n}\n\n// Output:\n// shape 9\n// shape 12"
+   },
+   "usage": [
+    "Graphics tools keep a list of base pointers and call draw on each one.",
+    "Tests replace a real service with a fake class that derives from the same abstract interface."
+   ],
+   "mistakes": [
+    "Deleting a derived object through a base pointer when the base destructor is not virtual. That is undefined behavior.",
+    "Taking a base class parameter by value. The derived part is sliced off.",
+    "Calling a virtual function in a constructor and expecting the derived version. The derived part does not exist yet."
+   ],
+   "interview": [
+    {
+     "q": "How is dynamic dispatch usually implemented?",
+     "a": "Each object of a polymorphic class usually holds a hidden pointer to a table of function addresses for its class. The call looks up the entry. The standard does not require this design.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does a base class need a virtual destructor?",
+     "a": "So that deleting through a base pointer runs the derived destructor first. Without it the behavior is undefined.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between overriding and hiding?",
+     "a": "Overriding replaces a virtual function with the same signature and is chosen by the real type. Hiding only covers a base name and is chosen by the static type.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-lambdas",
+   "section": "learn-cpp",
+   "title": "C++: Lambda Expressions",
+   "summary": "Small unnamed functions that can capture variables around them.",
+   "level": "intermediate",
+   "prereqs": [
+    "cpp-stl-containers-algorithms"
+   ],
+   "related": [
+    "java-streams-lambdas",
+    "rust-collections-iterators",
+    "functions"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "A lambda expression creates an unnamed function object, called a closure, at the place where you need it. The square brackets list the outside variables it captures, by copy or by reference. The rest looks like a normal parameter list and function body.",
+   "why": "Algorithms such as sort and count_if take a small function as an argument. A lambda keeps that logic next to its use, and it can see local variables.",
+   "mental": "A closure is a worker with a small backpack. Capture by copy packs a photo of a value, and capture by reference packs a phone line to the original.",
+   "points": [
+    "[x] copies x when the lambda is created. [&x] refers to the original x.",
+    "[=] and [&] capture by default whatever the body uses.",
+    "Copies cannot be changed inside the body unless the lambda is marked mutable.",
+    "A mutable lambda changes its own stored copy, not the original variable.",
+    "[p = std::move(q)] creates a new captured variable, which allows moving into the closure.",
+    "Each lambda has its own unique type, so store it with auto. std::function can hold any callable with a given signature.",
+    "A lambda with no captures converts to a plain function pointer."
+   ],
+   "steps": [
+    "limit is 10, and by_copy stores that value.",
+    "by_ref stores a reference to limit instead.",
+    "limit changes to 20 after both lambdas exist.",
+    "by_copy still compares 15 with 10 and returns true.",
+    "by_ref compares 15 with 20 and returns false.",
+    "The mutable counter returns 1 and then 2 from its own copy.",
+    "sort uses a lambda to order the words by length."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "Captures and a custom sort",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    int limit = 10;\n    auto by_copy = [limit](int x) { return x > limit; };\n    auto by_ref = [&limit](int x) { return x > limit; };\n    limit = 20;\n    std::cout << by_copy(15) << ' ' << by_ref(15) << '\\n';\n\n    int n = 0;\n    auto counter = [n]() mutable { return ++n; };\n    int first = counter();\n    int second = counter();\n    std::cout << first << ' ' << second << ' ' << n << '\\n';\n\n    std::vector<std::string> words{\"kiwi\", \"fig\", \"banana\"};\n    std::sort(words.begin(), words.end(),\n              [](const auto& a, const auto& b) {\n                  return a.size() < b.size();\n              });\n    for (const auto& w : words) std::cout << w << ' ';\n    std::cout << '\\n';\n}\n\n// Output:\n// 1 0\n// 1 2 0\n// fig kiwi banana"
+   },
+   "usage": [
+    "User interface code attaches a lambda to a button to run when it is clicked.",
+    "Thread libraries take a lambda as the work that a new thread should do."
+   ],
+   "mistakes": [
+    "Returning or storing a lambda that captured a local by reference. The variable is gone when the lambda runs.",
+    "Using [=] in a member function and expecting a copy of the object. It captures the this pointer, not the members.",
+    "Expecting a captured copy to follow later changes to the original variable."
+   ],
+   "interview": [
+    {
+     "q": "What does the compiler create for a lambda?",
+     "a": "An unnamed class with a function call operator. Captured copies become data members of the closure object.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When should you capture by reference?",
+     "a": "When the lambda is used locally and ends before the captured variables do, such as in a call to an algorithm. Otherwise capture by copy.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the cost of std::function compared with auto?",
+     "a": "std::function hides the real type, so calls are indirect and storing a large closure may allocate memory. auto keeps the exact type and is easy to inline.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "cpp-exceptions-concurrency",
+   "section": "learn-cpp",
+   "title": "C++: Exceptions and Concurrency",
+   "summary": "Report errors by throwing, and share data between threads without races.",
+   "level": "advanced",
+   "prereqs": [
+    "cpp-smart-pointers-move",
+    "cpp-lambdas"
+   ],
+   "related": [
+    "threads",
+    "mutex",
+    "race-conditions",
+    "error-handling",
+    "rust-concurrency",
+    "java-threads"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-cpp"
+   ],
+   "what": "An exception carries an error from the place where it is found to a handler further up the call chain. The standard thread library starts threads and offers tools such as mutexes and atomics to coordinate them. RAII ties both topics together, because destructors run in both cases.",
+   "why": "Skipped cleanup and unprotected shared data are two of the hardest bugs to find. Both have simple, standard answers in modern C++.",
+   "mental": "An exception is a fire alarm: everyone leaves by the nearest exit, and each room is locked on the way out. A mutex is the single key to a shared room.",
+   "points": [
+    "Throw by value and catch by const reference. This avoids slicing.",
+    "Handlers are tried in order, so put derived types before base types.",
+    "During unwinding, every local object that was fully constructed is destroyed.",
+    "An exception that leaves a noexcept function calls std::terminate.",
+    "Two threads that use the same non-atomic data, with at least one writing and no synchronization, form a data race. That is undefined behavior.",
+    "std::lock_guard locks a mutex and unlocks it when the scope ends, even after an exception.",
+    "std::jthread, from C++20, joins in its destructor. A std::thread that is still joinable when destroyed ends the program."
+   ],
+   "steps": [
+    "The program starts four threads, and each one runs the same lambda.",
+    "Each thread adds to the total 1000 times.",
+    "lock_guard lets only one thread change the total at a time.",
+    "The inner block ends, so the jthread destructors wait for all threads.",
+    "The total is 4000 on every run.",
+    "parse_age throws, and control jumps to the matching handler.",
+    "The handler prints the message carried by the exception."
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "A safe counter and a thrown error",
+    "code": "#include <iostream>\n#include <mutex>\n#include <stdexcept>\n#include <thread>\n#include <vector>\n\nint parse_age(int n) {\n    if (n < 0)\n        throw std::invalid_argument(\"age is negative\");\n    return n;\n}\nint main() {\n    int total = 0;\n    std::mutex m;\n    {\n        std::vector<std::jthread> pool;\n        for (int t = 0; t < 4; ++t)\n            pool.emplace_back([&] {\n                for (int i = 0; i < 1000; ++i) {\n                    std::lock_guard<std::mutex> lock(m);\n                    ++total;\n                }\n            });\n    }                                   // all threads joined here\n    std::cout << total << '\\n';\n    try {\n        std::cout << parse_age(-3) << '\\n';\n    } catch (const std::invalid_argument& e) {\n        std::cout << \"error: \" << e.what() << '\\n';\n    }\n}\n\n// Output:\n// 4000\n// error: age is negative"
+   },
+   "usage": [
+    "Servers use a pool of threads with a locked queue of requests.",
+    "File and network libraries throw when an operation fails in a constructor, which has no return value."
+   ],
+   "mistakes": [
+    "Writing std::lock_guard<std::mutex>(m); without a name for the lock. The mutex is not held for the rest of the scope.",
+    "Locking two mutexes in a different order in different threads. This can deadlock, so use std::scoped_lock with both.",
+    "Catching an exception by value as a base type. The derived part is sliced off."
+   ],
+   "interview": [
+    {
+     "q": "What is stack unwinding?",
+     "a": "After a throw, control moves up to a matching handler. On the way, local objects are destroyed in reverse order of construction.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When is std::atomic better than a mutex?",
+     "a": "For one simple shared value, such as a counter or a flag. A mutex is needed when several values must change together.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why should destructors not throw?",
+     "a": "If a destructor throws while another exception is unwinding the stack, the program calls std::terminate. Destructors are noexcept by default for this reason.",
+     "level": "advanced"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "cpp-from-c",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v{1, 2, 3};\n    for (auto x : v) x *= 10;\n    for (auto& x : v) x += 1;\n    v.push_back(v.size());\n    for (int x : v) std::cout << x << ' ';\n    std::cout << '\\n';\n}",
+   "options": [
+    "11 21 31 3",
+    "2 3 4 4",
+    "2 3 4 3",
+    "1 2 3 3"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The first loop changes copies, so v is not affected. The second loop uses references and adds 1 to each element. push_back then adds the size before the call, which is 3."
+  },
+  {
+   "topic": "cpp-from-c",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n#include <string>\n\nvoid f(int) { std::cout << \"int \"; }\nvoid f(double) { std::cout << \"double \"; }\nvoid f(const std::string&) { std::cout << \"string \"; }\n\nint main() {\n    f('a');\n    f(2.5f);\n    f(\"hi\");\n    std::cout << '\\n';\n}",
+   "options": [
+    "int double string",
+    "string double string",
+    "int int string",
+    "It does not compile, because no version takes char"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "char is promoted to int, and float is promoted to double. Promotions are better matches than other conversions. The text \"hi\" converts to std::string through its constructor."
+  },
+  {
+   "topic": "cpp-references-const",
+   "type": "number",
+   "q": "What number does this C++ program print?\n\n#include <iostream>\n\nint& pick(int& a, int& b, bool first) {\n    return first ? a : b;\n}\n\nint main() {\n    int x = 1, y = 2;\n    pick(x, y, true) = 10;\n    int& r = pick(x, y, false);\n    r = x;\n    r += 5;\n    std::cout << x + y << '\\n';\n}",
+   "answer": [
+    25,
+    25
+   ],
+   "solution": "The first call returns a reference to x, so x becomes 10. r refers to y. r = x copies 10 into y, and r += 5 makes y 15. The sum is 10 + 15 = 25."
+  },
+  {
+   "topic": "cpp-references-const",
+   "type": "one",
+   "q": "Which marked line fails to compile, and why?\n\n#include <string>\n\nvoid show(const std::string& s) { (void)s; }\nvoid edit(std::string& s) { s += '.'; }\n\nint main() {\n    std::string a = \"a\";\n    const std::string b = \"b\";\n    show(a + b);   // line A\n    show(b);       // line B\n    edit(a);       // line C\n    edit(b);       // line D\n}",
+   "options": [
+    "Line A, because a + b is a temporary",
+    "Line D, because b is const and edit takes a non-const reference",
+    "Line B, because b is const",
+    "Line C, because a is not const"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "edit could change its argument, so it cannot accept the const string b. A const reference parameter accepts temporaries, const objects, and ordinary objects, so the calls to show are fine."
+  },
+  {
+   "topic": "cpp-classes-raii",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n\nstruct T {\n    char c;\n    explicit T(char x) : c(x) { std::cout << c; }\n    ~T() { std::cout << '~' << c; }\n};\n\nvoid f(bool early) {\n    T a('a');\n    if (early) return;\n    T b('b');\n}\n\nint main() {\n    f(true);\n    f(false);\n    std::cout << '\\n';\n}",
+   "options": [
+    "a~aab~a~b",
+    "ab~b~aab~b~a",
+    "a~aab~b~a",
+    "aab~b~a~a"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The first call builds a and returns early, so only a is destroyed: a~a. The second call builds a and b and destroys them in reverse order: ab~b~a."
+  },
+  {
+   "topic": "cpp-classes-raii",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n\nstruct Part {\n    explicit Part(int n) { std::cout << n; }\n};\n\nstruct Machine {\n    Part first;\n    Part second;\n    Machine(int x, int y) : first(x), second(y) { std::cout << 'M'; }\n};\n\nint main() {\n    Machine m(1, 2);\n    std::cout << '\\n';\n}",
+   "options": [
+    "12M",
+    "M12",
+    "21M",
+    "1M2"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Members are initialized before the constructor body runs, in the order they are declared in the class. So first prints 1, second prints 2, and then the body prints M."
+  },
+  {
+   "topic": "cpp-smart-pointers-move",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n#include <memory>\n#include <utility>\n\nint main() {\n    auto p = std::make_shared<int>(5);\n    auto q = p;\n    auto s = std::move(p);\n    *q = 8;\n    std::cout << s.use_count() << ' ' << *s << ' '\n              << (p == nullptr) << '\\n';\n}",
+   "options": [
+    "3 8 0",
+    "2 5 1",
+    "3 5 0",
+    "2 8 1"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "p and q share the integer, so there are 2 owners. Moving p into s transfers one share, so the count stays 2 and p becomes null. All owners see the same integer, so *s is 8."
+  },
+  {
+   "topic": "cpp-smart-pointers-move",
+   "type": "one",
+   "q": "Which marked line fails to compile, and why?\n\n#include <memory>\n#include <utility>\n\nint main() {\n    auto a = std::make_unique<int>(1);\n    auto b = std::move(a);      // line A\n    auto c = b;                 // line B\n    a = std::make_unique<int>(2); // line C\n    int v = *a;                 // line D\n    (void)v;\n}",
+   "options": [
+    "Line A, because a cannot be moved",
+    "Line B, because unique_ptr cannot be copied",
+    "Line C, because a was moved from",
+    "Line D, because a is null"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "unique_ptr is the only owner of its object, so its copy constructor is deleted. Moving is allowed. A moved-from unique_ptr can be given a new object, so lines C and D are fine."
+  },
+  {
+   "topic": "cpp-templates",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n\ntemplate <typename T>\nint calls(T) {\n    static int n = 0;\n    return ++n;\n}\n\nint main() {\n    calls(1);\n    calls(2);\n    calls(1.5);\n    int a = calls(3);\n    int b = calls(2.5);\n    std::cout << a << ' ' << b << '\\n';\n}",
+   "options": [
+    "4 5",
+    "3 3",
+    "1 1",
+    "3 2"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Each type gives a separate function with its own static variable. The int version has run three times when a is set. The double version has run twice when b is set."
+  },
+  {
+   "topic": "cpp-templates",
+   "type": "one",
+   "q": "Why does this C++ program fail to compile?\n\ntemplate <typename T>\nT add(T a, T b) { return a + b; }\n\nint main() {\n    auto x = add(1, 2);\n    auto y = add(1, 2.5);\n    auto z = add<double>(1, 2.5);\n    return static_cast<int>(x + y + z);\n}",
+   "options": [
+    "add(1, 2) is ambiguous",
+    "add<double> may not take an int argument",
+    "T is deduced as both int and double in add(1, 2.5)",
+    "A template cannot return its type parameter"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "In add(1, 2.5) the first argument suggests int and the second suggests double, so deduction fails. Naming the type in add<double>(1, 2.5) skips deduction, and the 1 is converted to double."
+  },
+  {
+   "topic": "cpp-stl-containers-algorithms",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<std::string, int> m{{\"b\", 2}, {\"a\", 1}};\n    if (m[\"c\"] == 0) m[\"b\"] += 5;\n    m.insert({\"a\", 100});\n    std::cout << m.size();\n    for (const auto& [k, v] : m) std::cout << ' ' << k << v;\n    std::cout << '\\n';\n}",
+   "options": [
+    "3 a1 b7 c0",
+    "2 a1 b7",
+    "3 a100 b7 c0",
+    "3 b7 a1 c0"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Reading m[\"c\"] inserts the key c with the value 0, so the test is true and b becomes 7. insert does nothing when the key exists, so a stays 1. A map is visited in key order."
+  },
+  {
+   "topic": "cpp-stl-containers-algorithms",
+   "type": "number",
+   "q": "What number does this C++ program print?\n\n#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v{4, 7, 4, 1, 4};\n    auto mid = std::remove(v.begin(), v.end(), 4);\n    int a = static_cast<int>(mid - v.begin());\n    int b = static_cast<int>(v.size());\n    v.erase(mid, v.end());\n    int c = static_cast<int>(v.size());\n    std::cout << 100 * a + 10 * b + c << '\\n';\n}",
+   "answer": [
+    252,
+    252
+   ],
+   "solution": "remove keeps 7 and 1 at the front and returns the new logical end, so a is 2. The size is still 5, so b is 5. Only erase shrinks the vector, so c is 2. The result is 200 + 50 + 2 = 252."
+  },
+  {
+   "topic": "cpp-inheritance-virtual",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n\nstruct A {\n    virtual ~A() = default;\n    virtual char f() const { return 'A'; }\n    char g() const { return 'a'; }\n};\nstruct B : A {\n    char f() const override { return 'B'; }\n    char g() const { return 'b'; }\n};\n\nint main() {\n    B b;\n    const A& r = b;\n    A copy = b;\n    std::cout << r.f() << r.g() << copy.f() << b.g() << '\\n';\n}",
+   "options": [
+    "BbBb",
+    "AaAb",
+    "BaAb",
+    "BaBb"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "f is virtual, so the call through the reference runs the B version. g is not virtual, so the reference uses the A version. copy is a real A object, because the B part was sliced off. b.g() uses the static type B."
+  },
+  {
+   "topic": "cpp-inheritance-virtual",
+   "type": "one",
+   "q": "Which marked line causes a compile error, and why?\n\nstruct Shape {\n    virtual ~Shape() = default;\n    virtual double area() const = 0;\n};\n\nstruct Square : Shape {\n    double s = 1;\n    double area() override { return s * s; }  // line A\n};\n\nint main() {\n    const Shape* p = nullptr;                 // line B\n    (void)p;\n}",
+   "options": [
+    "Line B, because Shape is abstract",
+    "Line A, because the function is missing const and so overrides nothing",
+    "Line A, because override is allowed only in the base class",
+    "No line, because the return types match"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "const is part of the signature of a member function. Without it, area in Square is a different function, and override makes the compiler report that. A pointer to an abstract class is allowed. Only objects of an abstract class are not."
+  },
+  {
+   "topic": "cpp-lambdas",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n\nint main() {\n    int a = 1, b = 1;\n    auto f = [a, &b]() mutable { a += 10; b += 10; return a + b; };\n    a = 100;\n    int x = f();\n    int y = f();\n    std::cout << x << ' ' << y << ' ' << a << ' ' << b << '\\n';\n}",
+   "options": [
+    "22 42 100 21",
+    "22 22 100 21",
+    "121 141 120 21",
+    "22 42 21 21"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The lambda copied a when it was 1, and keeps its own copy between calls. First call: 11 + 11 = 22. Second call: 21 + 21 = 42. The outer a stays 100, while b was captured by reference and ends at 21."
+  },
+  {
+   "topic": "cpp-lambdas",
+   "type": "one",
+   "q": "Why does this C++ program fail to compile?\n\n#include <iostream>\n\nint main() {\n    int count = 0;\n    auto tick = [count]() { ++count; };\n    tick();\n    std::cout << count << '\\n';\n}",
+   "options": [
+    "A lambda without parameters must omit the parentheses",
+    "count must be declared static to be captured",
+    "The lambda must state its return type",
+    "A variable captured by copy cannot be changed unless the lambda is mutable"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The call operator of a lambda is const by default, so captured copies are read-only. Adding mutable makes it compile but still changes only the copy. To change the outer count, capture it with [&count]."
+  },
+  {
+   "topic": "cpp-exceptions-concurrency",
+   "type": "one",
+   "q": "What does this C++ program print?\n\n#include <iostream>\n#include <stdexcept>\n\nstruct D { ~D() { std::cout << \"D \"; } };\n\nvoid g() {\n    D d;\n    throw std::out_of_range(\"x\");\n}\n\nint main() {\n    try {\n        g();\n        std::cout << \"after \";\n    } catch (const std::logic_error&) {\n        std::cout << \"logic \";\n    } catch (const std::exception&) {\n        std::cout << \"other \";\n    }\n    std::cout << \"end\\n\";\n}",
+   "options": [
+    "logic D end",
+    "D after logic end",
+    "D logic end",
+    "D other end"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "d is destroyed while the stack unwinds, before the handler body runs. out_of_range derives from logic_error, so the first handler matches and the second is skipped. The rest of the try block never runs."
+  },
+  {
+   "topic": "cpp-exceptions-concurrency",
+   "type": "many",
+   "q": "Two threads each run the loop below on the same variables. total is a plain int that starts at 0, and m is a std::mutex. Which changes would make the final total certain to be 2000? Select all that apply.\n\nfor (int i = 0; i < 1000; ++i) {\n    ++total;\n}",
+   "options": [
+    "Declare total as volatile int",
+    "Lock m with a named std::lock_guard at the start of the loop body",
+    "Declare total as std::atomic<int>",
+    "Have only one of the two threads lock m around ++total"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "The increment reads, adds, and writes, so two threads can overlap. A lock used by both threads or an atomic type makes each increment safe. volatile does not provide synchronization between threads, and a lock helps only when every thread uses it."
+  }
+ ],
+ "links": {
+  "cpp-from-c": [
+   {
+    "title": "Range-based for loop",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/range-for"
+   },
+   {
+    "title": "std::vector",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/container/vector"
+   }
+  ],
+  "cpp-references-const": [
+   {
+    "title": "Reference declaration",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/reference"
+   },
+   {
+    "title": "cv (const and volatile) type qualifiers",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/cv"
+   }
+  ],
+  "cpp-classes-raii": [
+   {
+    "title": "RAII",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/raii"
+   },
+   {
+    "title": "The rule of three/five/zero",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/rule_of_three"
+   }
+  ],
+  "cpp-smart-pointers-move": [
+   {
+    "title": "std::unique_ptr",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/memory/unique_ptr"
+   },
+   {
+    "title": "Move constructors",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/move_constructor"
+   }
+  ],
+  "cpp-templates": [
+   {
+    "title": "Function template",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/function_template"
+   },
+   {
+    "title": "Constraints and concepts",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/constraints"
+   }
+  ],
+  "cpp-stl-containers-algorithms": [
+   {
+    "title": "Containers library",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/container"
+   },
+   {
+    "title": "Algorithms library",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/algorithm"
+   }
+  ],
+  "cpp-inheritance-virtual": [
+   {
+    "title": "virtual function specifier",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/virtual"
+   },
+   {
+    "title": "Derived classes",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/derived_class"
+   }
+  ],
+  "cpp-lambdas": [
+   {
+    "title": "Lambda expressions",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/lambda"
+   },
+   {
+    "title": "std::sort",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/algorithm/sort"
+   }
+  ],
+  "cpp-exceptions-concurrency": [
+   {
+    "title": "Throwing exceptions",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/language/throw"
+   },
+   {
+    "title": "Concurrency support library",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/cpp/thread"
+   }
+  ]
+ }
+}

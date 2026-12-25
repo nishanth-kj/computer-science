@@ -1,0 +1,1203 @@
+{
+ "lessons": [
+  {
+   "slug": "usability",
+   "section": "hci",
+   "title": "Usability and Interaction Design",
+   "summary": "Making a product that people can learn quickly, use without mistakes, and not resent.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "web-accessibility",
+    "user-research"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "Human–computer interaction studies how people use computers and how to design for them. Usability is how effectively, efficiently, and pleasantly specific people reach their goals with a product.",
+   "why": "A correct program that people cannot work out is a failed program. Interface confusion causes support costs, abandoned purchases, and sometimes accidents.",
+   "mental": "A door. If it needs a sign saying \"pull\", the handle is wrong.",
+   "points": [
+    "Nielsen's heuristics include visible system status, matching the real world, user control, consistency, and preventing errors.",
+    "An affordance is what an object lets you do. A signifier is the cue that tells you so.",
+    "Feedback within about 0.1 s feels instant, and past about 1 s people notice that they are waiting.",
+    "Fitts's Law: the time to reach a target grows with its distance and shrinks with its size."
+   ],
+   "steps": [
+    "The person forms a goal",
+    "They look for something that seems to do it",
+    "They act",
+    "The system shows what happened",
+    "They compare the result with the goal"
+   ],
+   "usage": [
+    "App and website design",
+    "Medical devices and cockpits"
+   ],
+   "mistakes": [
+    "Asking \"Are you sure?\" for everything. People stop reading, so offer undo.",
+    "Assuming that users are like the people who built the product."
+   ],
+   "interview": [
+    {
+     "q": "Why is undo better than a confirmation box?",
+     "a": "It does not interrupt the common case, and it still helps after a real mistake, which people usually notice afterwards.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does Fitts's Law suggest for a mobile button?",
+     "a": "Make important targets large and place them near the thumb.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "user-research",
+   "section": "hci",
+   "title": "User Research and Usability Testing",
+   "summary": "Watching real people try to do real tasks, because their behavior is more reliable than anyone's opinion.",
+   "level": "beginner",
+   "prereqs": [
+    "usability"
+   ],
+   "related": [
+    "requirements"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "User research finds out who the users are, what they are trying to do, and where they struggle. A usability test gives a few people realistic tasks and observes them without helping.",
+   "why": "Teams are too close to their product to see its problems. A few short sessions can reveal more than weeks of discussion.",
+   "mental": "Watching someone follow your directions to your house. You find the missing turning only when they miss it.",
+   "points": [
+    "Interviews explore why, surveys measure how many, and tests show what people actually do.",
+    "For finding problems, about five people per round is a common rule of thumb. Several small rounds beat one large one.",
+    "An A/B test compares two versions with random groups. It shows which did better, but not why.",
+    "Ask people to think aloud, and ask about past behavior and not future intentions."
+   ],
+   "steps": [
+    "Choose the question you need answered",
+    "Find people who resemble your users",
+    "Give them a task and not instructions",
+    "Stay quiet and watch where they stop",
+    "Fix the biggest problem and test again"
+   ],
+   "usage": [
+    "Product design teams",
+    "Improving public services and forms"
+   ],
+   "mistakes": [
+    "Asking \"Would you use this?\". People are kind and poor at predicting themselves.",
+    "Stopping an A/B test as soon as it looks good, which produces false winners."
+   ],
+   "interview": [
+    {
+     "q": "What is wrong with the task \"Click the settings icon to change your password\"?",
+     "a": "It gives away the answer. Say \"You think someone knows your password. What would you do?\".",
+     "level": "beginner"
+    },
+    {
+     "q": "When do you use an A/B test and when a usability test?",
+     "a": "Use an A/B test to measure which version performs better with many users. Use a usability test to learn why people struggle.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "interaction-laws",
+   "section": "hci",
+   "title": "Interaction Laws and Prototypes",
+   "summary": "Predicting how long an action takes, and testing cheap versions before building.",
+   "level": "intermediate",
+   "prereqs": [
+    "usability"
+   ],
+   "related": [
+    "user-research",
+    "inclusive-design",
+    "estimation"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "Some human limits are regular enough to calculate. Fitts's law gives the time to reach a target, and Hick's law gives the time to choose among options. A prototype is a cheap model of a design that lets you test such predictions with real people.",
+   "why": "Moving a button costs nothing on paper and a week in finished code. Good predictions tell you what to try first.",
+   "mental": "Throwing a ball into a bucket. A near, wide bucket is quick, and a far, narrow one needs care.",
+   "points": [
+    "Fitts: T = a + b × log₂(D ÷ W + 1), with distance D and target width W.",
+    "Screen edges and corners stop the pointer, so targets there act as if they were very large.",
+    "Hick: T = a + b × log₂(n + 1) for n equally likely, familiar choices.",
+    "Working memory is small. Let people recognize an option on the screen, and do not make them recall it.",
+    "Low-fidelity prototypes test structure and wording. High-fidelity ones test detail and motion.",
+    "Put actions that destroy data away from common ones."
+   ],
+   "steps": [
+    "The designer lists the steps of a common task",
+    "The designer estimates the time for each step",
+    "The designer sketches two versions on paper",
+    "Five people try to do the task with each sketch",
+    "The designer watches where they stop or go wrong",
+    "The designer changes the sketch and tests again",
+    "The team builds the version that worked"
+   ],
+   "usage": [
+    "Placing buttons and menus",
+    "Choosing between two designs early"
+   ],
+   "mistakes": [
+    "Polishing a prototype so much that nobody dares to criticize it.",
+    "Using Hick's law for a long unsorted list. Reading such a list takes time in proportion to its length."
+   ],
+   "interview": [
+    {
+     "q": "Why are large buttons near the thumb good on a phone?",
+     "a": "Distance falls and width grows, so both parts of Fitts's law reduce the time and the errors.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What can a paper prototype not tell you?",
+     "a": "Real response time, motion, and how the design feels in daily use.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A button is 70 mm away and 10 mm wide. The difficulty is log₂(70 ÷ 10 + 1) = 3 bits. With a = 50 ms and b = 150 ms per bit, the time is 50 + 450 = 500 ms. Doubling the width gives log₂(4.5) ≈ 2.17 bits and about 375 ms."
+    }
+   ]
+  },
+  {
+   "slug": "inclusive-design",
+   "section": "hci",
+   "title": "Inclusive and Accessible Design",
+   "summary": "Designing for the full range of people, not for an imagined average user.",
+   "level": "beginner",
+   "prereqs": [
+    "usability"
+   ],
+   "related": [
+    "web-accessibility",
+    "user-research",
+    "engineering-ethics"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "Inclusive design starts from the many ways people differ: in sight, hearing, movement, thinking, language, age, and device. Accessibility makes sure that people with disabilities can use the result. Clear rules such as WCAG turn this goal into checks.",
+   "why": "About one person in six in the world has a significant disability, and everyone is limited at times: one hand full, bright sun, or a noisy train.",
+   "mental": "A ramp beside the stairs. It was built for wheelchairs, and parents with prams and people with suitcases use it all day.",
+   "points": [
+    "WCAG has four principles: perceivable, operable, understandable, and robust.",
+    "Never use color as the only signal. Add a word, a shape, or a pattern.",
+    "WCAG 2.2 at level AA asks for pointer targets of at least 24 by 24 CSS pixels, with some exceptions.",
+    "Give captions for speech, text for images, and control over motion.",
+    "Leave room for longer translations and for text that runs from right to left.",
+    "Automatic tools find only part of the problems. Test with a keyboard, a screen reader, and disabled people."
+   ],
+   "steps": [
+    "The team lists people whom the design might shut out",
+    "The team invites some of them to take part",
+    "The designer offers more than one way to do each task",
+    "The developer uses native controls with proper labels",
+    "The tester completes the task with only a keyboard",
+    "A screen reader user tries the task",
+    "The team fixes what stopped them and tests again"
+   ],
+   "usage": [
+    "Public services and banking",
+    "Any product with a wide audience"
+   ],
+   "mistakes": [
+    "Leaving accessibility to the last week, when the structure can no longer change.",
+    "Adding an overlay tool and assuming that the page is now accessible."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between accessibility and inclusive design?",
+     "a": "Accessibility is a quality of the result that can be checked. Inclusive design is the way of working that brings different people in from the start.",
+     "level": "beginner"
+    },
+    {
+     "q": "What are permanent, temporary, and situational limits?",
+     "a": "One arm, an arm in a cast, and an arm holding a baby. One good one-handed design helps all three.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A form marks errors only with a red border. A user who cannot tell red from green sees nothing wrong. The fix adds an icon and the sentence Enter a date after today beside the field and links it to the field in code. Now sight, color, and a screen reader each give the same message."
+    }
+   ]
+  },
+  {
+   "slug": "visual-design-principles",
+   "section": "hci",
+   "title": "Visual Perception and Design Principles",
+   "summary": "Using the way eyes group and rank things to make a screen clear at a glance.",
+   "level": "beginner",
+   "prereqs": [
+    "usability"
+   ],
+   "related": [
+    "color-typography",
+    "interaction-laws",
+    "design-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "People do not read a screen from corner to corner. The eye first groups shapes and notices what stands out. Design principles such as proximity, similarity, alignment, and contrast use these habits to show what belongs together and what matters most.",
+   "why": "A layout that fights perception makes people search. One that uses it needs fewer lines, boxes, and instructions.",
+   "mental": "Guests at a party. You guess who came together from who stands close, without asking anyone.",
+   "points": [
+    "Gestalt principles describe grouping: things that are near, alike, enclosed, or aligned on a path look like one group.",
+    "Proximity is usually stronger than a small difference in color. Fix the spacing before adding boxes.",
+    "Figure and ground: people separate an object from its background. Dimming the page makes a dialog the figure.",
+    "Visual hierarchy comes from size, weight, contrast, and position. One main action per screen should win.",
+    "Preattentive features such as color, size, and direction are seen in under about a quarter of a second, before conscious reading.",
+    "White space is not waste. It separates groups and gives important items room."
+   ],
+   "steps": [
+    "The eye takes in the whole screen at once",
+    "Strong contrast pulls attention first",
+    "Near and similar items merge into groups",
+    "The largest text is read as the title",
+    "The person scans the groups for a match",
+    "They look inside only one group",
+    "They find the action and press it"
+   ],
+   "usage": [
+    "Pages, dashboards, and forms",
+    "Slides, posters, and signs"
+   ],
+   "mistakes": [
+    "Making everything bold. If all items stand out, none does.",
+    "Placing a label at the same distance from the field above and the field below, so that nobody can tell which one it names."
+   ],
+   "interview": [
+    {
+     "q": "How do you test visual hierarchy quickly?",
+     "a": "Blur the design or look at it for five seconds. The items still visible or remembered are the ones it stresses.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why does a red button among gray ones get found at once?",
+     "a": "Color is processed before focused attention, so search time hardly grows with the number of gray buttons.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A form has 12 fields spaced 16 pixels apart, and people read it as one long list. The designer makes three groups of 4, with 8 pixels inside a group and 32 between groups. The ratio of 4 to 1 makes the groups obvious, and no lines are needed. A person looking for the postal code now scans 3 headings and then 4 fields, at most 7 items instead of 12."
+    }
+   ]
+  },
+  {
+   "slug": "prototyping",
+   "section": "hci",
+   "title": "Prototyping",
+   "summary": "Making a quick, cheap version of an idea to learn whether it works before building it.",
+   "level": "beginner",
+   "prereqs": [
+    "usability",
+    "user-research"
+   ],
+   "related": [
+    "heuristic-evaluation",
+    "design-systems",
+    "requirements"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "A prototype is an unfinished model of a product made to answer a question. It can be a paper sketch, a set of linked screens, or a working piece of code. Its fidelity says how close it looks and behaves to the final product.",
+   "why": "Changing a sketch takes minutes, and changing finished software takes weeks. Prototypes let you be wrong cheaply.",
+   "mental": "A dress rehearsal with cardboard scenery. You learn whether the play works before paying for the real set.",
+   "points": [
+    "Start from the question. A question about order needs paper, one about animation needs code.",
+    "Low fidelity invites honest criticism, because people see that it is easy to change. High fidelity tests details and looks.",
+    "A horizontal prototype shows many features on the surface. A vertical one makes a single feature work all the way down.",
+    "In a Wizard of Oz test, a hidden person plays the part of the computer, so that you can test a voice assistant before one exists.",
+    "Use realistic text and data. Filler text hides problems such as long names and empty lists.",
+    "Decide in advance whether the prototype will be thrown away, and say so."
+   ],
+   "steps": [
+    "The team writes down one risky question",
+    "They pick the cheapest form that can answer it",
+    "They build it in hours, not weeks",
+    "A few people try real tasks on it",
+    "The team watches where they stop",
+    "The design is changed the same day",
+    "The next round tests the change"
+   ],
+   "usage": [
+    "Apps, websites, and devices",
+    "Agreeing on what a requirement really means"
+   ],
+   "mistakes": [
+    "Falling in love with the prototype and defending it, when its job is to be criticized.",
+    "Shipping quick prototype code as the product. It has no tests, no security, and no error handling."
+   ],
+   "interview": [
+    {
+     "q": "What is the danger of a very polished early prototype?",
+     "a": "People comment on colors instead of the idea, they hold back criticism, and managers may think the product is almost finished.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you test an idea whose technology does not exist yet?",
+     "a": "Fake it with a hidden person or prepared answers. You learn whether people want it and how they talk to it.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A clinic plans online booking. The team draws 6 paper screens in 2 hours and tests 5 people. Four of the 5 look for a doctor by name, but the first screen asks for a department. The team swaps the order in 10 minutes, and in the next round 5 of 5 finish. Finding the same problem after 6 weeks of coding might have cost a week of rework."
+    }
+   ]
+  },
+  {
+   "slug": "heuristic-evaluation",
+   "section": "hci",
+   "title": "Heuristic Evaluation",
+   "summary": "Finding design problems by checking an interface against a short list of proven rules.",
+   "level": "beginner",
+   "prereqs": [
+    "usability"
+   ],
+   "related": [
+    "user-research",
+    "prototyping",
+    "interaction-laws"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "In a heuristic evaluation, a few evaluators each go through an interface alone, note every place that breaks a known usability principle, and rate how serious it is. They then combine their lists. The best-known set is the ten heuristics of Jakob Nielsen.",
+   "why": "It needs no test users and takes a day or less, so the obvious faults are fixed before you spend real users' time.",
+   "mental": "A driving instructor in the passenger seat with a checklist. They spot bad habits quickly, but they are not the traffic.",
+   "points": [
+    "Rules about information: show the system's status, use the user's words, and be consistent.",
+    "Rules about control: offer undo and exit, prevent errors, and give shortcuts to experts.",
+    "Rules about load: let people recognize and not recall, keep screens simple, write helpful error messages, and offer help.",
+    "Evaluators work alone first, because a group soon follows one opinion. Three to five people are usual, since each one finds different problems.",
+    "Severity runs from 0 (not a problem) to 4 (must fix before release), judged by how often it happens, how much it hurts, and whether it persists.",
+    "A related method, the cognitive walkthrough, asks at each step whether a new user would know what to do and see that it worked."
+   ],
+   "steps": [
+    "Choose the tasks and the list of rules",
+    "Each evaluator goes through the interface alone",
+    "They note each problem and the rule it breaks",
+    "The lists are merged and repeats removed",
+    "Everyone rates the severity",
+    "The average ratings set the order of fixes",
+    "A test with real users checks what is left"
+   ],
+   "usage": [
+    "Reviewing a design before user tests",
+    "Comparing competing products"
+   ],
+   "mistakes": [
+    "Writing \"confusing screen\" with no rule and no place. Nobody can act on it.",
+    "Using it in place of tests with users. Experts miss problems of knowledge that only real users have."
+   ],
+   "interview": [
+    {
+     "q": "An app shows \"Error 0x80\" after a failed save. Which rules does it break?",
+     "a": "Speaking the user's language and helping people recover from errors. A better message says what failed, that the text is safe, and what to do next.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why not use twenty evaluators?",
+     "a": "Each new one mostly finds problems already listed. Fixing them and testing again gives more value.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Suppose each evaluator finds about 31% of the problems. The share found by n people is 1 − 0.69^n: one finds 31%, three find 1 − 0.329 = 67%, and five find 1 − 0.156 = 84%. In an app, five people list 24 different problems. A missing undo for deleting a photo is rated 4, 4, 3, 4, 4, average 3.8, so it is fixed first."
+    }
+   ]
+  },
+  {
+   "slug": "color-typography",
+   "section": "hci",
+   "title": "Color and Typography in Interfaces",
+   "summary": "Choosing colors and type that people can read, tell apart, and understand.",
+   "level": "beginner",
+   "prereqs": [
+    "visual-design-principles"
+   ],
+   "related": [
+    "web-accessibility",
+    "design-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "Typography arranges text: the typeface, size, weight, line length, and spacing. Color in an interface shows meaning, state, and importance. Both are judged first by whether people can read the content in real conditions.",
+   "why": "Most of any interface is text. If the letters are too pale or too tight, no other feature can save it.",
+   "mental": "A road sign. Its colors and letters are chosen for a driver at speed in the rain, and not for a gallery.",
+   "points": [
+    "Contrast ratio = (L1 + 0.05) ÷ (L2 + 0.05), where L1 is the lighter relative luminance and L2 the darker, from 0 to 1. It runs from 1 to 21.",
+    "WCAG level AA asks for at least 4.5 for normal text and 3 for large text and for parts of controls.",
+    "Body text of about 16 pixels, lines of 45 to 75 characters, and a line height near 1.5 are good starting points.",
+    "Use a type scale, a fixed set of sizes made with one ratio, and not a new size for each case.",
+    "Give each color a role, such as text, surface, action, or danger, and use it the same way everywhere.",
+    "Dark mode is not a simple inversion. Use dark gray surfaces and less saturated colors, and check the contrast again."
+   ],
+   "steps": [
+    "The designer picks roles before colors",
+    "Each role gets a light and a dark value",
+    "The contrast of each text pair is computed",
+    "Pairs that fail are made darker or lighter",
+    "Sizes are taken from the type scale",
+    "Line length and spacing are set for reading",
+    "The page is checked in sun, at night, and in gray"
+   ],
+   "usage": [
+    "Apps, websites, and documents",
+    "Charts and maps"
+   ],
+   "mistakes": [
+    "Showing errors only in red. Add an icon and words, so that people who cannot see red still understand.",
+    "Placing text on a photo with no dark layer behind it. The contrast changes from letter to letter."
+   ],
+   "interview": [
+    {
+     "q": "Why not use pure black text on pure white everywhere?",
+     "a": "It has the highest contrast and is allowed, but some readers find it harsh on long pages. A very dark gray still has a ratio far above 4.5.",
+     "level": "beginner"
+    },
+    {
+     "q": "How many typefaces does an interface need?",
+     "a": "One or two. Hierarchy comes from size, weight, and space, and each extra font adds loading time and noise.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Gray text with luminance 0.20 stands on white with luminance 1. The ratio is (1 + 0.05) ÷ (0.20 + 0.05) = 1.05 ÷ 0.25 = 4.2, which fails 4.5 for normal text. Darkening it to 0.18 gives 1.05 ÷ 0.23 = 4.57, which passes. For a type scale with base 16 and ratio 1.25, the sizes are 16, 20, 25, and 31.25 pixels."
+    }
+   ]
+  },
+  {
+   "slug": "design-systems",
+   "section": "hci",
+   "title": "Design Systems",
+   "summary": "One shared set of design decisions and components that many teams build from.",
+   "level": "intermediate",
+   "prereqs": [
+    "visual-design-principles",
+    "frontend-frameworks"
+   ],
+   "related": [
+    "color-typography",
+    "inclusive-design",
+    "build-tools",
+    "software-documentation"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "A design system is a library of reusable interface parts together with the rules for using them. It includes named values for color and spacing, coded components such as buttons, and written guidance for words, layout, and accessibility.",
+   "why": "Without one, ten teams build ten kinds of button, each with its own bugs. With one, a fix in a single place reaches every product.",
+   "mental": "A box of building bricks. The pieces are standard, so builders spend their time on what to build.",
+   "points": [
+    "Design tokens are named values. A raw token such as blue-600 feeds a semantic token such as color-action, which components use.",
+    "Dark mode or a new brand changes the semantic tokens and leaves the components alone.",
+    "Each component defines its states: default, hover, focus, active, disabled, loading, and error.",
+    "Accessibility is built in once, including keyboard use, focus, and roles, so every product receives it.",
+    "Version the library and announce breaking changes, because other teams depend on it.",
+    "A style guide shows looks. A design system also provides working code, rules, and people who maintain it."
+   ],
+   "steps": [
+    "A team finds the same part built many ways",
+    "They agree on one version and its rules",
+    "Values are moved into named tokens",
+    "The component is coded, tested, and documented",
+    "Product teams replace their own copies",
+    "A problem is fixed once in the library",
+    "Every product receives the fix in an update"
+   ],
+   "usage": [
+    "Companies with several products",
+    "Government websites with many authors"
+   ],
+   "mistakes": [
+    "Building fifty components before any product asks for them. Start with the parts most often repeated.",
+    "Naming tokens by their look, such as red-text. The name becomes wrong when the brand color changes. Use error-text."
+   ],
+   "interview": [
+    {
+     "q": "When should a product not use the shared component?",
+     "a": "When its need is truly different. The team should build it, share what it learned, and add it to the system if others need it too.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you measure success?",
+     "a": "By how much of the products uses the system, how quickly teams build screens, and how many repeated interface bugs disappear.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A company has 8 apps with 23 button styles. An accessible button takes 2 days to build, so 8 teams spend 16 days. A shared one takes 5 days, plus half a day for each app to adopt it, or 5 + 4 = 9 days. Later the focus outline must change. Before, that was 8 fixes. Now it is one change to one token and a version update from 2.3.0 to 2.3.1."
+    }
+   ]
+  },
+  {
+   "slug": "information-architecture",
+   "section": "hci",
+   "title": "Information Architecture",
+   "summary": "Organizing and naming content so that people can find it and know where they are.",
+   "level": "beginner",
+   "prereqs": [
+    "usability",
+    "user-research"
+   ],
+   "related": [
+    "seo-basics",
+    "mobile-ui-navigation",
+    "visual-design-principles"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "Information architecture is the structure behind an interface: how content is grouped, what the groups are called, how people move between them, and how they search. It comes before layout, as a floor plan comes before the furniture.",
+   "why": "People leave when they cannot find something, even if it exists. Good groups and labels solve more than a bigger search box.",
+   "mental": "A supermarket. You find rice in a shop you have never visited because the aisles follow what shoppers expect.",
+   "points": [
+    "Four parts: organization (groups), labels (names), navigation (moving), and search.",
+    "Exact schemes, such as by letter or date, suit people who know the name. Topic and task schemes suit people who are exploring.",
+    "Card sorting lets people group cards. In an open sort they name the groups, and in a closed sort the groups are given.",
+    "Tree testing checks a finished structure. People look for an item in a plain text menu with no design to help them.",
+    "A broad, shallow structure usually beats a narrow, deep one, because each wrong turn costs a step back.",
+    "Every page should answer three questions: where am I, what is here, and where can I go. Clear links give a good information scent."
+   ],
+   "steps": [
+    "List all the content that exists",
+    "Ask people to sort it into groups",
+    "Look for the groups most people agree on",
+    "Name each group with the users' own words",
+    "Draw the structure as a tree",
+    "Test whether people find items in the tree",
+    "Fix the weak labels, then design the pages"
+   ],
+   "usage": [
+    "Large websites and intranets",
+    "App menus and help centers"
+   ],
+   "mistakes": [
+    "Copying the company's departments into the menu. Visitors do not know who owns what.",
+    "Using a label such as Resources or More for everything that did not fit elsewhere."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between card sorting and tree testing?",
+     "a": "Card sorting helps create groups from people's expectations. Tree testing checks whether people can find things in a structure you have already made.",
+     "level": "beginner"
+    },
+    {
+     "q": "Is it true that everything must be within three clicks?",
+     "a": "No firm evidence supports that limit. People keep going if each click clearly brings them closer. Clear labels matter more than the count.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A university site has 60 topics. In a card sort, 15 students group them, and 13 of 15 put \"exam retake\" with \"Exams\", while staff had it under \"Regulations\". In a tree test of the old menu, 6 of 20 people find it, a success rate of 30%. After it moves to \"Exams\", 17 of 20 find it, or 85%. No page design changed."
+    }
+   ]
+  },
+  {
+   "slug": "mobile-voice-interfaces",
+   "section": "hci",
+   "title": "Designing for Touch and Voice",
+   "summary": "How design changes when the pointer is a thumb, or when there is no screen at all.",
+   "level": "intermediate",
+   "prereqs": [
+    "usability",
+    "interaction-laws"
+   ],
+   "related": [
+    "mobile-ui-navigation",
+    "inclusive-design",
+    "information-architecture"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "On a phone, people hold the device, touch with wide fingers, and are often interrupted. In a voice interface, people speak and listen, so there is nothing to look at. Each setting has its own limits, and a shrunken desktop design fits neither.",
+   "why": "Phones carry a large share of all web visits, and speakers, cars, and watches add more. Designs made only for a desk fail there.",
+   "mental": "Talking to a shopkeeper through a small window or over the phone. You ask for one thing at a time and confirm it.",
+   "points": [
+    "Put frequent actions in the lower half of the screen, where the thumb reaches when one hand holds the phone.",
+    "Gestures are invisible. Pair each one with a visible control, and keep the platform's meanings.",
+    "Expect interruptions: save the state at once, and let people continue where they stopped.",
+    "Speech is slow and gone once heard. Offer about three options at a time, with the most important first.",
+    "A voice request is matched to an intent (the goal) and slots (its details), such as setting a timer for ten minutes.",
+    "Confirm by risk: just do harmless actions, repeat back those that can be undone, and ask before those that cost money."
+   ],
+   "steps": [
+    "The person says the wake word and a request",
+    "The device records and turns speech into text",
+    "The system finds the intent and the slots",
+    "A missing slot leads to one short question",
+    "The system judges how risky the action is",
+    "It confirms, or simply does it",
+    "It answers in a short sentence"
+   ],
+   "usage": [
+    "Phone apps and car systems",
+    "Smart speakers and phone support lines"
+   ],
+   "mistakes": [
+    "Reading a long menu aloud. After the fifth option, people have forgotten the first.",
+    "Hiding a needed action behind a long press with no sign that it exists."
+   ],
+   "interview": [
+    {
+     "q": "How should a voice interface react when it does not understand?",
+     "a": "Not by repeating the same question. Say what was understood, offer an example of what can be said, and after a second failure offer another way, such as the screen or a person.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is hover a poor choice on touch screens?",
+     "a": "A finger is either touching or not, so there is no hover. Information shown only on hover cannot be reached.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A person says \"Wake me at seven\". The intent is set-alarm and the slot time is 7:00, but morning or evening is unknown. It is 22:15 now, so the next seven is 07:00. The system answers \"Alarm set for 7 a.m. tomorrow\". This repeats the guess in one line, so a mistake can be corrected. For \"Send Sam 200 dollars\", it asks \"Send 200 dollars to Sam Lee?\" and waits for a yes."
+    }
+   ]
+  },
+  {
+   "slug": "ab-testing",
+   "section": "hci",
+   "title": "Evaluating Designs with A/B Tests",
+   "summary": "Showing two versions to random groups of users and measuring which one really does better.",
+   "level": "intermediate",
+   "prereqs": [
+    "user-research",
+    "hypothesis-testing"
+   ],
+   "related": [
+    "usability",
+    "engineering-ethics",
+    "deployment-strategies"
+   ],
+   "tags": [
+    "core-concept",
+    "hci"
+   ],
+   "what": "An A/B test is a controlled experiment on a live product. Each user is assigned at random to version A or version B, one main measure is compared, and a statistical test says whether the difference is larger than chance would explain.",
+   "why": "Before-and-after comparisons are fooled by weekends, holidays, and ads. Random groups at the same time share all of that, so the design is the only steady difference.",
+   "mental": "Two identical fields under the same rain, with new seed in only one of them.",
+   "points": [
+    "Assign by user, not by visit, usually with a hash of the user ID, so that each person always sees the same version.",
+    "Choose one main measure, the smallest effect worth having, and the sample size before you start.",
+    "Users needed per group are about 16 × p × (1 − p) ÷ d², for a base rate p and a difference d, at 5% significance and 80% power.",
+    "Checking every day and stopping at the first good result raises false alarms far above 5%. Use a fixed size or a sequential method.",
+    "Watch guardrail measures, such as errors, speed, and refunds, that must not get worse.",
+    "If the group sizes differ from the plan by more than chance, the assignment is broken and the result cannot be trusted."
+   ],
+   "steps": [
+    "The team writes a hypothesis and one measure",
+    "They compute how many users are needed",
+    "Each user is assigned at random",
+    "Both versions run at the same time",
+    "The test runs for full weeks to its planned size",
+    "The difference is compared with chance",
+    "The team ships, drops, or refines the idea"
+   ],
+   "usage": [
+    "Shops, search engines, and apps",
+    "Checking a machine learning model in production"
+   ],
+   "mistakes": [
+    "Testing twenty measures and reporting the one that won. By chance, about one in twenty passes at 5%.",
+    "Reading \"not significant\" as \"no difference\". The test may simply have been too small."
+   ],
+   "interview": [
+    {
+     "q": "When is an A/B test the wrong tool?",
+     "a": "When traffic is low, when the change cannot be fairly shown to only half the users, when it could harm people, or when you need to know why. Use interviews or usability tests there.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the novelty effect?",
+     "a": "Regular users click something because it is new. The gain fades, so run the test for several weeks and look at new users separately.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Checkout converts 5%, and the team wants to detect a rise of 1 point. They need about 16 × 0.05 × 0.95 ÷ 0.01² = 7,600 users per group. They run 10,000 in each. A gets 500 orders (5.0%), and B gets 570 (5.7%). The pooled rate is 5.35%, the standard error is about 0.318 points, and z = 0.70 ÷ 0.318 = 2.20. That is above 1.96, so the difference is significant at the 5% level."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "usability",
+   "type": "number",
+   "q": "A form of Fitts's Law gives the time to reach a target as 100 + 150 × log2(2D ÷ W) milliseconds, where D is the distance and W is the width of the target. A button is 480 pixels away and 60 pixels wide. What time does the law predict, in milliseconds?",
+   "answer": [
+    700,
+    700
+   ],
+   "solution": "2D ÷ W = 960 ÷ 60 = 16, and log2(16) = 4. The time is 100 + 150 × 4 = 700 ms. Doubling the width to 120 pixels would make the logarithm 3 and the time 550 ms, the same gain as halving the distance."
+  },
+  {
+   "topic": "usability",
+   "type": "one",
+   "q": "People click \"Pay\" and nothing on the screen changes for four seconds, so many of them click it again. Which usability heuristic is broken most directly?",
+   "options": [
+    "Match with the real world",
+    "Recognition rather than recall",
+    "Consistency and standards",
+    "Visibility of system status"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The system is working but does not say so, and users reasonably conclude that their click was missed. Changing the button to \"Processing\" at once would show the status, and disabling it would also prevent the error. The wording, the user's memory, and consistency with other pages are not the issue here."
+  },
+  {
+   "topic": "user-research",
+   "type": "number",
+   "q": "A problem in a design affects 30% of users. You test with 5 people chosen at random. What is the probability, as a percentage to one decimal place, that at least one of them meets the problem?",
+   "answer": [
+    83.1,
+    83.3
+   ],
+   "solution": "The chance that one person does not meet it is 0.7, and that none of the five does is 0.7^5 ≈ 0.168. So at least one meets it with probability 1 − 0.168 ≈ 0.832, or 83.2%. A problem that affects only 5% of users would show up in about 23% of such tests, so small rounds find common problems best."
+  },
+  {
+   "topic": "user-research",
+   "type": "one",
+   "q": "You are interviewing people to learn whether a trip-planning tool is worth building. Which question will give the most reliable evidence?",
+   "options": [
+    "Can you tell me how you planned your most recent trip?",
+    "Would you use an app that planned all your trips for you?",
+    "How much would you like having your trips planned faster?",
+    "Do you agree that planning a trip takes far too much time?"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Asking about a recent real event brings out what the person did, where it was hard, and what they already use. People are poor at predicting their own future behavior and tend to be polite, so \"would you\" gets false yeses. The other two suggest the answer that the interviewer hopes for."
+  },
+  {
+   "topic": "interaction-laws",
+   "type": "number",
+   "q": "A target is 150 mm away and 10 mm wide. Fitts's law is T = 100 + 120 × log₂(D ÷ W + 1), in milliseconds. What time does it predict?",
+   "answer": [
+    580,
+    580
+   ],
+   "solution": "log₂(15 + 1) = 4. The time is 100 + 120 × 4 = 580 ms."
+  },
+  {
+   "topic": "interaction-laws",
+   "type": "one",
+   "q": "Why is a menu at the very top edge of the screen quick to reach with a mouse?",
+   "options": [
+    "The top of the screen is brighter",
+    "Fitts's law does not apply at edges",
+    "The pointer stops at the edge, so the target acts as if it were very tall",
+    "Users always start at the top"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Overshooting is impossible at an edge. In Fitts's law, a larger effective width gives a shorter time."
+  },
+  {
+   "topic": "inclusive-design",
+   "type": "one",
+   "q": "A chart uses a green line for profit and a red line for loss, and nothing else tells them apart. What is the best fix?",
+   "options": [
+    "Make both colors brighter",
+    "Remove the chart",
+    "Add a sound to the page",
+    "Add labels and use different line styles"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Many people cannot tell red from green. Labels and line styles give the same information without color."
+  },
+  {
+   "topic": "inclusive-design",
+   "type": "many",
+   "q": "Which practices help people who use only a keyboard?",
+   "options": [
+    "Menus that open only when the mouse is over them",
+    "Native buttons in place of clickable plain text",
+    "A focus order that follows the reading order",
+    "A visible outline on the focused element"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "Keyboard users must reach each control, see where they are, and move in a sensible order. A menu that needs a mouse shuts them out."
+  },
+  {
+   "topic": "visual-design-principles",
+   "type": "one",
+   "q": "Labels and fields are spaced evenly, and people mix up which label belongs to which field. Which principle fixes this most directly?",
+   "options": [
+    "Proximity",
+    "Figure and ground",
+    "Color contrast",
+    "Symmetry"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Moving each label closer to its own field makes the pair look like one group."
+  },
+  {
+   "topic": "visual-design-principles",
+   "type": "one",
+   "q": "A page has eight bold red buttons of equal size. What is missing?",
+   "options": [
+    "Enough colors",
+    "More borders",
+    "Visual hierarchy",
+    "A larger logo"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "When every item is stressed equally, nothing guides the eye to the main action."
+  },
+  {
+   "topic": "prototyping",
+   "type": "one",
+   "q": "You want to learn in one afternoon whether people understand the order of the steps in a booking. What should you build?",
+   "options": [
+    "Paper sketches of the screens",
+    "A full working system",
+    "A polished animation",
+    "A database schema"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The question is about order, so the cheapest form that shows the steps is enough."
+  },
+  {
+   "topic": "prototyping",
+   "type": "one",
+   "q": "In a Wizard of Oz test, who produces the system's answers?",
+   "options": [
+    "The test participant",
+    "A finished program",
+    "Another participant",
+    "A hidden person"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A hidden person plays the computer, so an idea can be tested before the technology exists."
+  },
+  {
+   "topic": "heuristic-evaluation",
+   "type": "one",
+   "q": "Why do evaluators first work alone?",
+   "options": [
+    "It is required for the statistics of an A/B test",
+    "They must not know the list of rules",
+    "Group talk makes them follow one opinion and miss problems",
+    "It makes the severity scale longer"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Independent passes find different problems. The lists are merged afterward."
+  },
+  {
+   "topic": "heuristic-evaluation",
+   "type": "number",
+   "q": "Each evaluator finds 40% of the problems independently. What percentage do 2 evaluators find together?",
+   "answer": [
+    64,
+    64
+   ],
+   "solution": "Both miss a problem with probability 0.6 x 0.6 = 0.36, so 1 - 0.36 = 0.64, or 64%."
+  },
+  {
+   "topic": "color-typography",
+   "type": "number",
+   "q": "Text has relative luminance 0.10 on a white background of luminance 1. What is the contrast ratio?",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "(1 + 0.05) / (0.10 + 0.05) = 1.05 / 0.15 = 7."
+  },
+  {
+   "topic": "color-typography",
+   "type": "one",
+   "q": "What contrast ratio does WCAG level AA require for normal text?",
+   "options": [
+    "At least 2",
+    "At least 3",
+    "At least 4.5",
+    "At least 12"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Level AA asks for 4.5 to 1 for normal text and 3 to 1 for large text."
+  },
+  {
+   "topic": "design-systems",
+   "type": "one",
+   "q": "Which token name will still make sense after a brand changes its colors?",
+   "options": [
+    "blue-text",
+    "color-action",
+    "light-blue-button",
+    "sky-600-border"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A semantic name states the role. The value behind it can change without making the name wrong."
+  },
+  {
+   "topic": "design-systems",
+   "type": "one",
+   "q": "What does a design system add to a style guide that only shows looks?",
+   "options": [
+    "A larger logo",
+    "A list of competitors",
+    "A longer color palette",
+    "Coded components, usage rules, and people who maintain them"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A design system is a maintained product with working parts, not just pictures of them."
+  },
+  {
+   "topic": "information-architecture",
+   "type": "one",
+   "q": "You already have a menu structure and want to know whether people can find items in it. Which method fits?",
+   "options": [
+    "Open card sorting",
+    "An A/B test of button colors",
+    "Tree testing",
+    "A color audit"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Tree testing asks people to find items in the bare structure, with no layout to help them."
+  },
+  {
+   "topic": "information-architecture",
+   "type": "number",
+   "q": "In a tree test, 27 of 36 people find the item. What is the success rate in percent?",
+   "answer": [
+    75,
+    75
+   ],
+   "solution": "27 / 36 = 0.75, which is 75%."
+  },
+  {
+   "topic": "mobile-voice-interfaces",
+   "type": "one",
+   "q": "In the request \"Play jazz in the kitchen\", what is \"jazz\"?",
+   "options": [
+    "A slot",
+    "An intent",
+    "A wake word",
+    "A confirmation"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The intent is to play music. Jazz and kitchen are details, which are called slots."
+  },
+  {
+   "topic": "mobile-voice-interfaces",
+   "type": "one",
+   "q": "Which voice action should ask for a clear yes before it runs?",
+   "options": [
+    "Turning on a lamp",
+    "Telling the time",
+    "Pausing a song",
+    "Paying a bill"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Paying costs money and is hard to undo, so the higher risk justifies a question."
+  },
+  {
+   "topic": "ab-testing",
+   "type": "number",
+   "q": "The base rate is 20% and you want to detect a difference of 2 points. About how many users are needed per group with 16 x p x (1 - p) / d^2?",
+   "answer": [
+    6400,
+    6400
+   ],
+   "solution": "16 x 0.2 x 0.8 / 0.02^2 = 2.56 / 0.0004 = 6,400."
+  },
+  {
+   "topic": "ab-testing",
+   "type": "one",
+   "q": "A team checks an A/B test every morning and stops at the first significant result. What goes wrong?",
+   "options": [
+    "The groups stop being random",
+    "False alarms become much more likely than 5%",
+    "The base rate becomes zero",
+    "The test can never be significant"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Every look is another chance for noise to cross the line, so the real error rate is well above 5%."
+  }
+ ],
+ "links": {
+  "usability": [
+   {
+    "title": "Usability",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Usability"
+   },
+   {
+    "title": "10 Usability Heuristics for User Interface Design",
+    "site": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+   },
+   {
+    "title": "Usability 101: Introduction to Usability",
+    "site": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/usability-101-introduction-to-usability/"
+   }
+  ],
+  "user-research": [
+   {
+    "title": "Usability testing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Usability_testing"
+   },
+   {
+    "title": "Usability Testing 101",
+    "site": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/usability-testing-101/"
+   },
+   {
+    "title": "Using moderated usability testing",
+    "site": "GOV.UK Service Manual",
+    "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing"
+   }
+  ],
+  "interaction-laws": [
+   {
+    "title": "Fitts's law",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fitts%27s_law"
+   },
+   {
+    "title": "Fitts's Law and Its Applications in UX",
+    "site": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/fitts-law/"
+   }
+  ],
+  "inclusive-design": [
+   {
+    "title": "Inclusive design",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Inclusive_design"
+   },
+   {
+    "title": "Accessibility, Usability, and Inclusion",
+    "site": "W3C",
+    "url": "https://www.w3.org/WAI/fundamentals/accessibility-usability-inclusion/"
+   }
+  ]
+ }
+}

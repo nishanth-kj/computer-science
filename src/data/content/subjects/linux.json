@@ -1,0 +1,809 @@
+{
+ "lessons": [
+  {
+   "slug": "linux-shell",
+   "section": "linux",
+   "title": "The Shell and the File Tree",
+   "summary": "The text window where you name a program, and the single tree of files it works on.",
+   "level": "beginner",
+   "prereqs": [
+    "what-is-os"
+   ],
+   "related": [
+    "pipes-redirection",
+    "linux-permissions",
+    "file-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "linux"
+   ],
+   "what": "A shell is a program that reads a line of text, works out which program you mean, and runs it. Linux keeps every file in one tree that starts at the root, written as a single slash, and the shell always stands in one folder of that tree.",
+   "why": "Servers rarely have a screen or a mouse. A typed command can also be saved, shared, and repeated exactly, which a series of clicks cannot.",
+   "mental": "A librarian at a desk. You say what you want, the librarian finds the right worker, and hands you the result.",
+   "points": [
+    "An absolute path starts at the root, such as /etc/hosts. A relative path starts at the current folder.",
+    "One dot means this folder, and two dots mean the folder above it.",
+    "The PATH variable lists the folders the shell searches for a program.",
+    "The shell expands wildcards such as *.txt before the program starts, so the program sees the finished list.",
+    "Disks are mounted at folders in the same tree. There are no drive letters."
+   ],
+   "steps": [
+    "You type a command and press Enter",
+    "The shell splits the line into words",
+    "It expands wildcards and variables",
+    "It searches the folders in PATH for the program",
+    "It starts the program as a new process",
+    "The program finishes and returns an exit status",
+    "The shell shows its prompt again"
+   ],
+   "usage": [
+    "Managing remote servers",
+    "Automating daily development work"
+   ],
+   "mistakes": [
+    "Putting a stray space in a delete command, so that rm sees two names where you meant one.",
+    "Leaving a file name with spaces unquoted, so the shell splits it into several words."
+   ],
+   "interview": [
+    {
+     "q": "Why must cd be built into the shell?",
+     "a": "Each process has its own current folder. A separate program could change only its own folder, and that change would vanish when it exited.",
+     "level": "beginner"
+    },
+    {
+     "q": "Who expands *.txt, the shell or the program?",
+     "a": "The shell. If three files match, the program receives three separate arguments and never sees the star.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "You are in /home/ana and type cp ../bo/plan.txt notes. The shell reads ../bo as /home/bo, so the source is /home/bo/plan.txt. If notes is a folder, the copy becomes /home/ana/notes/plan.txt. If notes does not exist, the copy is a new file named notes."
+    }
+   ]
+  },
+  {
+   "slug": "pipes-redirection",
+   "section": "linux",
+   "title": "Pipes and Redirection",
+   "summary": "Sending the output of one program into a file or straight into the next program.",
+   "level": "beginner",
+   "prereqs": [
+    "linux-shell"
+   ],
+   "related": [
+    "shell-scripting",
+    "ipc",
+    "linux-processes"
+   ],
+   "tags": [
+    "core-concept",
+    "linux"
+   ],
+   "what": "Every program starts with three open streams: standard input is number 0, standard output is 1, and standard error is 2. Redirection connects a stream to a file, and a pipe connects the output of one program to the input of the next.",
+   "why": "Small tools become powerful when they combine. You can answer a question about a huge log file in one line, without writing a program.",
+   "mental": "Garden hoses. Each tool is a nozzle that changes the water, and the pipe symbol screws one hose to the next.",
+   "points": [
+    "> replaces a file, >> adds to its end, and < reads input from a file.",
+    "2> redirects only errors, so error messages stay out of your data.",
+    "The programs in a pipeline run at the same time, not one after another.",
+    "A pipe has a small buffer in the kernel. A fast writer is paused until the reader catches up.",
+    "Handy filters are grep to select lines, sort to order them, uniq to merge equal neighbors, and wc to count."
+   ],
+   "steps": [
+    "The shell asks the kernel for a pipe",
+    "It starts the first program with output connected to the pipe",
+    "It starts the second program with input connected to the pipe",
+    "The first program writes lines into the pipe",
+    "The second program reads the lines as they arrive",
+    "The first program ends and closes its side",
+    "The second program sees the end and finishes"
+   ],
+   "usage": [
+    "Searching and summarizing logs",
+    "Feeding one tool's result to another in scripts"
+   ],
+   "mistakes": [
+    "Using uniq without sorting first. It merges only lines that are next to each other.",
+    "Reading from and redirecting to the same file. The shell empties the file before the program reads it."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between > and >>?",
+     "a": "A single sign empties the file first and then writes. A double sign keeps the contents and adds to the end.",
+     "level": "beginner"
+    },
+    {
+     "q": "In cmd > out.txt 2>&1, why does the order matter?",
+     "a": "Redirections apply from left to right. Output goes to the file first, then errors are pointed at the same place. Reversed, errors would still go to the screen.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A log has one address per line: A, B, A, C, A, B. The command sort log | uniq -c | sort -rn first groups the lines as A A A B B C. Then uniq counts them as 3 A, 2 B, 1 C. The last sort puts the busiest address first."
+    }
+   ]
+  },
+  {
+   "slug": "linux-permissions",
+   "section": "linux",
+   "title": "Users, Groups, and Permissions",
+   "summary": "Three permissions for three kinds of people decide who can touch each file.",
+   "level": "beginner",
+   "prereqs": [
+    "linux-shell"
+   ],
+   "related": [
+    "access-control",
+    "linux-processes",
+    "file-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "linux"
+   ],
+   "what": "Every file has an owner, a group, and a set of permission bits. The bits say whether the owner, the members of the group, and everybody else may read, write, or execute the file. The kernel checks them each time a program opens the file.",
+   "why": "Many people and services share one machine. Permissions stop a mistake or a break-in in one account from spreading to all the others.",
+   "mental": "A house with three kinds of keys: one for the owner, one for the family, and one for visitors.",
+   "points": [
+    "Read counts 4, write counts 2, and execute counts 1. Add them to get one digit for each kind of person.",
+    "On a folder, read lists the names, write adds or removes entries, and execute lets you pass through it.",
+    "The kernel checks only the first class that matches you: owner, then group, then others.",
+    "The root user passes nearly every check, so use sudo for one command and not for a whole session.",
+    "A set-user-ID program runs with the rights of the file's owner, which is why such programs need great care."
+   ],
+   "steps": [
+    "A program asks the kernel to open a file",
+    "The kernel compares the process user with the file owner",
+    "If they differ, the kernel checks the file's group",
+    "The kernel picks one set of three bits",
+    "The kernel compares those bits with the request",
+    "The open succeeds, or the program gets permission denied"
+   ],
+   "usage": [
+    "Protecting private keys and configuration",
+    "Running each service under its own account"
+   ],
+   "mistakes": [
+    "Fixing an error with chmod 777, which lets every account change the file.",
+    "Expecting write permission on a file to control deletion. Deleting needs write and execute on the folder."
+   ],
+   "interview": [
+    {
+     "q": "Can an owner with no read bit read a file through the group bits?",
+     "a": "No. The owner class matches first, and only its bits are used. The owner can change the bits, though.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does execute mean on a folder?",
+     "a": "It lets you enter the folder and reach things inside it by name. Without it, knowing a file's name does not help.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "chmod 640 report.txt sets three digits. The owner gets 6, which is 4 + 2, read and write. The group gets 4, read only. Others get 0, nothing. A listing shows this as rw-r-----."
+    }
+   ]
+  },
+  {
+   "slug": "linux-processes",
+   "section": "linux",
+   "title": "Managing Processes and Jobs",
+   "summary": "Seeing what is running, what it uses, and how to stop it politely or by force.",
+   "level": "intermediate",
+   "prereqs": [
+    "linux-shell",
+    "processes"
+   ],
+   "related": [
+    "linux-services",
+    "os-signals",
+    "fork"
+   ],
+   "tags": [
+    "core-concept",
+    "linux"
+   ],
+   "what": "Each running program is a process with a number, a parent, an owner, and a priority. Tools such as ps and top read this information from the kernel, and signals let you ask a process to stop, pause, or continue.",
+   "why": "When a machine is slow or a program hangs, you need to find the cause and act on that one process without a restart.",
+   "mental": "A classroom register. Each student has a number, and the teacher can send a note to one student by that number.",
+   "points": [
+    "TERM, signal 15, asks a process to finish and clean up. KILL, signal 9, removes it with no chance to clean up.",
+    "Control-C sends INT to the job in the foreground. An ampersand at the end of a line starts a job in the background.",
+    "A higher nice value makes a process give way to others. Only a privileged user can lower it freely.",
+    "A zombie has finished, but its parent has not collected its exit status yet.",
+    "Load average counts processes that are running or waiting. On Linux it also counts some that wait on a disk."
+   ],
+   "steps": [
+    "You list the processes and spot a busy one",
+    "You note its process number",
+    "You send it the TERM signal",
+    "The process catches the signal and saves its work",
+    "The process exits",
+    "Its parent collects the exit status",
+    "The kernel removes its entry"
+   ],
+   "usage": [
+    "Finding the cause of a slow server",
+    "Stopping a program that hangs"
+   ],
+   "mistakes": [
+    "Reaching for kill -9 first. Files can be left half written.",
+    "Trying to kill a zombie. It is already dead, so the parent is the process to fix."
+   ],
+   "interview": [
+    {
+     "q": "Why can a process ignore TERM but not KILL?",
+     "a": "TERM is delivered to the process, which may handle it. KILL is carried out by the kernel, and the process never sees it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What happens to a child when its parent dies?",
+     "a": "It is adopted by another process, usually process 1, which collects its exit status later.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A four-core machine shows a load average of 4.0. On average four tasks want a core, so the machine is just full. A load of 8.0 means that about four tasks are waiting at any moment. The same 4.0 on a sixteen-core machine leaves three quarters of it free."
+    }
+   ]
+  },
+  {
+   "slug": "linux-services",
+   "section": "linux",
+   "title": "Services and Logs",
+   "summary": "Programs that start at boot, run in the background, and are restarted when they fail.",
+   "level": "intermediate",
+   "prereqs": [
+    "linux-processes"
+   ],
+   "related": [
+    "containers",
+    "monitoring",
+    "package-management"
+   ],
+   "tags": [
+    "core-concept",
+    "linux"
+   ],
+   "what": "A service, or daemon, is a program with no window that waits for work, such as a web server. On most Linux systems systemd is the first process: it starts services in the right order, watches them, restarts them, and collects their logs.",
+   "why": "A site must come back by itself after a crash or a power cut at night. A program you started by hand would stay down until you woke up.",
+   "mental": "A stage manager with a list: who goes on, in which order, and who replaces an actor who falls ill.",
+   "points": [
+    "A unit file describes a service: the command to run, the user to run as, and what it needs first.",
+    "Start runs a service now. Enable makes it start at boot. They are separate choices.",
+    "A dependency says what is needed, and an ordering says what comes first. You often need both.",
+    "journalctl shows the collected logs, and can filter by service and by time.",
+    "Timers can run a service on a schedule, much like the older cron."
+   ],
+   "steps": [
+    "The kernel finishes booting and starts systemd",
+    "systemd reads the unit files",
+    "It works out the order of the services",
+    "It starts each service under its own user",
+    "A service crashes with an error",
+    "systemd writes the event to the log",
+    "systemd waits briefly and starts the service again"
+   ],
+   "usage": [
+    "Web servers and databases",
+    "Scheduled backups"
+   ],
+   "mistakes": [
+    "Starting a service and forgetting to enable it, so it is missing after the next reboot.",
+    "Editing a unit file without telling systemd to reload its configuration."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between start and enable?",
+     "a": "Start affects the present and enable affects the next boot. A service can be running but not enabled, or enabled but not running.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why run a service under its own account?",
+     "a": "If an attacker takes over the service, the damage is limited to what that account can reach.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A unit sets Restart=on-failure and RestartSec=5. The program exits with status 1 at 10:00:00, so systemd starts it again at about 10:00:05. If an administrator stops it on purpose, it stays stopped, because that is not a failure."
+    }
+   ]
+  },
+  {
+   "slug": "package-management",
+   "section": "linux",
+   "title": "Packages and Dependencies",
+   "summary": "One tool that installs software, brings in what it needs, and keeps everything updated.",
+   "level": "beginner",
+   "prereqs": [
+    "linux-shell"
+   ],
+   "related": [
+    "supply-chain-security",
+    "linux-services",
+    "version-control"
+   ],
+   "tags": [
+    "core-concept",
+    "linux"
+   ],
+   "what": "A package is an archive that holds a program's files, its version, and a list of other packages it needs. A package manager downloads packages from a repository, checks their signatures, resolves the dependencies, and records every file it installs.",
+   "why": "Installing by hand means hunting for missing libraries and forgetting updates. A package manager does this for thousands of programs with one command.",
+   "mental": "A recipe service. You ask for a cake, and it delivers the cake kit with every ingredient, and leaves out what you already have.",
+   "points": [
+    "Debian and Ubuntu use apt with deb files. Fedora and Red Hat use dnf with rpm files.",
+    "A dependency can have dependencies of its own, so the manager works on a whole graph.",
+    "The repository index is signed, so a changed package can be detected.",
+    "Languages have their own managers, such as pip and npm. A lock file records the exact versions chosen.",
+    "In semantic versioning, major changes may break users, minor ones add features, and patches fix bugs."
+   ],
+   "steps": [
+    "You ask for a package by name",
+    "The manager reads the repository index",
+    "It collects everything the package needs",
+    "It chooses versions that fit together",
+    "It downloads the files and checks their signatures",
+    "It unpacks them in dependency order",
+    "It records what it installed"
+   ],
+   "usage": [
+    "Keeping servers patched",
+    "Building repeatable development environments"
+   ],
+   "mistakes": [
+    "Mixing system packages with files copied by hand into the same folders.",
+    "Piping a script from an unknown site straight into a root shell."
+   ],
+   "interview": [
+    {
+     "q": "What does a lock file add to a list of dependencies?",
+     "a": "The list gives ranges and the lock file gives exact versions. With it, every machine installs the same thing.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between updating the index and upgrading?",
+     "a": "Updating refreshes the list of what is available. Upgrading installs the newer versions.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "App needs Lib at version 2.1 or later, and Tool needs Lib below 3.0. The repository offers 1.9, 2.0, 2.4, and 3.1. Only 2.4 fits both rules, so the manager picks it. If Tool needed Lib below 2.0, no version would fit and the install would stop with a conflict."
+    }
+   ]
+  },
+  {
+   "slug": "shell-scripting",
+   "section": "linux",
+   "title": "Shell Scripting",
+   "summary": "Saving commands in a file so that a task runs the same way every time.",
+   "level": "intermediate",
+   "prereqs": [
+    "linux-shell",
+    "pipes-redirection"
+   ],
+   "related": [
+    "ci-cd",
+    "linux-services",
+    "error-handling"
+   ],
+   "tags": [
+    "core-concept",
+    "linux"
+   ],
+   "what": "A shell script is a text file of commands that the shell runs in order, with variables, conditions, loops, and functions. It joins other programs together and decides what to do next from the exit status each one returns.",
+   "why": "A task you type by hand every week will one day be typed wrongly. A script is a record of the task that a machine can repeat.",
+   "mental": "A checklist taped to the wall that carries itself out, and stops when a step fails.",
+   "points": [
+    "The first line, such as #!/bin/bash, names the program that should run the script.",
+    "Exit status 0 means success, and any other number means failure.",
+    "Put variables in double quotes, as in \"$file\", so that spaces do not split them.",
+    "$1 is the first argument, $# is the number of arguments, and $? is the last exit status.",
+    "set -euo pipefail stops on many errors, on unset variables, and on failures inside a pipe."
+   ],
+   "steps": [
+    "You run the script with a folder name",
+    "The kernel reads the first line and starts bash",
+    "The script checks that the folder exists",
+    "A loop takes the files one at a time",
+    "The script copies each file and checks the exit status",
+    "A failed copy prints a message to standard error",
+    "The script ends and returns its own exit status"
+   ],
+   "usage": [
+    "Backups and log cleanup",
+    "Glue steps in build pipelines"
+   ],
+   "mistakes": [
+    "Leaving out quotes around variables, which breaks on the first file name with a space.",
+    "Growing a script to hundreds of lines when a general-purpose language would be clearer."
+   ],
+   "interview": [
+    {
+     "q": "In a && b || c, when does c run?",
+     "a": "When a fails, or when a succeeds and b then fails. It is not a full if and else.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does set -e not catch everything?",
+     "a": "It is ignored for commands that are tested, such as in an if or before &&. Important steps still need their own checks.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A script runs for f in *.log; do gzip \"$f\"; done in a folder with a.log and b c.log. The loop runs twice, and the quotes keep b c.log as one name. Without quotes, gzip would look for two files named b and c.log, and both would fail."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "linux-shell",
+   "type": "one",
+   "q": "The current folder is /srv/app/logs. Which file does ../conf/./main.cfg name?",
+   "options": [
+    "/srv/app/conf/main.cfg",
+    "/srv/app/logs/conf/main.cfg",
+    "/srv/conf/main.cfg",
+    "/conf/main.cfg"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Two dots move from logs up to /srv/app. The path then enters conf, and the single dot stays there. The result is /srv/app/conf/main.cfg."
+  },
+  {
+   "topic": "linux-shell",
+   "type": "one",
+   "q": "A folder holds a.txt, b.txt, and c.md. How many arguments, besides its own name, does a program receive from the command: show *.txt \"*.txt\"?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The shell expands the unquoted pattern to a.txt and b.txt. The quoted pattern is not expanded and arrives as the text *.txt. That makes 3 arguments."
+  },
+  {
+   "topic": "pipes-redirection",
+   "type": "number",
+   "q": "A file holds these seven lines in order: x, x, y, x, y, y, z. How many lines does the command uniq print when it reads the file directly?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "uniq merges only equal neighbors. The runs are x x, y, x, y y, z, so it prints 5 lines. Sorting first would give 3."
+  },
+  {
+   "topic": "pipes-redirection",
+   "type": "one",
+   "q": "What does build > log.txt 2>&1 do?",
+   "options": [
+    "Sends output to the file and leaves errors on the screen",
+    "Sends both output and errors to the file",
+    "Sends errors to the file and leaves output on the screen",
+    "Runs build twice and saves the second run"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Standard output is pointed at the file first. Then 2>&1 points standard error at the same place as output, so both go to the file."
+  },
+  {
+   "topic": "linux-permissions",
+   "type": "one",
+   "q": "A file has mode 654. What may a member of the file's group, who is not the owner, do with it?",
+   "options": [
+    "Read and write",
+    "Read only",
+    "Write and execute",
+    "Read and execute"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The group digit is 5 = 4 + 1, which means read and execute. The owner digit 6 is read and write, and the others digit 4 is read only."
+  },
+  {
+   "topic": "linux-permissions",
+   "type": "many",
+   "q": "A folder has permissions rwxr-x--x. Which statements are true for a user who is neither the owner nor in the group?",
+   "options": [
+    "The user can enter the folder",
+    "The user can list the names in it",
+    "The user can open a file inside if its name is known and the file allows it",
+    "The user can delete files in it"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Others have only execute. That allows passing through the folder and reaching known names. Listing needs read, and deleting needs write as well."
+  },
+  {
+   "topic": "linux-processes",
+   "type": "one",
+   "q": "A program catches the TERM signal and never exits. What does sending KILL do?",
+   "options": [
+    "The kernel ends the program without running its handler",
+    "The program can catch it as well",
+    "It is queued until the program exits",
+    "It asks the parent process for permission"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "KILL cannot be caught, blocked, or ignored. The kernel removes the process, so no clean-up code in the program runs."
+  },
+  {
+   "topic": "linux-processes",
+   "type": "number",
+   "q": "A machine with 8 cores has a steady load of 14 tasks that only compute. On average, how many of these tasks are waiting for a core?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "Eight tasks can run at once, one on each core. The other 14 − 8 = 6 are waiting."
+  },
+  {
+   "topic": "linux-services",
+   "type": "one",
+   "q": "A service is running now but is missing after every reboot. What is the most likely cause?",
+   "options": [
+    "It was enabled but never started",
+    "It was started but never enabled",
+    "Its log file is full",
+    "It runs under its own user account"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Start affects only the present. Without enable, nothing asks the system to start the service at boot."
+  },
+  {
+   "topic": "linux-services",
+   "type": "one",
+   "q": "A unit has Restart=on-failure. In which case is the service started again by this rule?",
+   "options": [
+    "An administrator stops it with systemctl stop",
+    "The process ends with exit status 0",
+    "The process ends with exit status 3",
+    "The machine is shut down"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A non-zero exit status counts as a failure. A clean exit or a deliberate stop does not, so the rule does not apply."
+  },
+  {
+   "topic": "package-management",
+   "type": "one",
+   "q": "App needs Lib at least 1.4 and below 2.0. Tool needs Lib at least 1.6. The repository has 1.3, 1.5, 1.8, and 2.1. Which version satisfies both?",
+   "options": [
+    "1.5",
+    "2.1",
+    "No version",
+    "1.8"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "1.5 is too old for Tool, and 2.1 is too new for App. Only 1.8 satisfies both ranges."
+  },
+  {
+   "topic": "package-management",
+   "type": "one",
+   "q": "With semantic versioning, which change should raise the version from 3.4.2 to 4.0.0?",
+   "options": [
+    "The removal of a function that users call",
+    "A faster version of an existing function",
+    "A new optional function",
+    "A fix for a wrong error message"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Removing something that users rely on breaks them, so the major number rises. New features raise the minor number, and fixes raise the patch number."
+  },
+  {
+   "topic": "shell-scripting",
+   "type": "one",
+   "q": "The variable f holds the text: my notes.txt. What does the command rm $f try to remove?",
+   "options": [
+    "One file, named my notes.txt",
+    "Two files, named my and notes.txt",
+    "Every file in the folder",
+    "Nothing, because the shell reports a syntax error"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Without quotes the shell splits the value at the space. The command rm \"$f\" would remove the single file."
+  },
+  {
+   "topic": "shell-scripting",
+   "type": "many",
+   "q": "In bash, the command test -d data && echo yes || echo no is run. Which statements are true?",
+   "options": [
+    "It prints yes if data is a folder",
+    "It prints no if data does not exist",
+    "It prints both words if data is a folder and echo succeeds",
+    "The exit status of test decides which part runs next"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "If test succeeds, the first echo runs and succeeds, so the part after the two bars is skipped. If test fails, the first echo is skipped and no is printed."
+  }
+ ],
+ "links": {
+  "linux-shell": [
+   {
+    "title": "Unix shell",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Unix_shell"
+   },
+   {
+    "title": "bash(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/bash.1.html"
+   },
+   {
+    "title": "hier(7)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man7/hier.7.html"
+   }
+  ],
+  "pipes-redirection": [
+   {
+    "title": "Redirection (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Redirection_(computing)"
+   },
+   {
+    "title": "bash(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/bash.1.html"
+   },
+   {
+    "title": "pipe(7)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man7/pipe.7.html"
+   }
+  ],
+  "linux-permissions": [
+   {
+    "title": "File-system permissions",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/File-system_permissions"
+   },
+   {
+    "title": "chmod(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+   },
+   {
+    "title": "inode(7)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man7/inode.7.html"
+   }
+  ],
+  "linux-processes": [
+   {
+    "title": "Process (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Process_(computing)"
+   },
+   {
+    "title": "ps(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
+   },
+   {
+    "title": "kill(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/kill.1.html"
+   }
+  ],
+  "linux-services": [
+   {
+    "title": "Systemd",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Systemd"
+   },
+   {
+    "title": "systemctl(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+   },
+   {
+    "title": "systemd.service(5)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man5/systemd.service.5.html"
+   }
+  ],
+  "package-management": [
+   {
+    "title": "Package manager",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Package_manager"
+   },
+   {
+    "title": "Debian package management",
+    "site": "Debian Reference",
+    "url": "https://www.debian.org/doc/manuals/debian-reference/ch02.en.html"
+   }
+  ],
+  "shell-scripting": [
+   {
+    "title": "Shell script",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shell_script"
+   },
+   {
+    "title": "bash(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/bash.1.html"
+   },
+   {
+    "title": "Shell Style Guide",
+    "site": "Google Style Guides",
+    "url": "https://google.github.io/styleguide/shellguide.html"
+   }
+  ]
+ }
+}

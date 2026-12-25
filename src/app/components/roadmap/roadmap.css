@@ -1,0 +1,204 @@
+:host {
+  display: block;
+}
+
+.road {
+  position: relative;
+}
+
+svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.road__surface,
+.road__line {
+  fill: none;
+}
+
+.road__surface {
+  stroke: var(--fg);
+  stroke-width: 34;
+}
+
+.road__line {
+  stroke: var(--bg);
+  stroke-width: 2.5;
+  stroke-dasharray: 14 14;
+}
+
+.road__traveler {
+  fill: var(--bg);
+  stroke: var(--fg);
+  stroke-width: 4;
+  animation: drive var(--lap) linear infinite;
+}
+
+ol {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  position: relative;
+  height: var(--stop);
+}
+
+/* Signs sit on the bends: left, then right */
+.stop__sign {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 26px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid var(--fg);
+  border-radius: 1rem;
+  background: var(--bg);
+  color: var(--fg);
+  transform: translate(-50%, -50%);
+  animation: arrive var(--lap) infinite;
+}
+
+.stop__sign cs-icon {
+  transform: scale(1.5);
+}
+
+li:nth-child(even) .stop__sign {
+  left: calc(50% + 26px);
+}
+
+.stop__card {
+  position: absolute;
+  top: 50%;
+  right: calc(50% + 5.25rem);
+  width: min(27rem, calc(50% - 5.25rem));
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  background: var(--surface);
+  text-align: left;
+  transform: translateY(-50%);
+  transition: border-color 0.2s;
+}
+
+li:nth-child(even) .stop__card {
+  right: auto;
+  left: calc(50% + 5.25rem);
+}
+
+.stop__card:hover {
+  border-color: var(--fg);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 span {
+  margin-right: 0.35rem;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.stop__card a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.stop__card a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stop__card p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0.3rem 0 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.stop__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stop__facts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+@keyframes drive {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes arrive {
+  0%,
+  7% {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  10%,
+  100% {
+    background: var(--bg);
+    color: var(--fg);
+  }
+}
+
+/* Small screens: the road runs along the left edge */
+@media (max-width: 760px) {
+  svg {
+    left: 0;
+    transform: none;
+  }
+
+  .stop__sign,
+  li:nth-child(even) .stop__sign {
+    left: 22px;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  li:nth-child(even) .stop__sign {
+    left: 74px;
+  }
+
+  .stop__card,
+  li:nth-child(even) .stop__card {
+    right: 0;
+    left: 6.75rem;
+    width: auto;
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road__traveler {
+    display: none;
+  }
+}

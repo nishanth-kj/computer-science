@@ -1,0 +1,1786 @@
+{
+ "lessons": [
+  {
+   "slug": "scalability",
+   "section": "system-design",
+   "title": "Scalability",
+   "summary": "Growing with demand by using a bigger machine, more machines, or less work.",
+   "level": "intermediate",
+   "prereqs": [
+    "client-server"
+   ],
+   "related": [
+    "load-balancing",
+    "caching-strategies",
+    "capacity-estimation"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "Scalability is a system's ability to handle more load by adding resources. Vertical scaling uses a stronger machine, and horizontal scaling adds more machines and shares the work.",
+   "why": "Success is a load test you did not schedule. Knowing the next bottleneck in advance is cheaper than finding it live.",
+   "mental": "One checkout is busy. You can hire a faster cashier, open more checkouts, or sell in fewer steps.",
+   "points": [
+    "Stateless servers scale out easily. Keep session data in a shared store.",
+    "The database is usually the bottleneck. Common steps are indexes, caching, read replicas, and only then sharding.",
+    "Work that need not finish now can go to a queue.",
+    "There is always one tightest bottleneck. Improving anything else changes nothing."
+   ],
+   "steps": [
+    "One server runs everything",
+    "The database moves to its own machine",
+    "Several web servers share the traffic",
+    "A cache answers most reads",
+    "The data is split when one database is not enough"
+   ],
+   "usage": [
+    "Growing web services",
+    "Preparing for a sale or a ticket launch"
+   ],
+   "mistakes": [
+    "Sharding first, when an index would have solved it.",
+    "Designing for a million users before having a thousand."
+   ],
+   "interview": [
+    {
+     "q": "When is vertical scaling the right choice?",
+     "a": "Early on, and for databases that are hard to split. It needs no code changes, but it has a ceiling and stays a single point of failure.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why do stateless servers help?",
+     "a": "Any server can take any request, so you can add, remove, or replace them freely.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "load-balancing",
+   "section": "system-design",
+   "title": "Load Balancing",
+   "summary": "Spreading requests over many servers and avoiding the broken ones.",
+   "level": "intermediate",
+   "prereqs": [
+    "scalability",
+    "tcp"
+   ],
+   "related": [
+    "cdn",
+    "microservices"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A load balancer receives traffic and forwards each request or connection to one of several servers. Layer 4 balancers decide by address and port, while layer 7 balancers read the HTTP request.",
+   "why": "It turns many small servers into one service that keeps working when one of them dies or is being updated.",
+   "mental": "The person at the airport who sends you to the shortest open passport desk.",
+   "points": [
+    "Round robin takes turns. Least connections suits requests of uneven length.",
+    "Consistent hashing keeps a client or key on the same server, and moves only a small share of keys when servers change.",
+    "Health checks remove a server that stops answering.",
+    "The balancer must not be a single point of failure itself. Run at least two."
+   ],
+   "steps": [
+    "A request reaches the load balancer",
+    "It skips the server that failed its health check",
+    "It picks the least busy healthy one",
+    "The server answers through the balancer",
+    "A repaired server rejoins the pool"
+   ],
+   "usage": [
+    "Every large website",
+    "Internal traffic between services"
+   ],
+   "mistakes": [
+    "Keeping sessions in one server's memory, so that users are logged out when it goes.",
+    "Using a health check that passes while the application is broken."
+   ],
+   "interview": [
+    {
+     "q": "What can a layer 7 balancer do that layer 4 cannot?",
+     "a": "Route by path, host, or header, and retry individual requests, because it understands HTTP.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use consistent hashing for a cache cluster?",
+     "a": "With simple modulo hashing, adding one server moves almost every key. With consistent hashing only about 1/n of them move.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "caching-strategies",
+   "section": "system-design",
+   "title": "Caching Strategies",
+   "summary": "Keeping a copy of expensive results near the reader, and deciding when it is out of date.",
+   "level": "intermediate",
+   "prereqs": [
+    "hash-tables",
+    "lru"
+   ],
+   "related": [
+    "cdn",
+    "scalability"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A cache stores the results of slow work so that repeats are fast. The main patterns are cache-aside, read-through, write-through, and write-back, and they differ in who fills the cache and when writes reach the database.",
+   "why": "Memory is thousands of times faster than a disk seek. Popular items repeat, so a small cache can serve most reads.",
+   "mental": "Keeping milk in the fridge and not going to the farm each time. It is quick, and sometimes it is off.",
+   "points": [
+    "Average time = hit time + miss rate × miss penalty.",
+    "Cache-aside: read the cache, on a miss read the database, then store the result. On a write, update the database and delete the cached entry.",
+    "Write-back is fast but can lose recent writes in a crash.",
+    "A stampede is when a popular entry expires and every request rebuilds it at once. Use a lock, or refresh early."
+   ],
+   "steps": [
+    "The app looks in the cache",
+    "The value is missing",
+    "The app reads the slow database",
+    "It stores the result with an expiry time",
+    "The next reader gets it at once"
+   ],
+   "usage": [
+    "Redis or Memcached in front of a database",
+    "Browser and CPU caches"
+   ],
+   "mistakes": [
+    "Caching data for one user under a key that others share.",
+    "Having no plan for how entries become invalid."
+   ],
+   "interview": [
+    {
+     "q": "Why delete the cached entry on a write and not update it?",
+     "a": "Two concurrent updates can reach the cache in the wrong order and leave an old value. Deleting makes the next read fetch the current one.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a good first choice for eviction?",
+     "a": "Least recently used, because recent use often predicts further use. Measure before trying something cleverer.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Hits take 1 ms, a miss adds 50 ms, and the hit rate is 90%. The average is 1 + 0.1 × 50 = 6 ms. Raising the hit rate to 98% gives 1 + 0.02 × 50 = 2 ms, three times faster."
+    }
+   ]
+  },
+  {
+   "slug": "cdn",
+   "section": "system-design",
+   "title": "Content Delivery Networks",
+   "summary": "Copies of your files in many cities, so that each visitor is served from nearby.",
+   "level": "beginner",
+   "prereqs": [
+    "http",
+    "dns",
+    "caching-strategies"
+   ],
+   "related": [
+    "web-performance",
+    "load-balancing"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A content delivery network is a worldwide set of servers that cache content close to users. Requests go to a nearby location, which answers from its cache or fetches from your origin server.",
+   "why": "Light in fibre covers about 200 km per millisecond, so distance alone can cost 100 ms or more per round trip. The only cure is to be closer.",
+   "mental": "Local bakeries that stock the central factory's bread.",
+   "points": [
+    "Visitors are directed to a nearby location through DNS or anycast addresses.",
+    "`Cache-Control` headers tell the network how long it may keep a file.",
+    "Put a content hash in file names, so that a new version has a new address and nothing needs purging.",
+    "It also absorbs traffic spikes and denial-of-service attacks."
+   ],
+   "steps": [
+    "A reader in Sydney opens a page hosted in Paris",
+    "DNS points them to a location in Sydney",
+    "The first request is fetched from Paris",
+    "Sydney keeps a copy",
+    "The next reader is served from Sydney"
+   ],
+   "usage": [
+    "Video, images, and software downloads",
+    "Static sites such as this one"
+   ],
+   "mistakes": [
+    "Caching personal pages at the edge, so that one user sees another's data.",
+    "Reusing a file name for new content and waiting for old copies to expire."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a pull and a push CDN?",
+     "a": "A pull network fetches a file from your origin on first request. With push, you upload files to it in advance.",
+     "level": "beginner"
+    },
+    {
+     "q": "Does a CDN help dynamic pages?",
+     "a": "Yes, somewhat. Connections end nearby and travel over optimized routes, and even a few seconds of caching can remove most of the load.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "rate-limiting",
+   "section": "system-design",
+   "title": "Rate Limiting and Resilience",
+   "summary": "Refusing or delaying excess work, so that the system slows down instead of falling over.",
+   "level": "intermediate",
+   "prereqs": [
+    "rest-apis",
+    "distributed-systems"
+   ],
+   "related": [
+    "traffic-shaping",
+    "load-balancing"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "Rate limiting caps how many requests a client may make in a period. It works together with timeouts, retries with backoff, and circuit breakers, which stop a failure in one part from spreading.",
+   "why": "Overload feeds itself: slow answers cause retries, and retries cause more load. Something must say no.",
+   "mental": "A nightclub door: when it is full, people wait outside, and the floor does not collapse.",
+   "points": [
+    "A token bucket allows bursts up to its size and a steady rate after that.",
+    "Fixed windows are simple, but allow double the limit around the boundary between two windows.",
+    "A circuit breaker is closed when all is well, open while failing fast, and half-open while it tests recovery.",
+    "Backoff should grow and include randomness, so that clients do not all return at once."
+   ],
+   "steps": [
+    "A dependency starts timing out",
+    "The breaker counts the failures and opens",
+    "Calls now fail at once, and a fallback is shown",
+    "After a pause, one test call is allowed",
+    "It succeeds, so the breaker closes"
+   ],
+   "usage": [
+    "Public APIs and login pages",
+    "Protecting a database from its own applications"
+   ],
+   "mistakes": [
+    "Calling another service without a timeout.",
+    "Retrying at every layer. Three layers with three attempts each make 27 calls."
+   ],
+   "interview": [
+    {
+     "q": "What should an API return when a client is over its limit?",
+     "a": "Status 429, with a `Retry-After` header that says when to try again.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you rate-limit across ten servers?",
+     "a": "Keep the counters in a shared store such as Redis, or give each server a share of the limit and accept some error.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "microservices",
+   "section": "system-design",
+   "title": "Microservices and Monoliths",
+   "summary": "One deployable application or many small ones, and what each choice costs.",
+   "level": "intermediate",
+   "prereqs": [
+    "software-architecture",
+    "rest-apis"
+   ],
+   "related": [
+    "event-driven-architecture",
+    "distributed-transactions"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A monolith is built and deployed as one unit. Microservices split a system into small services that own their data, are deployed independently, and communicate over the network.",
+   "why": "Microservices let many teams release without waiting for each other. They pay for it by turning function calls into network calls.",
+   "mental": "One large kitchen or a street of food stalls. The stalls work independently until a customer wants a three-course meal.",
+   "points": [
+    "Split along business areas such as orders and payments, not along technical layers.",
+    "Each service owns its database. Sharing tables joins the services together again.",
+    "Conway's Law: systems tend to copy the communication structure of the organization that builds them.",
+    "You will need automated deployment, monitoring, and tracing before the first split pays off."
+   ],
+   "steps": [
+    "A monolith serves everyone well",
+    "Teams begin to block each other's releases",
+    "One clear business area is chosen",
+    "It moves behind an interface with its own data",
+    "That team can now release alone"
+   ],
+   "usage": [
+    "Large organizations with many teams",
+    "Modernizing an old system step by step"
+   ],
+   "mistakes": [
+    "Building a distributed monolith: many services that must all be released together.",
+    "Splitting a small product run by one team."
+   ],
+   "interview": [
+    {
+     "q": "What is the main benefit of microservices?",
+     "a": "Independent deployment, and with it independent teams. Scaling parts separately comes second.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does a service get data that another service owns?",
+     "a": "It calls that service's API, or keeps its own copy updated from that service's events. It never reads the other database.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "event-driven-architecture",
+   "section": "system-design",
+   "title": "Event-Driven Architecture",
+   "summary": "Services announce what happened, and others decide what to do about it.",
+   "level": "intermediate",
+   "prereqs": [
+    "message-queues",
+    "software-architecture"
+   ],
+   "related": [
+    "microservices",
+    "distributed-transactions"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "In an event-driven system, a component publishes facts such as \"order placed\", and any number of others react. The publisher does not know who is listening.",
+   "why": "You can add a new reaction without touching the code that caused it. Work also continues when a listener is down for a while.",
+   "mental": "A noticeboard and not a phone tree. You post once, and whoever cares reads it.",
+   "points": [
+    "An event states a fact in the past tense. A command asks for something to be done.",
+    "Event sourcing stores every change as an event and rebuilds the current state by replaying them.",
+    "CQRS separates the model for writing from the one for reading. It is useful, but it is extra machinery.",
+    "Consumers are eventually consistent, so the interface must allow for a short delay."
+   ],
+   "steps": [
+    "A customer places an order",
+    "The order service publishes \"order placed\"",
+    "The email service sends a confirmation",
+    "The stock service reserves the item",
+    "Next month, a loyalty service listens too"
+   ],
+   "usage": [
+    "Online shops and logistics",
+    "Reacting to sensor data"
+   ],
+   "mistakes": [
+    "Hiding a required step behind an event, so that nobody can see the whole process.",
+    "Changing the format of an event without considering existing consumers."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between orchestration and choreography?",
+     "a": "In orchestration one component directs each step. In choreography each service reacts to events and no one is in charge, which is looser but harder to follow.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you debug a flow made of events?",
+     "a": "Give each original request a correlation ID, pass it along in every event, and search traces and logs by it.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "capacity-estimation",
+   "section": "system-design",
+   "title": "Capacity Estimation and Design Interviews",
+   "summary": "Rough arithmetic that tells you whether a design needs one server or a thousand.",
+   "level": "intermediate",
+   "prereqs": [
+    "scalability"
+   ],
+   "related": [
+    "caching-strategies",
+    "rate-limiting"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "Capacity estimation uses round numbers to predict requests per second, storage, and bandwidth. It is the first step of most system design discussions, because the size of the problem decides the shape of the answer.",
+   "why": "A design for 10 requests per second and one for 100,000 have little in common. Five minutes of arithmetic avoids building the wrong one.",
+   "mental": "Guessing how many buses a school trip needs. You need the nearest ten, not the exact weight of each child.",
+   "points": [
+    "A day has 86,400 seconds. Use 100,000 for quick estimates.",
+    "One million requests a day is about 12 per second on average. Plan for a peak several times higher.",
+    "Rough latencies: memory 100 ns, SSD read 100 µs, round trip in a data center 0.5 ms, across an ocean 100 ms or more.",
+    "Available 99.9% of the time means about 8.8 hours of downtime a year, and 99.99% about 53 minutes."
+   ],
+   "steps": [
+    "Agree on what the system must do",
+    "Estimate users, requests, and storage",
+    "Sketch the simplest design that works",
+    "Find what breaks first at that scale",
+    "Improve that part and explain the cost"
+   ],
+   "usage": [
+    "System design interviews",
+    "Budgeting for a new service"
+   ],
+   "mistakes": [
+    "Drawing boxes before asking what the system is for.",
+    "Calculating to three decimal places from numbers you guessed."
+   ],
+   "interview": [
+    {
+     "q": "Two components are each available 99.9% of the time, and a request needs both. What is the total?",
+     "a": "0.999 × 0.999 ≈ 99.8%. Dependencies in series lower availability.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you decide between SQL and NoSQL in a design?",
+     "a": "From the access patterns, need for transactions, and size. Start with a relational database unless one of these clearly rules it out.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "10 million users each post 2 photos a day of 500 KB. That is 20 million photos, or about 230 per second on average. Storage grows by 20 million × 500 KB = 10 TB a day, so the images belong in object storage and not in the database."
+    }
+   ]
+  },
+  {
+   "slug": "availability-redundancy",
+   "section": "system-design",
+   "title": "Availability, Redundancy, and Failover",
+   "summary": "Calculating uptime, and adding spare parts where they really help.",
+   "level": "intermediate",
+   "prereqs": [
+    "scalability",
+    "load-balancing"
+   ],
+   "related": [
+    "software-reliability",
+    "replication-db",
+    "deployment-strategies",
+    "raid"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "Availability is the share of time a system is usable. Parts in series must all work, so their availabilities multiply. Parts in parallel fail only if all of them fail, so the chances of failure multiply. Failover moves work to a spare when a part breaks.",
+   "why": "Ten reliable services in a row can make one unreliable product. The numbers show where a second copy is worth its price.",
+   "mental": "A chain breaks at its weakest link. A rope of several strands holds when one snaps.",
+   "points": [
+    "Three nines, 99.9%, allow about 8.8 hours of downtime a year. Four nines allow about 53 minutes.",
+    "Series: A = A₁ × A₂. Parallel: A = 1 − (1 − A₁)(1 − A₂).",
+    "The parallel formula assumes independent failures. Shared power, code, or configuration breaks that assumption.",
+    "Active-active uses all copies at once. Active-passive keeps one waiting, which needs tested failover.",
+    "Recovery time objective is how long you may be down. Recovery point objective is how much recent data you may lose."
+   ],
+   "steps": [
+    "The main server stops answering",
+    "The health check fails several times",
+    "The monitor decides that the server is down",
+    "The monitor makes sure that the old server cannot write",
+    "The monitor promotes the standby",
+    "Traffic moves to the new main server",
+    "The team repairs the old server and adds it as the standby"
+   ],
+   "usage": [
+    "Planning service levels",
+    "Preparing for the loss of a data center"
+   ],
+   "mistakes": [
+    "Adding a second server behind a single load balancer and forgetting that the balancer can fail.",
+    "Promoting the standby while the old main server still accepts writes."
+   ],
+   "interview": [
+    {
+     "q": "What is split brain?",
+     "a": "Two machines both believe that they are in charge and accept different writes. A majority vote and fencing prevent it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is a backup not the same as a replica?",
+     "a": "A replica copies mistakes at once. A backup keeps an older state that you can go back to.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A site needs a web layer at 99% and a database at 99.9%. In series this is 0.99 × 0.999 = 98.9%, about 96 hours of downtime a year. Two independent web servers give 1 − 0.01² = 99.99%, and the whole becomes 0.9999 × 0.999 ≈ 99.89%, under 10 hours. The database is now the weak part."
+    }
+   ]
+  },
+  {
+   "slug": "database-scaling",
+   "section": "system-design",
+   "title": "Database Scaling Patterns",
+   "summary": "The usual order of steps when one database can no longer keep up.",
+   "level": "intermediate",
+   "prereqs": [
+    "scalability",
+    "indexes",
+    "replication-db"
+   ],
+   "related": [
+    "sharding",
+    "caching-strategies",
+    "consistency-models",
+    "partitioning"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "Database scaling is the set of methods for serving more reads, more writes, or more data than one ordinary server handles. The steps run from cheap to costly: fix queries, get a larger machine, add a cache, add read replicas, split by function, and finally split the rows.",
+   "why": "Application servers are easy to copy, but data is not. The database is therefore often the first limit in a growing system, and a wrong early choice is hard to undo.",
+   "mental": "A busy library. First tidy the shelves, then print copies of popular books, and only at the end open branches that each hold part of the collection.",
+   "points": [
+    "Read replicas multiply reads only. Every replica must still apply every write.",
+    "Replication is usually asynchronous, so a replica lags. After a user writes, send that user's reads to the primary for a short time.",
+    "Functional splitting gives each area, such as orders and users, its own database. Joins across them are lost.",
+    "Sharding spreads rows by a key. Choose a key with many values, even load, and one that most queries include.",
+    "With hash(key) mod N, changing N moves most rows. Consistent hashing or a fixed number of small logical shards moves only about 1/N of them.",
+    "CQRS keeps a separate model for reading, built from the writes, and accepts that it is slightly behind."
+   ],
+   "steps": [
+    "Slow pages lead the team to measure queries",
+    "Missing indexes are added first",
+    "A cache takes the repeated reads",
+    "Replicas take the remaining reads",
+    "Writes still grow on the one primary",
+    "Large areas move to their own databases",
+    "The largest table is split by a key"
+   ],
+   "usage": [
+    "Growing web applications",
+    "Multi-customer business software"
+   ],
+   "mistakes": [
+    "Sharding first. It complicates joins, unique values, transactions, and backups, so use it when simpler steps have run out.",
+    "Sharding by date. All new rows go to the newest shard, which becomes a hot spot."
+   ],
+   "interview": [
+    {
+     "q": "Why might a user not see their own new comment?",
+     "a": "The write went to the primary, and the read went to a replica that is behind. Read from the primary for a few seconds after a write, or wait until the replica has caught up.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you choose a shard key for a chat system?",
+     "a": "The conversation ID. All messages of a conversation are on one shard, so reading it touches one place, and there are many conversations to spread.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A server handles 5,000 queries per second. The load is 20,000 reads and 1,000 writes. A cache with an 80% hit rate leaves 4,000 reads. Now 4,000 + 1,000 = 5,000, exactly full. Two replicas split the reads. Each does 2,000 reads and applies 1,000 writes, or 3,000, and the primary has only 1,000 writes. If writes rise to 10,000, replicas do not help, because each must apply them all. Four shards bring it to 2,500 writes each."
+    }
+   ]
+  },
+  {
+   "slug": "api-gateway",
+   "section": "system-design",
+   "title": "API Gateways and Service Discovery",
+   "summary": "One front door for many services, and an address book that is always up to date.",
+   "level": "intermediate",
+   "prereqs": [
+    "microservices",
+    "load-balancing"
+   ],
+   "related": [
+    "rate-limiting",
+    "backend-request-lifecycle",
+    "zero-trust",
+    "kubernetes"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "An API gateway is a server that receives all outside requests, does the common checks, and passes each one to the right internal service. Service discovery is how programs find the current addresses of services whose instances start and stop all the time.",
+   "why": "Without a gateway, every client must know every service, and every service repeats the same login and limit code. Without discovery, addresses in settings files go wrong after each release.",
+   "mental": "The reception desk of a large company. Visitors know one address, and reception has today's list of who sits where.",
+   "points": [
+    "Typical gateway work: ending TLS, checking identity, rate limits, routing by path, and combining a few calls into one.",
+    "Keep business rules out of the gateway, or every team will have to change it for each feature.",
+    "It sits on the path of every request, so run several copies behind a load balancer.",
+    "A registry holds the healthy instances. Each instance registers, sends heartbeats, and is removed when they stop.",
+    "In client-side discovery, the caller asks the registry and chooses. In server-side discovery, the caller uses one stable name, and a proxy chooses, as Kubernetes services do.",
+    "A backend for frontend is a small gateway made for one kind of client, such as the mobile app."
+   ],
+   "steps": [
+    "A new instance starts and registers itself",
+    "It sends regular heartbeats to the registry",
+    "A client request reaches the gateway",
+    "The gateway checks identity and limits",
+    "It matches the path to a service name",
+    "It looks up the healthy instances",
+    "It forwards the request to one of them",
+    "A missing heartbeat removes a dead instance"
+   ],
+   "usage": [
+    "Microservice platforms",
+    "Public APIs for partners"
+   ],
+   "mistakes": [
+    "Checking identity only at the gateway. A program already inside could call the services directly.",
+    "Letting clients cache an instance's address for hours. Use short lifetimes, or a stable name."
+   ],
+   "interview": [
+    {
+     "q": "How does a gateway differ from a load balancer?",
+     "a": "A load balancer spreads traffic over copies of one service. A gateway understands the API: it chooses among different services and applies rules such as login and limits.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What if the registry fails?",
+     "a": "Callers should keep using their last known list. Slightly old addresses are better than none, and health checks remove the bad ones.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A phone screen needs a user, orders, and recommendations. Over a mobile network with 100 ms per round trip, three calls in sequence cost 300 ms plus server time. With a gateway, the phone makes one call of 100 ms. The gateway makes three calls in parallel inside the data center, taking 20, 35, and 50 ms, so the slowest decides, and the total is about 150 ms. With heartbeats every 10 s and removal after 3 missed ones, a dead instance may get traffic for up to about 30 s, so the gateway also retries on another instance."
+    }
+   ]
+  },
+  {
+   "slug": "search-system",
+   "section": "system-design",
+   "title": "Designing a Search System",
+   "summary": "How a site finds the best ten results among millions of items in a fraction of a second.",
+   "level": "advanced",
+   "prereqs": [
+    "inverted-index",
+    "sharding"
+   ],
+   "related": [
+    "tries",
+    "caching-strategies",
+    "news-feed",
+    "capacity-estimation"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A search system copies data from the main database into an index built for finding words, spreads that index over many machines, asks them all at once, and merges their best answers. It has two halves: indexing, which runs when data changes, and querying, which runs when people search.",
+   "why": "Searching text with a plain database scan reads every row. An inverted index goes straight to the few that match, so size matters far less.",
+   "mental": "The index at the back of a book, printed in several volumes. Each helper checks one volume and brings the best pages.",
+   "points": [
+    "The main database stays the source of truth. The index can always be rebuilt from it.",
+    "Feed the index from a change log or a queue, and not by writing to both places in the application, because one of the two writes may fail.",
+    "Text goes through the same steps in indexing and in queries: split into words, lowercase, and reduce to stems.",
+    "Splitting by document sends each query to every shard. Replicas of the shards add query capacity.",
+    "Ranking has two stages: a cheap score such as BM25 picks hundreds, and a costly model reorders them.",
+    "Autocomplete is a separate small service with precomputed top suggestions for each prefix."
+   ],
+   "steps": [
+    "An item changes in the main database",
+    "An event places the change in a queue",
+    "An indexer turns the text into terms",
+    "The shard that owns the item is updated",
+    "A user's query is sent to every shard",
+    "Each shard returns its best ten",
+    "The coordinator merges them and keeps ten",
+    "The full items are loaded and shown"
+   ],
+   "usage": [
+    "Shops, document search, and support sites",
+    "Searching logs"
+   ],
+   "mistakes": [
+    "Expecting a new item to be found the instant it is saved. The index usually follows after about a second or more.",
+    "Measuring only speed. Track whether people click a result, and how many searches return nothing."
+   ],
+   "interview": [
+    {
+     "q": "Why does the slowest shard matter so much?",
+     "a": "The answer waits for all of them. If each shard is slow 1% of the time, 5 shards make about 5% of queries slow. Send a second request to a replica, or answer without the late shard.",
+     "level": "advanced"
+    },
+    {
+     "q": "How do you change the way text is split without stopping search?",
+     "a": "Build a second index with the new rules, fill it, compare results, and then switch an alias from the old index to the new one.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "There are 100 million products with 1 KB of index each, or 100 GB. With 20 GB per shard that is 5 shards, and with 3 copies of each it is 15 shard copies. At 2,000 queries per second, each query touches 5 shards, so there are 10,000 shard queries per second, or 667 per copy. For page 1, each shard returns 10 results, so the coordinator merges 50. For page 1,000, each shard must return 10,000 and the coordinator merges 50,000, so deep pages use a cursor (search after the last seen score)."
+    }
+   ]
+  },
+  {
+   "slug": "url-shortener",
+   "section": "system-design",
+   "title": "Designing a URL Shortener",
+   "summary": "Turning a long link into a short one, and sending billions of clicks to the right place.",
+   "level": "intermediate",
+   "prereqs": [
+    "capacity-estimation",
+    "key-value"
+   ],
+   "related": [
+    "caching-strategies",
+    "database-scaling",
+    "hash-tables",
+    "rate-limiting"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A URL shortener stores a pair, a short code and a long address, and answers each visit to the short link with a redirect. It is a small service, but it shows the main parts of system design: numbers, unique IDs, storage, and caching.",
+   "why": "The write path is easy and the read path is very busy. Learning to treat them separately helps in almost every other design.",
+   "mental": "A coat check. You hand over a large coat, get a small numbered ticket, and the number is all you need later.",
+   "points": [
+    "Codes use base 62: a to z, A to Z, and 0 to 9. A code of 7 characters gives 62^7, about 3.5 trillion.",
+    "Counter method: take a unique number and write it in base 62. It never collides, but codes can be guessed, so scramble the number.",
+    "Random method: pick a random code and insert it under a unique rule. On a collision, try again.",
+    "To avoid one central counter, give each server a block of numbers, such as 1,000 at a time.",
+    "Status 301 is permanent, and browsers cache it, so later clicks are not seen. Status 302 comes back each time, so you can count and change the target.",
+    "Protect people: check targets against lists of harmful sites, and limit how many links one user can make."
+   ],
+   "steps": [
+    "A user sends a long address",
+    "The service checks that it is valid and safe",
+    "It takes the next number from its block",
+    "The number becomes a base-62 code",
+    "The pair is saved in a key-value store",
+    "A visitor opens the short link",
+    "The cache or store returns the long address",
+    "The visitor is redirected and a click is logged"
+   ],
+   "usage": [
+    "Links in messages, print, and QR codes",
+    "Marketing links with click counts"
+   ],
+   "mistakes": [
+    "Cutting a hash of the long address to 7 characters and assuming no collisions. Check for them on insert.",
+    "Writing each click to the database during the redirect. Put it in a queue, and count in batches."
+   ],
+   "interview": [
+    {
+     "q": "Would you use 301 or 302?",
+     "a": "302 if you need click counts or changeable targets. 301 if you want the least load and never change the target.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Two users shorten the same address. One code or two?",
+     "a": "Two are simpler and give each owner separate statistics. One code saves space, but needs an index on the long address.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "100 million new links a month is 100,000,000 ÷ 2,592,000 s, about 39 writes per second. With 100 reads per write there are about 3,900 reads per second. In 5 years there are 6 billion links. At 500 bytes each, they need 3 TB. The number 125 in base 62 is 125 = 2 × 62 + 1, so its digits are 2 and 1. With digits ordered 0 to 9, then a to z, then A to Z, the code is \"21\". If 20% of the links get most clicks, a cache with a 90% hit rate leaves only 390 reads per second for the store."
+    }
+   ]
+  },
+  {
+   "slug": "news-feed",
+   "section": "system-design",
+   "title": "Designing a News Feed",
+   "summary": "Showing each person recent posts from everyone they follow, quickly and in a good order.",
+   "level": "advanced",
+   "prereqs": [
+    "capacity-estimation",
+    "caching-strategies",
+    "message-queues"
+   ],
+   "related": [
+    "database-scaling",
+    "chat-system",
+    "recommender-systems",
+    "event-driven-architecture"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A news feed joins the posts of all accounts a user follows. The central choice is when to do the joining: at writing time, by copying each new post into every follower's list (fan-out on write), or at reading time, by collecting posts when the feed is opened (fan-out on read).",
+   "why": "Reading is far more common than posting, but some accounts have millions of followers. One simple method cannot serve both facts well.",
+   "mental": "Newspapers. Delivering one to each door is quick for readers but heavy for the printer. A single notice on the town board is the reverse.",
+   "points": [
+    "Fan-out on write makes reading one quick lookup. A post by an account with F followers costs F writes.",
+    "Fan-out on read makes posting cheap. Opening a feed must query every followed account and merge.",
+    "The usual answer is a mix: write for ordinary accounts, read for the few with huge followings.",
+    "Store only post IDs in the lists, keep perhaps the newest 800, and skip users who have not visited for weeks.",
+    "Page with a cursor, such as \"older than post 9120\", because page numbers shift when new posts arrive.",
+    "Ranking takes a few hundred candidates, scores each by predicted interest, and then mixes the types and authors."
+   ],
+   "steps": [
+    "A user publishes a post",
+    "The post is saved and an event is queued",
+    "Workers read the list of followers",
+    "The post ID is added to each follower's list",
+    "A follower opens the app",
+    "The service reads the list and adds celebrity posts",
+    "It loads the posts, ranks them, and returns a page"
+   ],
+   "usage": [
+    "Social networks and activity pages",
+    "Notification lists in work tools"
+   ],
+   "mistakes": [
+    "Copying the full post into every list. An edit or delete would then need millions of changes.",
+    "Forgetting privacy at reading time. A block or a deleted post must hide old entries already in a list."
+   ],
+   "interview": [
+    {
+     "q": "How do you handle a deleted post?",
+     "a": "Mark it deleted in the post store and filter it when the page is built. The IDs left in lists do no harm and drop out later.",
+     "level": "advanced"
+    },
+    {
+     "q": "Is it a problem if a post appears five seconds late?",
+     "a": "Usually not. A feed can be eventually consistent, but the author should see their own post at once, so add it directly to their view.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "10 million daily users post 0.5 times and open the feed 10 times. That is 5 million posts and 100 million reads a day, about 58 and 1,157 per second. With 200 followers on average, fan-out on write makes 1 billion list writes a day, about 11,600 per second, which many machines can share. But one account with 30 million followers would add 30 million writes for a single post. At 100,000 writes per second that takes 300 s, so its posts are fetched at reading time instead."
+    }
+   ]
+  },
+  {
+   "slug": "chat-system",
+   "section": "system-design",
+   "title": "Designing a Chat System",
+   "summary": "Delivering messages in order, within moments, to people who may be offline.",
+   "level": "advanced",
+   "prereqs": [
+    "websockets",
+    "message-queues"
+   ],
+   "related": [
+    "news-feed",
+    "push-notifications",
+    "database-scaling",
+    "logical-clocks"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A chat system keeps an open connection to each online device, stores every message, and passes it to the receivers. People who are offline get a push notification and fetch what they missed when they return.",
+   "why": "Users notice every lost, doubled, or swapped message. The design has to be correct on networks that drop connections all the time.",
+   "mental": "A post office with a phone line to each house. If you answer, they read the letter out, and if not, it waits in your box.",
+   "points": [
+    "WebSockets let the server send at any time. A normal request cannot, because only the client can start it. The connection servers hold state, so a directory records which server each device is connected to.",
+    "The client gives each message its own unique ID. A retry with the same ID is stored once.",
+    "Order messages by a sequence number for each conversation, set by the server. Clocks on phones differ.",
+    "Each device remembers the last number it received, and after reconnecting it asks for everything newer.",
+    "Small groups send a copy to each member's device. Very large channels let clients fetch from the channel's log.",
+    "With end-to-end encryption, the server stores only ciphertext, so it cannot search or preview messages."
+   ],
+   "steps": [
+    "The sender's app gives the message an ID",
+    "The message travels over the open connection",
+    "The server saves it with the next sequence number",
+    "It confirms to the sender with one check mark",
+    "It looks up where the receiver is connected",
+    "An online receiver gets the message at once",
+    "An offline one gets a push notification",
+    "The receiver's app confirms delivery"
+   ],
+   "usage": [
+    "Messaging apps and team tools",
+    "Customer support chat and game chat"
+   ],
+   "mistakes": [
+    "Confirming a message to the sender before it is safely stored. A crash then loses a message marked as sent.",
+    "Sending online status to every contact on every change. Update it slowly, and only for people on the screen."
+   ],
+   "interview": [
+    {
+     "q": "How do you prevent double messages after a retry?",
+     "a": "The client sends the same message ID again. The server has a unique rule on that ID, so it returns the stored message and does not add a new one.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why order by conversation and not across the whole system?",
+     "a": "People see order only inside a conversation. One counter for everything would be a bottleneck and would help nobody.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "50 million daily users send 40 messages each: 2 billion a day, about 23,000 per second, perhaps 70,000 at peak. At 200 bytes each that is 400 GB a day. With 10 million devices online at once and 50,000 connections per server, 200 connection servers are needed. Now a phone loses its signal having received number 57. It comes back and asks for messages after 57 in that conversation. The server returns 58, 59, and 60, and nothing is lost or doubled."
+    }
+   ]
+  },
+  {
+   "slug": "file-storage-system",
+   "section": "system-design",
+   "title": "Designing a File Storage and Sync Service",
+   "summary": "Keeping folders in step on many devices without sending or storing the same bytes twice.",
+   "level": "advanced",
+   "prereqs": [
+    "cloud-storage",
+    "capacity-estimation"
+   ],
+   "related": [
+    "database-scaling",
+    "hash-tables",
+    "offline-first",
+    "cdn"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "A file storage service has two kinds of data. The content is cut into chunks and kept in object storage, and the metadata (names, folders, versions, and the list of chunks) is kept in a database. Clients upload only the chunks that changed.",
+   "why": "Files are large and networks are slow. Sending a whole gigabyte after a one-line edit would make the product useless.",
+   "mental": "A loose-leaf binder. When a page changes, you replace that page and update the table of contents.",
+   "points": [
+    "Name each chunk by the hash of its content. Equal chunks have equal names, so they are stored once. This is deduplication.",
+    "Upload the chunks first and change the metadata last, in one transaction. Readers see the old version or the new one, never a mix.",
+    "Interrupted uploads continue with the chunks that are missing.",
+    "Fixed-size chunks all shift when a byte is inserted at the start. Content-defined chunking sets the cuts by the data, so most chunks stay the same.",
+    "If two devices edit the same version, keep both and mark one as a conflicted copy.",
+    "Three full copies use 3 times the space. Erasure coding with 10 data and 4 parity pieces uses 1.4 times and survives the loss of any 4 pieces."
+   ],
+   "steps": [
+    "A file changes on a laptop",
+    "The client cuts it into chunks and hashes them",
+    "It asks the server which hashes are new",
+    "It uploads only those chunks",
+    "The server saves a new version with its chunk list",
+    "Other devices are told that something changed",
+    "They download the missing chunks and rebuild the file"
+   ],
+   "usage": [
+    "File sync and team drives",
+    "Backup tools and photo services"
+   ],
+   "mistakes": [
+    "Sending file content through the application servers. Give the client signed links, so it talks to the storage directly.",
+    "Deleting a chunk when one file that uses it is deleted. Count the references, or run a cleanup that checks all of them."
+   ],
+   "interview": [
+    {
+     "q": "Why separate metadata from content?",
+     "a": "Metadata is small, changes often, and needs transactions. Content is large and never changes once it is named by its hash. Each suits a different store.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is the privacy risk of deduplication between users?",
+     "a": "If the service says that a chunk already exists, a user learns that someone else has that file. Deduplicate only within one account, or do not reveal the answer.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 1 GB video project has 256 chunks of 4 MB (1,024 ÷ 4). An edit changes 3 chunks in place. The client sends 256 hashes of 32 bytes, 8 KB, and learns that 3 are new. It uploads 12 MB and not 1,024 MB, about 1.2% of the file. At 2 MB per second that takes 6 s and not 512 s. If 500 people store the same 50 MB manual, deduplication keeps one copy, 50 MB and not 25 GB before replication."
+    }
+   ]
+  },
+  {
+   "slug": "payment-idempotency",
+   "section": "system-design",
+   "title": "Idempotency and Payment Design",
+   "summary": "Making sure that a customer who presses pay twice is charged once.",
+   "level": "advanced",
+   "prereqs": [
+    "transactions",
+    "rest-apis"
+   ],
+   "related": [
+    "resilience-patterns",
+    "distributed-transactions",
+    "message-queues",
+    "url-shortener"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "An operation is idempotent if doing it several times has the same effect as doing it once. Payment systems reach this with an idempotency key: the client sends a unique value with the request, and the server remembers the result for that value.",
+   "why": "When a reply is lost, the client cannot know whether the money moved. Not retrying may lose the order, and retrying blindly may charge twice.",
+   "mental": "An elevator button. Press it five times and only one elevator comes.",
+   "points": [
+    "Networks give at-least-once delivery at best. The effect of exactly once comes from at-least-once plus idempotent handling.",
+    "The client makes the key once per intention, such as one checkout, and reuses it for every retry.",
+    "The server stores the key with a unique rule before acting. A second request with the same key gets the stored answer or waits.",
+    "If the same key comes with a different amount, refuse it.",
+    "A payment is a state machine: created, authorized, captured, refunded, or failed. Allow only valid moves.",
+    "Record money in a double-entry ledger that is only added to: each movement has equal debits and credits. Use whole cents, not floating point. Every day, reconciliation compares your ledger with the bank's file and reports each difference."
+   ],
+   "steps": [
+    "The checkout page creates one key",
+    "The client sends the payment with the key",
+    "The server saves the key as in progress",
+    "It asks the bank for the charge with its own key",
+    "The bank answers, but the reply to the client is lost",
+    "The client retries with the same key",
+    "The server finds the key and returns the saved result",
+    "The customer is charged once"
+   ],
+   "usage": [
+    "Payment and booking systems",
+    "Handling webhooks and queue messages"
+   ],
+   "mistakes": [
+    "Making a new key for each retry. The server then sees two separate payments.",
+    "Treating a timeout as a failure. It means unknown, so ask for the state."
+   ],
+   "interview": [
+    {
+     "q": "Which HTTP methods are idempotent by definition?",
+     "a": "GET, PUT, and DELETE, among others. POST is not, which is why payments made with POST need a key.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why not simply refuse a second payment of the same amount within a minute?",
+     "a": "A customer may truly buy two equal coffees. The key states the intention, while the amount and time only guess at it.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An order of 49.90 dollars is stored as 4,990 cents. The client sends key c81f. The server inserts c81f, charges the bank, and saves \"captured, charge 77\". The reply is lost. After 2 s, the client sends c81f again. The insert fails on the unique rule, the server reads the saved row, and it returns charge 77. The ledger has one entry: debit bank account 4,990, credit sales 4,990. If the server had crashed before saving the bank's reply, it would ask the bank about its own key before trying again."
+    }
+   ]
+  },
+  {
+   "slug": "resilience-patterns",
+   "section": "system-design",
+   "title": "Reliability Patterns: Retries, Breakers, and Bulkheads",
+   "summary": "Small rules in the calling code that keep one sick service from bringing down the rest.",
+   "level": "intermediate",
+   "prereqs": [
+    "rate-limiting",
+    "microservices"
+   ],
+   "related": [
+    "payment-idempotency",
+    "service-level-objectives",
+    "api-gateway",
+    "distributed-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "system-design"
+   ],
+   "what": "Services fail and slow down every day. Reliability patterns decide how a caller behaves then: how long to wait, whether to try again, when to stop asking, how to limit the damage, and what to show instead.",
+   "why": "A slow service is often worse than a dead one, because callers fill up while they wait. The failure then travels backward through the whole system.",
+   "mental": "Electrical fuses and watertight doors on a ship. They cut off one part so that everything else keeps working.",
+   "points": [
+    "Set a timeout on every remote call, near the slowest normal reply, and pass the remaining time on as a deadline.",
+    "Retry only temporary errors on idempotent calls, at most a few times, and at one layer only.",
+    "Backoff with full jitter: wait a random time between 0 and min(cap, base × 2^attempt).",
+    "Circuit breaker settings: a failure rate over a minimum number of calls opens it, and after a pause, a few trial calls decide whether it closes.",
+    "A bulkhead gives each dependency its own small pool, so that one slow service cannot use up every thread. A fallback returns something simpler, such as a cached list. Load shedding refuses extra work early and cheaply.",
+    "A retry budget, such as at most 10% extra calls, prevents a retry storm."
+   ],
+   "steps": [
+    "A dependency becomes slow",
+    "Calls reach their timeout and fail",
+    "A few are retried after random waits",
+    "The failure rate passes the limit",
+    "The breaker opens and calls fail at once",
+    "Users see a simpler answer from the fallback",
+    "After a pause, a trial call is let through",
+    "Success closes the breaker again"
+   ],
+   "usage": [
+    "Microservices and cloud applications",
+    "Mobile apps on weak networks"
+   ],
+   "mistakes": [
+    "Retrying at once and without limit. The clients then attack the service that is trying to recover.",
+    "Setting no timeout because the library has a default. Some defaults are minutes long, or wait forever."
+   ],
+   "interview": [
+    {
+     "q": "Which errors should not be retried?",
+     "a": "Those that will give the same answer, such as a 400 for bad input or a 403 for missing rights. A 503 or a dropped connection may succeed later. For a 429, wait as long as the server says.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between a timeout and a circuit breaker?",
+     "a": "A timeout limits the wait of one call. A breaker looks at many calls and stops making new ones for a while.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A request passes through 3 layers, and each tries 3 times. When the database fails, one click can cause 3 × 3 × 3 = 27 database calls. Retrying in one layer only gives 3. Backoff with base 100 ms and cap 1,000 ms gives upper limits of 100, 200, 400, 800, 1,000 ms. For the breaker, take a limit of 50% over at least 20 calls. If 12 of the last 20 failed, that is 60%, so it opens for 30 s. If a service gets 100 calls per second with a 2 s timeout, 200 threads would be stuck. With a bulkhead of 20, only 20 are."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "scalability",
+   "type": "number",
+   "q": "A site has 3 web servers that handle 400 requests per second each, and one database that handles 500 queries per second. Each request needs 2 lookups, and a cache answers 60% of the lookups without touching the database. The cache is never the limit. How many requests per second can the site serve?",
+   "answer": [
+    625,
+    625
+   ],
+   "solution": "Each request causes 2 × 0.4 = 0.8 database queries on average, so the database allows 500 ÷ 0.8 = 625 requests per second. The web servers allow 3 × 400 = 1,200. The system runs at the speed of its tightest bottleneck, which is 625. More web servers would not help."
+  },
+  {
+   "topic": "scalability",
+   "type": "one",
+   "q": "Each web server keeps logged-in sessions in its own memory. You want to add and remove servers at any time without logging anybody out. Which change achieves this?",
+   "options": [
+    "Store sessions in a shared store that all servers can read",
+    "Give each server enough memory to hold every session",
+    "Send each client to the same server, based on its address",
+    "Make sessions last longer, so that they expire less often"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "With a shared store the web servers are stateless, so any of them can take any request and any of them can be removed. Sending a client to the same server hides the problem until that server goes away with its sessions. More memory or a longer lifetime does not copy a session to the other servers."
+  },
+  {
+   "topic": "load-balancing",
+   "type": "number",
+   "q": "A cache cluster places a key on server (hash mod n). It holds 20 keys whose hashes are 0, 1, 2, ..., 19. The cluster grows from n = 4 to n = 5 servers. How many of the 20 keys are now looked up on a different server?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "A key stays only if hash mod 4 equals hash mod 5. Among 0 to 19 this holds only for 0, 1, 2, and 3, so 16 keys move, which is 80%. Consistent hashing would move only about 1/5 of them, or about 4 keys."
+  },
+  {
+   "topic": "load-balancing",
+   "type": "one",
+   "q": "Requests arrive at a steady rate and alternate strictly between ones that take 10 ms and ones that take 2 s. A round-robin balancer spreads them over two identical servers. What happens?",
+   "options": [
+    "Both servers do equal work, because the balancer sees how long requests take",
+    "Both servers do equal work, because they receive equal numbers of requests",
+    "One server gets all the slow requests; a stricter health check would even this out",
+    "One server gets all the slow requests; least connections would even this out"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Round robin sends every second request to the same server, so one server gets all the 2 s requests although the counts are equal. Least connections sees that this server has many open requests and sends new ones to the other. A health check only tells whether a server is working, not how much work it has."
+  },
+  {
+   "topic": "caching-strategies",
+   "type": "number",
+   "q": "A cache lookup takes 2 ms. A miss adds 80 ms for the database. The average read must take at most 6 ms. What is the lowest hit rate, in percent, that achieves this?",
+   "answer": [
+    95,
+    95
+   ],
+   "solution": "Average time = hit time + miss rate × miss penalty. From 2 + m × 80 = 6, the miss rate m is 4 ÷ 80 = 0.05. The hit rate must be at least 95%. The 2 ms lookup is paid on every read, hit or miss."
+  },
+  {
+   "topic": "caching-strategies",
+   "type": "one",
+   "q": "A service uses cache-aside. A reader misses in the cache and reads the old value 1 from the database, then pauses. A writer now sets the database to 2 and deletes the cache entry. The reader then resumes and stores what it read. What is the state afterward?",
+   "options": [
+    "The cache holds 1 until it expires or is deleted again",
+    "The database goes back to 1, because the reader wrote last",
+    "The cache holds 2, because the writer deleted the old entry",
+    "The cache is empty, because the delete cancels the later store"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The delete happened before the reader stored its value, so it had nothing to remove. The stale 1 goes into the cache after it and stays there. This race is rare but real, and it is one reason to give entries an expiry time. The reader writes only to the cache, so the database keeps 2."
+  },
+  {
+   "topic": "cdn",
+   "type": "one",
+   "q": "A site served app.js through a CDN with a header that lets everyone cache it for a year. A bug is fixed in the file. Which approach reliably gives visitors the fixed version on their next page load?",
+   "options": [
+    "Keep the name and purge the CDN, which also removes the copies stored in the browsers of visitors",
+    "Keep the name and send a shorter cache time with the new file, which also shortens the older copies",
+    "Publish it under a new name with a content hash, and refer to it from a page that is not cached for long",
+    "Keep the name and replace the file on the origin, which the CDN compares with its copy on each request"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A browser that has a copy marked fresh for a year does not ask the CDN at all, so neither a purge nor a new header can reach it. A new name is a new address that no cache has seen. The page that refers to it must itself be fetched again, so it should have a short cache time."
+  },
+  {
+   "topic": "cdn",
+   "type": "number",
+   "q": "A site gets 5 million requests a day with an average response of 200 KB. The CDN serves 96% of the bytes from its cache. How many gigabytes a day does the origin still send? Use 1 GB = 1,000,000 KB.",
+   "answer": [
+    40,
+    40
+   ],
+   "solution": "The total is 5,000,000 × 200 KB = 1,000,000,000 KB = 1,000 GB. The origin sends the remaining 4%, which is 40 GB. Raising the ratio from 96% to 98% would halve this load, so small gains at a high hit ratio matter."
+  },
+  {
+   "topic": "rate-limiting",
+   "type": "number",
+   "q": "A token bucket holds at most 10 tokens, starts full, and gains 2 tokens per second. Each request uses one token and is rejected if none is left. A client sends 8 requests at time 0 s, 8 at 2 s, and 8 at 3 s. How many of the 24 requests are accepted?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "At 0 s there are 10 tokens, so 8 are accepted and 2 tokens remain. At 2 s there are 2 + 4 = 6 tokens, so 6 are accepted and none remain. At 3 s there are 2 tokens, so 2 are accepted. The total is 8 + 6 + 2 = 16."
+  },
+  {
+   "topic": "rate-limiting",
+   "type": "one",
+   "q": "A circuit breaker protects calls to a payment service. It opened after repeated timeouts, waited, and is now half-open. The single test call it allows fails. What should the breaker do?",
+   "options": [
+    "Stay half-open and let further calls through until one of them succeeds",
+    "Go back to open and fail calls at once until another pause has passed",
+    "Go to closed, because the pause is over and calls must be served again",
+    "Go back to open for good, until an operator resets it by hand"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The test shows that the dependency is still broken, so the breaker opens again and waits before the next test. Letting many calls through would load a service that is trying to recover and would make callers wait for timeouts. The half-open state exists so that recovery is noticed without manual work."
+  },
+  {
+   "topic": "microservices",
+   "type": "one",
+   "q": "Orders and Billing are separate services, but both read and write the same orders table. Every change to that table forces both teams to release on the same day. Which change addresses the cause?",
+   "options": [
+    "Give Orders sole ownership of the table, and let Billing use its API or events",
+    "Move the table to a separate server, so that neither service hosts it",
+    "Put both services behind one gateway, so that they share a single address",
+    "Give each service more instances, so that releases cause no interruption"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The services are coupled by the shared table, which makes them a distributed monolith. If one service owns the data and offers a stable interface, it can change the table without a joint release. A gateway, more instances, or another database server leaves the shared schema in place."
+  },
+  {
+   "topic": "microservices",
+   "type": "number",
+   "q": "A gateway does 5 ms of its own work. It calls service A and waits, and then calls B and C in parallel and waits for both. A takes 20 ms and B takes 35 ms. C takes 10 ms of its own and also calls D, which takes 40 ms. Every call between services adds 2 ms of network time. How long does the whole request take, in ms?",
+   "answer": [
+    81,
+    81
+   ],
+   "solution": "The call to A takes 20 + 2 = 22 ms. The call to B takes 37 ms. The call to C takes 10 + (40 + 2) + 2 = 54 ms. B and C run in parallel, so only the slower one counts. The total is 5 + 22 + 54 = 81 ms. To speed this up, work on the path through A, C, and D."
+  },
+  {
+   "topic": "event-driven-architecture",
+   "type": "many",
+   "q": "A team is naming the messages of a shop. Which of these are events rather than commands?",
+   "options": [
+    "PaymentDeclined",
+    "ReserveStock",
+    "SendInvoice",
+    "StockReserved"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "An event states a fact that has already happened, so its name is in the past tense, and the publisher does not care who listens. ReserveStock and SendInvoice ask a particular receiver to do something, and that receiver may refuse, so they are commands."
+  },
+  {
+   "topic": "event-driven-architecture",
+   "type": "number",
+   "q": "An account is event-sourced: #1 deposited 100, #2 withdrew 30, #3 deposited 50, #4 deposited 30, #5 withdrew 45. A read model starts at 0 and adds or subtracts each message it receives. The broker delivers event #3 twice, and the read model does not check event numbers. What balance does the read model show?",
+   "answer": [
+    155,
+    155
+   ],
+   "solution": "The correct balance is 100 − 30 + 50 + 30 − 45 = 105. The repeat of #3 adds another 50, so the read model shows 155. If it remembered the number of the last event it applied, it would skip the repeat. Because the events are stored, the read model can also be rebuilt from the start."
+  },
+  {
+   "topic": "capacity-estimation",
+   "type": "number",
+   "q": "A service has 50 million daily users, and each user loads 20 pages a day. The peak is 3 times the average. How many page requests per second must it handle at the peak? Use 86,400 seconds per day and round to the nearest thousand.",
+   "answer": [
+    34000,
+    35000
+   ],
+   "solution": "There are 50 million × 20 = 1 billion page loads a day. Divided by 86,400, that is about 11,600 per second on average. Three times this is about 35,000 per second. Planning for the average would leave the service overloaded at busy times."
+  },
+  {
+   "topic": "capacity-estimation",
+   "type": "one",
+   "q": "A request passes through one load balancer that is available 99.9% of the time, and then needs either of two identical servers, each available 99% of the time. Failures are independent. What is the availability of the whole system?",
+   "options": [
+    "About 98.90%",
+    "About 99.99%",
+    "About 99.89%",
+    "About 97.91%"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Both servers are down together 0.01 × 0.01 = 0.0001 of the time, so the pair is available 99.99%. The balancer is in series with it: 0.999 × 0.9999 ≈ 0.9989. Redundant parts raise availability, and parts in series lower it. Multiplying all three numbers, 97.91%, would be right only if both servers were needed."
+  },
+  {
+   "topic": "availability-redundancy",
+   "type": "number",
+   "q": "A request must pass through three parts in series with availabilities 0.99, 0.98, and 0.95. What is the total availability, to three decimal places?",
+   "answer": [
+    0.921,
+    0.923
+   ],
+   "solution": "All three must work, so multiply: 0.99 × 0.98 × 0.95 ≈ 0.922."
+  },
+  {
+   "topic": "availability-redundancy",
+   "type": "number",
+   "q": "A server is available 90% of the time, and copies fail independently. What is the smallest number of parallel servers that gives at least 99.95% availability?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "All k servers are down with probability 0.1^k. Three servers give 99.9%, which is too little. Four give 99.99%, so the answer is 4."
+  },
+  {
+   "topic": "database-scaling",
+   "type": "number",
+   "q": "A primary gets 800 writes per second. There are 3 read replicas, and 6,000 reads per second are split evenly over them. How many operations per second does each replica handle?",
+   "answer": [
+    2800,
+    2800
+   ],
+   "solution": "Each replica serves 6,000 / 3 = 2,000 reads and applies all 800 writes, so it handles 2,800."
+  },
+  {
+   "topic": "database-scaling",
+   "type": "one",
+   "q": "Writes exceed what one machine can do. Which step helps?",
+   "options": [
+    "More read replicas",
+    "A longer cache lifetime",
+    "A read-only copy for reports",
+    "Sharding"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Each replica must apply every write, so replicas do not help. Sharding divides the writes among machines."
+  },
+  {
+   "topic": "api-gateway",
+   "type": "one",
+   "q": "Which task does not belong in an API gateway?",
+   "options": [
+    "Checking the caller's identity",
+    "Rate limiting",
+    "Calculating the discount rules of an order",
+    "Routing by path"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Business rules belong in the service that owns them. The gateway handles tasks common to all services."
+  },
+  {
+   "topic": "api-gateway",
+   "type": "number",
+   "q": "An instance sends a heartbeat every 5 seconds and is removed after 4 missed ones. For about how many seconds may a dead instance stay listed?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "4 missed heartbeats x 5 seconds = 20 seconds."
+  },
+  {
+   "topic": "search-system",
+   "type": "number",
+   "q": "An index has 8 shards. For results 91 to 100, each shard must return its best 100. How many results does the coordinator merge?",
+   "answer": [
+    800,
+    800
+   ],
+   "solution": "Any of the top 100 could lie on one shard, so each returns 100, and 8 x 100 = 800."
+  },
+  {
+   "topic": "search-system",
+   "type": "one",
+   "q": "Why feed the search index from a change log and not by a second write in the application?",
+   "options": [
+    "The log makes ranking better",
+    "One of two separate writes can fail and leave them different",
+    "The database cannot store text",
+    "Search needs no database"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Two independent writes are not atomic. A change log lets the indexer catch up after a failure."
+  },
+  {
+   "topic": "url-shortener",
+   "type": "number",
+   "q": "How many different codes of length 3 can be made from 62 characters?",
+   "answer": [
+    238328,
+    238328
+   ],
+   "solution": "62^3 = 62 x 62 x 62 = 238,328."
+  },
+  {
+   "topic": "url-shortener",
+   "type": "one",
+   "q": "A company wants to count every click and change the target later. Which status should the redirect use?",
+   "options": [
+    "302",
+    "200",
+    "301",
+    "404"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A 301 may be cached by browsers, so later clicks skip the service. A 302 normally returns to it each time."
+  },
+  {
+   "topic": "news-feed",
+   "type": "number",
+   "q": "With fan-out on write, an account with 5,000 followers posts 4 times. How many list entries are written?",
+   "answer": [
+    20000,
+    20000
+   ],
+   "solution": "Each post is added to every follower's list: 5,000 x 4 = 20,000."
+  },
+  {
+   "topic": "news-feed",
+   "type": "one",
+   "q": "How is a post by an account with 40 million followers best handled?",
+   "options": [
+    "Copy it to all lists before confirming",
+    "Refuse the post",
+    "Store it only on the author's phone",
+    "Fetch it when followers open their feeds"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Fan-out on read for a few huge accounts avoids millions of writes per post."
+  },
+  {
+   "topic": "chat-system",
+   "type": "one",
+   "q": "What puts messages in the same order on all devices of a conversation?",
+   "options": [
+    "The clock of each phone",
+    "The length of the message",
+    "A sequence number set by the server for that conversation",
+    "The color of the check mark"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Phone clocks differ. One counter per conversation gives every device the same order."
+  },
+  {
+   "topic": "chat-system",
+   "type": "number",
+   "q": "6 million devices are connected at once, and each server holds 40,000 connections. How many servers are needed?",
+   "answer": [
+    150,
+    150
+   ],
+   "solution": "6,000,000 / 40,000 = 150 servers, before adding spare ones."
+  },
+  {
+   "topic": "file-storage-system",
+   "type": "number",
+   "q": "A 400 MB file is cut into 4 MB chunks, and an edit changes 5 chunks. How many MB are uploaded?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "Only the changed chunks are sent: 5 x 4 = 20 MB."
+  },
+  {
+   "topic": "file-storage-system",
+   "type": "number",
+   "q": "Erasure coding uses 8 data pieces and 4 parity pieces. How many times the original size is stored?",
+   "answer": [
+    1.5,
+    1.5
+   ],
+   "solution": "(8 + 4) / 8 = 1.5 times the original size."
+  },
+  {
+   "topic": "payment-idempotency",
+   "type": "one",
+   "q": "A payment request times out, and the client tries again. What key should it send?",
+   "options": [
+    "The same key as before",
+    "A new random key",
+    "No key",
+    "The amount as the key"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The same key shows that this is the same intention, so the server returns the first result."
+  },
+  {
+   "topic": "payment-idempotency",
+   "type": "one",
+   "q": "Why store 19.99 dollars as 1999 cents?",
+   "options": [
+    "It takes less time to print",
+    "It hides the amount",
+    "Banks accept only even numbers",
+    "Whole numbers avoid rounding errors of binary fractions"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Most decimal fractions have no exact binary floating-point form, so sums can drift."
+  },
+  {
+   "topic": "resilience-patterns",
+   "type": "number",
+   "q": "A call passes through 4 layers, and each makes up to 2 attempts. How many calls can reach the last service for one request?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "The attempts multiply: 2 x 2 x 2 x 2 = 16."
+  },
+  {
+   "topic": "resilience-patterns",
+   "type": "one",
+   "q": "Which failed call is reasonable to retry?",
+   "options": [
+    "400 for bad input",
+    "403 for missing rights",
+    "503 from an overloaded server, for a GET",
+    "404 for a missing page"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A 503 is temporary, and GET is idempotent. The others would give the same answer again."
+  }
+ ],
+ "links": {
+  "scalability": [
+   {
+    "title": "Scalability",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Scalability"
+   },
+   {
+    "title": "Autoscaling Guidance",
+    "site": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling"
+   }
+  ],
+  "load-balancing": [
+   {
+    "title": "Load balancing (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Load_balancing_(computing)"
+   },
+   {
+    "title": "Load Balancing at the Frontend",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/load-balancing-frontend/"
+   },
+   {
+    "title": "Using nginx as HTTP load balancer",
+    "site": "nginx docs",
+    "url": "https://nginx.org/en/docs/http/load_balancing.html"
+   }
+  ],
+  "caching-strategies": [
+   {
+    "title": "Cache (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cache_(computing)"
+   },
+   {
+    "title": "HTTP caching",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+   },
+   {
+    "title": "RFC 9111: HTTP Caching",
+    "site": "RFC Editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+   }
+  ],
+  "cdn": [
+   {
+    "title": "Content delivery network",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Content_delivery_network"
+   },
+   {
+    "title": "What is a CDN?",
+    "site": "Cloudflare Learning",
+    "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+   },
+   {
+    "title": "Content delivery networks (CDNs)",
+    "site": "web.dev",
+    "url": "https://web.dev/articles/content-delivery-networks"
+   }
+  ],
+  "rate-limiting": [
+   {
+    "title": "Rate limiting",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rate_limiting"
+   },
+   {
+    "title": "Addressing Cascading Failures",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/addressing-cascading-failures/"
+   },
+   {
+    "title": "Handling Overload",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/handling-overload/"
+   }
+  ],
+  "microservices": [
+   {
+    "title": "Microservices",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Microservices"
+   },
+   {
+    "title": "Microservices",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/articles/microservices.html"
+   },
+   {
+    "title": "Monolith First",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+   }
+  ],
+  "event-driven-architecture": [
+   {
+    "title": "Event-driven architecture",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Event-driven_architecture"
+   },
+   {
+    "title": "What do you mean by “Event-Driven”?",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/articles/201701-event-driven.html"
+   },
+   {
+    "title": "Event-Driven Architecture Style",
+    "site": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven"
+   }
+  ],
+  "capacity-estimation": [
+   {
+    "title": "Capacity planning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Capacity_planning"
+   },
+   {
+    "title": "Introducing Non-Abstract Large System Design",
+    "site": "Google SRE",
+    "url": "https://sre.google/workbook/non-abstract-design/"
+   }
+  ],
+  "availability-redundancy": [
+   {
+    "title": "High availability",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/High_availability"
+   },
+   {
+    "title": "Availability Table",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/availability-table/"
+   },
+   {
+    "title": "Service Level Objectives",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/service-level-objectives/"
+   }
+  ]
+ }
+}

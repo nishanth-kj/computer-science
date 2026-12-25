@@ -1,0 +1,953 @@
+{
+ "lessons": [
+  {
+   "slug": "ngram-models",
+   "section": "nlp",
+   "title": "N-gram Language Models and Smoothing",
+   "summary": "Predicting the next word by counting what followed the last few words before.",
+   "level": "beginner",
+   "prereqs": [
+    "conditional-probability",
+    "hash-tables"
+   ],
+   "related": [
+    "word-embeddings",
+    "transformers",
+    "naive-bayes"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "An n-gram model estimates the probability of a word from the n − 1 words before it, using counts from a body of text. Smoothing moves a little probability to combinations that were never seen.",
+   "why": "It is the simplest working language model. It shows clearly what a language model does, and it still serves as a fast baseline.",
+   "mental": "A friend who finishes your sentences only by remembering your last two words.",
+   "points": [
+    "Bigram estimate: P(w | v) = count(v w) ÷ count(v).",
+    "The probability of a sentence is the product of its parts. Add logarithms so the product does not shrink to zero in the computer.",
+    "One unseen pair makes the whole product zero. Add-one smoothing uses (count + 1) ÷ (count(v) + V) for a vocabulary of V words.",
+    "Backoff and interpolation use shorter contexts when the longer one is rare. Kneser–Ney is a strong method of this family.",
+    "Longer contexts are more precise but far rarer, so the counts become unreliable."
+   ],
+   "steps": [
+    "The program marks the start and end of every sentence",
+    "It counts every pair of neighboring words",
+    "Each pair count is divided by the count of its first word",
+    "Smoothing gives unseen pairs a small share",
+    "The model multiplies the pair probabilities of a new sentence",
+    "A higher product means a more natural sentence"
+   ],
+   "usage": [
+    "Keyboard suggestions on small devices",
+    "Spelling correction and speech recognition"
+   ],
+   "mistakes": [
+    "Testing on text that was used for the counts, which makes the model look far too good.",
+    "Forgetting the end marker, so sentence lengths are not modeled."
+   ],
+   "interview": [
+    {
+     "q": "What is the Markov assumption here?",
+     "a": "The next word depends only on the last n − 1 words. It is false for real language but makes counting possible.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why is add-one smoothing often poor?",
+     "a": "With a large vocabulary it gives too much probability to unseen events and takes it from reliable counts.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The text is \"I like tea\", \"I like coffee\", \"you like tea\". Then P(I | start) = 2/3, P(like | I) = 1, P(tea | like) = 2/3, and P(end | tea) = 1. The sentence \"I like tea\" has probability 2/3 × 1 × 2/3 × 1 = 4/9. \"You like coffee\" was never seen as a whole, but it still gets 1/3 × 1 × 1/3 × 1 = 1/9."
+    }
+   ]
+  },
+  {
+   "slug": "word-embeddings",
+   "section": "nlp",
+   "title": "Word Embeddings",
+   "summary": "Giving each word a list of numbers so that similar words lie close together.",
+   "level": "intermediate",
+   "prereqs": [
+    "matrices",
+    "neural-networks"
+   ],
+   "related": [
+    "tokenization",
+    "vector-search",
+    "ngram-models",
+    "contrastive-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "A word embedding is a dense vector learned from the contexts in which a word appears. Skip-gram word2vec learns vectors that predict nearby words. Similarity between words then becomes the angle between their vectors.",
+   "why": "To a program, \"car\" and \"automobile\" are unrelated strings. Embeddings give it a measure of meaning that every later step can use.",
+   "mental": "A map of a city of words. Doctors live near nurses, and rivers run far from keyboards.",
+   "points": [
+    "The idea comes from linguistics: words that occur in similar contexts tend to have similar meanings.",
+    "Cosine similarity: cos(a, b) = a · b ÷ (‖a‖ ‖b‖). It ignores length.",
+    "Negative sampling trains the model to tell a real neighbor from a few random words, which avoids a softmax over the whole vocabulary.",
+    "Static embeddings give one vector per word, so \"bank\" by a river and \"bank\" with money share it. Transformers give a vector per use.",
+    "Embeddings copy the biases of their text, such as linking certain jobs with one gender."
+   ],
+   "steps": [
+    "A window slides along the text",
+    "The center word is paired with a real neighbor",
+    "Random words serve as false neighbors",
+    "Training pulls the real pair together",
+    "Training pushes the false pairs apart",
+    "After many windows, words with similar company lie close"
+   ],
+   "usage": [
+    "Semantic search and recommendations",
+    "Input layer of language models"
+   ],
+   "mistakes": [
+    "Comparing vectors from two separately trained models. Their axes have nothing in common.",
+    "Assuming that close means synonym. \"Hot\" and \"cold\" share contexts and are often close."
+   ],
+   "interview": [
+    {
+     "q": "How is an embedding better than a one-hot vector?",
+     "a": "One-hot vectors are huge, and every pair is equally different. Embeddings are short and place related words near each other.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does fastText handle new words?",
+     "a": "It builds a word vector from its character pieces, so an unseen word still gets a vector from its parts.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let a = (3, 4) and b = (4, 3). The dot product is 24, and both lengths are 5, so the cosine is 24 ÷ 25 = 0.96. For c = (−4, 3), the dot product with a is 0, so the cosine is 0 and the words are unrelated in this space."
+    }
+   ]
+  },
+  {
+   "slug": "sequence-labeling",
+   "section": "nlp",
+   "title": "Sequence Labeling: Parts of Speech, Names, and Viterbi",
+   "summary": "Giving every word a tag, while making sure the tags make sense together.",
+   "level": "intermediate",
+   "prereqs": [
+    "conditional-probability",
+    "dynamic-programming"
+   ],
+   "related": [
+    "dependency-parsing",
+    "ngram-models",
+    "probabilistic-inference"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "Sequence labeling assigns a tag to each token, such as noun or verb, or the start of a person's name. A hidden Markov model scores a tag sequence by how likely tags follow each other and how likely each tag produces its word. The Viterbi algorithm finds the best sequence.",
+   "why": "Many words have several possible tags, and the right one depends on the neighbors. Finding names, dates, and places in text is the first step of extracting facts.",
+   "mental": "Finding the cheapest route through a row of towns with several bridges between each pair. You keep only the best route to each bank.",
+   "points": [
+    "With n words and k tags there are kⁿ sequences. Viterbi needs only O(n k²) steps.",
+    "Step: v(t, j) = max over i of v(t − 1, i) × P(tag j | tag i) × P(word t | tag j).",
+    "Name finding uses BIO tags: B begins a name, I continues it, and O is outside any name.",
+    "Conditional random fields score whole sequences and allow rich features. Neural taggers predict tags from contextual vectors.",
+    "Score names as whole spans with precision, recall, and F1, because most tokens are O."
+   ],
+   "steps": [
+    "The first word gives every tag a starting score",
+    "For the next word, each tag looks back at all previous tags",
+    "It keeps only the best way to arrive",
+    "It stores a pointer to where that path came from",
+    "The last word selects the tag with the best score",
+    "The pointers lead back to the full tag sequence"
+   ],
+   "usage": [
+    "Finding names and dates in documents",
+    "Labeling genes in biological sequences"
+   ],
+   "mistakes": [
+    "Choosing the best tag for each word separately, which can give a forbidden sequence such as O followed by I.",
+    "Reporting token accuracy for name finding. Predicting O everywhere may already exceed 90%."
+   ],
+   "interview": [
+    {
+     "q": "Why does Viterbi give the exact best sequence?",
+     "a": "The score of a path depends only on the previous tag. So the best path to a tag must extend a best path to one of the tags before it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you tag \"New York City\" with BIO?",
+     "a": "B-LOC, I-LOC, I-LOC. The B tag also separates two names that stand next to each other.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Tag \"fish swim\" with N and V. The start gives N 0.6 and V 0.4. \"Fish\" has probability 0.5 from N and 0.4 from V, so the scores are 0.30 and 0.16. N→V is 0.7, V→V is 0.2, and \"swim\" from V is 0.6, so V gets max(0.21, 0.032) × 0.6 = 0.126. N→N is 0.3, V→N is 0.8, and \"swim\" from N is 0.1, so N gets max(0.09, 0.128) × 0.1 = 0.0128. The best path is N V."
+    }
+   ]
+  },
+  {
+   "slug": "dependency-parsing",
+   "section": "nlp",
+   "title": "Syntax and Dependency Parsing",
+   "summary": "Finding which word depends on which, so a program knows who did what to whom.",
+   "level": "intermediate",
+   "prereqs": [
+    "binary-trees",
+    "context-free-grammars",
+    "sequence-labeling"
+   ],
+   "related": [
+    "parsing",
+    "stack-ds",
+    "machine-translation"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "A dependency parse links every word to one head word and labels the link, for example as subject or object. The links form a tree under an artificial root. A transition-based parser builds the tree with a stack and a few simple moves.",
+   "why": "\"The dog bit the man\" and \"the man bit the dog\" contain the same words. The structure carries the difference.",
+   "mental": "A company chart for a sentence. The main verb is the boss, and every other word reports to exactly one word.",
+   "points": [
+    "Each word has one head, there are no cycles, and one word hangs from the root.",
+    "Shift moves the next word onto the stack. Left-arc and right-arc link the top two words and remove the dependent.",
+    "In the arc-standard system, a sentence of n words takes exactly 2n moves, so parsing is linear in its length.",
+    "Graph-based parsers score every possible link and take the best tree, which handles crossing links more easily.",
+    "UAS is the share of words with the right head. LAS also requires the right label.",
+    "A constituency parse is different. It groups words into nested phrases using a grammar."
+   ],
+   "steps": [
+    "The parser starts with the root on the stack and all words waiting",
+    "A shift moves the next word onto the stack",
+    "A classifier looks at the stack and picks a move",
+    "An arc links two words and removes the dependent",
+    "The parser repeats this until only the root is left",
+    "The stored links form the tree"
+   ],
+   "usage": [
+    "Extracting relations from text",
+    "Grammar checkers"
+   ],
+   "mistakes": [
+    "Attaching a word before its own dependents are complete. In arc-standard, it leaves the stack and can take no more.",
+    "Comparing LAS from two systems that use different label sets."
+   ],
+   "interview": [
+    {
+     "q": "Why is \"I saw the man with the telescope\" hard?",
+     "a": "\"With the telescope\" can attach to \"saw\" or to \"man\". Grammar allows both, so meaning must decide.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a non-projective tree?",
+     "a": "One in which links cross when drawn above the sentence. It is common in languages with free word order, and basic transition parsers cannot produce it.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Parse \"She reads books\". Shift \"She\", shift \"reads\", and left-arc makes \"She\" depend on \"reads\". Shift \"books\", and right-arc makes \"books\" depend on \"reads\". A last right-arc attaches \"reads\" to the root. That is 6 moves for 3 words."
+    }
+   ]
+  },
+  {
+   "slug": "machine-translation",
+   "section": "nlp",
+   "title": "Machine Translation and BLEU",
+   "summary": "Reading a sentence in one language, writing it in another, and measuring how close you came.",
+   "level": "intermediate",
+   "prereqs": [
+    "recurrent-networks",
+    "transformers"
+   ],
+   "related": [
+    "decoding-strategies",
+    "multi-head-attention",
+    "dependency-parsing"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "Neural machine translation uses an encoder that reads the source sentence and a decoder that writes the target one token at a time. Attention lets each written word look back at the relevant source words. BLEU scores the result by its overlap with human translations.",
+   "why": "Word order, word count, and grammar differ between languages, so replacing words one by one fails. The task also gave us attention and the transformer.",
+   "mental": "An interpreter who keeps the original page open and glances at the right line before saying each phrase.",
+   "points": [
+    "Early systems squeezed the whole source into one vector. Quality fell on long sentences, and attention removed that bottleneck.",
+    "In training, the decoder sees the correct previous words. This is called teacher forcing.",
+    "Beam search keeps the best few partial translations, and scores are adjusted so that short outputs do not win unfairly.",
+    "BLEU is a brevity penalty times the geometric mean of clipped n-gram precisions, usually for n from 1 to 4.",
+    "Clipping counts a repeated word only as often as it appears in a reference.",
+    "For languages with little parallel text, back-translation creates extra pairs from text in the target language."
+   ],
+   "steps": [
+    "The encoder reads the source sentence",
+    "The decoder starts with a start marker",
+    "Attention finds the source words that matter now",
+    "The decoder writes the next target token",
+    "Beam search keeps the strongest partial translations",
+    "The end marker finishes the sentence"
+   ],
+   "usage": [
+    "Translating web pages and messages",
+    "Subtitles and help pages in many languages"
+   ],
+   "mistakes": [
+    "Comparing BLEU scores computed with different tokenization or on different test sets.",
+    "Trusting BLEU for one sentence. It was designed for a whole test set, and a correct paraphrase can score low."
+   ],
+   "interview": [
+    {
+     "q": "Why does BLEU need a brevity penalty?",
+     "a": "Precision alone rewards very short outputs. The single word \"the\" could score 100%.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does attention show in translation?",
+     "a": "Its weights often link a target word with the source words it came from, although they are not a perfect alignment.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The reference is \"the cat is on the mat\" and the output is \"the cat is on mat\". All 5 words match, so p₁ = 1. Of the 4 pairs, \"on mat\" is wrong, so p₂ = 3/4. The output is shorter, so the penalty is e^(1 − 6/5) ≈ 0.819. With pairs as the longest unit, BLEU ≈ 0.819 × √0.75 ≈ 0.709."
+    }
+   ]
+  },
+  {
+   "slug": "text-preprocessing",
+   "section": "nlp",
+   "title": "Text Preprocessing",
+   "summary": "Turning raw, messy text into clean, consistent units that a program can count.",
+   "level": "beginner",
+   "prereqs": [
+    "character-encoding",
+    "regular-expressions"
+   ],
+   "related": [
+    "tokenization",
+    "tf-idf-bm25",
+    "text-classification"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "Text preprocessing is the set of steps between raw text and a model: fixing the character encoding, normalizing letters, splitting text into sentences and tokens, and sometimes reducing words to a base form. Which steps help depends on the task.",
+   "why": "To a computer, Run, run, and running are three unrelated strings. Without some cleaning, the same idea is counted in many separate places.",
+   "mental": "Washing and cutting vegetables before cooking. The right cut depends on the dish, and too much cutting ruins it.",
+   "points": [
+    "Unicode normalization makes characters that look the same but have different codes equal.",
+    "Lowercasing joins The and the, but it also joins US and us.",
+    "Stemming cuts endings by rule, so studies may become studi. Lemmatization uses a dictionary and gives study.",
+    "Stop words such as the and of can be dropped for topic counts, but not is needed for sentiment.",
+    "Modern language models use subword tokens and need little cleaning. Heavy cleaning can hurt them.",
+    "Apply exactly the same steps during training and in the live system."
+   ],
+   "steps": [
+    "Raw bytes are decoded into characters",
+    "Characters are normalized to one form",
+    "Markup and broken symbols are removed",
+    "The text is split into sentences",
+    "Sentences are split into tokens",
+    "Tokens are reduced to base forms if needed",
+    "The clean tokens are counted or sent to a model"
+   ],
+   "usage": [
+    "Search engines",
+    "Counting topics in reviews and reports"
+   ],
+   "mistakes": [
+    "Splitting on spaces only, so that end. and end count as different words.",
+    "Removing punctuation and case before finding names, although both are strong clues."
+   ],
+   "interview": [
+    {
+     "q": "When is stemming good enough?",
+     "a": "In search, where fast matching of related word forms matters more than readable base forms.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why is splitting on spaces wrong for Chinese or Japanese?",
+     "a": "These languages normally do not put spaces between words, so they need a trained segmenter or subword tokens.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The input is: The cats weren't RUNNING! After lowercasing and splitting: the, cats, were, n't, running. Lemmatization gives: the, cat, be, not, run. Removing the stop words the and be leaves cat, not, run. If a careless list also drops not, the remaining cat, run says the opposite of the sentence."
+    }
+   ]
+  },
+  {
+   "slug": "text-classification",
+   "section": "nlp",
+   "title": "Text Classification and Sentiment",
+   "summary": "Assigning a label such as spam, sports, or positive to a piece of text.",
+   "level": "intermediate",
+   "prereqs": [
+    "text-preprocessing",
+    "naive-bayes",
+    "logistic-regression"
+   ],
+   "related": [
+    "word-embeddings",
+    "fine-tuning",
+    "tf-idf-bm25"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "Text classification maps a document to one or more labels. The text is turned into numbers, either word counts or vectors from a neural network, and a classifier learns from labeled examples which patterns go with which label.",
+   "why": "Sorting mail, routing support tickets, and finding abusive messages are all this one problem. It is often the first language task a company automates.",
+   "mental": "A mail clerk who learns from a stack of already sorted letters which words usually mean which department.",
+   "points": [
+    "A bag of words counts words and ignores order. It is a strong and cheap first model.",
+    "TF-IDF weights raise rare, telling words and lower common ones.",
+    "Word pairs, called bigrams, catch phrases such as not good that single words miss.",
+    "A fine-tuned transformer reads words in context and usually wins, but it costs more to run.",
+    "Macro F1 averages the F1 of each class equally. Micro F1 counts all decisions together, so big classes dominate it.",
+    "Decide whether each text has exactly one label or may have several. The output layer and the loss differ."
+   ],
+   "steps": [
+    "People label a sample of texts",
+    "The texts are cleaned and split into words",
+    "Words become counts or vectors",
+    "A classifier learns weights for each label",
+    "A new text goes through the same steps",
+    "The model gives a score for each label",
+    "The highest score or a threshold decides"
+   ],
+   "usage": [
+    "Spam and abuse filters",
+    "Routing customer messages"
+   ],
+   "mistakes": [
+    "Testing on reviews by the same users or about the same products as in the training set.",
+    "Reporting accuracy when 95 percent of messages belong to one class."
+   ],
+   "interview": [
+    {
+     "q": "Why start with a simple model?",
+     "a": "It trains in seconds, shows whether the labels are learnable, and sets a score that a larger model must beat.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is sarcasm hard?",
+     "a": "The words are positive while the meaning is negative. The clue is outside the sentence, in the situation.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A sentiment model has weights great +2.0, boring -1.5, not -0.8, and bias 0.1. The review says great story, not boring. The score is 0.1 + 2.0 - 0.8 - 1.5 = -0.2, so the sigmoid gives 0.45, negative. The model misses that not boring is praise. Adding the bigram not_boring with weight +2.5 raises the score to 2.3 and the probability to 0.91."
+    }
+   ]
+  },
+  {
+   "slug": "question-answering",
+   "section": "nlp",
+   "title": "Question Answering",
+   "summary": "Giving a direct answer to a question instead of a list of documents.",
+   "level": "advanced",
+   "prereqs": [
+    "transformers",
+    "text-preprocessing"
+   ],
+   "related": [
+    "retrieval-augmented-generation",
+    "llm-evaluation",
+    "machine-translation"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "A question answering system takes a question in normal language and returns a short answer. Extractive systems mark the answer inside a given passage. Open-domain systems first search for passages, and generative systems write the answer in their own words.",
+   "why": "People want the answer, not ten links. The method also shows whether a model has really used a text or just guesses.",
+   "mental": "An open-book test. First you find the right page, then you point at the line that answers the question.",
+   "points": [
+    "An extractive model gives every token a start score and an end score. The best valid pair marks the answer span.",
+    "The end must not come before the start, and very long spans are ruled out.",
+    "Open-domain systems have two parts: a retriever that is fast and broad, and a reader that is slow and careful.",
+    "If the retriever misses the right passage, the reader cannot recover. Measure both parts separately.",
+    "Exact match needs the same words. Token F1 gives credit for partly equal answers.",
+    "A good system can say no answer when the passage does not contain one."
+   ],
+   "steps": [
+    "The user asks a question",
+    "The retriever finds a few likely passages",
+    "The reader joins the question with each passage",
+    "It scores every possible start and end",
+    "The best span is chosen",
+    "A low score means no answer",
+    "The answer is shown with its source"
+   ],
+   "usage": [
+    "Search engines and help centers",
+    "Finding facts in contracts and manuals"
+   ],
+   "mistakes": [
+    "Showing an answer without its source, so nobody can check it.",
+    "Training only on questions that have an answer. The model then always points at something."
+   ],
+   "interview": [
+    {
+     "q": "Why combine a passage search with a language model?",
+     "a": "The search brings current, checkable facts, and the model turns them into an answer.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is a multi-hop question?",
+     "a": "One that needs facts from two or more places, such as the birthplace of a book's author.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The correct answer is red iron bridge. The system says the red bridge. Articles are removed before scoring, so the prediction is red bridge. Two words match. Precision is 2 / 2 = 1, recall is 2 / 3 = 0.667, and F1 is 2 x 1 x 0.667 / 1.667 = 0.8. Exact match gives 0, although most people would accept the answer."
+    }
+   ]
+  },
+  {
+   "slug": "speech-recognition",
+   "section": "nlp",
+   "title": "Speech Recognition",
+   "summary": "Turning recorded speech into written words.",
+   "level": "advanced",
+   "prereqs": [
+    "recurrent-networks",
+    "transformers"
+   ],
+   "related": [
+    "hidden-markov-models",
+    "fourier-transform",
+    "multimodal-models"
+   ],
+   "tags": [
+    "core-concept",
+    "nlp"
+   ],
+   "what": "Automatic speech recognition converts sound waves into text. The audio is cut into short frames, each frame is described by the strength of its frequencies, and a model maps the sequence of frames to letters, word pieces, or words.",
+   "why": "It powers voice assistants, captions, and dictation, and it gives access to people who cannot type or cannot hear.",
+   "mental": "Writing down a song in a noisy café. You catch most sounds, and your knowledge of the language fills in the rest.",
+   "points": [
+    "Typical frames last 25 ms and start every 10 ms, so they overlap.",
+    "A mel spectrogram shows energy in frequency bands spaced like human hearing: fine for low tones and coarse for high ones.",
+    "Speech has many more frames than letters, and nobody marks which frame belongs to which letter.",
+    "CTC solves this with a blank symbol: join repeated letters, then remove blanks.",
+    "Encoder-decoder models listen to the whole clip and write the text token by token.",
+    "Word error rate = (substitutions + deletions + insertions) / words in the correct text. It can be above 100 percent."
+   ],
+   "steps": [
+    "A microphone samples the sound wave",
+    "The signal is cut into short frames",
+    "Each frame becomes a list of band energies",
+    "An encoder reads the frames in context",
+    "It scores letters or word pieces over time",
+    "A decoder searches for the best text",
+    "Punctuation and capitals are added"
+   ],
+   "usage": [
+    "Live captions and dictation",
+    "Voice control"
+   ],
+   "mistakes": [
+    "Training on clean studio speech and using the system in a car.",
+    "Reporting one average error rate that hides much worse results for some accents."
+   ],
+   "interview": [
+    {
+     "q": "Why must CTC keep a blank between the two l letters of hello?",
+     "a": "Repeated letters are joined. With a blank between them, l blank l stays two letters.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does a language model add?",
+     "a": "It prefers likely word sequences, so recognize speech beats wreck a nice beach when both sound alike.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The correct text is: turn on the kitchen light. The system writes: turn the chicken light on. Compared word by word, on is missing (1 deletion), kitchen became chicken (1 substitution), and an extra on appears at the end (1 insertion). The word error rate is 3 / 5 = 60 percent."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "ngram-models",
+   "type": "number",
+   "q": "In a text, the word \"green\" occurs 8 times and is followed by \"tea\" 3 times. The vocabulary has 12 words. What is the add-one estimate of P(tea | green)?",
+   "answer": [
+    0.1995,
+    0.2005
+   ],
+   "solution": "Add-one smoothing gives (3 + 1) ÷ (8 + 12) = 4 ÷ 20 = 0.2. The unsmoothed estimate is 3 ÷ 8 = 0.375, so smoothing takes away a lot here."
+  },
+  {
+   "topic": "ngram-models",
+   "type": "one",
+   "q": "A bigram model without smoothing gives probability 0 to a perfectly good sentence. What is the reason?",
+   "options": [
+    "The sentence is longer than two words",
+    "The model needs a softmax to handle rare words",
+    "At least one pair of neighboring words never occurred in the training text",
+    "One of the words is too frequent"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The sentence probability is a product, so one unseen pair with estimate 0 makes everything 0. Smoothing or backoff gives such pairs a small probability."
+  },
+  {
+   "topic": "word-embeddings",
+   "type": "number",
+   "q": "What is the cosine similarity of the vectors (1, 2, 2) and (2, 1, 2)?",
+   "answer": [
+    0.886889,
+    0.890889
+   ],
+   "solution": "The dot product is 2 + 2 + 4 = 8. Both lengths are √9 = 3, so the cosine is 8 ÷ 9 ≈ 0.889."
+  },
+  {
+   "topic": "word-embeddings",
+   "type": "many",
+   "q": "Which statements about static word embeddings such as word2vec are correct?",
+   "options": [
+    "All meanings of \"bat\" share one vector",
+    "Doubling the length of a vector changes its cosine similarity with others",
+    "Vectors from two separately trained models can be compared directly",
+    "Antonyms can lie close together because they appear in similar contexts"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "A static model stores one vector per word, and it learns from contexts, which opposites often share. Separately trained spaces have unrelated axes. Cosine similarity ignores length."
+  },
+  {
+   "topic": "sequence-labeling",
+   "type": "number",
+   "q": "A sentence has 12 words and there are 5 tags. How many possible predecessor tags does Viterbi compare in total for all words after the first?",
+   "answer": [
+    275,
+    275
+   ],
+   "solution": "For each of the 11 later words, each of 5 tags looks at 5 previous tags. That is 11 × 5 × 5 = 275 comparisons. Listing all sequences would mean 5¹² ≈ 244 million."
+  },
+  {
+   "topic": "sequence-labeling",
+   "type": "one",
+   "q": "Which BIO tagging of \"Maria Lopez visited Peru\" marks one person and one place?",
+   "options": [
+    "B-PER, B-PER, O, B-LOC",
+    "B-PER, I-PER, O, B-LOC",
+    "B-PER, O, O, B-LOC",
+    "I-PER, B-PER, O, I-LOC"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The first word of a name gets B, and the later words get I. Two B tags in a row would mean two separate people. \"Visited\" is outside any name."
+  },
+  {
+   "topic": "dependency-parsing",
+   "type": "number",
+   "q": "How many moves does an arc-standard parser need for a sentence of 9 words, when one word attaches to the root?",
+   "answer": [
+    18,
+    18
+   ],
+   "solution": "Each word is shifted once and removed by one arc once. That gives 9 + 9 = 18 moves."
+  },
+  {
+   "topic": "dependency-parsing",
+   "type": "one",
+   "q": "A parser attaches 18 of 20 words to the right head. Of these 18 links, 3 have a wrong label. What are UAS and LAS?",
+   "options": [
+    "UAS 90%, LAS 75%",
+    "UAS 90%, LAS 85%",
+    "UAS 85%, LAS 75%",
+    "UAS 75%, LAS 90%"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "UAS counts correct heads: 18 ÷ 20 = 90%. LAS also needs the right label: (18 − 3) ÷ 20 = 75%."
+  },
+  {
+   "topic": "machine-translation",
+   "type": "number",
+   "q": "The reference has 10 tokens and the translation has 8. What is the BLEU brevity penalty?",
+   "answer": [
+    0.776801,
+    0.780801
+   ],
+   "solution": "The output is shorter than the reference, so the penalty is e^(1 − 10/8) = e^(−0.25) ≈ 0.779."
+  },
+  {
+   "topic": "machine-translation",
+   "type": "one",
+   "q": "The reference is \"the dog sees the cat\" and the output is \"the the the the the\". What is the clipped unigram precision?",
+   "options": [
+    "1",
+    "4/5",
+    "1/5",
+    "2/5"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "\"The\" occurs 5 times in the output but only twice in the reference, so its count is clipped to 2. The precision is 2 ÷ 5."
+  },
+  {
+   "topic": "text-preprocessing",
+   "type": "one",
+   "q": "Which step is most likely to damage sentiment analysis?",
+   "options": [
+    "Removing the word not as a stop word",
+    "Unicode normalization",
+    "Removing HTML tags",
+    "Splitting into tokens"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Without not, the phrases good and not good look the same."
+  },
+  {
+   "topic": "text-preprocessing",
+   "type": "one",
+   "q": "Which method returns real dictionary words as base forms?",
+   "options": [
+    "Stemming",
+    "Lemmatization",
+    "Lowercasing",
+    "Subword splitting"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A lemmatizer looks up the word and its role. A stemmer only cuts endings and may leave fragments."
+  },
+  {
+   "topic": "text-classification",
+   "type": "number",
+   "q": "A classifier has F1 scores of 0.9, 0.6, and 0.3 on three classes. What is the macro F1?",
+   "answer": [
+    0.599,
+    0.601
+   ],
+   "solution": "(0.9 + 0.6 + 0.3) / 3 = 0.6, no matter how large each class is."
+  },
+  {
+   "topic": "text-classification",
+   "type": "one",
+   "q": "Why does a bag-of-words model give the same input for the sentences dog bites man and man bites dog?",
+   "options": [
+    "It removes verbs",
+    "It joins similar words",
+    "It ignores word order",
+    "It reads only the first word"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Both sentences contain the same three words once each, so their counts are identical."
+  },
+  {
+   "topic": "question-answering",
+   "type": "number",
+   "q": "The predicted answer has 4 words, the correct one has 5, and 3 words match. What is the token F1?",
+   "answer": [
+    0.664667,
+    0.668667
+   ],
+   "solution": "Precision is 3/4 and recall is 3/5. F1 = 2 x 3 / (4 + 5) = 6 / 9 = 0.667."
+  },
+  {
+   "topic": "question-answering",
+   "type": "one",
+   "q": "The retriever finds the right passage for 80 percent of questions. The reader answers 90 percent of those correctly and none of the others. How many are correct overall?",
+   "options": [
+    "90 percent",
+    "80 percent",
+    "85 percent",
+    "72 percent"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "0.8 x 0.9 = 0.72. The reader cannot fix a missing passage."
+  },
+  {
+   "topic": "speech-recognition",
+   "type": "number",
+   "q": "A correct text has 20 words. The output has 2 substitutions, 1 deletion, and 1 insertion. What is the word error rate in percent?",
+   "answer": [
+    19.999,
+    20.001
+   ],
+   "solution": "(2 + 1 + 1) / 20 = 0.2, which is 20 percent."
+  },
+  {
+   "topic": "speech-recognition",
+   "type": "one",
+   "q": "A CTC output is c c - a a - t t, where - is the blank. What text does it give?",
+   "options": [
+    "cat",
+    "ccaatt",
+    "c-a-t",
+    "caat"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Join repeats to get c - a - t, then remove the blanks to get cat."
+  }
+ ],
+ "links": {
+  "ngram-models": [
+   {
+    "title": "Word n-gram language model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Word_n-gram_language_model"
+   },
+   {
+    "title": "N-gram Language Models",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+   }
+  ],
+  "word-embeddings": [
+   {
+    "title": "Word embedding",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Word_embedding"
+   },
+   {
+    "title": "Embeddings",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/5.pdf"
+   },
+   {
+    "title": "Efficient Estimation of Word Representations in Vector Space",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1301.3781"
+   }
+  ],
+  "sequence-labeling": [
+   {
+    "title": "Sequence labeling",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sequence_labeling"
+   },
+   {
+    "title": "Sequence Labeling for Parts of Speech and Named Entities",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/18.pdf"
+   },
+   {
+    "title": "Hidden Markov Models",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/A.pdf"
+   }
+  ],
+  "dependency-parsing": [
+   {
+    "title": "Dependency grammar",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dependency_grammar"
+   },
+   {
+    "title": "Dependency Parsing",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/20.pdf"
+   },
+   {
+    "title": "Universal Dependencies: Short Introduction",
+    "site": "Universal Dependencies",
+    "url": "https://universaldependencies.org/introduction.html"
+   }
+  ],
+  "machine-translation": [
+   {
+    "title": "Machine translation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Machine_translation"
+   },
+   {
+    "title": "Machine Translation",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/13.pdf"
+   },
+   {
+    "title": "Bleu: a Method for Automatic Evaluation of Machine Translation",
+    "site": "ACL Anthology",
+    "url": "https://aclanthology.org/P02-1040/"
+   }
+  ]
+ }
+}

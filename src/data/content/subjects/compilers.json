@@ -1,0 +1,2148 @@
+{
+ "lessons": [
+  {
+   "slug": "compiler-phases",
+   "section": "compilers",
+   "title": "Phases of a Compiler",
+   "summary": "The pipeline from source text to machine code, one representation at a time.",
+   "level": "beginner",
+   "prereqs": [
+    "compiled-vs-interpreted"
+   ],
+   "related": [
+    "lexical-analysis",
+    "parsing",
+    "intermediate-code"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A compiler works in phases: lexical analysis, syntax analysis, semantic analysis, intermediate code generation, optimization, and code generation. A symbol table and an error handler serve all of them.",
+   "why": "Knowing which phase reports an error tells you what kind of mistake it is.",
+   "mental": "A translation office: one person splits text into words, another checks grammar, another checks meaning, and the last writes the translation.",
+   "points": [
+    "Front end: analysis, which depends on the source language. Back end: synthesis, which depends on the target machine.",
+    "Lexical analysis turns characters into tokens.",
+    "Syntax analysis turns tokens into a tree.",
+    "Semantic analysis checks types, declarations, and scopes.",
+    "With a shared intermediate form, m languages and n machines need m + n parts instead of m × n compilers.",
+    "After compiling, the assembler makes object files, the linker joins them, and the loader places the program in memory."
+   ],
+   "steps": [
+    "A compiler works in phases: lexical analysis, syntax analysis, semantic analysis, intermediate code generation, optimization, and code generation.",
+    "A symbol table and an error handler serve all of them.",
+    "For x = y + 2 * z: tokens id = id + num * id; a tree with * below +; types checked; three-address code t1 = 2 * z, t2 = y + t1, x = t2; then machine instructions."
+   ],
+   "usage": [
+    "Building languages and tools",
+    "Understanding compiler messages"
+   ],
+   "mistakes": [
+    "Expecting the parser to catch undeclared variables. That is semantic analysis.",
+    "Confusing a phase with a pass. One pass over the program can carry out several phases."
+   ],
+   "interview": [
+    {
+     "q": "Which phase reports a missing semicolon?",
+     "a": "Syntax analysis.",
+     "level": "beginner"
+    },
+    {
+     "q": "Which phase reports adding a string to an integer in a typed language?",
+     "a": "Semantic analysis, during type checking.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "lexical-analysis",
+   "section": "compilers",
+   "title": "Lexical Analysis",
+   "summary": "Grouping characters into tokens such as identifiers, numbers, and operators.",
+   "level": "beginner",
+   "prereqs": [
+    "compiler-phases",
+    "regular-expressions"
+   ],
+   "related": [
+    "finite-automata",
+    "parsing"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "The lexer reads source characters and emits tokens. A token is a category, a lexeme is the matched text, and a pattern is the rule that describes it, usually as a regular expression.",
+   "why": "It removes white space and comments and lets the parser work with a small set of symbols.",
+   "mental": "Reading a sentence without spaces by always taking the longest word that fits.",
+   "points": [
+    "Patterns are combined into one NFA, converted to a DFA, and run over the input.",
+    "Longest match: take the longest lexeme that matches any pattern.",
+    "Ties go to the rule listed first, which is how keywords win over identifiers.",
+    "Identifiers are entered in the symbol table.",
+    "Lexical errors are few, such as an illegal character or an unterminated string.",
+    "Lex and Flex generate lexers from pattern lists."
+   ],
+   "steps": [
+    "The lexer reads source characters and emits tokens.",
+    "A token is a category, a lexeme is the matched text, and a pattern is the rule that describes it, usually as a regular expression.",
+    "Count the tokens in: int x = a+++b; The longest match reads +++ as ++ then +. The tokens are int, x, =, a, ++, +, b, and ; for a total of 8."
+   ],
+   "usage": [
+    "Compilers and interpreters",
+    "Syntax highlighting"
+   ],
+   "mistakes": [
+    "Counting white space and comments as tokens.",
+    "Splitting >= into two tokens."
+   ],
+   "interview": [
+    {
+     "q": "Would a lexer reject \"fi (x > 0)\"?",
+     "a": "No. fi is a valid identifier, so any error is found by a later phase.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why separate the lexer from the parser?",
+     "a": "Tokens are regular and can be matched quickly by a DFA, and the grammar becomes simpler.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "parsing",
+   "section": "compilers",
+   "title": "Parsing Overview",
+   "summary": "Checking that tokens follow the grammar, and recovering the tree that shows how.",
+   "level": "intermediate",
+   "prereqs": [
+    "lexical-analysis",
+    "context-free-grammars"
+   ],
+   "related": [
+    "ll-parsing",
+    "lr-parsing"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A parser decides whether a token sequence can be derived from the grammar and builds its structure. Top-down parsers start from the start symbol and expand. Bottom-up parsers start from the tokens and reduce.",
+   "why": "Everything later in the compiler works on the structure the parser produces.",
+   "mental": "Top-down predicts the picture on a jigsaw and looks for pieces. Bottom-up joins pieces until the picture appears.",
+   "points": [
+    "Top-down parsing traces a leftmost derivation.",
+    "Bottom-up parsing traces a rightmost derivation in reverse.",
+    "LL(1) grammars ⊂ LR(1) grammars.",
+    "By power: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1).",
+    "No ambiguous grammar is LL(k) or LR(k).",
+    "FIRST(α) is the set of terminals that can begin strings from α. FOLLOW(A) is the set that can appear right after A."
+   ],
+   "steps": [
+    "A parser decides whether a token sequence can be derived from the grammar and builds its structure.",
+    "S → AB, A → a | ε, B → b.",
+    "FIRST(A) = {a, ε}, and since A can vanish FIRST(S) = {a, b}. FOLLOW(A) = FIRST(B) = {b}, and FOLLOW(B) = {$}."
+   ],
+   "usage": [
+    "Compilers and data-format readers",
+    "Query languages"
+   ],
+   "mistakes": [
+    "Placing ε in a FOLLOW set.",
+    "Forgetting to add FOLLOW of the left side when the rest of the production can vanish."
+   ],
+   "interview": [
+    {
+     "q": "Why do most hand-written parsers use recursive descent?",
+     "a": "One function per variable mirrors the grammar, is easy to debug, and gives good error messages.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does every context-free grammar have a deterministic parser?",
+     "a": "No. Some context-free languages are not deterministic. General methods such as CYK or Earley handle them in up to cubic time.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "ll-parsing",
+   "section": "compilers",
+   "title": "LL(1) Parsing",
+   "summary": "Predict the production from one token of lookahead.",
+   "level": "intermediate",
+   "prereqs": [
+    "parsing"
+   ],
+   "related": [
+    "lr-parsing"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "LL(1) reads input left to right, builds a leftmost derivation, and uses one lookahead token. A table indexed by variable and token gives the production to apply.",
+   "why": "It is simple and fast, and it is the principle behind recursive-descent parsers.",
+   "mental": "At each fork in the road, one signpost must be enough to choose the way.",
+   "points": [
+    "For A → α | β, FIRST(α) and FIRST(β) must be disjoint.",
+    "If α can derive ε, FIRST(β) must also be disjoint from FOLLOW(A).",
+    "Left recursion must be removed: A → Aα | β becomes A → βA′, A′ → αA′ | ε.",
+    "Left factoring removes common prefixes: A → αβ | αγ becomes A → αA′, A′ → β | γ.",
+    "Table: put A → α under each token in FIRST(α), and under FOLLOW(A) if α can derive ε.",
+    "A cell with two entries means the grammar is not LL(1)."
+   ],
+   "steps": [
+    "S → aS | bA and A → cA | ε. FIRST sets for S are {a} and {b}: disjoint.",
+    "For A they are {c} and ε, with FOLLOW(A) = {$}: disjoint.",
+    "The grammar is LL(1)."
+   ],
+   "usage": [
+    "Recursive-descent parsers",
+    "Configuration and expression parsers"
+   ],
+   "mistakes": [
+    "Assuming that removing left recursion and left factoring always gives an LL(1) grammar.",
+    "Forgetting to place ε-productions under FOLLOW."
+   ],
+   "interview": [
+    {
+     "q": "Why does left recursion break top-down parsing?",
+     "a": "Expanding A → Aα calls A again without consuming input, so the parser recurses forever.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Is the dangling-else grammar LL(1)?",
+     "a": "No, since it is ambiguous. Parsers resolve it by attaching else to the nearest if.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "lr-parsing",
+   "section": "compilers",
+   "title": "LR Parsing",
+   "summary": "Shift tokens onto a stack and reduce when the top matches a production.",
+   "level": "advanced",
+   "prereqs": [
+    "parsing"
+   ],
+   "related": [
+    "ll-parsing",
+    "syntax-directed-translation"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "LR parsing reads left to right and builds a rightmost derivation in reverse. It uses a stack of states and a table that says to shift, reduce, accept, or report an error. The variants LR(0), SLR(1), LALR(1), and LR(1) differ in how much lookahead they use to choose reductions.",
+   "why": "It handles more grammars than LL and is what parser generators such as Yacc and Bison produce.",
+   "mental": "Put pieces on the table (shift). When the last few form a known part, snap them together (reduce).",
+   "points": [
+    "An item is a production with a dot showing how much has been seen.",
+    "A handle is the part of the string that matches a right-hand side and is the correct one to reduce next.",
+    "LR(0) reduces whatever the next token is. SLR(1) reduces only on tokens in FOLLOW.",
+    "LR(1) items carry an exact lookahead. LALR(1) merges states with the same core.",
+    "LALR(1) has the same number of states as SLR(1) and usually far fewer than LR(1).",
+    "Merging states can introduce reduce–reduce conflicts but never shift–reduce conflicts."
+   ],
+   "steps": [
+    "Grammar S → (S) | a, input (a).",
+    "Shift (, shift a, reduce S → a, shift ), reduce S → (S), accept.",
+    "In total: 3 shifts and 2 reductions."
+   ],
+   "usage": [
+    "Yacc, Bison, and similar tools",
+    "Large language grammars"
+   ],
+   "mistakes": [
+    "Declaring a conflict in SLR(1) without checking the FOLLOW sets.",
+    "Assuming a grammar that is not SLR(1) must be ambiguous."
+   ],
+   "interview": [
+    {
+     "q": "What are the two types of conflict?",
+     "a": "Shift–reduce, where both actions are possible, and reduce–reduce, where two productions could be applied.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why is LALR(1) popular?",
+     "a": "It handles most programming-language grammars with tables as small as those of SLR(1).",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "syntax-directed-translation",
+   "section": "compilers",
+   "title": "Syntax-Directed Translation",
+   "summary": "Attaching rules to grammar productions so that parsing computes something useful.",
+   "level": "intermediate",
+   "prereqs": [
+    "parsing"
+   ],
+   "related": [
+    "intermediate-code",
+    "lr-parsing"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A syntax-directed definition associates attributes with grammar symbols and rules with productions. Synthesized attributes are computed from children. Inherited attributes come from the parent or siblings.",
+   "why": "Type checking, code generation, and even a calculator can be written as rules on a grammar.",
+   "mental": "Notes passed around a family tree: children report up (synthesized), and parents or older siblings pass information down (inherited).",
+   "points": [
+    "S-attributed: only synthesized attributes, evaluated bottom-up during LR parsing.",
+    "L-attributed: inherited attributes may depend only on the parent and on siblings to the left, so one left-to-right pass is enough.",
+    "Every S-attributed definition is also L-attributed.",
+    "A dependency graph gives the evaluation order. A cycle means there is none.",
+    "In a translation scheme actions are placed inside productions and run at that point."
+   ],
+   "steps": [
+    "A syntax-directed definition associates attributes with grammar symbols and rules with productions.",
+    "E → E₁ + T { E.val = E₁.val + T.val }, E → T { E.val = T.val }, T → T₁ * F { multiply }, T → F, F → num.",
+    "For 2 + 3 * 4 the values rise as T = 12 and then E = 14."
+   ],
+   "usage": [
+    "Type checkers and code generators",
+    "Expression evaluators"
+   ],
+   "mistakes": [
+    "Letting an attribute depend on a sibling to the right and calling the definition L-attributed.",
+    "Evaluating by ordinary arithmetic precedence. The grammar decides the grouping."
+   ],
+   "interview": [
+    {
+     "q": "Give an example of an inherited attribute.",
+     "a": "In int a, b, c the type int passes along the list to each identifier.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why are S-attributed definitions convenient for LR parsers?",
+     "a": "Each reduction has all the children's values on the stack, ready to compute the parent's.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "intermediate-code",
+   "section": "compilers",
+   "title": "Intermediate Code Generation",
+   "summary": "A machine-independent form between the syntax tree and the final code.",
+   "level": "intermediate",
+   "prereqs": [
+    "syntax-directed-translation"
+   ],
+   "related": [
+    "code-optimization"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "Intermediate code is a simple representation such as three-address code, in which each instruction has at most one operator. Other forms are syntax trees, DAGs, postfix notation, and static single assignment (SSA).",
+   "why": "One optimizer and many back ends can share it, and it is easier to analyze than either source or machine code.",
+   "mental": "Rewriting a long recipe into single steps, each producing one named bowl.",
+   "points": [
+    "Three-address code: x = y op z, plus copies, jumps, conditional jumps, and array accesses.",
+    "Quadruples have fields for operator, two arguments, and result. Triples refer to results by position.",
+    "Indirect triples add a list of pointers, so instructions can be reordered.",
+    "A DAG shares common subexpressions.",
+    "In SSA each variable is assigned exactly once, and φ-functions merge values where paths meet.",
+    "Backpatching fills in jump targets once they are known."
+   ],
+   "steps": [
+    "a = b * c + b * c.",
+    "Naive code: t1 = b * c, t2 = b * c, t3 = t1 + t2, a = t3.",
+    "The DAG has a single node for b * c: t1 = b * c, a = t1 + t1."
+   ],
+   "usage": [
+    "Multi-language compiler toolchains",
+    "Bytecode for virtual machines"
+   ],
+   "mistakes": [
+    "Sharing a subexpression in a DAG when one of its variables changed in between.",
+    "Reordering triples directly, which breaks references by position."
+   ],
+   "interview": [
+    {
+     "q": "Why does SSA simplify optimization?",
+     "a": "Each use has exactly one definition, so finding where a value came from is immediate.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you address a[i] in three-address code?",
+     "a": "Compute the offset t1 = i * width, then t2 = a[t1].",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "runtime-environments",
+   "section": "compilers",
+   "title": "Runtime Environments",
+   "summary": "How storage is organized while a program runs: static data, stack, and heap.",
+   "level": "intermediate",
+   "prereqs": [
+    "stack-and-heap",
+    "compiler-phases"
+   ],
+   "related": [
+    "recursion",
+    "functions"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "The runtime environment provides storage and calling conventions for the compiled program. Each function call creates an activation record holding its parameters, return address, saved registers, and local variables.",
+   "why": "Recursion, scope, and parameter passing are all consequences of how activation records are arranged.",
+   "mental": "Each call gets its own tray of papers. Trays pile up, and only the top one is being worked on.",
+   "points": [
+    "Static allocation fixes addresses at compile time and cannot support recursion.",
+    "Stack allocation follows last-in, first-out call order.",
+    "Heap allocation serves data that outlives the call that created it.",
+    "The control link points to the caller's record. The access link points to the enclosing scope's record.",
+    "Static scoping uses the program text to resolve a name. Dynamic scoping uses the most recent caller.",
+    "Call by value copies the argument, call by reference passes its address, and copy-restore writes the result back on return."
+   ],
+   "steps": [
+    "Global x = 1. f prints x. g declares a local x = 2 and calls f.",
+    "Static scoping prints 1, because f was defined where x is the global.",
+    "Dynamic scoping prints 2, because g is the most recent caller with an x."
+   ],
+   "usage": [
+    "Debugging stack traces",
+    "Language implementation"
+   ],
+   "mistakes": [
+    "Returning the address of a local variable, whose record has gone.",
+    "Confusing the caller (control link) with the enclosing definition (access link)."
+   ],
+   "interview": [
+    {
+     "q": "Why does a closure need the heap?",
+     "a": "The captured variables may be used after the function that created them has returned.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When do call by reference and copy-restore differ?",
+     "a": "When two parameters name the same variable, or when the variable is also accessed directly during the call.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "code-optimization",
+   "section": "compilers",
+   "title": "Code Optimization",
+   "summary": "Transformations that make code faster or smaller without changing what it does.",
+   "level": "intermediate",
+   "prereqs": [
+    "intermediate-code"
+   ],
+   "related": [
+    "data-flow-analysis",
+    "graph-coloring"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "Optimization rewrites intermediate or machine code into an equivalent, cheaper form. It works locally within a basic block, on loops, or across the whole function.",
+   "why": "It lets programmers write clearly and still get efficient code.",
+   "mental": "Editing a text: cut repeated sentences, compute the sums in advance, and move what never changes out of the repeated part.",
+   "points": [
+    "A basic block is a straight-line sequence entered only at the top and left only at the bottom.",
+    "Leaders are the first instruction, every jump target, and every instruction after a jump.",
+    "Common machine-independent steps: constant folding, copy propagation, common subexpression elimination, and dead code elimination.",
+    "Loop steps: moving invariant code out, strength reduction, and induction-variable elimination.",
+    "Peephole optimization improves a small sliding window of instructions.",
+    "Register allocation can be modeled as coloring an interference graph."
+   ],
+   "steps": [
+    "Optimization rewrites intermediate or machine code into an equivalent, cheaper form.",
+    "In a loop, y = n * 4 with n unchanged can move before the loop.",
+    "A use of i * 4 becomes t = t + 4 in each iteration: a multiplication turned into an addition."
+   ],
+   "usage": [
+    "The optimization levels of a compiler",
+    "Reading optimized assembly"
+   ],
+   "mistakes": [
+    "Moving a computation out of a loop that may run zero times when that computation could fail.",
+    "Removing a call whose result is unused but which has side effects."
+   ],
+   "interview": [
+    {
+     "q": "How do you find basic blocks?",
+     "a": "Mark the leaders. Each block runs from a leader up to just before the next.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does constant folding do with x = 3 * 4?",
+     "a": "It replaces it with x = 12 at compile time.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "data-flow-analysis",
+   "section": "compilers",
+   "title": "Data-Flow Analysis",
+   "summary": "Working out facts about variables at each point of a program, by iterating over its flow graph.",
+   "level": "advanced",
+   "prereqs": [
+    "code-optimization"
+   ],
+   "related": [
+    "partial-orders",
+    "register-allocation"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "Data-flow analysis computes information such as which definitions reach a point or which variables are still needed. It solves equations relating the facts at the entry and exit of each basic block until nothing changes.",
+   "why": "An optimization is safe only if the facts hold on every path, and this analysis establishes them.",
+   "mental": "Rumors spreading around a town: each block adds some, cancels some, and passes the rest on until the news settles.",
+   "points": [
+    "Liveness runs backward: IN = USE ∪ (OUT − DEF), and OUT is the union of the successors' IN.",
+    "Reaching definitions run forward: OUT = GEN ∪ (IN − KILL), and IN is the union of the predecessors' OUT.",
+    "Available expressions run forward with intersection, because an expression must be computed on every path.",
+    "Very busy expressions run backward with intersection.",
+    "Constant propagation runs forward and finds variables with one known value.",
+    "The iteration ends because facts move in one direction through a finite lattice."
+   ],
+   "steps": [
+    "Block: a = b + c; d = a + b.",
+    "Suppose d is live on exit.",
+    "Before the second statement {a, b} is live.",
+    "Before the first, a is defined, so {b, c} is live.",
+    "That is IN of the block."
+   ],
+   "usage": [
+    "Optimizing compilers",
+    "Warnings about uninitialized variables"
+   ],
+   "mistakes": [
+    "Putting a variable in USE when the block defines it before using it.",
+    "Using union for available expressions. One path without the computation is enough to spoil it."
+   ],
+   "interview": [
+    {
+     "q": "What is liveness used for?",
+     "a": "Register allocation and dead code elimination: a value that is not live need not be kept.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why is the analysis conservative?",
+     "a": "It considers all paths in the flow graph, including some that never execute, so it may miss an optimization but will not allow a wrong one.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "linking-loading",
+   "section": "compilers",
+   "title": "Linking and Loading",
+   "summary": "Joining separately compiled pieces into one program and placing it in memory.",
+   "level": "intermediate",
+   "prereqs": [
+    "compiler-phases",
+    "compiled-vs-interpreted"
+   ],
+   "related": [
+    "runtime-environments",
+    "c-memory-layout",
+    "virtual-memory"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A compiler turns each source file into an object file with gaps where it uses names from other files. The linker matches each use to a definition and fixes the addresses. The loader maps the finished program into memory and starts it.",
+   "why": "Undefined reference, duplicate symbol, and missing library are some of the most common build errors. They make sense once you know the linker's job.",
+   "mental": "Chapters written by different authors that say see page X of the third chapter. The editor binds the book and fills in the page numbers.",
+   "points": [
+    "An object file has code, data, a symbol table, and a list of places that need fixing, called relocations.",
+    "Static linking copies library code into the program. It is larger, but needs nothing at run time.",
+    "Dynamic linking loads shared libraries at start or on first use. Programs share one copy in memory.",
+    "With a static library, the linker usually takes only the members that satisfy an open name.",
+    "Position-independent code can be loaded at any address, which also allows address randomization."
+   ],
+   "steps": [
+    "The compiler turns two source files into object files",
+    "The linker collects the names that each file defines",
+    "The linker finds the definition for each open name",
+    "The linker gives every piece its final place",
+    "The linker writes the real addresses into the code",
+    "The loader maps the program and its shared libraries",
+    "The loader jumps to the start address"
+   ],
+   "usage": [
+    "Fixing build errors",
+    "Shipping plug-ins and system libraries"
+   ],
+   "mistakes": [
+    "Putting a static library before the files that need it on a command line that is read from left to right.",
+    "Defining a global variable in a header, so that every file that includes it has its own copy."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a declaration and a definition?",
+     "a": "A declaration tells the compiler that a name exists and what type it has. A definition creates the code or storage, and there must be one.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why do shared libraries save memory?",
+     "a": "Their code pages are read-only, so one copy in physical memory can be mapped into many processes.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The file main.o calls area and leaves a gap. The file shape.o defines area at offset 32 in its code. The linker puts shape.o's code at address 5000, so area is at 5032, and it writes that into the gap. If shape.o is left out of the command, the linker stops with an undefined reference to area."
+    }
+   ]
+  },
+  {
+   "slug": "symbol-tables",
+   "section": "compilers",
+   "title": "Symbol Tables",
+   "summary": "The compiler's notebook of every name, what it is, and where it is valid.",
+   "level": "beginner",
+   "prereqs": [
+    "compiler-phases",
+    "hash-tables"
+   ],
+   "related": [
+    "semantic-analysis",
+    "modules-and-scope",
+    "runtime-environments"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A symbol table is a data structure that maps each name in a program to its facts: its kind, its type, its scope, and later its place in memory. The compiler adds an entry at a declaration and looks the name up at each use.",
+   "why": "Without it, the compiler could not tell an undeclared name from a valid one, or know which of two variables named x is meant.",
+   "mental": "A hotel register. At check-in you write name and room. Anyone who asks for a guest looks there. Each floor may keep its own register.",
+   "points": [
+    "Typical facts: kind (variable, function, type), type, scope level, size, offset, and line of declaration.",
+    "A chain of hash tables, one per scope, is common. The search goes from the inner scope outward.",
+    "The first match wins, which gives shadowing for free.",
+    "When a block ends, its table is closed. It may be kept for debug information.",
+    "For functions, the entry stores the parameter types and the return type.",
+    "Some languages allow use before declaration. The compiler then needs an extra pass to collect names first."
+   ],
+   "steps": [
+    "The compiler enters a new block",
+    "A fresh table is linked to the outer one",
+    "A declaration adds a name with its facts",
+    "A later line uses the name",
+    "The compiler searches the inner table first",
+    "If it is missing, the search moves outward",
+    "No match in any table gives an error"
+   ],
+   "usage": [
+    "Compilers and interpreters",
+    "\"Go to definition\" and rename in editors"
+   ],
+   "mistakes": [
+    "Using one flat table for the whole program. Two variables with the same name would overwrite each other.",
+    "Checking for double declarations in all scopes. Only the current scope counts."
+   ],
+   "interview": [
+    {
+     "q": "Which structure fits best, and why?",
+     "a": "A hash table per scope. Insert and lookup take constant time on average, and removing a scope is one step.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is name mangling?",
+     "a": "The compiler adds the parameter types or the class to a function's name, so that overloaded functions get different names for the linker.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "int x = 1; { float x = 2; int y; print(x); } print(y); The outer table has x: int. The inner one has x: float and y: int. The first print finds the inner x, a float. After the block, only the outer table is open. The lookup of y fails, so the compiler reports that y is not declared."
+    }
+   ]
+  },
+  {
+   "slug": "semantic-analysis",
+   "section": "compilers",
+   "title": "Semantic Analysis and Type Checking",
+   "summary": "Checking that a grammatically correct program also makes sense.",
+   "level": "intermediate",
+   "prereqs": [
+    "symbol-tables",
+    "parsing",
+    "type-systems"
+   ],
+   "related": [
+    "syntax-directed-translation",
+    "intermediate-code",
+    "generics"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "Semantic analysis walks through the syntax tree, the tree that shows the structure of the program, and checks rules that grammar cannot express. Are names declared? Do types fit? Is the number of arguments right? It writes the type of each expression into the tree.",
+   "why": "It catches many mistakes before the program runs. Later phases need the types to choose the right machine instructions.",
+   "mental": "\"The table eats a sad number\" is correct grammar without meaning. The semantic check is the reader who says so.",
+   "points": [
+    "Types flow up the tree: leaves get types from literals and the symbol table, and operators combine them.",
+    "Coercion is a hidden conversion that the compiler inserts, such as int to double.",
+    "Name equivalence compares type names. Structural equivalence compares the parts.",
+    "Other checks: return on every path, break only inside a loop, and no assignment to a constant.",
+    "Type inference finds missing types by collecting equations and solving them, a step called unification.",
+    "A special error type prevents one mistake from causing a long list of messages."
+   ],
+   "steps": [
+    "The parser delivers a syntax tree",
+    "The checker visits the leaves first",
+    "It looks up each name in the symbol table",
+    "Each operator checks the types of its operands",
+    "A small mismatch gets a conversion node",
+    "A real mismatch is reported with its line",
+    "The tree now carries a type at every node"
+   ],
+   "usage": [
+    "Error messages in compilers and editors",
+    "Type checkers added to dynamic languages"
+   ],
+   "mistakes": [
+    "Putting type rules into the grammar. The grammar becomes huge and still cannot check declarations.",
+    "Reporting the same missing name at each use. One message is enough."
+   ],
+   "interview": [
+    {
+     "q": "Why can a context-free grammar not check that names are declared?",
+     "a": "It would have to compare a name with an earlier copy of any length. That needs more memory than one stack can offer.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between static and dynamic semantics?",
+     "a": "Static rules are checked without running, such as types. Dynamic rules describe what happens while it runs, such as division by zero.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "double d = 3 + 2.5 * n, with int n. The leaves are int 3, double 2.5, and int n. For 2.5 * n, n is converted to double, and the result is double. For 3 + ..., the 3 is converted too, and the result is double. It fits d. The tree now has 2 conversion nodes. The line int k = \"ab\" * 2 in Java fails, because * has no rule for a string."
+    }
+   ]
+  },
+  {
+   "slug": "first-follow-sets",
+   "section": "compilers",
+   "title": "FIRST and FOLLOW Sets",
+   "summary": "Working out which token can start a rule, and which can come right after it.",
+   "level": "intermediate",
+   "prereqs": [
+    "context-free-grammars",
+    "parsing"
+   ],
+   "related": [
+    "ll-parsing",
+    "lr-parsing",
+    "parser-error-recovery"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "FIRST(X) is the set of tokens that can begin a string produced from X. If X can also produce nothing, FIRST(X) contains ε, the empty string. FOLLOW(A) is the set of tokens that can appear directly after the nonterminal A in some sentence form.",
+   "why": "A parser that looks one token ahead picks its rule from these sets. They also show whether a grammar suits such a parser.",
+   "mental": "Station signs. FIRST lists the trains that can arrive at a platform next. FOLLOW lists what can come after the platform is empty again.",
+   "points": [
+    "FIRST of a token is the token itself.",
+    "For X → Y1 Y2 ...: add FIRST(Y1) without ε. If Y1 can be empty, go on with Y2, and so on. If all can be empty, add ε.",
+    "The end marker $ is in FOLLOW of the start symbol.",
+    "For A → αBβ: add FIRST(β) without ε to FOLLOW(B). If β can be empty or is missing, add FOLLOW(A) too.",
+    "FOLLOW never contains ε.",
+    "Repeat the rules until no set grows. LL(1) table: put A → α under each token of FIRST(α), and under FOLLOW(A) if α can be empty."
+   ],
+   "steps": [
+    "All sets start empty",
+    "Rules that begin with a token fill FIRST",
+    "Symbols that can vanish let the next one through",
+    "The rules repeat until FIRST stops growing",
+    "The end marker enters FOLLOW of the start symbol",
+    "Neighbors in each rule fill the FOLLOW sets",
+    "The finished sets fill the parsing table"
+   ],
+   "usage": [
+    "Building LL(1) tables",
+    "Choosing safe tokens for error recovery"
+   ],
+   "mistakes": [
+    "Adding ε to a FOLLOW set.",
+    "Stopping after one pass. A set that grew may feed another set."
+   ],
+   "interview": [
+    {
+     "q": "When does a grammar fail to be LL(1)?",
+     "a": "When two rules of one nonterminal claim the same table cell: their FIRST sets overlap, or one can be empty and the FIRST of the other overlaps with FOLLOW.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does S have no ε in FIRST in the example?",
+     "a": "Every string from S ends with c, so S can never be empty.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Grammar: S → A B c; A → a A | ε; B → b | ε. FIRST(A) = {a, ε}, FIRST(B) = {b, ε}. S can start with a, then b if A is empty, then c if both are empty: FIRST(S) = {a, b, c}. FOLLOW(S) = {$}. After A comes B or, if B is empty, c: FOLLOW(A) = {b, c}. FOLLOW(B) = {c}. For the token b, the parser uses A → ε, then B → b."
+    }
+   ]
+  },
+  {
+   "slug": "slr-lalr-conflicts",
+   "section": "compilers",
+   "title": "SLR, LALR, and Parser Conflicts",
+   "summary": "Why a bottom-up parser may be unsure what to do, and how better lookahead or rules settle it.",
+   "level": "advanced",
+   "prereqs": [
+    "lr-parsing",
+    "first-follow-sets"
+   ],
+   "related": [
+    "parser-error-recovery",
+    "context-free-properties"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A bottom-up parser either shifts, which means it reads the next token, or reduces, which means it replaces the end of what it has read with a rule's left side. A conflict is a table cell with two actions. SLR, LALR, and canonical LR(1) differ in how precisely they know which tokens allow a reduction.",
+   "why": "Parser generators report conflicts that puzzle many beginners. If you know the causes, you can fix the grammar with confidence.",
+   "mental": "A driver at a fork with three maps. SLR lists all towns that ever follow. LR(1) lists the towns on this very road. LALR merges similar pages of the map.",
+   "points": [
+    "LR(0) reduces without looking ahead. SLR(1) reduces A only if the next token is in FOLLOW(A).",
+    "LR(1) attaches exact lookahead tokens to each item. Its table can be very large.",
+    "LALR(1) merges LR(1) states that differ only in lookahead. The table has as many states as SLR.",
+    "Merging can create new reduce/reduce conflicts, but no new shift/reduce conflicts.",
+    "Strength: LR(0) < SLR(1) < LALR(1) < LR(1), for grammars.",
+    "Precedence and associativity declarations settle shift/reduce conflicts in expression grammars. No ambiguous grammar is LR(k)."
+   ],
+   "steps": [
+    "The stack holds the parts read so far",
+    "The next token arrives as lookahead",
+    "The table offers both a shift and a reduce",
+    "The tool compares the precedence of rule and token",
+    "A stronger rule means reduce first",
+    "A stronger token means shift first",
+    "Equal strength is settled by associativity"
+   ],
+   "usage": [
+    "Parser generators such as Yacc and Bison",
+    "Designing the syntax of a small language"
+   ],
+   "mistakes": [
+    "Silencing a conflict warning without knowing the cause. The parser may then read programs in a way you did not intend.",
+    "Thinking that every conflict means an ambiguous grammar. It may only need more lookahead."
+   ],
+   "interview": [
+    {
+     "q": "How is the dangling else usually settled?",
+     "a": "By shifting. The else then belongs to the nearest if, which is the rule in C and Java.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why do many tools use LALR(1)?",
+     "a": "It handles most programming languages, while its table stays as small as that of SLR.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Grammar E → E + E | E * E | id, input id + id * id. After E + E the next token is *. Reducing would mean (id + id) * id. Since * is stronger than +, the parser shifts, giving id + (id * id). For id + id + id, the next + has equal strength, and + groups to the left, so it reduces first: (id + id) + id. With the values 1, 2, 3 and *, the results would be 9 or 7. The right one is 7."
+    }
+   ]
+  },
+  {
+   "slug": "parser-error-recovery",
+   "section": "compilers",
+   "title": "Syntax Error Recovery",
+   "summary": "How a compiler continues after a mistake, so that one run can show several errors.",
+   "level": "intermediate",
+   "prereqs": [
+    "parsing",
+    "first-follow-sets"
+   ],
+   "related": [
+    "slr-lalr-conflicts",
+    "semantic-analysis"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "Error recovery is what a parser does after it meets a token that fits no rule. It reports the place, brings itself back to a known state, and goes on. The aim is to find more real errors without inventing false ones.",
+   "why": "A compiler that stops at the first mistake is tiring to use. An editor must even understand code that is half typed.",
+   "mental": "A reader meets a torn page. He notes the page number, jumps to the next chapter heading, and reads on from there.",
+   "points": [
+    "Panic mode: skip tokens until a synchronizing token, such as ; or }, then continue. It is simple and never loops forever.",
+    "Phrase-level recovery: insert, delete, or change one token, for example by adding a missing semicolon.",
+    "Error productions: grammar rules for common mistakes, so that the message can be exact.",
+    "Global correction: find the smallest change that makes the program valid. This is too slow in practice.",
+    "FOLLOW sets are good candidates for synchronizing tokens.",
+    "LL and LR parsers report an error at the first token that cannot continue any valid program, if their tables are exact."
+   ],
+   "steps": [
+    "The parser meets a token that fits no rule",
+    "It reports the line and what it expected",
+    "It skips tokens until a safe one appears",
+    "It removes unfinished parts from its stack",
+    "The state is known again",
+    "Parsing continues with the next statement",
+    "Later real errors are found in the same run"
+   ],
+   "usage": [
+    "Clear messages from compilers",
+    "Editors that check while you type"
+   ],
+   "mistakes": [
+    "Fixing the last message first. Later messages may only follow from the first one, so begin at the top.",
+    "Inserting tokens without a limit. The parser could insert forever and never move forward."
+   ],
+   "interview": [
+    {
+     "q": "Why is the error sometimes reported one line too late?",
+     "a": "A missing ; is noticed only when the next token does not fit, and that token is often on the next line.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does panic mode always end?",
+     "a": "Each skipped token is used up, and the input has an end.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Line 1: x = 3 + ; Line 2: y = 5; Line 3: z = * 2; In panic mode the parser reports at the ; of line 1 that an operand is missing. It synchronizes at that ;, reads line 2 without trouble, and reports the * in line 3. That is 2 messages for 2 real errors. Without recovery, only the first would be shown."
+    }
+   ]
+  },
+  {
+   "slug": "control-flow-graphs",
+   "section": "compilers",
+   "title": "Control-Flow Graphs and Loops",
+   "summary": "Drawing a program as blocks and arrows, so that the compiler can see its branches and loops.",
+   "level": "intermediate",
+   "prereqs": [
+    "intermediate-code",
+    "graphs"
+   ],
+   "related": [
+    "data-flow-analysis",
+    "ssa-form",
+    "code-optimization"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A basic block is a run of instructions with one entry at the top and one exit at the bottom. A control-flow graph has one node per basic block and an arrow wherever control may pass from one block to another. Loops show up as cycles in this graph.",
+   "why": "Most optimizations ask \"what can happen before or after this point?\". The graph answers this for all paths at once.",
+   "mental": "A map of one-way streets. Each street is a block without side roads, and each junction is a jump.",
+   "points": [
+    "Leaders start blocks: the first instruction, each target of a jump, and each instruction right after a jump.",
+    "A block runs from its leader up to the next leader.",
+    "Block D dominates N if every path from the entry to N goes through D.",
+    "A back edge goes from N to a block that dominates N. It marks a natural loop, whose header is that target.",
+    "Loop-invariant code motion moves a computation out of the loop if its inputs do not change there.",
+    "Independent paths: edges - nodes + 2 for one connected function (cyclomatic complexity)."
+   ],
+   "steps": [
+    "The compiler lists the simple instructions",
+    "It marks the leaders",
+    "It cuts the list into basic blocks",
+    "Jumps and falls become arrows between blocks",
+    "It computes which blocks dominate others",
+    "A back edge reveals a loop and its header",
+    "Work that never changes moves in front of the loop"
+   ],
+   "usage": [
+    "Optimizing compilers",
+    "Test coverage and code analysis tools"
+   ],
+   "mistakes": [
+    "Forgetting that the instruction after a conditional jump is also a leader.",
+    "Moving a division out of a loop that may run zero times. It could then fail where the original did not."
+   ],
+   "interview": [
+    {
+     "q": "How many paths can a loop-free function with 10 separate IFs in a row have?",
+     "a": "Up to 2^10 = 1024. This is why analysis works on the graph and not path by path.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a loop header?",
+     "a": "The block that dominates all blocks of the loop. The loop can be entered only there.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "1: i = 0. 2: s = 0. 3: if i >= n goto 7. 4: s = s + i. 5: i = i + 1. 6: goto 3. 7: return s. The leaders are 1, 3, 4, 7. The blocks are B1 {1, 2}, B2 {3}, B3 {4, 5, 6}, B4 {7}. The edges are B1-B2, B2-B3, B2-B4, B3-B2. B2 dominates B3, so B3-B2 is a back edge, and the loop is {B2, B3}. Complexity: 4 - 4 + 2 = 2."
+    }
+   ]
+  },
+  {
+   "slug": "ssa-form",
+   "section": "compilers",
+   "title": "Static Single Assignment (SSA) Form",
+   "summary": "Renaming variables so that each one is assigned at exactly one place.",
+   "level": "advanced",
+   "prereqs": [
+    "control-flow-graphs",
+    "data-flow-analysis"
+   ],
+   "related": [
+    "register-allocation",
+    "code-optimization",
+    "jit-compilation"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "In static single assignment form, every variable has exactly one assignment in the program text. Each new assignment to x creates a new version, such as x1 or x2. Where two paths meet, a phi function chooses the version that belongs to the path that was taken.",
+   "why": "With one assignment per name, the compiler sees at once where a value comes from. Many optimizations become simple and fast.",
+   "mental": "Document versions. Instead of overwriting \"plan\", you save plan1 and plan2. A reference to plan2 is never unclear.",
+   "points": [
+    "\"Static\" means in the program text. Inside a loop, the one assignment may still run many times.",
+    "A phi is written x3 = φ(x1, x2). It has one input for each incoming arrow of the block.",
+    "Phis are needed at the dominance frontier of an assignment: the first blocks that it reaches but does not strictly dominate.",
+    "Constant propagation, removal of dead code, and reuse of equal computations get easier.",
+    "Before machine code is made, phis become copies at the end of the previous blocks.",
+    "LLVM and GCC use SSA in their middle parts."
+   ],
+   "steps": [
+    "The compiler builds the control-flow graph",
+    "It finds blocks where different versions meet",
+    "It places a phi there for each such variable",
+    "It gives each assignment a new number",
+    "Each use is linked to exactly one assignment",
+    "Optimizations follow these links directly",
+    "The phis turn into copies before code is emitted"
+   ],
+   "usage": [
+    "LLVM, GCC, and many JIT compilers",
+    "Program analysis and verification tools"
+   ],
+   "mistakes": [
+    "Thinking that a phi is a run-time function call. It is a notation that becomes copies, or nothing at all.",
+    "Placing phis for every variable at every join. Most are useless and slow down the compiler."
+   ],
+   "interview": [
+    {
+     "q": "How does SSA show dead code?",
+     "a": "If a version has no uses and its computation has no side effects, it can be removed.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does a loop counter look like in SSA?",
+     "a": "At the loop header, i2 = φ(i1, i3), with i1 from before the loop and i3 = i2 + 1 from the loop body.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "x = 1; if (c) x = 2; y = x + 3. In SSA: x1 = 1; if (c) x2 = 2; x3 = φ(x1, x2); y1 = x3 + 3. If the compiler learns that c is always false, then x3 = x1 = 1, so y1 = 4 is a constant. If c is unknown, y1 is 4 or 5. In the program z = 5; z = 7; print(z), z1 has no use, so its assignment is removed."
+    }
+   ]
+  },
+  {
+   "slug": "instruction-selection",
+   "section": "compilers",
+   "title": "Instruction Selection",
+   "summary": "Choosing real machine instructions that cover the compiler's tree at the lowest cost.",
+   "level": "advanced",
+   "prereqs": [
+    "intermediate-code",
+    "machine-instructions"
+   ],
+   "related": [
+    "register-allocation",
+    "addressing-modes",
+    "code-optimization"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "Instruction selection translates the machine-independent form of a program into instructions of a real processor. One machine instruction may do the work of several tree nodes. The task is to cover the whole tree with instruction patterns, called tiles, so that the total cost is small.",
+   "why": "The same expression can take four instructions or one. This choice affects speed and program size everywhere.",
+   "mental": "Tiling a floor. You have small tiles and a few large ones. Large tiles cover more with one move, but the shape must fit exactly.",
+   "points": [
+    "Each tile has a pattern, a cost, and the instruction it emits.",
+    "Maximal munch: start at the root, take the largest tile that fits, and repeat below. It is fast and usually good.",
+    "Dynamic programming finds the cheapest cover of a tree: best cost of a node = tile cost + best costs of the parts below.",
+    "For graphs with shared nodes, finding the best cover is NP-hard, so compilers use rules of thumb.",
+    "Peephole optimization improves short runs afterward, for example by replacing a multiplication by 8 with a shift by 3.",
+    "RISC machines have few tiles. x86 has large ones with rich addressing modes."
+   ],
+   "steps": [
+    "The compiler has a tree of simple operations",
+    "It finds all tiles that match at each node",
+    "It computes the cheapest cost from the leaves up",
+    "The root knows the best total cost",
+    "The compiler walks down and marks the chosen tiles",
+    "Each tile emits its machine instruction",
+    "Registers are chosen in a later step"
+   ],
+   "usage": [
+    "The back ends of compilers",
+    "Supporting a new processor"
+   ],
+   "mistakes": [
+    "Counting instructions only. Some single instructions are slower than two simple ones.",
+    "Using a large tile when an inner result is needed elsewhere. It would have to be computed again."
+   ],
+   "interview": [
+    {
+     "q": "Why is maximal munch not always best?",
+     "a": "It decides from the top without looking at the costs below. A smaller tile at the root may allow cheaper tiles further down.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why keep instruction selection apart from the early phases?",
+     "a": "The early phases then serve all processors. Only the tile set changes for a new one.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Load a[i] with 4-byte items: load(base + i * 4). Small tiles: a shift for i * 4, an add, and a load, 3 instructions at cost 1 each, total 3. A larger x86 tile covers all three nodes: mov eax, [rbx + rcx*4], cost 1. The dynamic program compares 3 with 1 and takes the large tile."
+    }
+   ]
+  },
+  {
+   "slug": "register-allocation",
+   "section": "compilers",
+   "title": "Register Allocation",
+   "summary": "Deciding which values stay in the processor's few fast registers and which go to memory.",
+   "level": "advanced",
+   "prereqs": [
+    "data-flow-analysis",
+    "control-flow-graphs"
+   ],
+   "related": [
+    "graph-coloring",
+    "ssa-form",
+    "instruction-selection"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A register is a tiny, very fast storage place inside the processor. A program has many variables, but a machine may have only 16 or 32 general registers. Register allocation assigns variables to registers, so that two values needed at the same time never share one.",
+   "why": "Memory is much slower than a register. Good allocation is one of the most effective steps in an optimizing compiler.",
+   "mental": "A small desk and many books. Books you need now stay on the desk. The others go back to the shelf, and fetching them costs time.",
+   "points": [
+    "A variable is live from its assignment until its last use on some path.",
+    "Two variables interfere if they are live at the same time. The interference graph links them.",
+    "Coloring this graph with k colors gives an allocation with k registers. In general this is NP-complete for k ≥ 3.",
+    "Chaitin's idea: remove nodes with fewer than k neighbors, since they can always be colored later.",
+    "Spilling stores a value in memory. Choose values that are used rarely and not inside loops.",
+    "Linear scan goes once over the live ranges. It is faster and suits JIT compilers.",
+    "Coalescing gives both sides of a copy the same register, and the copy disappears."
+   ],
+   "steps": [
+    "The compiler finds where each variable is live",
+    "Variables live together are linked in a graph",
+    "Nodes with few neighbors are put on a stack",
+    "If all have too many, one is marked for spilling",
+    "Nodes return from the stack and get a free register",
+    "Spilled values get load and store instructions",
+    "The code now names only real registers"
+   ],
+   "usage": [
+    "Every optimizing compiler",
+    "JIT compilers in browsers and virtual machines"
+   ],
+   "mistakes": [
+    "Believing that one register per variable is needed. Values that are not live together can share.",
+    "Spilling a variable inside the innermost loop. Its loads and stores run most often."
+   ],
+   "interview": [
+    {
+     "q": "A node has 3 neighbors and there are 4 registers. Can it always be colored?",
+     "a": "Yes. The neighbors use at most 3 colors, so one is left.",
+     "level": "advanced"
+    },
+    {
+     "q": "What are caller-saved registers?",
+     "a": "Registers that a called function may overwrite. The caller must save them if it still needs the values after the call.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "a = 1; b = 2; c = a + b; d = c + a; e = d + b; return e. After c is computed, a, b, and c are all live. After d, only b and d. The links are a-b, a-c, b-c, b-d. The triangle a, b, c needs 3 registers: a = R1, b = R2, c = R3. Then d may use R1, and e may use R1 as well. So 5 variables fit into 3 registers. With only 2, one must be spilled."
+    }
+   ]
+  },
+  {
+   "slug": "jit-compilation",
+   "section": "compilers",
+   "title": "Just-in-Time Compilation",
+   "summary": "Compiling the busy parts of a program while it is already running.",
+   "level": "advanced",
+   "prereqs": [
+    "compiled-vs-interpreted",
+    "compiler-phases"
+   ],
+   "related": [
+    "ssa-form",
+    "garbage-collection",
+    "dynamic-dispatch"
+   ],
+   "tags": [
+    "core-concept",
+    "compilers"
+   ],
+   "what": "A just-in-time compiler, or JIT, translates code into machine instructions at run time. The program usually starts in an interpreter. Counters find the hot parts, which run very often, and only those are compiled. The compiler can use facts seen while running, such as the types that really occur.",
+   "why": "It gives portable and dynamic languages much of the speed of compiled ones. It also explains why programs start slowly and then speed up.",
+   "mental": "A translator at a meeting. Most sentences are translated once by ear. A phrase that returns a hundred times gets a prepared written version.",
+   "points": [
+    "Tiers: interpreter, then a quick simple compiler, then a slower optimizing one for the hottest code.",
+    "Method JITs compile whole functions. Tracing JITs compile one often-used path through a loop.",
+    "Speculation: \"x was always an integer, so compile for integers\", with a cheap guard that checks it.",
+    "If a guard fails, deoptimization returns to the slower general code at the same point.",
+    "An inline cache remembers which method a call site used last, so that dynamic calls become fast.",
+    "Costs: warm-up time, memory for the code, and extra care, because writable and executable memory is a security risk."
+   ],
+   "steps": [
+    "The program starts in the interpreter",
+    "Counters record calls and loop rounds",
+    "One function passes the limit and is hot",
+    "The JIT compiles it using the types it saw",
+    "Later calls run the machine code",
+    "A guard meets a type that was not expected",
+    "The program returns to the general code"
+   ],
+   "usage": [
+    "JavaScript engines and the Java virtual machine",
+    "Database engines that compile queries"
+   ],
+   "mistakes": [
+    "Measuring speed from the first calls. Warm up first, and measure the steady state separately.",
+    "Passing many different types through one hot function. The guards fail, and the fast version is thrown away."
+   ],
+   "interview": [
+    {
+     "q": "How can a JIT beat a compiler that works ahead of time?",
+     "a": "It knows the real processor, the real types, and the branches that are really taken. It can inline and specialize for them.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why do phones often compile apps ahead of time as well?",
+     "a": "It shortens start-up and saves battery. Hot code can still be improved with recorded profiles.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A function takes 100 ns per call in the interpreter and 5 ns when compiled. Compiling costs 1 ms, which is 1,000,000 ns. Each compiled call saves 95 ns, so the cost is repaid after 1,000,000 / 95 ≈ 10,527 calls. For a script that calls it 200 times, compiling would only lose time. For 1,000,000 calls it saves about 94 ms."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "compiler-phases",
+   "type": "one",
+   "q": "Three C programs each contain one mistake:\nP: the statement x = (a + b; is missing a closing parenthesis.\nQ: the variable total is used but never declared.\nR: the character @ appears between two statements, outside any string or comment.\nWhich phase of a typical compiler finds each mistake first?",
+   "options": [
+    "P: lexical analysis, Q: syntax analysis, R: syntax analysis",
+    "P: syntax analysis, Q: lexical analysis, R: lexical analysis",
+    "P: syntax analysis, Q: semantic analysis, R: lexical analysis",
+    "P: semantic analysis, Q: semantic analysis, R: syntax analysis"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "In P every token is valid, but the tokens do not fit the grammar, so the parser finds it. In Q the statement has correct syntax, and only a symbol table check shows that total was not declared, which is semantic analysis. In R no token pattern matches @, so the scanner finds it. The answer is P: syntax analysis, Q: semantic analysis, R: lexical analysis."
+  },
+  {
+   "topic": "compiler-phases",
+   "type": "number",
+   "q": "A team supports 4 source languages on 3 target machines. It wants to add 2 more languages and 1 more machine, so that every language runs on every machine. Method 1 uses a separate complete compiler for each language and machine pair, and the existing pairs are already done. Method 2 uses a shared intermediate form, with one front end per language and one back end per machine, and the existing parts are already done. How many fewer new components does method 2 need than method 1? (Answer with an integer.)",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "Method 1 needs 6 × 4 = 24 compilers in the end and already has 4 × 3 = 12, so it needs 12 new ones. Method 2 needs only 2 new front ends and 1 new back end, which is 3. The difference is 12 − 3 = 9."
+  },
+  {
+   "topic": "compiler-phases",
+   "type": "many",
+   "q": "Which checks in a C-like language are normally done in semantic analysis, because the context-free grammar used by the parser cannot express them?",
+   "options": [
+    "A break statement ends with a semicolon",
+    "Every variable is declared before it is used",
+    "Every opening brace has a matching closing brace",
+    "A function call has the same number of arguments as the function definition has parameters"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Matching a use with its earlier declaration, or a call with its definition, needs information from another part of the program, which the compiler keeps in the symbol table. Balanced braces are a standard use of a context-free grammar. A semicolon after break is simply part of a grammar rule. So the semantic checks are declaration before use and the number of arguments."
+  },
+  {
+   "topic": "lexical-analysis",
+   "type": "number",
+   "q": "Using the usual tokens of C and the longest-match rule, how many tokens does this line contain?\nwhile(i<=n--)a[i]>>=b---c;\n(Answer with an integer.)",
+   "answer": [
+    17,
+    17
+   ],
+   "solution": "The tokens are: while, (, i, <=, n, --, ), a, [, i, ], >>=, b, --, -, c, and ;. The operator >>= is a single token. In b---c the longest match takes -- first and then -, so those are two tokens. The total is 17."
+  },
+  {
+   "topic": "lexical-analysis",
+   "type": "one",
+   "q": "A lexer has these rules, listed in order:\nRule 1: aa\nRule 2: a*b\nRule 3: a\nIt uses longest match, and ties go to the earlier rule. Which sequence of rules is used for the input aaaabaaa?",
+   "options": [
+    "1, 1, 2, 1, 3",
+    "2, 1, 3",
+    "1, 2, 1, 3",
+    "2, 3, 3, 3"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "At the start, rule 1 matches aa (length 2), but rule 2 matches aaaab (length 5), so rule 2 wins even though it is listed later. The rest is aaa, and rule 2 cannot match because there is no b. Rule 1 matches aa and beats rule 3, and then rule 3 matches the last a. Rule order matters only for ties. The sequence is 2, 1, 3."
+  },
+  {
+   "topic": "parsing",
+   "type": "many",
+   "q": "Consider this grammar with start symbol S:\nS → A B d\nA → a A | B c | ε\nB → b | ε\nWhich statements are correct?",
+   "options": [
+    "FOLLOW(A) = {b, d}",
+    "FIRST(S) = {a, b, c, d}",
+    "FIRST(A) = {a, b, ε}",
+    "FOLLOW(B) = {d}"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "In A → B c, B can vanish, so c can begin A, and FIRST(A) = {a, b, c, ε}. Since A and B can both vanish, d can begin S, so FIRST(S) = {a, b, c, d}. After A in S → A B d comes b, or d if B vanishes, so FOLLOW(A) = {b, d}. B is followed by d in the first rule and by c in A → B c, so FOLLOW(B) = {c, d}."
+  },
+  {
+   "topic": "parsing",
+   "type": "one",
+   "q": "Which statement about classes of grammars is true?",
+   "options": [
+    "Every LL(1) grammar is an LR(1) grammar",
+    "Every unambiguous grammar is an LR(1) grammar",
+    "Every LL(1) grammar is an SLR(1) grammar",
+    "Every LALR(1) grammar is an LL(1) grammar"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "An LR(1) parser decides on a rule after seeing its whole right-hand side, while an LL(1) parser must decide at the start, so LR(1) covers every LL(1) grammar. Some LL(1) grammars are not SLR(1), because FOLLOW sets are less exact than LR(1) lookaheads. Some unambiguous grammars are not LR(k) for any k. Left-recursive grammars can be LALR(1) but are never LL(1) when all their symbols are useful. So the true statement is that every LL(1) grammar is an LR(1) grammar."
+  },
+  {
+   "topic": "parsing",
+   "type": "number",
+   "q": "A bottom-up parser uses this grammar:\nE → E + T | T\nT → T * F | F\nF → ( E ) | id\nHow many reductions does it perform to parse id * ( id + id )? Do not count accepting. (Answer with an integer.)",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "The first id is reduced to F and then T: 2 reductions. Inside the parentheses, the first id becomes F, T, and E: 3 reductions. The second id becomes F and T: 2 reductions. Then E + T becomes E, ( E ) becomes F, T * F becomes T, and T becomes E: 4 reductions. The total is 2 + 3 + 2 + 4 = 11."
+  },
+  {
+   "topic": "ll-parsing",
+   "type": "number",
+   "q": "Consider this grammar, in which the comma is a terminal:\nS → ( L ) | a\nL → S M\nM → , S M | ε\nHow many entries of its LL(1) parsing table are filled with a production? Use $ as the end marker. (Answer with an integer.)",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "For S, the entries are under ( and a: 2. For L, FIRST(S M) = {(, a}, which gives 2 entries. For M, the rule that starts with a comma goes under the comma. The rule M → ε goes under FOLLOW(M) = FOLLOW(L) = { ) }, which gives 2 entries for M. The total is 6."
+  },
+  {
+   "topic": "ll-parsing",
+   "type": "many",
+   "q": "Which grammars are LL(1)? S is the start symbol in each.",
+   "options": [
+    "S → a S | a",
+    "S → a S b | ε",
+    "S → A B,  A → a | ε,  B → a | b",
+    "S → a A | b,  A → S c | ε"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "In S → a S b | ε, FIRST gives a and FOLLOW(S) = {b, $}, so there is no clash. In S → a A | b with A → S c | ε, FIRST(S c) = {a, b} and FOLLOW(A) = {c, $}, which are disjoint. In S → A B, the token a can start A and can also follow A, so the parser cannot choose between A → a and A → ε. In S → a S | a, both choices start with a. So S → a S b | ε and S → a A | b, A → S c | ε are LL(1)."
+  },
+  {
+   "topic": "ll-parsing",
+   "type": "one",
+   "q": "The grammar S → i S R | x, R → e S | ε is a short form of the if-else statement, with i for if and e for else. Which statement about its LL(1) table is true?",
+   "options": [
+    "The cell for S and i holds two productions, so the grammar is not LL(1)",
+    "Every cell holds at most one production, because the grammar is left factored",
+    "The cell for R and $ holds two productions, so the grammar is not LL(1)",
+    "The cell for R and e holds two productions, so the grammar is not LL(1)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The rule R → e S goes in the cell for R and e. FOLLOW(R) = FOLLOW(S), and S is followed by R, which can start with e, so FOLLOW(R) = {e, $}. So R → ε also goes in the cell for R and e, and that cell holds two productions. The cell for R and $ holds only R → ε. Left factoring removed the common prefix but not the ambiguity, so the grammar is not LL(1)."
+  },
+  {
+   "topic": "lr-parsing",
+   "type": "number",
+   "q": "The grammar S → a S b | c is augmented with S′ → S. How many states does the canonical LR(1) automaton have, not counting the error state? (Answer with an integer.)",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "The LR(0) automaton has 6 states: the start, after S, after a, after c, after a S, and after a S b. With LR(1) items, S at the outer level has lookahead $, while S inside a S b has lookahead b. The start state and the state after S appear once. The states after a, c, a S, and a S b each appear twice, once for each lookahead. The total is 2 + 4 × 2 = 10."
+  },
+  {
+   "topic": "lr-parsing",
+   "type": "one",
+   "q": "Consider the grammar with start symbol S:\nS → p X r | p Y s | q X s | q Y r\nX → k\nY → k\nWhich statement is true?",
+   "options": [
+    "It is LALR(1) but not SLR(1)",
+    "It is SLR(1)",
+    "It is LR(1) but not LALR(1)",
+    "It is not LR(1)"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "After p k, the LR(1) items are X → k• with lookahead r and Y → k• with lookahead s, so there is no conflict. After q k, the lookaheads are the other way around, and again there is no conflict. These two states have the same core, so LALR(1) merges them, and both reductions then have lookaheads r and s. That is a reduce–reduce conflict. The grammar is LR(1) but not LALR(1)."
+  },
+  {
+   "topic": "lr-parsing",
+   "type": "one",
+   "q": "Consider the grammar E → a E | a, augmented with E′ → E. Which statement is true?",
+   "options": [
+    "Neither the LR(0) table nor the SLR(1) table has a conflict",
+    "The LR(0) table has a shift–reduce conflict, but the SLR(1) table has none",
+    "Both tables have a shift–reduce conflict",
+    "The LR(0) table has a reduce–reduce conflict, but the SLR(1) table has none"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "After reading a, the state holds E → a•E, E → a•, and the new items E → •a E and E → •a. LR(0) would reduce on any token, but it can also shift a, so there is a shift–reduce conflict. FOLLOW(E) = {$}, so SLR(1) reduces only at the end of the input and shifts on a. The conflict is gone. Although the grammar is not LL(1), it is SLR(1)."
+  },
+  {
+   "topic": "syntax-directed-translation",
+   "type": "number",
+   "q": "Consider this syntax-directed definition:\nE → E₁ # T   { E.val = E₁.val × T.val }\nE → T   { E.val = T.val }\nT → F & T₁   { T.val = F.val − T₁.val }\nT → F   { T.val = F.val }\nF → num   { F.val = num.val }\nWhat is the value of E for the input 10 & 4 & 1 # 9 & 5 ? (Answer with an integer.)",
+   "answer": [
+    28,
+    28
+   ],
+   "solution": "T is below E in the grammar, so & binds more tightly than #. The rule T → F & T₁ is right-recursive, so & groups to the right: 10 & 4 & 1 = 10 − (4 − 1) = 7. The other side is 9 − 5 = 4. The # operator multiplies, giving 7 × 4 = 28. Grouping & to the left would give 5 × 4 = 20, which is wrong."
+  },
+  {
+   "topic": "syntax-directed-translation",
+   "type": "one",
+   "q": "In this translation scheme each action runs when the parser reaches its position in the rule:\nE → T R\nR → + T R { print + } | − T R { print − } | ε\nT → num { print num.val }\nWhat is printed for the input 9 + 5 − 2 ?",
+   "options": [
+    "9 5 2 − +",
+    "9 5 + 2 −",
+    "9 5 2 + −",
+    "+ − 9 5 2"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The print actions come after the inner R, so an operator is printed only when everything to its right is done. First 9 is printed, then 5, and then the inner R prints 2 and −. Only then does the outer R print +. The output is 9 5 2 − +. The usual postfix 9 5 + 2 − would need the action placed between T and R."
+  },
+  {
+   "topic": "syntax-directed-translation",
+   "type": "many",
+   "q": "In the production A → B C, the attribute s is synthesized and the attribute i is inherited. Which semantic rules are allowed in an L-attributed definition?",
+   "options": [
+    "B.i = C.s",
+    "A.s = B.s + C.s",
+    "C.i = B.s + A.i",
+    "B.i = A.i + 1"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "An inherited attribute may use the inherited attributes of the parent and the attributes of siblings to its left. So C.i may use B.s and A.i, and B.i may use A.i. The rule B.i = C.s uses a sibling to the right, which has not been visited yet in a left-to-right pass. A synthesized attribute of A may use any attribute of its children. All the rules are allowed except B.i = C.s."
+  },
+  {
+   "topic": "intermediate-code",
+   "type": "number",
+   "q": "A DAG is built for this expression, sharing every common subexpression. No algebraic rules are used, so x − y and y − x are different.\n((a − b) * (a − b) + (a − b) * c) / (b − a)\nHow many nodes does the DAG have, counting leaves? (Answer with an integer.)",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "The leaves are a, b, and c: 3 nodes. The subexpression a − b is built once and used three times: 1 node. Then come (a − b) * (a − b), (a − b) * c, and their sum: 3 nodes. The node b − a is separate because subtraction is not commutative: 1 node. The division is the last node. The total is 3 + 1 + 3 + 1 + 1 = 9."
+  },
+  {
+   "topic": "intermediate-code",
+   "type": "number",
+   "q": "An array is declared as A[1..12][1..15]. It is stored in row-major order starting at address 2000, and each element takes 8 bytes. The compiler writes the address of A[i][j] as c + 120 × i + 8 × j, where c is a constant computed at compile time. What is c? (Answer with an integer.)",
+   "answer": [
+    1872,
+    1872
+   ],
+   "solution": "The address of A[i][j] is 2000 + ((i − 1) × 15 + (j − 1)) × 8. Expanding gives 2000 + 120i − 120 + 8j − 8. The constant part is 2000 − 120 − 8 = 1872. As a check, A[1][1] is at 1872 + 120 + 8 = 2000."
+  },
+  {
+   "topic": "intermediate-code",
+   "type": "number",
+   "q": "This code is converted to SSA form with as few φ-functions as possible. A φ-function is placed only where different definitions of a variable meet and the variable is still live.\ni = 0; s = 0;\nwhile (i < n) {\n  if (a[i] > 0) s = s + a[i];\n  i = i + 1;\n}\nreturn s;\nHow many φ-functions are needed? (Answer with an integer.)",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "At the loop header, the values from before the loop meet the values from the previous iteration. Both i and s change in the loop, so 2 φ-functions are needed there. After the if statement, the new s meets the unchanged s, which needs 1 more. The arrays and n are never assigned in the loop. The exit has only one incoming edge, from the header, so nothing is needed there. The total is 3."
+  },
+  {
+   "topic": "runtime-environments",
+   "type": "one",
+   "q": "Consider this procedure and call:\nprocedure f(x, y) { x = x + 1; y = y + x; }\na = 2; f(a, a); print a;\nWhat is printed with call by reference, and with copy-restore that copies the final values back in the order x, then y?",
+   "options": [
+    "6 by reference, 6 by copy-restore",
+    "5 by reference, 5 by copy-restore",
+    "6 by reference, 3 by copy-restore",
+    "6 by reference, 5 by copy-restore"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "By reference, x and y are both the variable a. The first statement makes a = 3, and the second computes 3 + 3 = 6. With copy-restore, x and y are separate copies of 2, so x becomes 3 and y becomes 2 + 3 = 5. Copying back sets a to 3 and then to 5. So the results are 6 by reference and 5 by copy-restore."
+  },
+  {
+   "topic": "runtime-environments",
+   "type": "one",
+   "q": "Consider this program:\nx = 10;   // global\nprocedure P() { print x; x = x + 1; }\nprocedure Q() { local x = 20; P(); P(); print x; }\nQ(); print x;\nWhat is printed if the language uses dynamic scoping?",
+   "options": [
+    "10 11 20 12",
+    "20 20 20 10",
+    "20 21 22 10",
+    "20 21 20 12"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "With dynamic scoping, x in P means the x of the most recent active caller that declares it, which is the local x of Q. The first call prints 20 and sets it to 21, and the second prints 21 and sets it to 22. Q then prints 22. The global x was never changed, so the last print gives 10. Static scoping would give 10 11 20 12."
+  },
+  {
+   "topic": "runtime-environments",
+   "type": "number",
+   "q": "A program calls f(6) once, where\nint f(int n) { if (n < 2) return n; return f(n-1) + f(n-2); }\nEvery call pushes one activation record and pops it on return. No optimization is applied. What is the largest number of activation records of f on the stack at the same time? (Answer with an integer.)",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "The stack holds only the calls on the path from the first call to the current one. The longest path is f(6), f(5), f(4), f(3), f(2), f(1), which is 6 records. The total number of calls is 25, but most of them are never active together, because f(n − 1) returns before f(n − 2) starts. The answer is 6."
+  },
+  {
+   "topic": "code-optimization",
+   "type": "number",
+   "q": "Consider this three-address code:\n1: i = 0\n2: s = 0\n3: if i >= n goto 10\n4: t1 = 4 * i\n5: t2 = a[t1]\n6: if t2 < 0 goto 8\n7: s = s + t2\n8: i = i + 1\n9: goto 3\n10: return s\nHow many edges does its control flow graph have? Nodes are basic blocks, and no separate entry or exit nodes are added. (Answer with an integer.)",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "The leaders are 1, 3, 4, 7, 8, and 10, so there are 6 blocks: {1, 2}, {3}, {4, 5, 6}, {7}, {8, 9}, and {10}. The block {1, 2} goes to {3}. The block {3} goes to {4, 5, 6} and {10}. The block {4, 5, 6} goes to {7} and {8, 9}. The block {7} goes to {8, 9}, and {8, 9} goes back to {3}. That is 1 + 2 + 2 + 1 + 1 = 7 edges."
+  },
+  {
+   "topic": "code-optimization",
+   "type": "one",
+   "q": "Consider this loop, in which x and y are integers that do not change inside the loop:\nfor (i = 0; i < n; i++) { t = x / y; A[i] = t + i; }\nThe variable t is not used after the loop. An optimizer moves t = x / y to just before the loop, with no extra test. When can this change the behavior of the program?",
+   "options": [
+    "When n > 0 and y = 0",
+    "When n ≤ 0 and y = 0",
+    "When n = 1 and y ≠ 0",
+    "Never, because x / y is loop invariant"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "If n ≤ 0 the original loop body never runs, so the division never happens. The moved division always runs, so with y = 0 it causes an error that the original program did not have. If n > 0 and y = 0, the original program also fails at its first division. If y ≠ 0 the value is the same. Being loop invariant is not enough; the move must also be safe. The behavior changes when n ≤ 0 and y = 0."
+  },
+  {
+   "topic": "code-optimization",
+   "type": "number",
+   "q": "This straight-line code is given to a register allocator:\na = load X\nb = load Y\nc = a + b\nd = a − c\ne = b * d\nf = c + e\nreturn f\nNo variable is live after the return. An instruction may put its result in the register of an operand that is not needed later. Without spilling or reordering, what is the smallest number of registers needed? (Answer with an integer.)",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "Find which variables are live after each instruction: {a}, {a, b}, {a, b, c}, {b, c, d}, {c, e}, {f}. After c is computed, a and b are both still needed, so 3 values are live. After d is computed, a is dead, so d can use its register. The largest set has 3 variables. For straight-line code this many registers is enough, so the answer is 3."
+  },
+  {
+   "topic": "data-flow-analysis",
+   "type": "one",
+   "q": "A control flow graph has these blocks:\nB1: i = m; j = n   (next: B2)\nB2: i = i + 1; t = j * k   (next: B3 or B4)\nB3: j = t − 1   (next: B2)\nB4: u = i + t   (next: exit)\nNothing is live at the exit. Which variables are live at the end of B2?",
+   "options": [
+    "{i, k, t}",
+    "{i, t}",
+    "{i, j, k, t}",
+    "{t}"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "B4 uses i and t, so both are live at its start. B2 uses i, j, and k before defining them, so {i, j, k} is live at its start. B3 defines j and uses t, so {i, k, t} is live at the start of B3. The end of B2 takes the union of the starts of B3 and B4, which is {i, k, t}. The variable k is easy to miss because it is needed only in the next iteration, and j is not live because B3 replaces it."
+  },
+  {
+   "topic": "data-flow-analysis",
+   "type": "number",
+   "q": "A control flow graph has these blocks, where d1 to d5 name the definitions:\nB1: d1: x = 1; d2: y = 2   (next: B2)\nB2: d3: x = x + y   (next: B3 or B4)\nB3: d4: y = x   (next: B2)\nB4: d5: x = 0   (next: B2 or exit)\nHow many of the five definitions reach the start of B3? (Answer with an integer.)",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "The only way into B3 is from the end of B2. B2 defines x with d3, which kills d1 and d5, so d3 is the only definition of x that gets through. For y, d2 comes from B1, and d4 comes around the loop through B3, and B2 does not change y. So d2, d3, and d4 reach the start of B3, and the answer is 3. All five reach the start of B2, but not its end."
+  },
+  {
+   "topic": "data-flow-analysis",
+   "type": "one",
+   "q": "Available expressions is a forward analysis that combines paths by intersection. The normal algorithm starts OUT of every block except the entry as the set of all expressions. Suppose it starts these sets as empty instead, and iterates until nothing changes. What happens on a graph with loops?",
+   "options": [
+    "The result may claim that an expression is available when it is not",
+    "The result is always the same as with the normal start",
+    "The iteration may never end",
+    "The result is safe, but it may miss expressions that are really available"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "At a loop header the sets are intersected. If the back edge starts as empty, the intersection is empty, and an expression that is only carried through the loop can never be added later. So the analysis can miss available expressions, which only loses some optimizations. It never claims too much, because any solution of the equations is safe. The sets are finite and change in one direction, so the iteration ends. The result is safe but may miss available expressions."
+  },
+  {
+   "topic": "linking-loading",
+   "type": "one",
+   "q": "Compiling two C files succeeds, but the last step reports an undefined reference to area. What does this mean?",
+   "options": [
+    "area is spelled wrongly in a comment",
+    "area was defined twice",
+    "No object file or library given to the linker defines area",
+    "The program crashed at run time"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The compiler accepted the declaration. The linker then found a use of the name but no definition."
+  },
+  {
+   "topic": "linking-loading",
+   "type": "one",
+   "q": "Which is a real advantage of dynamic linking over static linking?",
+   "options": [
+    "The program never needs any other file",
+    "Calls to the library cost less",
+    "The program can never break when a library changes",
+    "Many running programs can share one copy of the library's code"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Read-only code pages can be mapped into many processes. The other three are false or are advantages of static linking."
+  },
+  {
+   "topic": "symbol-tables",
+   "type": "one",
+   "q": "int a = 1; { int b = 2; { float a = 3; print(a + b); } } Which declarations does the print use?",
+   "options": [
+    "The outer int a and int b",
+    "The inner float a only, and b is an error",
+    "The outer int a, and b is an error",
+    "The inner float a and int b"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The search goes outward. The innermost block has the float a, and b is found one level further out."
+  },
+  {
+   "topic": "symbol-tables",
+   "type": "one",
+   "q": "int x; { int x; int x; } Which error does a C compiler report?",
+   "options": [
+    "A double declaration in the outer block",
+    "A double declaration in the inner block",
+    "The inner x may not hide the outer x",
+    "No error"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The same name twice in one scope is not allowed. Hiding an outer name is allowed."
+  },
+  {
+   "topic": "semantic-analysis",
+   "type": "number",
+   "q": "int a, b; double c; In c = a * b + 1.5, how many int-to-double conversions does a C compiler insert?",
+   "answer": [
+    1,
+    1
+   ],
+   "solution": "a * b has two ints and stays int. That result is converted once for the addition with 1.5. The sum is already double."
+  },
+  {
+   "topic": "semantic-analysis",
+   "type": "one",
+   "q": "Which mistake is found by semantic analysis and not by the parser?",
+   "options": [
+    "A missing closing parenthesis",
+    "Two operators in a row, such as 3 * / 4",
+    "Calling a function with too few arguments",
+    "An if without a condition in parentheses in C"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The call is correct grammar. Only the symbol table shows how many arguments the function needs. The others break the grammar."
+  },
+  {
+   "topic": "first-follow-sets",
+   "type": "one",
+   "q": "S → X y; X → x X | ε. What is FIRST(S)?",
+   "options": [
+    "{x, y}",
+    "{x}",
+    "{x, ε}",
+    "{x, y, ε}"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "X can start with x or be empty, and then y comes first. S always ends with y, so ε is not included."
+  },
+  {
+   "topic": "first-follow-sets",
+   "type": "one",
+   "q": "S → ( S ) S | ε. What is FOLLOW(S)?",
+   "options": [
+    "{ (, ) }",
+    "{ $ }",
+    "{ (, ), $ }",
+    "{ ), $ }"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "$ is there because S is the start symbol. The first S on the right side is followed by ). The last S adds FOLLOW(S) itself."
+  },
+  {
+   "topic": "slr-lalr-conflicts",
+   "type": "one",
+   "q": "Merging LR(1) states into LALR(1) states can create which new conflicts?",
+   "options": [
+    "Only shift/reduce conflicts",
+    "Only reduce/reduce conflicts",
+    "Both kinds",
+    "None"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Shifts depend only on the core of the items, which merged states share. A new shift/reduce conflict would have been in one of the old states already. Lookahead sets of reductions can overlap after merging."
+  },
+  {
+   "topic": "slr-lalr-conflicts",
+   "type": "one",
+   "q": "For E → E - E | num and the input 9 - 4 - 2, a parser always shifts in the conflict. Which value results?",
+   "options": [
+    "3",
+    "11",
+    "7",
+    "-7"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Shifting groups to the right: 9 - (4 - 2) = 7. Reducing first would give the usual (9 - 4) - 2 = 3."
+  },
+  {
+   "topic": "parser-error-recovery",
+   "type": "one",
+   "q": "In panic mode, which token is a good point to continue after an error in a C statement?",
+   "options": [
+    "The next semicolon",
+    "The next identifier",
+    "The next number",
+    "The next plus sign"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A semicolon ends the statement, so the parser knows its position again. The other tokens can occur anywhere inside expressions."
+  },
+  {
+   "topic": "parser-error-recovery",
+   "type": "one",
+   "q": "A compiler reports 12 syntax errors. What is the best first step?",
+   "options": [
+    "Fix the last error first",
+    "Fix all 12 exactly as reported",
+    "Turn the messages off",
+    "Fix the first error and compile again"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Later messages may be caused by the first error. After fixing it, many of them can disappear."
+  },
+  {
+   "topic": "control-flow-graphs",
+   "type": "number",
+   "q": "1: x = 0. 2: if x > 9 goto 6. 3: print x. 4: x = x + 1. 5: goto 2. 6: x = 5. 7: return. How many basic blocks are there?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "The leaders are 1 (first), 2 (target), 3 (after a jump), and 6 (target, also after a jump). That makes 4 blocks."
+  },
+  {
+   "topic": "control-flow-graphs",
+   "type": "number",
+   "q": "A connected function's graph has 9 nodes and 12 edges, with one entry and one exit. What is its cyclomatic complexity?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Edges - nodes + 2 = 12 - 9 + 2 = 5."
+  },
+  {
+   "topic": "ssa-form",
+   "type": "one",
+   "q": "a = 1; a = a + 2; b = a * a. What is the correct SSA form?",
+   "options": [
+    "a1 = 1; a1 = a1 + 2; b1 = a1 * a1",
+    "a1 = 1; a2 = a1 + 2; b1 = a2 * a2",
+    "a1 = 1; a2 = a2 + 2; b1 = a2 * a2",
+    "a1 = 1; a2 = a1 + 2; b1 = a1 * a2"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each assignment gets a new version, and each use refers to the latest version before it."
+  },
+  {
+   "topic": "ssa-form",
+   "type": "one",
+   "q": "When is a phi function needed for x?",
+   "options": [
+    "At each use of x",
+    "At the first assignment to x",
+    "Where paths meet that bring different versions of x",
+    "After each print of x"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Only at a meeting point is it unclear which version is current. The phi selects the version of the path that was taken."
+  },
+  {
+   "topic": "instruction-selection",
+   "type": "one",
+   "q": "The best costs of a node's two parts are 2 and 3. Small tile: cost 1, needs both parts. Large tile: cost 3, covers the node and the whole second part, and needs only the first part. What is the best total cost?",
+   "options": [
+    "5",
+    "6",
+    "3",
+    "9"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Small tile: 1 + 2 + 3 = 6. Large tile: 3 + 2 = 5. The best total is 5."
+  },
+  {
+   "topic": "instruction-selection",
+   "type": "one",
+   "q": "How does maximal munch choose tiles?",
+   "options": [
+    "From the leaves, always the cheapest total",
+    "At random, and then it measures",
+    "Always the smallest tile",
+    "From the root, always the largest tile that fits"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "It is a greedy method from the top. The method that works up from the leaves with total costs is dynamic programming."
+  },
+  {
+   "topic": "register-allocation",
+   "type": "number",
+   "q": "The interference links are p-q, q-r, r-s, s-p. How many registers are enough?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "This is a cycle of 4 nodes. Give p and r one register, and q and s the other. No link joins equal registers."
+  },
+  {
+   "topic": "register-allocation",
+   "type": "one",
+   "q": "a = 5; b = a + 1; c = b * 2; return c. How many registers are needed at least, if a result may reuse an operand's register?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "a is no longer needed once b is computed, and b is no longer needed once c is computed. All three can share one register."
+  },
+  {
+   "topic": "jit-compilation",
+   "type": "number",
+   "q": "A function takes 60 ns interpreted and 10 ns compiled. Compiling costs 500,000 ns. After how many compiled calls is the cost repaid?",
+   "answer": [
+    10000,
+    10000
+   ],
+   "solution": "Each call saves 50 ns. 500,000 / 50 = 10,000 calls."
+  },
+  {
+   "topic": "jit-compilation",
+   "type": "one",
+   "q": "Code was compiled for integers, and a string arrives. What does the JIT system do?",
+   "options": [
+    "The string is treated as an integer",
+    "The program ends with an error",
+    "A guard fails, and execution returns to the general code",
+    "The whole program is compiled again before going on"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The guard checks the assumption. When it fails, deoptimization continues in the slower code that handles every type."
+  }
+ ],
+ "links": {
+  "compiler-phases": [
+   {
+    "title": "Compiler",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Compiler"
+   },
+   {
+    "title": "A Map of the Territory",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/a-map-of-the-territory.html"
+   }
+  ],
+  "lexical-analysis": [
+   {
+    "title": "Lexical analysis",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lexical_analysis"
+   },
+   {
+    "title": "Scanning",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/scanning.html"
+   }
+  ],
+  "parsing": [
+   {
+    "title": "Parsing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Parsing"
+   },
+   {
+    "title": "Parsing Expressions",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/parsing-expressions.html"
+   }
+  ],
+  "ll-parsing": [
+   {
+    "title": "LL parser",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/LL_parser"
+   }
+  ],
+  "lr-parsing": [
+   {
+    "title": "LR parser",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/LR_parser"
+   },
+   {
+    "title": "The Bison Parser Algorithm",
+    "site": "GNU manuals",
+    "url": "https://www.gnu.org/software/bison/manual/html_node/Algorithm.html"
+   }
+  ],
+  "syntax-directed-translation": [
+   {
+    "title": "Syntax-directed translation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Syntax-directed_translation"
+   },
+   {
+    "title": "Semantic Actions",
+    "site": "GNU manuals",
+    "url": "https://www.gnu.org/software/bison/manual/html_node/Semantic-Actions.html"
+   }
+  ],
+  "intermediate-code": [
+   {
+    "title": "Intermediate representation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Intermediate_representation"
+   },
+   {
+    "title": "LLVM Language Reference Manual",
+    "site": "LLVM docs",
+    "url": "https://llvm.org/docs/LangRef.html"
+   }
+  ],
+  "runtime-environments": [
+   {
+    "title": "Call stack",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Call_stack"
+   },
+   {
+    "title": "Calls and Functions",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/calls-and-functions.html"
+   }
+  ],
+  "code-optimization": [
+   {
+    "title": "Optimizing compiler",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Optimizing_compiler"
+   },
+   {
+    "title": "Optimize Options",
+    "site": "GCC docs",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html"
+   },
+   {
+    "title": "Lecture 9: What Compilers Can and Cannot Do",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/lecture-9-what-compilers-can-and-cannot-do/"
+   }
+  ],
+  "data-flow-analysis": [
+   {
+    "title": "Data-flow analysis",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Data-flow_analysis"
+   },
+   {
+    "title": "Data flow analysis: an informal introduction",
+    "site": "Clang docs",
+    "url": "https://clang.llvm.org/docs/DataFlowAnalysisIntro.html"
+   }
+  ],
+  "linking-loading": [
+   {
+    "title": "Linker (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Linker_(computing)"
+   },
+   {
+    "title": "ld(1)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man1/ld.1.html"
+   },
+   {
+    "title": "ld.so(8)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man8/ld.so.8.html"
+   }
+  ]
+ }
+}

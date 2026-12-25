@@ -1,29 +1,24 @@
-import { Component, HostListener, inject, signal } from "@angular/core";
-import { RouterLink, RouterLinkActive } from "@angular/router";
+import { Component, HostListener, inject } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { ThemeService } from "@/lib/theme";
+import { Breadcrumb } from "@/app/components/breadcrumb/breadcrumb";
 import { Icon } from "@/app/components/ui/icon";
 import { SearchDialog } from "@/app/components/search/search";
+import { SearchState } from "@/app/components/search/search-state";
 import { SidebarState } from "@/app/components/sidebar/sidebar-state";
-
-const NAV = [
-  { href: "/programming", label: "Programming" },
-  { href: "/os", label: "OS" },
-  { href: "/networks", label: "Networks" },
-  { href: "/dbms", label: "Databases" },
-  { href: "/library", label: "Library" },
-] as const;
+import { I18n } from "@/lib/i18n";
 
 @Component({
   selector: "cs-navbar, cs-header",
-  imports: [RouterLink, RouterLinkActive, Icon, SearchDialog],
+  imports: [RouterLink, Breadcrumb, Icon, SearchDialog],
   templateUrl: "./navbar.html",
   styleUrl: "./navbar.css",
 })
 export class Navbar {
+  readonly text = inject(I18n).text;
   readonly theme = inject(ThemeService);
   readonly sidebar = inject(SidebarState);
-  readonly nav = NAV;
-  readonly search = signal(false);
+  readonly search = inject(SearchState).open;
 
   @HostListener("window:keydown", ["$event"])
   onKey(e: KeyboardEvent) {

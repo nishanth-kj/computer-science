@@ -26,7 +26,7 @@ export class Callout {
 
   icon() {
     const k = this.kind();
-    return k === "tip" ? "tip" : k === "warning" ? "warn" : k === "interview" ? "interview" : "info";
+    return k === "tip" ? "tip" : k === "warning" ? "warn" : k === "interview" ? "question" : "info";
   }
   label() {
     const k = this.kind();

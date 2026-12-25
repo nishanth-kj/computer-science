@@ -1,0 +1,57 @@
+<svg viewBox="0 0 640 300" role="img" [attr.aria-label]="text('home.scene')">
+  <!-- Wires, then the data moving along them -->
+  <g class="wires">
+    <path d="M206 130H282" />
+    <path d="M358 130H400V54H450" />
+    <path d="M358 130H450" />
+    <path d="M358 130H400V206H450" />
+  </g>
+  <g class="data">
+    <path class="data--1" d="M206 130H282" />
+    <path class="data--2" d="M358 130H400V54H450" />
+    <path class="data--3" d="M358 130H450" />
+    <path class="data--4" d="M358 130H400V206H450" />
+  </g>
+
+  <!-- Computer with a program on screen -->
+  <g class="part">
+    <rect x="22" y="40" width="184" height="150" rx="12" />
+    <path d="M22 66H206M92 190l-8 34h60l-8-34M64 224h100" />
+    <circle cx="38" cy="53" r="3" /><circle cx="50" cy="53" r="3" /><circle cx="62" cy="53" r="3" />
+  </g>
+  @for (width of code; track $index) {
+    <rect class="code" x="40" [attr.y]="80 + $index * 17" [attr.width]="width" height="6" rx="3" [style.animation-delay.ms]="$index * 550" />
+  }
+
+  <!-- Processor -->
+  <g class="part">
+    <path d="M300 92V78M320 92V78M340 92V78M300 182v-14M320 182v-14M340 182v-14" />
+    <rect x="282" y="92" width="76" height="76" rx="10" />
+  </g>
+  <rect class="core" x="300" y="110" width="40" height="40" rx="6" />
+
+  <!-- Memory, storage, network -->
+  <g class="part">
+    <rect x="450" y="26" width="168" height="56" rx="10" />
+    <rect x="450" y="102" width="168" height="56" rx="10" />
+    <rect x="450" y="178" width="168" height="56" rx="10" />
+  </g>
+  @for (cell of [0, 1, 2]; track cell) {
+    <rect class="cell" [attr.x]="470 + cell * 16" y="42" width="11" height="24" rx="2" [style.animation-delay.ms]="cell * 400" />
+  }
+  <g class="part">
+    <circle cx="492" cy="130" r="18" />
+    <circle cx="492" cy="130" r="4" />
+    <path class="arm" d="M492 130l14-10" />
+    <circle cx="492" cy="206" r="18" />
+    <path d="M474 206h36M492 188c10 10 10 26 0 36M492 188c-10 10-10 26 0 36" />
+  </g>
+
+  <g class="names">
+    <text x="114" y="262">Program</text>
+    <text x="320" y="212">Processor</text>
+    <text class="names--side" x="526" y="60">Memory</text>
+    <text class="names--side" x="526" y="136">Storage</text>
+    <text class="names--side" x="526" y="212">Network</text>
+  </g>
+</svg>

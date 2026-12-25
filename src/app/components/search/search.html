@@ -1,25 +1,25 @@
 @if (open()) {
   <div class="fixed inset-0 z-50 flex items-start justify-center bg-bg/70 px-4 pt-[12vh]">
-    <button type="button" class="absolute inset-0 cursor-default" aria-label="Close search" (click)="close()"></button>
+    <button type="button" class="absolute inset-0 cursor-default" [attr.aria-label]="text('search.close')" (click)="close()"></button>
     <div
       class="relative z-10 w-full max-w-xl overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-border)]"
       role="dialog"
       aria-modal="true"
-      aria-label="Search computer science topics"
+      [attr.aria-label]="text('search')"
     >
       <input
         class="h-12 w-full border-b border-border bg-transparent px-4 text-sm outline-none placeholder:text-subtle"
-        placeholder="Search pages…"
-        aria-label="Search pages"
+        [placeholder]="text('search.prompt')"
+        [attr.aria-label]="text('search')"
         [value]="q()"
         (input)="q.set($any($event.target).value)"
       />
       <div class="max-h-[65vh] overflow-y-auto p-2">
         @if (q() && !topics().length) {
-          <p class="px-3 py-6 text-center text-sm text-muted">No matches. Try a topic such as “SQL” or “networks”.</p>
+          <p class="px-3 py-6 text-center text-sm text-muted">{{ text("search.none") }}</p>
         }
         @if (topics().length) {
-          <p class="px-3 py-1 text-[11px] text-muted">Topics</p>
+          <p class="px-3 py-1 text-[11px] text-muted">{{ text("search.topics") }}</p>
           @for (t of topics(); track t.slug) {
             <button type="button" class="flex w-full flex-col rounded-md px-3 py-2 text-left text-sm hover:bg-surface-2" (click)="go(topicHref(t.slug))">
               <span>{{ t.title }}</span>
@@ -28,15 +28,15 @@
           }
         }
         @if (!q()) {
-          <p class="px-3 py-1 text-[11px] text-muted">Sections</p>
+          <p class="px-3 py-1 text-[11px] text-muted">{{ text("search.sections") }}</p>
           @for (s of featuredSections; track s.id) {
-            <button type="button" class="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-surface-2" (click)="go(topicHref(s.id))">{{ s.title }}</button>
+            <button type="button" class="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-surface-2" (click)="go(topicHref(s.id))">{{ subject(s.title) }}</button>
           }
         }
       </div>
       <div class="flex items-center justify-between border-t border-border px-3 py-2 text-[11px] text-muted">
-        <span>Search topics and fields</span>
-        <button type="button" class="rounded px-2 py-1 hover:bg-surface-2" (click)="close()">Esc · Close</button>
+        <span></span>
+        <button type="button" class="rounded px-2 py-1 hover:bg-surface-2" (click)="close()">Esc · {{ text("search.close") }}</button>
       </div>
     </div>
   </div>

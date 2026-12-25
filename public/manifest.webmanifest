@@ -8,8 +8,8 @@
   "lang": "en",
   "dir": "ltr",
   "display": "standalone",
-  "background_color": "#0c0e11",
-  "theme_color": "#0c0e11",
+  "background_color": "#141414",
+  "theme_color": "#141414",
   "categories": ["education", "reference"],
   "icons": [
     {

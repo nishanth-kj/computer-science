@@ -1,0 +1,1042 @@
+{
+ "lessons": [
+  {
+   "slug": "mobile-platforms",
+   "section": "mobile",
+   "title": "Mobile Platforms: Native, Web, and Cross-Platform",
+   "summary": "The ways to build a phone app, and what each one costs you.",
+   "level": "beginner",
+   "prereqs": [
+    "what-is-programming"
+   ],
+   "related": [
+    "app-lifecycle",
+    "frontend-frameworks",
+    "java"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "A native app is written for one system, usually in Kotlin for Android or Swift for iOS. A cross-platform app shares one code base between both systems, and a web app runs in the browser. The system isolates each installed app in its own sandbox.",
+   "why": "The choice decides who you hire, how fast you ship, and which phone features you can use. Changing it later often means a rewrite.",
+   "mental": "Speaking to two countries: hire a native speaker for each, or one person who works through an interpreter.",
+   "points": [
+    "Native apps get new system features first and match the look of the platform.",
+    "React Native draws the system's own controls from JavaScript. Flutter draws its own controls and compiles Dart to machine code.",
+    "Kotlin Multiplatform can share the logic and leave each screen native.",
+    "A progressive web app needs no store and updates at once, but some device features are limited or missing.",
+    "Phones have small screens, limited batteries, changing networks, and many sizes and versions. Design for these from the start."
+   ],
+   "steps": [
+    "The team lists the device features the app needs",
+    "It lists the platforms the users have",
+    "It compares the skills and time available",
+    "It builds the hardest screen in one or two approaches",
+    "It measures start time, scrolling, and size",
+    "It chooses the approach and records the reasons"
+   ],
+   "usage": [
+    "Planning a new product",
+    "Deciding how to move an old app forward"
+   ],
+   "mistakes": [
+    "Assuming that shared code means no platform work. Permissions, stores, and testing still differ.",
+    "Testing only on the newest phone in the office."
+   ],
+   "interview": [
+    {
+     "q": "When is a web app enough?",
+     "a": "When the app mainly shows content and forms, works mostly online, and must be reachable from a link without an install.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does the sandbox protect?",
+     "a": "An app cannot read another app's private files or memory. Sharing goes through paths that the system controls.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A team of three must ship a booking app for both systems in four months. It shows lists and forms and uses the camera once. A shared code base fits well. A second team builds a real-time video editor with heavy camera and graphics work. Native code is the safer choice there."
+    }
+   ]
+  },
+  {
+   "slug": "app-lifecycle",
+   "section": "mobile",
+   "title": "The Mobile App Life Cycle",
+   "summary": "The system, not your app, decides when a screen is shown, hidden, or destroyed.",
+   "level": "intermediate",
+   "prereqs": [
+    "mobile-platforms"
+   ],
+   "related": [
+    "offline-first",
+    "processes",
+    "mobile-power"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "A mobile screen moves through states such as created, visible, in use, hidden, and destroyed. The system calls a method at every change, and it may remove a hidden app from memory without asking, so the app must save what matters in time.",
+   "why": "A phone call, a rotation, or low memory can interrupt the user at any moment. An app that ignores this loses typed text and drains the battery.",
+   "mental": "An actor who can be called off the stage at any second and must be able to carry on from the same line.",
+   "points": [
+    "On Android an activity goes through onCreate, onStart, onResume, onPause, onStop, and onDestroy.",
+    "Between onResume and onPause the user can interact. Between onStart and onStop the screen may be visible.",
+    "Keep onPause short, because the next screen waits for it. Save larger work in onStop.",
+    "Rotation destroys and rebuilds an activity by default. A view model survives that, but not the death of the process.",
+    "iOS scenes have similar states: active, inactive, background, and suspended."
+   ],
+   "steps": [
+    "The user opens the app and the system creates the screen",
+    "The screen becomes visible and then active",
+    "A phone call covers it and the system pauses it",
+    "The screen is hidden and the app saves the draft",
+    "The system needs memory and ends the process",
+    "The user returns and the system creates the screen again",
+    "The app restores the draft from storage"
+   ],
+   "usage": [
+    "Drafts that survive an interruption",
+    "Pausing video and games correctly"
+   ],
+   "mistakes": [
+    "Saving only in onDestroy. The system may end the process without calling it.",
+    "Keeping the camera or location running while the screen is hidden."
+   ],
+   "interview": [
+    {
+     "q": "Why is a view model alone not enough?",
+     "a": "It lives in memory. It survives a rotation, but when the system ends the process the data must come from saved state or a database.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What happens when the user switches to another app?",
+     "a": "The screen goes through onPause and then onStop. It stays in memory if there is room, and comes back through onRestart, onStart, and onResume.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A user types half a message and rotates the phone. Android calls onPause, onStop, onDestroy, and then onCreate, onStart, onResume on a new object. Text kept in an ordinary field of the old activity is gone. Text kept in saved state or a view model is still there."
+    }
+   ]
+  },
+  {
+   "slug": "offline-first",
+   "section": "mobile",
+   "title": "Local Data and Offline Sync",
+   "summary": "Reading and writing on the device first, and matching with the server when it can.",
+   "level": "intermediate",
+   "prereqs": [
+    "app-lifecycle",
+    "rest-apis"
+   ],
+   "related": [
+    "consistency-models",
+    "key-value",
+    "caching-strategies"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "An offline-first app treats a database on the phone as its main source for the screen. Changes are saved locally at once and placed in a queue, and a sync step exchanges them with the server later and settles any conflicts.",
+   "why": "Phones lose signal in lifts, trains, and basements. An app that waits for the network for every tap feels broken in those places.",
+   "mental": "A salesperson with a paper notebook who writes orders all day and copies them to the office book in the evening.",
+   "points": [
+    "Small settings fit in a key-value store. Lists and records fit in SQLite, often through a library such as Room.",
+    "Give each change a unique ID made on the phone, so the server can ignore a repeated one.",
+    "Last writer wins is simple but silently drops one edit. Merging by field keeps more.",
+    "Ask the server only for what changed since the last sync.",
+    "Retry with growing, slightly random delays, so that phones do not all return at once."
+   ],
+   "steps": [
+    "The user edits a note without a signal",
+    "The app saves the edit in the local database",
+    "The screen updates at once from that database",
+    "The app adds the edit to a waiting queue",
+    "The network returns and the app sends the queue",
+    "The server applies each change once and reports its version",
+    "The app stores the version and clears the queue"
+   ],
+   "usage": [
+    "Notes, messaging, and field work apps",
+    "Maps saved for travel"
+   ],
+   "mistakes": [
+    "Trusting the clock on the phone to decide which edit is newer. Users can change it.",
+    "Sending the same payment twice after a timeout, because the request had no unique ID."
+   ],
+   "interview": [
+    {
+     "q": "Why should the screen read from the local database and not from the network reply?",
+     "a": "There is then one source for the screen. It works offline, and network replies only update the database.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What makes a retry safe?",
+     "a": "The operation is idempotent. The server remembers the unique ID of the change and does not apply it a second time.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The server has version 5 of a contact. Phone A changes the phone number and phone B changes the email, both starting from version 5. A syncs first and creates version 6. B sends its change based on 5, and the server sees the mismatch. The two edits touch different fields, so a field merge keeps both and creates version 7."
+    }
+   ]
+  },
+  {
+   "slug": "mobile-power",
+   "section": "mobile",
+   "title": "Permissions, Sensors, and Battery",
+   "summary": "Asking for sensitive data at the right moment, and using power with care.",
+   "level": "intermediate",
+   "prereqs": [
+    "app-lifecycle"
+   ],
+   "related": [
+    "sensors-actuators",
+    "privacy-law",
+    "access-control"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "A phone app must ask the user before it reads sensitive data such as location, camera, or contacts. Sensors, radios, and the processor also use battery, so the system limits what apps may do in the background and groups their work together.",
+   "why": "People remove apps that spy on them or empty the battery. The system also stops such apps, whether or not the user notices.",
+   "mental": "A guest in your home who asks before opening a cupboard, and turns off the light when leaving the room.",
+   "points": [
+    "Ask for a permission when the user starts the feature that needs it, not at first launch.",
+    "Plan for a refusal. The rest of the app should still work.",
+    "Precise location from satellites costs more power than a rough position from cells and Wi-Fi.",
+    "On Android, Doze delays network use and jobs when an unplugged phone lies still with its screen off.",
+    "Hand work to the system scheduler with conditions, such as charging or Wi-Fi, so it can group many tasks."
+   ],
+   "steps": [
+    "The user taps Find stores near me",
+    "The app explains why it needs a location",
+    "The system shows its own permission dialog",
+    "The user allows it while the app is in use",
+    "The app requests one rough position",
+    "The app shows the stores and stops the sensor"
+   ],
+   "usage": [
+    "Maps and fitness apps",
+    "Background photo backup"
+   ],
+   "mistakes": [
+    "Asking for every permission on the first screen, which leads people to refuse all of them.",
+    "Polling a server every few seconds when a push message would do."
+   ],
+   "interview": [
+    {
+     "q": "Why group background work?",
+     "a": "Waking the radio and processor has a fixed cost and they stay on for a while. Ten tasks in one wake-up cost far less than ten wake-ups.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What should an app do after a refusal?",
+     "a": "Respect it, offer another way such as typing a city, and explain how to change the setting if the user later wants the feature.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A battery holds 15 watt-hours. A tracking app that adds 0.5 watts all day would use 0.5 × 24 = 12 watt-hours, which is 80% of the battery. If it takes a reading for 6 seconds every 5 minutes, it is on 2% of the time and uses about 0.24 watt-hours."
+    }
+   ]
+  },
+  {
+   "slug": "mobile-release",
+   "section": "mobile",
+   "title": "Signing, Stores, and Updates",
+   "summary": "Getting an app safely from your computer to millions of phones you do not control.",
+   "level": "intermediate",
+   "prereqs": [
+    "mobile-platforms"
+   ],
+   "related": [
+    "ci-cd",
+    "deployment-strategies",
+    "digital-signatures"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "A release build is compressed, signed with the developer's private key, and sent to an app store. The store reviews it and delivers it to phones, and each phone checks the signature before it installs or updates the app.",
+   "why": "You cannot take back a bad version once it is on a phone, and some users never update. Releases must be careful and old versions must keep working.",
+   "mental": "Posting sealed letters. The seal proves who sent them, and once they are in the box you cannot change a word.",
+   "points": [
+    "The signature proves that an update comes from the same developer. A different key means the update is refused.",
+    "A staged rollout sends the update to a small share of users first.",
+    "A feature flag on the server can turn off a broken feature without a new release.",
+    "Old versions stay in use for months, so the server API must stay compatible.",
+    "Crash reports need the symbol file of each build to turn addresses back into names."
+   ],
+   "steps": [
+    "The build server compiles the release version",
+    "It signs the package with the protected key",
+    "Testers try the package on real phones",
+    "The store reviews the app and accepts it",
+    "The store sends it to one user in a hundred",
+    "The team watches the crash rate",
+    "The rollout grows to everyone, or stops"
+   ],
+   "usage": [
+    "Publishing to app stores",
+    "Company apps on managed devices"
+   ],
+   "mistakes": [
+    "Keeping the signing key on one laptop with no backup.",
+    "Removing a server field as soon as the new app stops using it, which breaks every older app."
+   ],
+   "interview": [
+    {
+     "q": "Why not simply roll back like a website?",
+     "a": "The code runs on the user's phone. You must publish a new version with a higher number and wait for people to install it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does a forced update protect?",
+     "a": "It lets you retire a version with a security hole or an API you can no longer support. Use it rarely, since it blocks the user.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Version 8 crashes in 2% of sessions, up from 0.2%. At a 1% rollout to 500,000 users, about 5,000 people have it. The team stops there. At a full rollout, all 500,000 would have the bad version while a fix waited for review."
+    }
+   ]
+  },
+  {
+   "slug": "mobile-ui-navigation",
+   "section": "mobile",
+   "title": "Mobile Layout and Navigation",
+   "summary": "Building screens that fit many devices, and moving between them the way people expect.",
+   "level": "beginner",
+   "prereqs": [
+    "mobile-platforms"
+   ],
+   "related": [
+    "app-lifecycle",
+    "interaction-laws",
+    "responsive-layout",
+    "mobile-voice-interfaces"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "A mobile screen is a tree of views or components that the system measures and places. Modern toolkits such as SwiftUI and Jetpack Compose are declarative: you describe the screen for the current state, and the toolkit updates what changed. Navigation decides which screen is shown and what the back action does.",
+   "why": "Phones differ in size, pixel density, text size, and cut-outs. Fixed positions break on the next device, and a surprising back button makes people leave.",
+   "mental": "A stack of cards. Opening a detail puts a card on top, and going back removes it to show the one beneath.",
+   "points": [
+    "Sizes use density-independent units: dp on Android and points on iOS. On Android, pixels = dp × (dpi ÷ 160).",
+    "Keep content inside the safe area, away from cut-outs, rounded corners, and system bars.",
+    "A stack suits going deeper. Tabs suit three to five main areas, and each tab keeps its own stack. A modal suits one short task.",
+    "A deep link opens an exact screen from a web address. Build the screens behind it too, so that back leads somewhere sensible.",
+    "Long lists create only the visible rows and reuse them. Give each row a stable key.",
+    "Keep state above the screens that use it, so that a rotation or redraw does not lose it."
+   ],
+   "steps": [
+    "The user taps an item in a list",
+    "The app pushes a detail screen with the item ID",
+    "The new screen reads the state for that ID",
+    "The toolkit measures and places the views",
+    "The user changes something and the state updates",
+    "Only the parts that depend on it are redrawn",
+    "Back removes the screen and shows the list as it was"
+   ],
+   "usage": [
+    "Every phone and tablet app",
+    "Foldable phones and split screens"
+   ],
+   "mistakes": [
+    "Setting sizes in raw pixels. A button that is fine on one phone is tiny on a sharper one.",
+    "Passing a whole object to the next screen. Pass its ID and load it, so that the data is fresh and survives a restart."
+   ],
+   "interview": [
+    {
+     "q": "What does declarative mean here?",
+     "a": "You write what the screen should look like for a given state. When the state changes, the toolkit works out which views to change.",
+     "level": "beginner"
+    },
+    {
+     "q": "When should you use a tablet layout?",
+     "a": "Decide by the width available and not by the device name, because apps can share the screen. In a wide window, show the list and the detail side by side.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A button is 48 dp high. On a 160 dpi screen that is 48 pixels, and at 480 dpi it is 48 × 3 = 144 pixels, the same real size of about 7.6 mm. For navigation: the user opens Shop, Shoes, then Item 12, so the stack has three screens. Back shows Shoes at the same scroll position. A shared link opens Item 12 directly. The app builds Shop, Shoes, Item 12, so back again leads to Shoes and not out of the app."
+    }
+   ]
+  },
+  {
+   "slug": "mobile-networking",
+   "section": "mobile",
+   "title": "Networking in Mobile Apps",
+   "summary": "Loading data over a connection that is slow, costly, and often gone.",
+   "level": "intermediate",
+   "prereqs": [
+    "app-lifecycle",
+    "rest-apis"
+   ],
+   "related": [
+    "offline-first",
+    "resilience-patterns",
+    "mobile-power",
+    "push-notifications"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "Mobile networking is the part of an app that talks to servers while the phone moves between Wi-Fi, cellular, and no signal. It must run off the main thread, use little data and battery, survive interruptions, and protect what it sends.",
+   "why": "The same call that takes 50 ms at a desk may take 3 seconds on a train or never finish. Users blame the app, not the network.",
+   "mental": "Phoning from a car on a mountain road. You keep it short, say the important thing first, and expect to be cut off.",
+   "points": [
+    "The main thread draws the screen. At 60 frames per second it has 16.7 ms per frame, so never wait for the network on it.",
+    "Design four states for each screen: loading, content, empty, and error with a way to retry.",
+    "Ask for small pages and only the needed fields, compress, and request images at the size shown. The cellular radio stays in a high-power state for some seconds after each transfer, so one batch costs less than many small calls.",
+    "Large uploads and downloads belong to the system's background transfer service, which continues when the app is closed.",
+    "Use TLS for everything, keep tokens in Keychain or Keystore storage, and never put a secret key in the app.",
+    "Old versions stay installed for years, so the server must keep accepting their requests."
+   ],
+   "steps": [
+    "A screen opens and shows saved data at once",
+    "A background task asks the server for changes",
+    "The network drops halfway",
+    "The task waits and tries again later",
+    "The new data arrives and is saved locally",
+    "The main thread is told that the data changed",
+    "The screen updates without a blank moment"
+   ],
+   "usage": [
+    "Social, travel, and banking apps",
+    "Field work apps in areas with weak signal"
+   ],
+   "mistakes": [
+    "Asking \"is there a connection?\" first and trusting the answer. The network can fail one moment later, so handle the error of the real call.",
+    "Showing a full-screen spinner over data that is already on the phone."
+   ],
+   "interview": [
+    {
+     "q": "Why can an API key not be hidden inside an app?",
+     "a": "Anyone can unpack the app file and read its strings. Keep the key on your server, and let the app call the server as a signed-in user.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What should happen to a request when its screen closes?",
+     "a": "If it only fed that screen, cancel it. If it saves the user's work, give it to a background task that finishes even if the app closes.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A feed asks for 50 items with full pictures of 2 MB each, or 100 MB. The screen shows 5 at a time at 400 pixels wide. The team loads 10 items per page and pictures of 60 KB. The first page is 600 KB. At 2 MB per second it takes 0.3 s and not 50 s. For analytics, sending 60 events one by one each minute keeps the radio on all the time. One batch of 60 every hour needs it for only a few seconds."
+    }
+   ]
+  },
+  {
+   "slug": "push-notifications",
+   "section": "mobile",
+   "title": "Push Notifications",
+   "summary": "How a server reaches a phone when the app is not running.",
+   "level": "intermediate",
+   "prereqs": [
+    "mobile-platforms",
+    "client-server"
+   ],
+   "related": [
+    "chat-system",
+    "mobile-power",
+    "mobile-networking",
+    "service-workers"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "A push notification travels from your server to a push service run by the platform, and from there to the device. Apple runs APNs, and Google runs Firebase Cloud Messaging. The phone keeps one connection to that service, shared by all apps.",
+   "why": "If every app kept its own connection open, the battery would be empty by noon. One shared channel makes instant messages affordable.",
+   "mental": "A concierge who takes all deliveries for a building. Each flat does not need its own person waiting at the door.",
+   "points": [
+    "The app asks the platform for a device token, which is the address for this app on this phone. It can change, so send it to your server again whenever it does.",
+    "People must allow notifications. Ask at a moment when the benefit is clear, because a refusal is hard to reverse.",
+    "Delivery is best effort. Messages may be late, merged, or dropped, so the real data must come from your server.",
+    "Payloads are small, about 4 KB. Send an ID and a short text, and let the app load the rest.",
+    "Do not put private details in the payload. They may appear on a locked screen.",
+    "A collapse key replaces an older waiting message with the newest. A time to live drops messages that are too old to be useful."
+   ],
+   "steps": [
+    "The app asks the user for permission",
+    "The platform gives the app a device token",
+    "The app sends the token to its server",
+    "An event happens that the user cares about",
+    "The server sends a message with the token to the push service",
+    "The push service passes it to the phone",
+    "The system shows it, even if the app is closed",
+    "A tap opens the right screen"
+   ],
+   "usage": [
+    "Messages, news, and delivery updates",
+    "Security alerts and login approvals"
+   ],
+   "mistakes": [
+    "Relying on a push to carry data the app needs. If it is lost, the app is wrong. Use it as a hint to fetch.",
+    "Asking for permission at first launch, before the user knows what the app does."
+   ],
+   "interview": [
+    {
+     "q": "What if one user has a phone and a tablet?",
+     "a": "Store several tokens for the user and send to each. When one device reads the message, tell the others to clear it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a silent push?",
+     "a": "A push that shows nothing and wakes the app briefly to fetch data. The system limits how often it works, so it cannot replace a schedule.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A sports app sends a goal alert to 2,000,000 devices. At 20,000 messages per second it takes 100 s, so the last fans hear it more than a minute and a half later. With 10 workers in parallel at that rate each, it takes 10 s. The service reports 30,000 tokens (1.5%) as no longer registered, so the server deletes them. For the score, the collapse key is match-88, and a phone that was off during four goals shows only the latest score when it comes back."
+    }
+   ]
+  },
+  {
+   "slug": "cross-platform-frameworks",
+   "section": "mobile",
+   "title": "Inside Cross-Platform Frameworks",
+   "summary": "How one code base becomes an app on two systems, and what each approach costs.",
+   "level": "intermediate",
+   "prereqs": [
+    "mobile-platforms",
+    "frontend-frameworks"
+   ],
+   "related": [
+    "mobile-ui-navigation",
+    "mobile-testing",
+    "webassembly"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "Cross-platform frameworks let one team write most of an app once. They differ in two things: who draws the screen, and how the shared code talks to the phone's own functions. Those two choices explain most of their speed, look, and limits.",
+   "why": "Two native apps can mean two teams and every feature built twice. Knowing how a framework works shows when sharing saves money and when it creates new work.",
+   "mental": "A play performed in two countries. You can bring your own stage everywhere, or use the local theater and translate the script.",
+   "points": [
+    "Native widgets: React Native runs JavaScript that describes components, and the system's own controls appear on the screen.",
+    "Own renderer: Flutter compiles Dart to machine code and paints every pixel, so it looks the same everywhere and must imitate new system styles.",
+    "Shared logic: Kotlin Multiplatform shares data and rules, while each screen can stay native.",
+    "Web view: tools such as Capacitor show a web app inside a native shell. It is the quickest route for a web team, but the least smooth for heavy screens.",
+    "Phone features such as the camera go through a bridge or channel. If no plug-in exists, you write native code for each system.",
+    "The shared part never reaches 100%. Store rules, permissions, notifications, and testing remain separate."
+   ],
+   "steps": [
+    "The user taps a button on the screen",
+    "The system passes the touch to the framework",
+    "The framework runs the shared event code",
+    "The code changes the state",
+    "The framework computes the new screen",
+    "It updates native controls or paints its own",
+    "The screen shows the change in the next frame"
+   ],
+   "usage": [
+    "Business, shop, and startup apps",
+    "Teams that serve two systems with few people"
+   ],
+   "mistakes": [
+    "Expecting write once, run anywhere without testing. Each system still has its own faults and habits.",
+    "Choosing by a benchmark alone. The team's skills, needed plug-ins, and the framework's future weigh more for most apps."
+   ],
+   "interview": [
+    {
+     "q": "When would you choose native apps?",
+     "a": "For heavy use of new hardware or system features, very demanding graphics, or apps deeply tied to one system, such as widgets and watch apps.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does Flutter look the same on old and new phones?",
+     "a": "It brings its own renderer and widgets and does not use the system's controls, so the system version hardly affects the look.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two native apps of 1,000 hours each cost 2,000 hours. Suppose a framework shares 80%. The shared part takes 800 hours, the two native parts 200 hours each, and learning and build setup 150 hours. The total is 800 + 400 + 150 = 1,350 hours, a saving of 650, or 32.5%. If the app is mostly Bluetooth and camera work and only 30% can be shared, the total is 300 + 1,400 + 150 = 1,850, a saving of just 7.5%."
+    }
+   ]
+  },
+  {
+   "slug": "mobile-testing",
+   "section": "mobile",
+   "title": "Mobile Testing and Performance",
+   "summary": "Checking an app on the devices people really own, and keeping it fast, smooth, and stable.",
+   "level": "intermediate",
+   "prereqs": [
+    "app-lifecycle",
+    "test-levels"
+   ],
+   "related": [
+    "mobile-release",
+    "mobile-power",
+    "cross-platform-frameworks",
+    "mobile-networking"
+   ],
+   "tags": [
+    "core-concept",
+    "mobile"
+   ],
+   "what": "Mobile testing covers what desktop testing often forgets: many devices and system versions, calls and rotations in the middle of a task, weak networks, and denied permissions. Mobile performance is measured by start time, smooth frames, memory, battery, and crashes.",
+   "why": "You cannot patch a phone in someone's pocket at once. A bad release waits for review and for each user to update, so faults are costly.",
+   "mental": "Testing a tent. The garden on a sunny day proves little, so you try it in wind and rain, and with cold hands.",
+   "points": [
+    "Run most tests as unit tests on a computer, some on emulators, and a few full journeys on real phones.",
+    "Choose devices from your own usage data: the most common, the oldest supported, a small screen, and a slow one.",
+    "At 60 frames per second a frame has 16.7 ms, and at 120 it has 8.3 ms. Late frames appear as stutter.",
+    "Cold start is the slowest kind of launch. Load only what the first screen needs, and do the rest later.",
+    "Images use width × height × 4 bytes in memory whatever the file size. When memory runs out, the system closes the app.",
+    "Watch the crash-free session rate after release, and roll out in stages, such as 1%, 10%, 50%, and 100%."
+   ],
+   "steps": [
+    "A change is ready",
+    "Unit tests run on the computer in seconds",
+    "Journeys run on several emulators and real phones",
+    "Testers try calls, rotation, and no signal",
+    "A release goes to 1% of users",
+    "Crash and speed numbers are compared with the last release",
+    "Good numbers widen the release",
+    "Bad numbers stop it before most users have it"
+   ],
+   "usage": [
+    "Release checks before a store upload",
+    "Improving ratings that mention crashes or slowness"
+   ],
+   "mistakes": [
+    "Testing only on a new, fast phone on office Wi-Fi.",
+    "Fixing flaky interface tests by adding fixed waits. Wait for a condition, such as the button becoming visible."
+   ],
+   "interview": [
+    {
+     "q": "Why are emulators not enough?",
+     "a": "They run on a strong computer and imitate sensors, cameras, heat, and radio poorly. Speed, battery, and vendor changes show only on real phones.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you find the cause of a stutter?",
+     "a": "Record a profile while scrolling on a slow device, find frames above 16.7 ms, and see what ran on the main thread. Common causes are decoding large images and reading files there.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A photo of 4,000 × 3,000 pixels is a 3 MB file, but in memory it needs 4,000 × 3,000 × 4 = 48 MB. Ten of them in a list need 480 MB, and a cheap phone closes the app. Loaded at 400 × 300 pixels, each needs 0.48 MB, and ten need 4.8 MB. In a release to 1% of 500,000 users, 5,000 have it. The crash-free rate falls from 99.8% to 98.9%, so the rollout stops, and 495,000 users never see the fault."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "mobile-platforms",
+   "type": "one",
+   "q": "A team must support a brand-new sensor on the day a phone system adds it. Which approach most likely offers it first?",
+   "options": [
+    "A web app",
+    "A cross-platform app with no platform code",
+    "A native app",
+    "A web page saved to the home screen"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "New system features appear first in the platform's own tools. Other approaches must wait for a wrapper or write platform code themselves."
+  },
+  {
+   "topic": "mobile-platforms",
+   "type": "one",
+   "q": "Why can one installed app normally not read another app's private files?",
+   "options": [
+    "All files on a phone are public but hidden",
+    "Apps never store files",
+    "Stores remove apps that contain file code",
+    "The system runs each app in its own sandbox"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The operating system gives each app its own area and identity and refuses access to others. Sharing goes through controlled paths."
+  },
+  {
+   "topic": "app-lifecycle",
+   "type": "one",
+   "q": "A user presses Home while writing a note, and the system later removes the process to free memory. Which place still holds the draft?",
+   "options": [
+    "A row in the local database",
+    "An ordinary field of the activity",
+    "A view model held only in memory",
+    "A static variable"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Everything in memory disappears with the process. Data written to storage survives."
+  },
+  {
+   "topic": "app-lifecycle",
+   "type": "one",
+   "q": "An Android activity is completely hidden because the user opened another app. In which order are its methods called?",
+   "options": [
+    "onStop, then onPause",
+    "onPause, then onStop",
+    "onDestroy, then onStop",
+    "onPause, then onStart"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The activity first loses the focus with onPause and then becomes invisible with onStop. It is not destroyed merely because it is hidden."
+  },
+  {
+   "topic": "offline-first",
+   "type": "one",
+   "q": "A phone sends an order, the reply is lost, and the phone sends it again. What best prevents a second order?",
+   "options": [
+    "A longer timeout",
+    "A confirmation message on the screen",
+    "A unique order ID created on the phone and remembered by the server",
+    "Sorting orders by the phone's clock"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The server sees that it has already handled this ID and returns the earlier result. A longer timeout only makes the case rarer."
+  },
+  {
+   "topic": "offline-first",
+   "type": "one",
+   "q": "Phone A sets a contact's city and phone B sets its phone number. Both start from the same version. Which rule keeps both edits?",
+   "options": [
+    "Last writer wins on the whole record",
+    "First writer wins on the whole record",
+    "Reject both edits",
+    "Merge by field"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The edits touch different fields, so a field merge can apply both. A rule for the whole record drops one of them."
+  },
+  {
+   "topic": "mobile-power",
+   "type": "number",
+   "q": "A phone battery holds 16 watt-hours. A background feature draws 0.4 watts without a break. What percentage of a full battery does it use in 10 hours?",
+   "answer": [
+    25,
+    25
+   ],
+   "solution": "The energy is 0.4 × 10 = 4 watt-hours. That is 4 ÷ 16 = 25% of the battery."
+  },
+  {
+   "topic": "mobile-power",
+   "type": "one",
+   "q": "When should a photo app ask for camera permission?",
+   "options": [
+    "When the user taps the button to take a photo",
+    "At the first launch, with all other permissions",
+    "Just before the app is closed",
+    "Only after the camera has failed"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The reason is then obvious to the user. Asking early and all at once leads people to refuse."
+  },
+  {
+   "topic": "mobile-release",
+   "type": "number",
+   "q": "Version 5 is offered to 2% of 800,000 users, and all of them install it. It crashes for 3% of those people. How many people see a crash?",
+   "answer": [
+    480,
+    480
+   ],
+   "solution": "The rollout reaches 800,000 × 0.02 = 16,000 people. Of these, 16,000 × 0.03 = 480 see a crash."
+  },
+  {
+   "topic": "mobile-release",
+   "type": "one",
+   "q": "A developer loses the only copy of the key that signs a self-distributed app. What happens to updates?",
+   "options": [
+    "Phones accept any update with a higher version",
+    "Phones refuse an update signed with a different key",
+    "Phones install the update but show a warning",
+    "Phones remove the app at once"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The phone compares the signature of the update with that of the installed app. A different key cannot prove the same author."
+  },
+  {
+   "topic": "mobile-ui-navigation",
+   "type": "number",
+   "q": "A button is 40 dp wide. How many pixels is that on a 320 dpi Android screen?",
+   "answer": [
+    80,
+    80
+   ],
+   "solution": "Pixels = dp x dpi / 160 = 40 x 320 / 160 = 80."
+  },
+  {
+   "topic": "mobile-ui-navigation",
+   "type": "one",
+   "q": "An app has four main areas that people switch between often. Which pattern fits?",
+   "options": [
+    "A stack of four modals",
+    "Tabs, each with its own stack",
+    "One long page",
+    "A deep link for each area only"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Tabs suit three to five main areas, and separate stacks keep the place in each one."
+  },
+  {
+   "topic": "mobile-networking",
+   "type": "one",
+   "q": "Why must network calls not run on the main thread?",
+   "options": [
+    "The main thread has no memory",
+    "Servers reject such calls",
+    "The screen cannot be drawn while that thread waits",
+    "It uses more mobile data"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The main thread draws frames and handles touches. Waiting there freezes the app."
+  },
+  {
+   "topic": "mobile-networking",
+   "type": "one",
+   "q": "Where should a secret partner API key be kept?",
+   "options": [
+    "In the app's strings file",
+    "In the app, encoded in Base64",
+    "In a comment in the code",
+    "On your own server"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Anyone can unpack an app and read what it contains. The app should call your server, which holds the key."
+  },
+  {
+   "topic": "push-notifications",
+   "type": "one",
+   "q": "What is a device token?",
+   "options": [
+    "The address of one app on one device for the push service",
+    "The user's password in short form",
+    "The phone number of the user",
+    "A coin that pays for the message"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The push service uses the token to find the right app on the right device. It can change."
+  },
+  {
+   "topic": "push-notifications",
+   "type": "number",
+   "q": "A server sends 15,000 messages per second. How many seconds does it need for 1,200,000 devices?",
+   "answer": [
+    80,
+    80
+   ],
+   "solution": "1,200,000 / 15,000 = 80 seconds."
+  },
+  {
+   "topic": "cross-platform-frameworks",
+   "type": "one",
+   "q": "Which framework draws its own controls and does not use the system's?",
+   "options": [
+    "React Native",
+    "Flutter",
+    "Kotlin Multiplatform with native screens",
+    "SwiftUI"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Flutter brings its own renderer and paints its widgets. React Native shows the system's controls."
+  },
+  {
+   "topic": "cross-platform-frameworks",
+   "type": "number",
+   "q": "One app takes 600 hours per system. A framework shares 70%, each native part takes the remaining 30%, and setup takes 80 hours. How many hours does it take for two systems?",
+   "answer": [
+    860,
+    860
+   ],
+   "solution": "Shared 420, native 2 x 180 = 360, setup 80. The total is 420 + 360 + 80 = 860 hours."
+  },
+  {
+   "topic": "mobile-testing",
+   "type": "number",
+   "q": "An image of 2,000 x 1,500 pixels is loaded at 4 bytes per pixel. How many MB does it use, with 1 MB = 1,000,000 bytes?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "2,000 x 1,500 x 4 = 12,000,000 bytes, which is 12 MB."
+  },
+  {
+   "topic": "mobile-testing",
+   "type": "number",
+   "q": "A phone shows 90 frames per second. How many milliseconds are available per frame? Round to one decimal place.",
+   "answer": [
+    11.1,
+    11.2
+   ],
+   "solution": "1,000 / 90 is about 11.1 ms."
+  }
+ ],
+ "links": {
+  "mobile-platforms": [
+   {
+    "title": "Mobile operating system",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mobile_operating_system"
+   },
+   {
+    "title": "Platform architecture",
+    "site": "Android Developers",
+    "url": "https://developer.android.com/guide/platform"
+   },
+   {
+    "title": "Introduction to React Native",
+    "site": "React Native docs",
+    "url": "https://reactnative.dev/docs/getting-started"
+   }
+  ],
+  "app-lifecycle": [
+   {
+    "title": "The activity lifecycle",
+    "site": "Android Developers",
+    "url": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+   }
+  ],
+  "offline-first": [
+   {
+    "title": "Build an offline-first app",
+    "site": "Android Developers",
+    "url": "https://developer.android.com/topic/architecture/data-layer/offline-first"
+   },
+   {
+    "title": "Offline and background operation",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation"
+   }
+  ],
+  "mobile-power": [
+   {
+    "title": "Optimize for Doze and App Standby",
+    "site": "Android Developers",
+    "url": "https://developer.android.com/training/monitoring-device-state/doze-standby"
+   },
+   {
+    "title": "Request runtime permissions",
+    "site": "Android Developers",
+    "url": "https://developer.android.com/training/permissions/requesting"
+   }
+  ],
+  "mobile-release": [
+   {
+    "title": "App store",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/App_store"
+   },
+   {
+    "title": "Sign your app",
+    "site": "Android Developers",
+    "url": "https://developer.android.com/studio/publish/app-signing"
+   },
+   {
+    "title": "Publish your app",
+    "site": "Android Developers",
+    "url": "https://developer.android.com/studio/publish"
+   }
+  ]
+ }
+}

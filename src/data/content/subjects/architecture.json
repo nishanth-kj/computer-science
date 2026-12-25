@@ -1,0 +1,2337 @@
+{
+ "lessons": [
+  {
+   "slug": "machine-instructions",
+   "section": "architecture",
+   "title": "Machine Instructions",
+   "summary": "The operations a processor understands, and how their fields are packed into bits.",
+   "level": "beginner",
+   "prereqs": [
+    "number-systems"
+   ],
+   "related": [
+    "addressing-modes",
+    "c-language"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A machine instruction encodes an operation (opcode) and its operands as registers, memory addresses, or constants. The complete set of instructions is the instruction set architecture, the contract between software and hardware.",
+   "why": "Every program becomes these instructions. Their number and cost determine how long it runs.",
+   "mental": "A form with fixed boxes. More bits spent naming registers leave fewer for the operation or the constant.",
+   "points": [
+    "k registers need ⌈log₂ k⌉ bits per register field.",
+    "With an n-bit opcode there are at most 2ⁿ distinct operations. Expanding opcodes trade operand bits for more operations.",
+    "RISC: fixed-length instructions, load/store architecture, many registers. CISC: variable length, with memory operands allowed.",
+    "Little-endian stores the least significant byte at the lowest address, and big-endian stores the most significant byte there.",
+    "CPU time = instruction count × cycles per instruction × clock period.",
+    "A call saves the return address in a register or on the stack."
+   ],
+   "steps": [
+    "A 32-bit instruction names three of 64 registers and has a 6-bit opcode.",
+    "The registers need 3 × 6 = 18 bits, leaving 32 − 6 − 18 = 8 bits for an immediate.",
+    "In two's complement it holds −128 to 127."
+   ],
+   "usage": [
+    "Compilers and debuggers",
+    "Reading disassembly"
+   ],
+   "mistakes": [
+    "Comparing processors by clock rate alone.",
+    "Reversing the bit order inside bytes when converting endianness. Only the byte order changes."
+   ],
+   "interview": [
+    {
+     "q": "How is 0x12345678 stored in little-endian order?",
+     "a": "At increasing addresses: 78, 56, 34, 12.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why do load/store machines suit pipelining?",
+     "a": "Instructions are uniform and only loads and stores touch data memory, so each stage has predictable work.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "addressing-modes",
+   "section": "architecture",
+   "title": "Addressing Modes",
+   "summary": "The ways an instruction can say where its operand is.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-instructions"
+   ],
+   "related": [
+    "pointers",
+    "arrays"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "An addressing mode is the rule for computing an operand's location, called the effective address. Common modes are immediate, register, direct, indirect, indexed, base with displacement, and PC-relative.",
+   "why": "They are the hardware counterpart of constants, variables, pointers, array elements, and structure fields.",
+   "mental": "Directions to a book: it is in your hand (immediate), it is on this shelf (direct), or a note on that shelf says where to look (indirect).",
+   "points": [
+    "Immediate: the operand is in the instruction and needs no memory reference.",
+    "Direct: the address is in the instruction, so one memory reference.",
+    "Memory indirect: the instruction points to a location that holds the address, so two memory references.",
+    "Register indirect: the register holds the address, so one memory reference.",
+    "Indexed or base + displacement: address = register + constant, which suits arrays and structures.",
+    "PC-relative: target = updated PC + offset, which makes code position-independent."
+   ],
+   "steps": [
+    "An addressing mode is the rule for computing an operand's location, called the effective address.",
+    "A branch at address 1000 is 4 bytes long, and its target is 1040.",
+    "The PC has already advanced to 1004, so the stored offset is 1040 − 1004 = 36."
+   ],
+   "usage": [
+    "Code generation",
+    "Shared libraries that load at any address"
+   ],
+   "mistakes": [
+    "Computing a PC-relative offset from the branch itself rather than from the next instruction.",
+    "Counting the instruction fetch when asked only for operand references."
+   ],
+   "interview": [
+    {
+     "q": "Which mode suits traversing an array?",
+     "a": "Indexed or auto-increment, because only the index register changes in the loop.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Which modes help relocation?",
+     "a": "PC-relative and base-register addressing, since moving the program does not alter the offsets.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "alu-datapath",
+   "section": "architecture",
+   "title": "ALU and Datapath",
+   "summary": "The arithmetic unit, registers, and buses through which an instruction's data flows.",
+   "level": "intermediate",
+   "prereqs": [
+    "combinational-circuits",
+    "machine-instructions"
+   ],
+   "related": [
+    "control-unit",
+    "instruction-pipelining"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "The datapath is the set of registers, the ALU, the memories, and the connections between them. An instruction runs as a series of register transfers: fetch, decode, execute, access memory, write back.",
+   "why": "The slowest path through the datapath sets the clock, so its structure governs performance.",
+   "mental": "A kitchen: registers are the worktop, the ALU is the stove, memory is the pantry, and buses are the space for walking between them.",
+   "points": [
+    "Fetch: MAR ← PC; MDR ← M[MAR], PC ← PC + length; IR ← MDR.",
+    "A single-bus datapath allows one transfer per cycle. Three buses can read two operands and write a result in one cycle.",
+    "In a single-cycle design the clock must fit the slowest instruction.",
+    "In a multi-cycle design each instruction uses only the cycles it needs.",
+    "Condition flags record zero, negative, carry, and overflow.",
+    "Booth's algorithm multiplies two's complement numbers by recoding runs of 1s."
+   ],
+   "steps": [
+    "The stages take 200, 100, 200, 200, and 100 ps.",
+    "A single-cycle clock must be 800 ps.",
+    "A multi-cycle clock is 200 ps, so a load using 5 stages takes 1000 ps, but a branch using 3 takes 600 ps."
+   ],
+   "usage": [
+    "Processor design",
+    "Estimating instruction cost"
+   ],
+   "mistakes": [
+    "Assuming that a multi-cycle design is always faster. It depends on the instruction mix and how well the stages balance.",
+    "Letting two sources drive the same bus in one cycle."
+   ],
+   "interview": [
+    {
+     "q": "Why is a temporary register needed in a single-bus datapath?",
+     "a": "The bus carries one operand at a time, so the first must be held at the ALU input while the second is transferred.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does an ALU subtract?",
+     "a": "It adds the two's complement: invert the second operand and set the carry-in to 1.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "control-unit",
+   "section": "architecture",
+   "title": "Control Unit",
+   "summary": "The part that turns an instruction into the timed signals that steer the datapath.",
+   "level": "intermediate",
+   "prereqs": [
+    "alu-datapath"
+   ],
+   "related": [
+    "sequential-circuits"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "The control unit decodes each instruction and asserts control signals such as register write, memory read, and the ALU operation. It is either hardwired logic or a microprogram stored in a control memory.",
+   "why": "The choice sets the balance between speed and flexibility in a processor.",
+   "mental": "A conductor leading the orchestra. Hardwired knows the piece by heart, while microprogrammed reads each bar from a score that can be reprinted.",
+   "points": [
+    "Hardwired control is faster but harder to alter. It is typical of RISC.",
+    "Microprogrammed control is easier to extend and correct but adds a memory access per step. It is typical of complex CISC instructions.",
+    "Horizontal microcode uses one bit per control signal: wide words and high parallelism.",
+    "Vertical microcode encodes the signals: narrow words that need decoders.",
+    "Mutually exclusive signals can share an encoded field. A group of k signals plus \"none\" needs ⌈log₂(k + 1)⌉ bits."
+   ],
+   "steps": [
+    "There are 25 signals in mutually exclusive groups of 7, 15, and 3.",
+    "Horizontal control needs 25 bits.",
+    "Vertical encoding needs 3 + 4 + 2 = 9 bits."
+   ],
+   "usage": [
+    "Processor design",
+    "Correcting processor errors with microcode updates"
+   ],
+   "mistakes": [
+    "Forgetting the code for \"no signal active\" when encoding a group.",
+    "Assuming modern CISC processors microcode everything. Simple instructions are decoded directly."
+   ],
+   "interview": [
+    {
+     "q": "What does a microinstruction contain?",
+     "a": "The control signals for one step and information for finding the next microinstruction.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can vertical microcode be slower?",
+     "a": "The encoded fields must pass through decoders, and fewer operations can be specified per step.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "instruction-pipelining",
+   "section": "architecture",
+   "title": "Instruction Pipelining",
+   "summary": "Overlapping instructions like work on an assembly line, to finish one per cycle.",
+   "level": "intermediate",
+   "prereqs": [
+    "alu-datapath"
+   ],
+   "related": [
+    "pipeline-hazards"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A pipeline splits instruction execution into stages separated by registers, so several instructions are in progress at once. The classic five stages are fetch, decode, execute, memory, and write back.",
+   "why": "It raises throughput several times over without making any single instruction faster.",
+   "mental": "Laundry: while one load dries, the next one washes. Each load takes as long as before, but loads finish more often.",
+   "points": [
+    "Clock period = slowest stage + pipeline register delay.",
+    "n instructions on k stages take k + n − 1 cycles without stalls.",
+    "Ideal speed-up approaches k for many instructions and balanced stages.",
+    "With stalls, CPI = 1 + average stall cycles per instruction.",
+    "Speed-up = unpipelined time per instruction ÷ (CPI × pipelined clock).",
+    "Latency per instruction rises slightly because of register delays and unequal stages."
+   ],
+   "steps": [
+    "Stages take 5, 6, 11, and 8 ns with 1 ns registers.",
+    "The clock is 12 ns.",
+    "Without pipelining an instruction takes 30 ns.",
+    "For 100 instructions the pipeline takes (4 + 99) × 12 = 1236 ns against 3000 ns, a speed-up of about 2.43."
+   ],
+   "usage": [
+    "Virtually all modern processors",
+    "Staged data-processing systems"
+   ],
+   "mistakes": [
+    "Using the average stage delay for the clock rather than the maximum.",
+    "Leaving out the pipeline register delay."
+   ],
+   "interview": [
+    {
+     "q": "Why not use 100 stages?",
+     "a": "Register overhead stops shrinking, branch penalties grow, and more dependent instructions overlap and stall.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does pipelining reduce latency?",
+     "a": "No. It improves throughput.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "pipeline-hazards",
+   "section": "architecture",
+   "title": "Pipeline Hazards",
+   "summary": "Situations that stop the next instruction from proceeding: resource, data, and control conflicts.",
+   "level": "advanced",
+   "prereqs": [
+    "instruction-pipelining"
+   ],
+   "related": [
+    "cache-memory"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A hazard prevents an instruction from executing in its intended cycle. Structural hazards are conflicts over hardware, data hazards come from dependent instructions, and control hazards come from branches.",
+   "why": "Hazards are why real pipelines fall short of one instruction per cycle.",
+   "mental": "Assembly-line trouble: two workers need one tool (structural), a part is not ready (data), or no one knows which product is next (control).",
+   "points": [
+    "Read after write is a true dependency. Write after read and write after write are name dependencies, removable by register renaming.",
+    "In a simple in-order five-stage pipeline only read after write causes data hazards.",
+    "Forwarding sends a result straight from a later stage to the ALU input.",
+    "A load followed immediately by a use still costs one stall in the five-stage pipeline, even with forwarding.",
+    "Branch penalties are cut by prediction, delayed branches, and earlier resolution.",
+    "CPI with branches = 1 + branch fraction × misprediction rate × penalty."
+   ],
+   "steps": [
+    "20% of instructions are branches, 10% of them are mispredicted, and the penalty is 3 cycles.",
+    "CPI = 1 + 0.2 × 0.1 × 3 = 1.06.",
+    "Without prediction, stalling at every branch gives 1 + 0.2 × 3 = 1.6."
+   ],
+   "usage": [
+    "Compiler instruction scheduling",
+    "Writing predictable branches in hot loops"
+   ],
+   "mistakes": [
+    "Counting every dependency as a stall. Forwarding resolves many of them.",
+    "Assuming that forwarding removes the load-use stall."
+   ],
+   "interview": [
+    {
+     "q": "How can a compiler reduce load-use stalls?",
+     "a": "By moving an independent instruction between the load and its first use.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does register renaming fix?",
+     "a": "False dependencies (WAR and WAW), by giving each write its own physical register.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "memory-hierarchy",
+   "section": "architecture",
+   "title": "Memory Hierarchy",
+   "summary": "Small fast storage in front of large slow storage, made effective by locality.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-instructions"
+   ],
+   "related": [
+    "cache-memory",
+    "virtual-memory"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "The hierarchy runs from registers through caches and main memory to disk. Each level holds a subset of the one below. It works because programs reuse the same data (temporal locality) and touch nearby data (spatial locality).",
+   "why": "A main-memory access costs on the order of a hundred cycles or more, so where data sits often matters more than how many operations run.",
+   "mental": "Desk, shelf, warehouse. Keep what you are using on the desk, and when you go to the shelf bring back the neighboring books too.",
+   "points": [
+    "Average access time = hit time + miss rate × miss penalty.",
+    "Two cache levels: T = H₁ + m₁(H₂ + m₂ × M), with m₂ as the local miss rate of level 2.",
+    "Global L2 miss rate = m₁ × m₂.",
+    "SRAM is fast and used for caches. DRAM is denser, needs refreshing, and is used for main memory.",
+    "Interleaved memory banks let consecutive blocks be fetched in parallel."
+   ],
+   "steps": [
+    "L1 hits in 1 cycle and misses 5% of the time.",
+    "L2 hits in 10 cycles and misses 20% of the time locally.",
+    "Memory takes 100 cycles.",
+    "T = 1 + 0.05 × (10 + 0.2 × 100) = 1 + 0.05 × 30 = 2.5 cycles."
+   ],
+   "usage": [
+    "Cache-friendly data layout",
+    "Database buffer management"
+   ],
+   "mistakes": [
+    "Mixing local and global miss rates.",
+    "Checking whether the miss penalty already includes the hit time, and then counting it twice anyway."
+   ],
+   "interview": [
+    {
+     "q": "Why is iterating a matrix by rows faster in C?",
+     "a": "C stores rows contiguously, so row order uses each fetched cache line completely.",
+     "level": "beginner"
+    },
+    {
+     "q": "Name the two kinds of locality.",
+     "a": "Temporal, where recently used items are used again, and spatial, where nearby items are used soon.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "cache-memory",
+   "section": "architecture",
+   "title": "Cache Memory and Mapping",
+   "summary": "How an address is split into tag, index, and offset, and where a block may live.",
+   "level": "intermediate",
+   "prereqs": [
+    "memory-hierarchy"
+   ],
+   "related": [
+    "tlb",
+    "lru",
+    "cache-writes"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A cache stores fixed-size blocks of main memory. In a direct-mapped cache each block has one possible line, in a fully associative cache it can go anywhere, and in a k-way set-associative cache it can go in any of k lines within one set.",
+   "why": "Mapping determines the miss rate and hardware cost, and it explains surprising slowdowns at particular array sizes.",
+   "mental": "A cloakroom. Direct-mapped gives your ticket exactly one hook. Associative lets you use any hook in your row, but the attendant must check the whole row.",
+   "points": [
+    "Offset bits = log₂(block size). Index bits = log₂(number of sets). The tag is the rest.",
+    "Number of sets = cache size ÷ (block size × associativity).",
+    "Set number = block number mod number of sets.",
+    "Misses are compulsory (first use), capacity (cache too small), or conflict (too many blocks for one set).",
+    "Doubling associativity at a fixed size moves one bit from the index to the tag.",
+    "Each line also stores a valid bit, and a dirty bit in write-back caches."
+   ],
+   "steps": [
+    "32-bit addresses, a 32 KB 4-way cache, and 64-byte blocks.",
+    "The offset is 6 bits.",
+    "Sets = 32768/(64 × 4) = 128, so the index is 7 bits.",
+    "The tag is 32 − 6 − 7 = 19 bits."
+   ],
+   "usage": [
+    "Performance tuning",
+    "Choosing array strides and padding"
+   ],
+   "mistakes": [
+    "Using the number of lines rather than the number of sets for the index.",
+    "Leaving tag and valid bits out when asked for total cache storage."
+   ],
+   "interview": [
+    {
+     "q": "What kind of miss does higher associativity reduce?",
+     "a": "Conflict misses.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Two addresses alternate and map to one line in a direct-mapped cache. What is the hit rate?",
+     "a": "Zero. Each access evicts the other. A 2-way cache would hold both.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "cache-writes",
+   "section": "architecture",
+   "title": "Cache Write Policies",
+   "summary": "When a store reaches main memory: at once, or only when the block is evicted.",
+   "level": "intermediate",
+   "prereqs": [
+    "cache-memory"
+   ],
+   "related": [
+    "memory-hierarchy"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "Write-through updates the cache and memory together. Write-back updates only the cache and marks the block dirty, writing it to memory on eviction. On a write miss, write-allocate fetches the block first, while no-write-allocate sends the write straight to memory.",
+   "why": "The policy sets the memory traffic of a program and the difficulty of keeping several cores consistent.",
+   "mental": "Write-through posts each letter immediately. Write-back keeps a tray and posts the whole bundle when the tray is needed.",
+   "points": [
+    "Write-back is normally paired with write-allocate, and write-through with no-write-allocate.",
+    "A write buffer lets the processor continue while memory is updated.",
+    "Write-through keeps memory current, which simplifies I/O and coherence.",
+    "Write-back saves traffic when the same block is written repeatedly.",
+    "Evicting a dirty block costs a write before the new block can be read.",
+    "In multicore systems a protocol such as MESI keeps the caches coherent."
+   ],
+   "steps": [
+    "A loop writes the same word 1000 times.",
+    "Write-through sends 1000 writes to memory.",
+    "Write-back sends one block when the line is evicted."
+   ],
+   "usage": [
+    "Multicore programming",
+    "Device drivers using DMA"
+   ],
+   "mistakes": [
+    "Assuming memory is up to date in a write-back system. DMA transfers must account for dirty lines.",
+    "Forgetting the write-back cost in the miss penalty."
+   ],
+   "interview": [
+    {
+     "q": "What is the dirty bit for?",
+     "a": "It records that the cached copy differs from memory, so that only modified blocks are written back.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does false sharing hurt performance?",
+     "a": "Two cores write different variables in the same block, so the block bounces between their caches even though no data is shared.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "io-interface",
+   "section": "architecture",
+   "title": "I/O Interface: Polling, Interrupts, and DMA",
+   "summary": "Three ways to move data between devices and memory, each taking less of the processor's time.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-instructions"
+   ],
+   "related": [
+    "interrupts-os",
+    "io",
+    "disk-scheduling"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "With programmed I/O the processor repeatedly checks the device. With interrupt-driven I/O the device signals when it is ready. With direct memory access (DMA) a controller moves an entire block and interrupts once at the end.",
+   "why": "The choice decides whether the processor waits for slow devices or gets on with other work.",
+   "mental": "Watching the kettle, waiting for its whistle, or asking someone else to make the tea and tell you when it is served.",
+   "points": [
+    "Memory-mapped I/O uses ordinary load and store instructions. Isolated I/O uses special instructions and a separate address space.",
+    "Polling suits very fast or very regular devices. Interrupts suit unpredictable ones.",
+    "In burst mode DMA holds the bus for the whole block. In cycle stealing it takes one bus cycle at a time.",
+    "Vectored interrupts identify their handler directly, and daisy chaining sets priority by position.",
+    "The processor finishes its current instruction before servicing an interrupt."
+   ],
+   "steps": [
+    "A device delivers 1 MB/s in 4-byte words.",
+    "With one interrupt per word there are 250,000 interrupts per second.",
+    "At 1 µs each that consumes 25% of the processor.",
+    "DMA with 4000-byte blocks needs only 250 interrupts per second, about 0.025%."
+   ],
+   "usage": [
+    "Disk and network drivers",
+    "Embedded systems"
+   ],
+   "mistakes": [
+    "Assuming DMA costs nothing. It competes with the processor for the memory bus.",
+    "Thinking the processor checks for interrupts in the middle of an instruction."
+   ],
+   "interview": [
+    {
+     "q": "What must the processor give a DMA controller?",
+     "a": "The memory address, the transfer count, the direction, and the device.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When can polling beat interrupts?",
+     "a": "When events arrive so fast that interrupt overhead exceeds the time spent checking.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "cpu-performance",
+   "section": "architecture",
+   "title": "The CPU Performance Equation",
+   "summary": "Working out how long a program takes from its instructions, cycles, and clock speed.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-instructions"
+   ],
+   "related": [
+    "risc-cisc",
+    "cache-performance",
+    "parallel-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "The performance equation says that run time = number of instructions × average cycles per instruction × time per cycle. The average number of cycles per instruction is called CPI. Each factor can be measured and improved on its own.",
+   "why": "Clock speed alone does not tell you which computer is faster. This equation shows where the time really goes and how much a change can help.",
+   "mental": "The cost of a road trip: the number of stops, the average minutes per stop, and how fast your clock ticks.",
+   "points": [
+    "CPU time = instruction count × CPI ÷ clock rate.",
+    "Average CPI is a weighted sum: multiply each instruction type's share by its cycles, then add.",
+    "The compiler and the instruction set affect the count. The hardware design affects the CPI. The design and the chip process affect the clock.",
+    "Speedup = old time ÷ new time. A speedup of 1.25 means the new time is 80% of the old one.",
+    "Amdahl's law: overall speedup = 1 ÷ ((1 − f) + f ÷ s), where f is the share of time improved and s is its speedup.",
+    "MIPS, or millions of instructions per second, is misleading when two machines use different instruction sets."
+   ],
+   "steps": [
+    "A program is compiled into instructions",
+    "The mix of instruction types sets the average CPI",
+    "Cache misses and branch mistakes add extra cycles",
+    "Instructions times CPI gives the total cycles",
+    "Cycles divided by clock rate gives the time",
+    "You find the factor that costs the most",
+    "You improve it and measure again"
+   ],
+   "usage": [
+    "Comparing processors for a purchase",
+    "Deciding which part of a design to improve"
+   ],
+   "mistakes": [
+    "Comparing processors by clock speed only. A 3 GHz chip with CPI 1 beats a 4 GHz chip with CPI 2 on the same instructions.",
+    "Using the share of instructions as f in Amdahl's law. It must be the share of time."
+   ],
+   "interview": [
+    {
+     "q": "A change makes 40% of the run time 4 times faster. What is the overall speedup?",
+     "a": "1 ÷ (0.6 + 0.4 ÷ 4) = 1 ÷ 0.7 ≈ 1.43. The untouched 60% limits the gain.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can a change with more instructions still be faster?",
+     "a": "Yes. If the CPI or cycle time falls by more than the count rises, the product shrinks.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A program runs 2 billion instructions at 3 GHz. Half are arithmetic at 1 cycle, 30% are loads at 3 cycles, and 20% are branches at 2 cycles. CPI = 0.5 × 1 + 0.3 × 3 + 0.2 × 2 = 1.8. Time = 2 × 10⁹ × 1.8 ÷ (3 × 10⁹) = 1.2 s. If loads drop to 2 cycles, CPI = 1.5 and the time is 1.0 s. The speedup is 1.2 ÷ 1.0 = 1.2."
+    }
+   ]
+  },
+  {
+   "slug": "branch-prediction",
+   "section": "architecture",
+   "title": "Branch Prediction",
+   "summary": "Guessing which way a branch will go, so that the pipeline does not have to wait.",
+   "level": "intermediate",
+   "prereqs": [
+    "pipeline-hazards"
+   ],
+   "related": [
+    "superscalar-execution",
+    "cpu-performance"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A branch is an instruction that may jump elsewhere, as in an if or a loop. A pipelined processor must fetch the next instruction before the branch is decided. It guesses, keeps working, and throws the work away if the guess was wrong.",
+   "why": "Roughly one instruction in five or six is a branch in typical programs. Without good guesses, a deep pipeline would spend much of its time waiting.",
+   "mental": "A waiter who starts your usual order when you walk in. Most days it saves time. Now and then the dish is thrown away.",
+   "points": [
+    "Static prediction uses a fixed rule, such as \"backward branches are taken\", which suits loops.",
+    "A 1-bit predictor repeats the last outcome. It is wrong twice for each run of a loop: at the exit and at the next entry.",
+    "A 2-bit counter needs two wrong guesses in a row to change its mind, so it is wrong only once per loop run.",
+    "History-based predictors look at the pattern of recent branches and reach well over 90% accuracy on many programs.",
+    "A branch target buffer remembers where a branch jumped, and a return stack predicts function returns.",
+    "Extra CPI = branch share × misprediction rate × penalty in cycles."
+   ],
+   "steps": [
+    "The fetch unit meets a branch",
+    "The predictor looks up its past behavior",
+    "It guesses a direction and a target",
+    "Instructions on that path start early",
+    "The real condition is worked out later",
+    "A right guess costs nothing extra",
+    "A wrong guess flushes the work and restarts"
+   ],
+   "usage": [
+    "Every fast processor in use today",
+    "Writing tight loops in databases and games"
+   ],
+   "mistakes": [
+    "Assuming the outcome of a wrong guess stays visible. Registers and memory are restored, although traces can remain in the cache.",
+    "Replacing every if by clever branch-free code. If the branch is predictable, the plain version is often faster."
+   ],
+   "interview": [
+    {
+     "q": "Why can sorting an array make a loop over it faster?",
+     "a": "If the loop tests each value against a limit, sorted data gives a long run of \"no\" and then \"yes\". The predictor gets nearly all of these right.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What was the Spectre problem?",
+     "a": "Work done on a wrongly guessed path left traces in the cache. Attackers could time memory accesses and learn secrets from those traces.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "20% of instructions are branches, 5% of them are mispredicted, and each mistake costs 15 cycles. The extra CPI is 0.20 × 0.05 × 15 = 0.15, so a base CPI of 1.0 becomes 1.15. For a loop branch that is taken 9 times and then not taken, a 2-bit counter in its strong state is wrong once in 10, or 90% accurate. A 1-bit predictor is wrong twice in 10, or 80%."
+    }
+   ]
+  },
+  {
+   "slug": "cache-coherence",
+   "section": "architecture",
+   "title": "Cache Coherence and the MESI Protocol",
+   "summary": "Keeping the copies of one memory block in many caches in agreement.",
+   "level": "advanced",
+   "prereqs": [
+    "cache-memory",
+    "cache-writes"
+   ],
+   "related": [
+    "hardware-multithreading",
+    "memory-models",
+    "lock-free"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "When each core has its own cache, the same memory block may be stored in several places. Cache coherence is the guarantee that no core keeps using an old value after another core has written a new one. MESI is a common set of rules for providing it.",
+   "why": "Shared variables and locks would be meaningless without it. Coherence traffic is also a hidden reason why some parallel programs run slower on more cores.",
+   "mental": "One shared notebook page with photocopies. Before you write on yours, you ask everyone else to tear up their copies.",
+   "points": [
+    "Modified: the only copy, changed, and memory is out of date. Exclusive: the only copy, and it matches memory.",
+    "Shared: other caches may hold it too, and it matches memory. Invalid: must not be used.",
+    "A write needs the block in M or E. From S, the core first tells the others to invalidate their copies.",
+    "Moving from E to M needs no message at all. That is why E exists.",
+    "Snooping sends requests to all caches. Directory protocols record who has each block and suit many cores.",
+    "False sharing: two cores write different variables in the same block, so the block bounces between them although nothing is really shared."
+   ],
+   "steps": [
+    "Core 1 reads a block that no one else has",
+    "Its copy is marked Exclusive",
+    "Core 2 reads the same block",
+    "Both copies become Shared",
+    "Core 1 wants to write and sends an invalidate",
+    "Core 2 marks its copy Invalid",
+    "Core 1 writes and marks its copy Modified"
+   ],
+   "usage": [
+    "Every multicore processor",
+    "Designing fast counters, queues, and locks"
+   ],
+   "mistakes": [
+    "Thinking coherence makes x = x + 1 safe between threads. It is still a read, an add, and a write, and updates can be lost.",
+    "Mixing up coherence and consistency. Coherence is about one location; consistency is about the order seen across several."
+   ],
+   "interview": [
+    {
+     "q": "Why is Exclusive separate from Shared?",
+     "a": "A core that knows it holds the only copy can write without telling anyone. This saves traffic for data used by one thread.",
+     "level": "advanced"
+    },
+    {
+     "q": "How do you find and repair false sharing?",
+     "a": "Look for threads that write to nearby fields and slow down as cores are added. Pad or align the fields so that each sits in its own cache block.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "x = 5 in memory. Core 1 reads x: its state is E. Core 2 reads x: both are S. Core 1 writes 6: core 2 becomes I, core 1 becomes M, and memory still holds 5. Core 2 reads x again and misses. Core 1 supplies 6, memory is updated, and both are S. For false sharing, two 8-byte counters sit in one 64-byte block. Two cores update one each, 1 million times. The block can bounce on almost every update. Placing the counters 64 bytes apart removes this."
+    }
+   ]
+  },
+  {
+   "slug": "memory-interfacing",
+   "section": "architecture",
+   "title": "Memory Chips and Interfacing",
+   "summary": "Building a large memory from small chips, and giving each device its own addresses.",
+   "level": "intermediate",
+   "prereqs": [
+    "memory-hierarchy",
+    "combinational-circuits"
+   ],
+   "related": [
+    "io-interface",
+    "microcontrollers",
+    "addressing-modes"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A processor reaches memory through address, data, and control lines. When one chip is too small, several are joined: side by side for wider words, or one after another for more words. A decoder uses the high address bits to select the right chip.",
+   "why": "This explains how much memory a processor can address, why devices appear at certain addresses, and how boards are designed.",
+   "mental": "An apartment block. The high digits choose the building, and the low digits choose the door.",
+   "points": [
+    "k address lines select 2^k locations.",
+    "Number of chips = (needed words ÷ chip words) × (needed width ÷ chip width).",
+    "Low address bits go to every chip. High bits go to the decoder that drives the chip-select lines.",
+    "With partial decoding, some address bits are ignored, so one location appears at several addresses.",
+    "In memory-mapped I/O, devices share the address space. In isolated I/O, they have their own space and instructions.",
+    "DRAM sends the row address first and then the column address, and must be refreshed regularly."
+   ],
+   "steps": [
+    "The processor puts an address on the address lines",
+    "The decoder reads the high bits and selects one chip",
+    "The low bits choose a location inside that chip",
+    "The processor turns on the read signal",
+    "The chip places the word on the data lines",
+    "The processor takes the word at the end of the cycle"
+   ],
+   "usage": [
+    "Designing microcontroller boards",
+    "Understanding a system's memory map"
+   ],
+   "mistakes": [
+    "Mixing up bits and bytes, or words and bytes, when counting chips.",
+    "Letting two chips drive the data lines at the same time."
+   ],
+   "interview": [
+    {
+     "q": "A chip answers when A15 = 1 and A14 = 0. Which 16-bit addresses is that?",
+     "a": "8000 to BFFF in hexadecimal, which is 16K addresses.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does DRAM refresh cost?",
+     "a": "While a row is refreshed, the bank cannot serve requests. The share lost is refresh time ÷ refresh interval, usually a few percent.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Build 64K × 16 from 16K × 8 chips. Width needs 16 ÷ 8 = 2 chips side by side, and depth needs 64 ÷ 16 = 4 groups, so 8 chips in all. An address has 16 bits because 64K = 2¹⁶. The low 14 bits go to every chip, since 16K = 2¹⁴, and the top 2 bits drive a 2-to-4 decoder."
+    }
+   ]
+  },
+  {
+   "slug": "risc-cisc",
+   "section": "architecture",
+   "title": "RISC and CISC",
+   "summary": "Two styles of instruction set: many simple instructions, or fewer powerful ones.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-instructions",
+    "addressing-modes"
+   ],
+   "related": [
+    "instruction-pipelining",
+    "cpu-performance",
+    "superscalar-execution"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "An instruction set is the list of commands a processor understands. A reduced instruction set computer, or RISC, keeps them simple and regular. A complex instruction set computer, or CISC, lets one instruction do several steps, such as read memory and add.",
+   "why": "The instruction set is a promise between hardware and software that lasts for decades. Its style affects how easy the chip is to build, and how large programs are.",
+   "mental": "RISC is a set of basic kitchen tools. CISC is a machine with one button for soup and another for cake.",
+   "points": [
+    "RISC uses fixed-length instructions, often 32 bits, which are easy to fetch and decode in a pipeline.",
+    "RISC is a load-store design: only loads and stores touch memory. Arithmetic works on registers.",
+    "CISC instructions vary in length. On x86 they range from 1 to 15 bytes, which makes decoding several at once hard.",
+    "CISC programs often need fewer instructions, but each may take more cycles.",
+    "Modern x86 chips translate complex instructions into simple internal steps called micro-operations, so the inside looks like RISC.",
+    "ARM and RISC-V are RISC families. RISC-V is an open standard that anyone may implement."
+   ],
+   "steps": [
+    "A program asks to add 5 to a value in memory",
+    "On a CISC chip, one instruction describes it all",
+    "The decoder splits that into load, add, and store",
+    "On a RISC chip, the compiler writes three instructions",
+    "Each one passes through a simple pipeline",
+    "Both chips do nearly the same internal work"
+   ],
+   "usage": [
+    "Choosing processors for phones, laptops, and servers",
+    "Writing compilers that suit a target chip"
+   ],
+   "mistakes": [
+    "Claiming that one style always wins. Cache, prediction, and power design matter more on today's large chips.",
+    "Reading \"reduced\" as \"few instructions\". It means that each instruction does a simple job."
+   ],
+   "interview": [
+    {
+     "q": "Why do fixed-length instructions help a pipeline?",
+     "a": "The next instruction's address is known at once, so fetching and decoding can overlap. With variable lengths, you must find where one ends first.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why did x86 survive?",
+     "a": "A huge amount of software was written for it. Translating to micro-operations let new chips stay fast while still running old programs.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "To add register r1 to a value in memory, x86 can use one instruction: add [x], eax. A RISC machine uses three: load r2 from x, add r2 and r1, store r2 to x. If the RISC program has 1.3 billion instructions with CPI 1.1, it needs 1.43 billion cycles. If the CISC program has 1.0 billion with CPI 1.5, it needs 1.5 billion. At the same clock speed the RISC version is about 5% faster, although it has 30% more instructions."
+    }
+   ]
+  },
+  {
+   "slug": "binary-division",
+   "section": "architecture",
+   "title": "Binary Division: Restoring and Non-Restoring",
+   "summary": "Long division in hardware, one quotient bit at a time.",
+   "level": "intermediate",
+   "prereqs": [
+    "binary-multiplication"
+   ],
+   "related": [
+    "floating-point",
+    "cpu-performance"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "Hardware division works like long division on paper. It shifts in one bit of the dividend at a time, tries to subtract the divisor, and writes a 1 in the quotient if the divisor fits or a 0 if it does not.",
+   "why": "Division is one of the slowest integer operations in a processor. Knowing why explains the habit of replacing it with shifts or multiplication.",
+   "mental": "Packing boxes of a fixed size. At each step you ask only one question: does one more box fit?",
+   "points": [
+    "Registers: A holds the partial remainder and starts at 0, Q holds the dividend, and M holds the divisor.",
+    "Restoring: shift A and Q left, then compute A = A − M. If A is negative, set the quotient bit to 0 and add M back. Otherwise set it to 1.",
+    "Non-restoring: do not add back. If A is negative, add M in the next step instead of subtracting. Correct the remainder once at the end.",
+    "Non-restoring needs exactly one add or subtract per bit. Restoring needs up to two.",
+    "For signed numbers, divide the absolute values. Most processors give the remainder the sign of the dividend.",
+    "Dividing by zero has no answer. Some chips raise an exception, while others, such as RISC-V, return a fixed value."
+   ],
+   "steps": [
+    "Load the dividend into Q and clear A",
+    "Shift A and Q left by one bit",
+    "Subtract the divisor from A",
+    "If A is negative, record 0 and restore A",
+    "Otherwise record a quotient bit of 1",
+    "Repeat for every bit of the dividend",
+    "Q holds the quotient and A the remainder"
+   ],
+   "complexity": {
+    "time": "O(n) steps for n bits",
+    "space": "O(n) register bits",
+    "tradeoffs": [
+     "Simple hardware, but one quotient bit per step",
+     "Faster dividers find several bits per step or use multiplication"
+    ]
+   },
+   "usage": [
+    "Integer divide units in processors",
+    "Division routines on small chips without a divider"
+   ],
+   "mistakes": [
+    "Forgetting the last correction in non-restoring division, which can leave a negative remainder.",
+    "Replacing signed division by a right shift without care. For −7 ÷ 2, a shift gives −4, but C gives −3."
+   ],
+   "interview": [
+    {
+     "q": "Why is division slower than multiplication?",
+     "a": "Each quotient bit depends on the result of the step before. The partial products of a multiplication can all be made at once.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do compilers avoid slow division by a constant?",
+     "a": "They multiply by a scaled reciprocal and shift. Division of an unsigned number by a power of two becomes a single shift.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Divide 13 (1101) by 3 (0011). Step 1: A becomes 1, and 1 − 3 is negative, so restore; quotient bit 0. Step 2: A becomes 11, which is 3, and 3 − 3 = 0; quotient bit 1. Step 3: A becomes 0; subtracting fails, so restore; bit 0. Step 4: A becomes 1; restore; bit 0. The quotient is 0100 = 4, and the remainder is 1. Check: 4 × 3 + 1 = 13."
+    }
+   ]
+  },
+  {
+   "slug": "cache-performance",
+   "section": "architecture",
+   "title": "Cache Performance and Average Access Time",
+   "summary": "Measuring how much a cache helps, and choosing changes that reduce waiting.",
+   "level": "intermediate",
+   "prereqs": [
+    "cache-memory",
+    "cpu-performance"
+   ],
+   "related": [
+    "cache-writes",
+    "memory-hierarchy",
+    "address-translation-hardware"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A cache hit finds the data in the cache; a miss must fetch it from a slower level. The average memory access time, or AMAT, combines the hit time, the share of misses, and the cost of a miss into one number.",
+   "why": "A main memory access can cost a hundred cycles or more. A small change in the miss rate can therefore matter more than a faster clock.",
+   "mental": "Looking for milk. The fridge is quick, the corner shop is slower, and the farm is very slow. The average depends on how often the fridge is empty.",
+   "points": [
+    "AMAT = hit time + miss rate × miss penalty.",
+    "With two levels: AMAT = L1 hit time + L1 miss rate × (L2 hit time + L2 local miss rate × memory time).",
+    "The local miss rate counts misses per access to that level. The global rate counts them per access made by the processor.",
+    "Larger blocks reduce first-use misses, but they raise the miss penalty and may push out useful data.",
+    "More ways reduce conflict misses but can slow the hit.",
+    "Prefetching brings in data before it is requested. It helps regular patterns and wastes bandwidth on irregular ones."
+   ],
+   "steps": [
+    "The processor asks for an address",
+    "The first-level cache checks its tags",
+    "A hit returns the data in a few cycles",
+    "A miss sends the request to the next level",
+    "That level may also miss and ask main memory",
+    "A whole block comes back and is stored",
+    "The waiting instruction continues"
+   ],
+   "usage": [
+    "Tuning the memory layout of fast programs",
+    "Choosing cache sizes for a new chip"
+   ],
+   "mistakes": [
+    "Mixing local and global miss rates in one formula.",
+    "Judging a cache by hit rate alone. Going from 98% to 99% halves the misses, which is a big change."
+   ],
+   "interview": [
+    {
+     "q": "Why does visiting a matrix by rows run faster than by columns in C?",
+     "a": "C stores rows together. Walking along a row uses every value in each block, while walking down a column may touch a new block every time.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Would you rather halve the miss rate or the miss penalty?",
+     "a": "In the AMAT formula they multiply, so halving either gives the same gain. Choose the one that is cheaper to do.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "L1 takes 1 cycle and misses 5% of the time. L2 takes 10 cycles and misses 20% of the requests it receives. Main memory takes 100 cycles. AMAT = 1 + 0.05 × (10 + 0.2 × 100) = 1 + 0.05 × 30 = 2.5 cycles. Without L2 it would be 1 + 0.05 × 100 = 6 cycles. The global L2 miss rate is 0.05 × 0.2 = 1%."
+    }
+   ]
+  },
+  {
+   "slug": "superscalar-execution",
+   "section": "architecture",
+   "title": "Superscalar and Out-of-Order Execution",
+   "summary": "How one processor core runs several instructions per cycle, and not always in program order.",
+   "level": "advanced",
+   "prereqs": [
+    "pipeline-hazards",
+    "branch-prediction"
+   ],
+   "related": [
+    "hardware-multithreading",
+    "simd-instructions",
+    "memory-models"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A superscalar core can start more than one instruction in each clock cycle. An out-of-order core goes further: it lets an instruction run as soon as its inputs are ready, even if earlier ones are still waiting. Results are still made official in program order.",
+   "why": "A load that misses the cache can take over a hundred cycles. Finding other useful work during that time is a main source of single-core speed.",
+   "mental": "A busy kitchen. The cook does not stare at the oven. The salad is made while the roast cooks, yet the courses are served in the right order.",
+   "points": [
+    "Only a true dependency forces waiting: one instruction needs the result of another (read after write).",
+    "Name conflicts (write after read, write after write) vanish with register renaming, which gives each result its own physical register.",
+    "Waiting instructions sit in reservation stations, also called the scheduler. They start when their inputs arrive.",
+    "The reorder buffer holds results and commits them in program order, so exceptions look exact.",
+    "The number of instructions finished per cycle is called IPC. It is 1 ÷ CPI, and real programs reach far less than the peak.",
+    "Limits: dependency chains, cache misses, mispredicted branches, and the power used by the scheduling hardware."
+   ],
+   "steps": [
+    "Several instructions are fetched and decoded together",
+    "Renaming gives each result a new register",
+    "Each instruction waits in the scheduler",
+    "It starts when its inputs and a unit are ready",
+    "Its result is sent to those waiting for it",
+    "The reorder buffer records that it has finished",
+    "Finished instructions commit in program order"
+   ],
+   "usage": [
+    "Laptop, server, and phone processor cores",
+    "Understanding performance counters when tuning code"
+   ],
+   "mistakes": [
+    "Thinking instructions also become official out of order. Execution is out of order, but commit is in order.",
+    "Expecting a 4-wide core to be four times faster. A chain of dependent instructions still runs one at a time."
+   ],
+   "interview": [
+    {
+     "q": "What problem does register renaming solve?",
+     "a": "Programs have few register names and reuse them. Renaming removes the false conflicts caused by this reuse, so only real data flow limits the order.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why must instructions commit in order?",
+     "a": "If one causes an error, the program must look as though all earlier ones ran and no later ones did. In-order commit makes this possible.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Four instructions: (1) load r1 from memory, a miss of 100 cycles; (2) r2 = r1 + 1; (3) r3 = r4 × r5, 3 cycles; (4) r4 = r6 + 1, 1 cycle. Instruction 2 truly needs 1, so it waits. Instruction 3 needs nothing from them and finishes by cycle 3. Instruction 4 writes r4, which 3 reads, but renaming gives it a new register, so it can run at once too. An in-order core that stalls at 2 would delay 3 and 4 by about 100 cycles."
+    }
+   ]
+  },
+  {
+   "slug": "hardware-multithreading",
+   "section": "architecture",
+   "title": "Hardware Multithreading and Multicore",
+   "summary": "Sharing one core between threads, and putting many cores on one chip.",
+   "level": "intermediate",
+   "prereqs": [
+    "superscalar-execution",
+    "threads"
+   ],
+   "related": [
+    "cache-coherence",
+    "multiprocessor-scheduling",
+    "parallel-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "Hardware multithreading lets one core hold the registers of several threads and switch between them, or run them together. Multicore places several complete cores on one chip. Both do more work at once instead of making one thread faster.",
+   "why": "Clock speeds stopped rising quickly in the mid-2000s because of heat. Since then, most gains have come from doing more things at the same time.",
+   "mental": "Multithreading is one cook working on two orders. Multicore is two cooks, each with their own stove.",
+   "points": [
+    "Coarse-grained multithreading switches threads only on a long wait. Fine-grained multithreading switches every cycle.",
+    "Simultaneous multithreading, or SMT, issues instructions from several threads in the same cycle. Intel calls it Hyper-Threading.",
+    "SMT copies the registers but shares the execution units and caches, so two threads do not double the speed.",
+    "Each core usually has private L1 and L2 caches, and the cores often share an L3 cache.",
+    "In a NUMA machine each processor has its own nearby memory. Reaching another processor's memory works but takes longer.",
+    "Shared parts can leak information through timing, so some systems turn SMT off for security."
+   ],
+   "steps": [
+    "The operating system sees each hardware thread as a processor",
+    "It assigns two software threads to one core",
+    "Both threads fetch instructions",
+    "The core mixes them in the same cycle",
+    "One thread stalls on a cache miss",
+    "The other thread uses the free units",
+    "Total work per second goes up"
+   ],
+   "usage": [
+    "Servers that handle many requests at once",
+    "Sizing machines and thread pools"
+   ],
+   "mistakes": [
+    "Counting hardware threads as full cores. A chip with 8 cores and 16 threads does not do the work of 16 cores.",
+    "Letting memory sit on one processor while the threads run on another, so that every access is slow."
+   ],
+   "interview": [
+    {
+     "q": "Why does SMT improve total work at all?",
+     "a": "One thread rarely fills every execution unit in each cycle. A second thread uses the slots that would be empty.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does NUMA mean for a programmer?",
+     "a": "Memory is not equally close to all cores. Keep a thread and its data on the same processor when you can.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One thread alone finishes 1.5 instructions per cycle on a core. With SMT, two threads finish 1.0 each per cycle. The total is 2.0, a gain of 2.0 ÷ 1.5 ≈ 1.33 times. Yet each thread now runs at 1.0 ÷ 1.5 ≈ 67% of its former speed. That is good for a busy web server and bad for a single urgent task."
+    }
+   ]
+  },
+  {
+   "slug": "simd-instructions",
+   "section": "architecture",
+   "title": "SIMD and Vector Processing",
+   "summary": "One instruction that works on many numbers at the same time.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-instructions",
+    "cpu-performance"
+   ],
+   "related": [
+    "gpu-computing",
+    "superscalar-execution"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "SIMD means single instruction, multiple data. A wide register is split into equal lanes, and one instruction does the same operation in every lane. Vector processors apply the same idea with a length that the program can set.",
+   "why": "Images, sound, and machine learning repeat one simple operation over millions of values. SIMD gives a large speedup there without adding cores.",
+   "mental": "A cookie cutter with eight shapes. One press makes eight cookies, as long as you want them all the same.",
+   "points": [
+    "Lanes = register width ÷ element width. A 256-bit register holds eight 32-bit numbers.",
+    "Flynn's four classes are SISD, SIMD, MISD, and MIMD. A multicore chip is MIMD.",
+    "Common x86 widths are 128 bits (SSE), 256 bits (AVX2), and 512 bits (AVX-512). ARM has NEON at 128 bits, and SVE with a width chosen by the chip.",
+    "A mask chooses which lanes take effect. It replaces an if inside the loop.",
+    "Leftover elements that do not fill a register need a short ordinary loop or a masked step.",
+    "Compilers can vectorize simple loops on their own, unless arrays may overlap or one pass depends on the last."
+   ],
+   "steps": [
+    "The loop has the same work for each element",
+    "The program loads eight numbers into one register",
+    "It loads eight more into another",
+    "One instruction adds all eight pairs",
+    "The eight sums are stored together",
+    "The loop moves ahead by eight",
+    "A short final loop handles what is left"
+   ],
+   "usage": [
+    "Image, video, and audio processing",
+    "Matrix operations in machine learning"
+   ],
+   "mistakes": [
+    "Expecting eight lanes to give eight times the speed when the arrays are far larger than the cache.",
+    "Vectorizing a loop in which each step needs the previous result, such as a running total, without changing the method."
+   ],
+   "interview": [
+    {
+     "q": "How does SIMD differ from using several cores?",
+     "a": "SIMD runs one instruction stream over many values in one core. Several cores run separate streams that can do different things. You can use both.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How is an if handled in SIMD code?",
+     "a": "Both sides are computed for all lanes, or lanes are switched off, and a mask picks the right result for each lane.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Add two arrays of 1003 floating-point numbers, 32 bits each, with 256-bit registers. Lanes = 256 ÷ 32 = 8. The vector loop runs ⌊1003 ÷ 8⌋ = 125 times and covers 1000 elements. The last 3 are done one by one. That is 125 + 3 = 128 add instructions instead of 1003, about 7.8 times fewer. The real speedup is often lower, because memory may not deliver data that fast."
+    }
+   ]
+  },
+  {
+   "slug": "system-buses",
+   "section": "architecture",
+   "title": "Buses and Interconnects",
+   "summary": "The shared paths that carry addresses, data, and control signals between the parts of a computer.",
+   "level": "intermediate",
+   "prereqs": [
+    "io-interface",
+    "memory-hierarchy"
+   ],
+   "related": [
+    "serial-buses",
+    "cache-coherence",
+    "memory-devices"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "A bus is a set of wires shared by several parts of a computer. Address lines say where, data lines carry the value, and control lines say what to do and when. Modern systems replace many shared buses by fast point-to-point links.",
+   "why": "A fast processor is useless if data cannot reach it. The bus sets an upper limit on how quickly memory and devices can work with the processor.",
+   "mental": "A single-lane bridge between two towns. Everyone uses it, so someone must decide who crosses next.",
+   "points": [
+    "Peak bandwidth of a parallel bus = width in bytes × transfers per second.",
+    "Real bandwidth is lower, because address cycles, waiting, and changes of owner carry no data.",
+    "A synchronous bus uses a shared clock. An asynchronous bus uses request and acknowledge signals, called a handshake.",
+    "Arbitration picks the next owner. Daisy chaining is simple but unfair to distant devices, while a central arbiter can rotate fairly.",
+    "A burst sends one address followed by several data words, so the overhead is shared.",
+    "PCI Express uses separate serial links called lanes. Devices do not compete for shared wires, and lanes add up: ×16 means 16 lanes."
+   ],
+   "steps": [
+    "A device asks the arbiter for the bus",
+    "The arbiter grants it when the bus is free",
+    "The device sends an address and a command",
+    "The memory recognizes its address",
+    "It waits until the data is ready",
+    "The data words are sent in a burst",
+    "The device releases the bus"
+   ],
+   "usage": [
+    "Connecting graphics cards and fast drives",
+    "Linking blocks inside a phone chip"
+   ],
+   "mistakes": [
+    "Quoting the peak bandwidth as if every cycle carried data.",
+    "Thinking a wider parallel bus is always faster. At high speed the bits on many wires arrive at slightly different times."
+   ],
+   "interview": [
+    {
+     "q": "Why did computers move from parallel to serial links?",
+     "a": "On a wide bus all wires must be sampled together, and small delays between them limit the speed. A serial link carries its timing with the data, so it can run much faster.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the purpose of a burst transfer?",
+     "a": "It spreads the cost of the address and the wait over many data words. That raises the useful share of the bus time.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A bus is 64 bits wide and does 100 million transfers per second. The peak is 8 × 100 million = 800 MB/s. Reading 32 bytes takes 1 address cycle, 3 waiting cycles, and 4 data cycles, 8 in all. At 10 ns each, that is 80 ns for 32 bytes, or 400 MB/s, half the peak. For PCI Express 3.0, one lane runs at 8 billion transfers per second and carries 128 data bits in every 130, so it moves about 985 MB/s in each direction."
+    }
+   ]
+  },
+  {
+   "slug": "address-translation-hardware",
+   "section": "architecture",
+   "title": "Hardware Support for Virtual Memory",
+   "summary": "How the processor translates every address without slowing down each access.",
+   "level": "advanced",
+   "prereqs": [
+    "virtual-memory",
+    "tlb",
+    "cache-memory"
+   ],
+   "related": [
+    "page-tables",
+    "hypervisors",
+    "cache-performance"
+   ],
+   "tags": [
+    "core-concept",
+    "architecture"
+   ],
+   "what": "Programs use virtual addresses, and memory chips use physical ones. The memory management unit, or MMU, translates between them in hardware. It keeps recent translations in a small cache called the TLB, and it walks the page table in memory when the TLB does not know the answer.",
+   "why": "Every load, store, and instruction fetch needs a translation. If each took several memory accesses, programs would run many times slower.",
+   "mental": "A receptionist who remembers the room numbers of regular guests and opens the big register only for a new face.",
+   "points": [
+    "A TLB entry holds the virtual page, the physical frame, and permission bits: read, write, execute, and user or kernel.",
+    "With four table levels, one TLB miss can cost four extra memory accesses.",
+    "TLB reach = entries × page size. Larger pages raise the reach without more entries.",
+    "Address space identifiers tag entries by process, so a context switch need not empty the TLB.",
+    "A virtually indexed, physically tagged cache looks up the set while the TLB translates. It is simple when cache size ÷ ways ≤ page size.",
+    "If the page is absent or the access is not allowed, the MMU raises a page fault, and the operating system takes over."
+   ],
+   "steps": [
+    "The program uses a virtual address",
+    "The MMU splits it into page number and offset",
+    "The TLB is checked for the page",
+    "On a miss, hardware walks the page table",
+    "Permissions are checked",
+    "The frame number is joined to the offset",
+    "The cache or memory returns the data"
+   ],
+   "usage": [
+    "Memory protection between programs",
+    "Tuning large databases and virtual machines"
+   ],
+   "mistakes": [
+    "Confusing a TLB miss with a page fault. After a TLB miss the page is usually still in memory.",
+    "Changing a page table entry without removing the old TLB entry, so that the processor keeps using the old mapping."
+   ],
+   "interview": [
+    {
+     "q": "Why do large pages help databases?",
+     "a": "They touch huge areas of memory. Fewer, larger pages mean more TLB hits and shorter table walks.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why does the operating system care about TLB entries on other cores?",
+     "a": "When it removes a mapping, every core may still hold the old one. It interrupts them so that they drop it, which is called a TLB shootdown.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A memory access takes 100 ns, the TLB hit rate is 98%, and a miss needs a 4-level walk, 400 ns more. Ignoring the TLB's own time, the average is 0.98 × 100 + 0.02 × 500 = 108 ns, only 8% slower. A TLB with 64 entries reaches 64 × 4 KB = 256 KB. With 2 MB pages it reaches 128 MB. For the cache rule, an 8-way cache with 4 KB pages can be up to 8 × 4 KB = 32 KB."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "machine-instructions",
+   "type": "number",
+   "q": "A machine has fixed 16-bit instructions and 16 registers. Every operand is a register, so each address field is 4 bits. Using expanding opcodes, the designer includes 14 three-address instructions, 30 two-address instructions, and 16 zero-address instructions. What is the maximum number of one-address instructions that can also be included? (Answer with an integer.)",
+   "answer": [
+    31,
+    31
+   ],
+   "solution": "A three-address instruction leaves a 4-bit opcode, giving 16 patterns; 14 are used and 2 remain. Each leftover pattern expands by 4 bits, giving 2 × 16 = 32 two-address opcodes; 30 are used and 2 remain. These give 2 × 16 = 32 one-address opcodes. The 16 zero-address instructions need one of those patterns as a prefix, because one prefix expands to 16. That leaves 32 − 1 = 31."
+  },
+  {
+   "topic": "machine-instructions",
+   "type": "one",
+   "q": "A new compiler reduces the instruction count of a program by 20%, but the average cycles per instruction rises from 1.5 to 1.8. The clock rate does not change. What happens to the run time?",
+   "options": [
+    "It falls by about 4%",
+    "It falls by about 20%",
+    "It rises by about 20%",
+    "It does not change"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "CPU time = instruction count × CPI × clock period. The new time divided by the old time is (0.8 × 1.8) ÷ (1 × 1.5) = 1.44 ÷ 1.5 = 0.96. The 20% cut in instructions and the 20% rise in CPI do not cancel, because 0.8 × 1.2 = 0.96, not 1. The run time falls by about 4%."
+  },
+  {
+   "topic": "machine-instructions",
+   "type": "many",
+   "q": "A byte-addressable little-endian machine stores the 32-bit word 0x0A0B0C0D at address 200. Which statements are correct?",
+   "options": [
+    "A big-endian machine that loads these same four bytes as a 32-bit word from address 200 gets 0x0D0C0B0A",
+    "A 16-bit little-endian load from address 202 returns 0x0A0B",
+    "The byte at address 200 is 0x0D",
+    "A 16-bit big-endian load from address 202 returns 0x0A0B"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": "Little-endian puts the least significant byte first, so addresses 200 to 203 hold 0D, 0C, 0B, 0A. A little-endian 16-bit load from 202 treats 0B as the low byte and 0A as the high byte, giving 0x0A0B. A big-endian load from 202 gives 0x0B0A instead. A big-endian 32-bit load reads the bytes in address order, giving 0x0D0C0B0A."
+  },
+  {
+   "topic": "addressing-modes",
+   "type": "many",
+   "q": "An instruction LOAD R2 has an address field holding 500. Register R1 holds 200. Memory contents are M[200] = 900, M[500] = 700, M[700] = 900, and M[900] = 500. Under which addressing modes does R2 receive 900?",
+   "options": [
+    "Memory indirect, using the address field",
+    "Direct, using the address field",
+    "Indexed, with the address field as displacement and R1 as index register",
+    "Register indirect through R1"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Memory indirect reads M[M[500]] = M[700] = 900. Indexed reads M[500 + 200] = M[700] = 900. Register indirect reads M[R1] = M[200] = 900. Direct mode stops one step early and loads M[500] = 700, so it is the only one that fails."
+  },
+  {
+   "topic": "addressing-modes",
+   "type": "number",
+   "q": "A word-addressable machine has the instruction ADD Y(R1), @X. The source @X is memory indirect through address X. The destination Y(R1) is indexed, and the result is written back to it. The instruction occupies 3 words: the opcode, the displacement Y, and the address X. Each memory access transfers one word, and no word is kept in a cache. How many memory accesses are needed to fetch and execute the instruction? (Answer with an integer.)",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "Fetching the three instruction words takes 3 accesses. The memory indirect source takes 2: one for the address and one for the operand. The destination operand is read once and later written once, which is 2 more. The displacement Y is added to R1 inside the processor and costs nothing extra. The total is 3 + 2 + 2 = 7."
+  },
+  {
+   "topic": "addressing-modes",
+   "type": "number",
+   "q": "Instructions are 4 bytes long and the machine is byte-addressable. A PC-relative branch stores a signed offset counted in instructions, not bytes, relative to the address of the next instruction. A branch at address 4096 jumps back to address 4000. What offset is stored? (Answer with a signed integer.)",
+   "answer": [
+    -25,
+    -25
+   ],
+   "solution": "When the branch executes, the PC already points to the next instruction at 4096 + 4 = 4100. The byte distance is 4000 − 4100 = −100. Dividing by 4 bytes per instruction gives −25. Using 4096 as the base would give −24, which lands one instruction too late."
+  },
+  {
+   "topic": "alu-datapath",
+   "type": "number",
+   "q": "A datapath has these stage delays: instruction fetch 250 ps, register read 150 ps, ALU 200 ps, data memory 300 ps, register write 100 ps. In a multi-cycle design every stage takes one clock cycle. ALU instructions (50% of the mix) use 4 stages, loads (20%) use 5, stores (15%) use 4, and branches (15%) use 3. Ignore register delays. What is the average time per instruction of the multi-cycle design, in picoseconds? (Answer with an integer.)",
+   "answer": [
+    1215,
+    1215
+   ],
+   "solution": "The multi-cycle clock must fit the slowest stage, so it is 300 ps. The average CPI is 0.5 × 4 + 0.2 × 5 + 0.15 × 4 + 0.15 × 3 = 4.05. The average time is 4.05 × 300 = 1215 ps. A single-cycle design would take 250 + 150 + 200 + 300 + 100 = 1000 ps, so with such unequal stages the multi-cycle design is actually slower. The answer is 1215."
+  },
+  {
+   "topic": "alu-datapath",
+   "type": "one",
+   "q": "An 8-bit ALU adds 0x7C and 0x5A. Which flag values result? N is the sign bit of the result, Z is zero, C is the carry out, and V is signed overflow.",
+   "options": [
+    "N = 1, Z = 0, C = 1, V = 1",
+    "N = 0, Z = 0, C = 1, V = 0",
+    "N = 1, Z = 0, C = 0, V = 0",
+    "N = 1, Z = 0, C = 0, V = 1"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "0x7C + 0x5A = 124 + 90 = 214 = 0xD6. This fits in 8 unsigned bits, so C = 0. The top bit of 0xD6 is 1, so N = 1, and the result is not zero, so Z = 0. Two positive numbers gave a negative result, so V = 1. Overflow does not require a carry out. The flags are N = 1, Z = 0, C = 0, V = 1."
+  },
+  {
+   "topic": "alu-datapath",
+   "type": "number",
+   "q": "A multiplier uses the basic Booth algorithm, which examines one multiplier bit at a time together with the bit to its right (an extra 0 is placed to the right of the lowest bit). The multiplier is −36 in 8-bit two's complement. How many additions and subtractions of the multiplicand are performed in total? (Answer with an integer.)",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "−36 is 11011100 in 8 bits. Booth acts only where adjacent bits differ: 10 means subtract and 01 means add. Reading from the right with an extra 0, the changes are at bit 2 (subtract), bit 5 (add), and bit 6 (subtract). As a check, −4 + 32 − 64 = −36. The total is 3."
+  },
+  {
+   "topic": "control-unit",
+   "type": "number",
+   "q": "A microprogrammed control unit has a control store of 512 microinstructions. The control signals form four mutually exclusive groups of 9, 6, 16, and 4 signals. Each group is encoded in its own field, which must also be able to say that no signal is active. Each microinstruction also has a 3-bit condition field and a full next-address field. What is the size of the control store in bits? (Answer with an integer.)",
+   "answer": [
+    13824,
+    13824
+   ],
+   "solution": "A group of k signals needs ⌈log₂(k + 1)⌉ bits, because \"none\" is one more case. The groups need 4, 3, 5, and 3 bits, which is 15. The 16-signal group needs 5 bits, not 4, because it has 17 cases. The next address needs log₂ 512 = 9 bits, so the word is 15 + 3 + 9 = 27 bits. The control store is 512 × 27 = 13824 bits."
+  },
+  {
+   "topic": "control-unit",
+   "type": "one",
+   "q": "A designer changes a horizontal microprogram into a vertical one by packing groups of control signals into encoded fields. Which statement is always true?",
+   "options": [
+    "The control store must hold fewer microinstructions than before",
+    "Control signals become available sooner because the microinstruction is narrower",
+    "Two signals packed in the same field can no longer be active in the same microinstruction",
+    "The control unit becomes hardwired, because decoders generate the signals"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "An encoded field selects one of its signals at a time, so two signals in the same field cannot be active together. This is why only mutually exclusive signals should share a field. If they are not exclusive, the program needs more microinstructions, not fewer. The decoder adds delay, so signals do not arrive sooner, and the signals still come from a stored microprogram."
+  },
+  {
+   "topic": "instruction-pipelining",
+   "type": "number",
+   "q": "A processor has five stages with delays 6, 9, 7, 8, and 5 ns. Each pipeline register adds 1 ns. The non-pipelined version takes the sum of the stage delays per instruction, with no register delay. For a program of 200 instructions with no stalls, what is the speed-up of the pipelined version over the non-pipelined version? (Round to two decimal places.)",
+   "answer": [
+    3.42,
+    3.44
+   ],
+   "solution": "Without pipelining each instruction takes 6 + 9 + 7 + 8 + 5 = 35 ns, so 200 take 7000 ns. The pipelined clock is 9 + 1 = 10 ns. The pipeline needs 5 + 199 = 204 cycles, or 2040 ns. The speed-up is 7000 ÷ 2040 ≈ 3.43. It is well below 5 because the stages are unequal and the registers add delay."
+  },
+  {
+   "topic": "instruction-pipelining",
+   "type": "one",
+   "q": "A four-stage pipeline has stage delays of 4, 10, 5, and 5 ns, and each pipeline register adds 1 ns. The 10 ns stage is split into two stages of 5 ns each. For a very long program with no stalls, by what factor does the throughput improve?",
+   "options": [
+    "2.00",
+    "About 1.83",
+    "About 1.67",
+    "1.25"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The old clock is 10 + 1 = 11 ns. After the split the slowest stage is 5 ns, so the clock is 5 + 1 = 6 ns. Without stalls one instruction finishes per cycle in both designs, so throughput improves by 11 ÷ 6 ≈ 1.83. Ignoring the register delay gives the tempting wrong value 2.00."
+  },
+  {
+   "topic": "instruction-pipelining",
+   "type": "number",
+   "q": "An in-order pipeline has four stages: IF, ID, EX, and WB. IF, ID, and WB take 1 cycle each. EX takes 1 cycle for ADD and SUB, 3 cycles for MUL, and 5 cycles for DIV, and the EX unit handles only one instruction at a time. An instruction waits in place until the next stage is free. There are no data or control dependencies. How many cycles does this sequence take?\nADD, MUL, ADD, DIV, SUB, MUL\n(Answer with an integer.)",
+   "answer": [
+    17,
+    17
+   ],
+   "solution": "EX is the bottleneck, and after the first instruction reaches it, it is always busy. The first instruction enters EX after 2 cycles. The EX times add up to 1 + 3 + 1 + 5 + 1 + 3 = 14 cycles. The last instruction then needs 1 cycle for WB. The total is 2 + 14 + 1 = 17."
+  },
+  {
+   "topic": "pipeline-hazards",
+   "type": "number",
+   "q": "A classic five-stage pipeline (IF, ID, EX, MEM, WB) has full forwarding. A load followed immediately by an instruction that uses its value costs one stall. There are no other delays. How many cycles does this code take, from the first fetch to the last write-back?\nLW  R1, 0(R2)\nADD R3, R1, R4\nLW  R5, 4(R2)\nSUB R6, R3, R5\nSW  R6, 8(R2)\nADD R7, R6, R1\n(Answer with an integer.)",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "Six instructions on five stages take 5 + 5 = 10 cycles without stalls. The ADD uses R1 right after it is loaded, which costs one stall. The SUB uses R5 right after it is loaded, which costs another. SUB to SW and SUB to the last ADD are handled by forwarding. The total is 10 + 2 = 12."
+  },
+  {
+   "topic": "pipeline-hazards",
+   "type": "number",
+   "q": "In a five-stage pipeline with an ideal CPI of 1, 25% of instructions are loads, and 40% of loads are followed immediately by an instruction that uses the loaded value, costing 1 stall cycle. Another 20% of instructions are conditional branches. The processor always predicts not taken, 60% of branches are taken, and a wrong prediction costs 2 cycles. There are no other stalls. What is the actual CPI? (Round to two decimal places.)",
+   "answer": [
+    1.34,
+    1.34
+   ],
+   "solution": "Load stalls add 0.25 × 0.4 × 1 = 0.10 cycles per instruction. With predict-not-taken only taken branches are wrong, so branches add 0.2 × 0.6 × 2 = 0.24. The CPI is 1 + 0.10 + 0.24 = 1.34. Charging every branch the penalty would give 1.50, which is too high."
+  },
+  {
+   "topic": "pipeline-hazards",
+   "type": "many",
+   "q": "Consider these instructions in program order:\nI1: R1 ← R2 + R3\nI2: R4 ← R1 × R5\nI3: R1 ← R6 − R7\nI4: R5 ← R1 + R4\nWhich dependencies exist?",
+   "options": [
+    "Write after read from I2 to I4 on R5",
+    "Read after write from I1 to I2 on R1",
+    "Read after write from I1 to I4 on R1",
+    "Write after write from I1 to I3 on R1"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "I2 reads the R1 that I1 writes, which is a true dependency. I2 reads R5 and I4 later writes it, which is write after read. I1 and I3 both write R1, which is write after write. I4 also reads R1, but the value comes from I3, because I3 overwrites the result of I1. So there is no true dependency from I1 to I4."
+  },
+  {
+   "topic": "memory-hierarchy",
+   "type": "number",
+   "q": "A processor has two cache levels. L1 has a hit time of 2 ns and a miss rate of 8%. L2 has a hit time of 10 ns. The global miss rate of L2, measured over all processor accesses, is 2%. Main memory takes 120 ns. L2 is looked up only after an L1 miss, and memory only after an L2 miss. What is the average memory access time in nanoseconds? (Round to one decimal place.)",
+   "answer": [
+    5.2,
+    5.2
+   ],
+   "solution": "Every access pays 2 ns for L1. The 8% that miss in L1 pay 10 ns more, adding 0.8 ns. The global rate already counts all accesses, so 2% of accesses pay 120 ns, adding 2.4 ns. The total is 2 + 0.8 + 2.4 = 5.2 ns. Multiplying 2% by 8% again would treat the global rate as a local one."
+  },
+  {
+   "topic": "memory-hierarchy",
+   "type": "number",
+   "q": "Sending an address to memory takes 1 cycle, reading a word from a memory bank takes 15 cycles, and sending one word over the bus takes 1 cycle. A cache block has 4 words. With a single bank, all three steps are repeated for every word with no overlap. With four interleaved banks, one address starts all four banks together, and the words are then sent one at a time. How many times faster is the block fetch with four banks? (Round to one decimal place.)",
+   "answer": [
+    3.4,
+    3.4
+   ],
+   "solution": "With one bank each word takes 1 + 15 + 1 = 17 cycles, so 4 words take 68. With four banks the address and the bank access happen once for all words, and the four transfers follow: 1 + 15 + 4 = 20 cycles. The ratio is 68 ÷ 20 = 3.4. It is less than 4 because the bus still sends one word at a time."
+  },
+  {
+   "topic": "memory-hierarchy",
+   "type": "one",
+   "q": "A cache has a hit time of 1 cycle, a miss rate of 4%, and a miss penalty of 100 cycles. Which single change gives the lowest average access time?",
+   "options": [
+    "Add an L2 cache with a 10-cycle hit time and a 40% local miss rate, with memory still taking 100 cycles",
+    "Reduce the hit time from 1 cycle to 0.5 cycles",
+    "Reduce the miss rate from 4% to 3%",
+    "Reduce the miss penalty from 100 cycles to 60 cycles"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The original time is 1 + 0.04 × 100 = 5 cycles. Halving the hit time gives 4.5, a 3% miss rate gives 4, and a 60-cycle penalty gives 1 + 0.04 × 60 = 3.4. The L2 cache gives 1 + 0.04 × (10 + 0.4 × 100) = 1 + 0.04 × 50 = 3. Adding the L2 cache is best, even though 40% of its lookups miss."
+  },
+  {
+   "topic": "cache-memory",
+   "type": "number",
+   "q": "A 64 KB, 4-way set associative cache has 32-byte blocks. Physical addresses are 32 bits and the memory is byte-addressable. Each line stores its tag, one valid bit, and one dirty bit in addition to the data. How many bits of storage are needed for the tags, valid bits, and dirty bits together? (Answer with an integer.)",
+   "answer": [
+    40960,
+    40960
+   ],
+   "solution": "The cache has 65536 ÷ 32 = 2048 lines in 2048 ÷ 4 = 512 sets. The offset is 5 bits and the index is 9 bits, so the tag is 32 − 9 − 5 = 18 bits. Each line stores 18 + 1 + 1 = 20 extra bits. The total is 2048 × 20 = 40960 bits."
+  },
+  {
+   "topic": "cache-memory",
+   "type": "number",
+   "q": "A 2-way set associative cache holds 8 blocks and uses LRU replacement. It is empty at the start. The processor accesses these memory block numbers in order:\n0, 8, 0, 4, 8, 0, 5, 13, 5, 9, 13\nHow many of the accesses are misses? (Answer with an integer.)",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "There are 8 ÷ 2 = 4 sets, and a block goes to set (block number mod 4). Blocks 0, 4, and 8 share set 0, and blocks 5, 9, and 13 share set 1. In set 0 the sequence 0, 8, 0, 4, 8, 0 gives miss, miss, hit, miss (evicts 8), miss (evicts 0), miss: 5 misses. In set 1 the sequence 5, 13, 5, 9, 13 gives miss, miss, hit, miss (evicts 13), miss: 4 misses. The total is 9."
+  },
+  {
+   "topic": "cache-memory",
+   "type": "one",
+   "q": "Arrays X and Y each hold 1024 four-byte integers. X starts at address 0 and Y starts at address 4096. A loop reads X[0], Y[0], X[1], Y[1], and so on to the end. The data cache holds 4 KB, has 16-byte blocks, and is empty at the start. What are the miss rates if the cache is direct-mapped, and if it is 2-way set associative with LRU?",
+   "options": [
+    "25% direct-mapped, 25% two-way",
+    "50% direct-mapped, 25% two-way",
+    "100% direct-mapped, 50% two-way",
+    "100% direct-mapped, 25% two-way"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "X[i] and Y[i] are exactly 4096 bytes apart, the cache size, so in a direct-mapped cache they use the same line. Each access evicts the block the other array needs next, so every access misses. In the 2-way cache both blocks fit in one set. Each block holds 4 integers, so one access in four misses. The rates are 100% and 25%."
+  },
+  {
+   "topic": "cache-writes",
+   "type": "number",
+   "q": "A write-back, write-allocate cache has a hit time of 1 cycle and a miss rate of 5%. When a miss occurs, 30% of the replaced blocks are dirty. Reading a block from memory and writing a block to memory each take 50 cycles. There is no write buffer, so a dirty block is written out before the new block is read. What is the average access time in cycles? (Round to two decimal places.)",
+   "answer": [
+    4.25,
+    4.25
+   ],
+   "solution": "Every miss reads a new block, which costs 50 cycles. In 30% of misses a dirty block must be written first, adding 0.3 × 50 = 15 cycles on average. The miss penalty is 65 cycles. The average access time is 1 + 0.05 × 65 = 4.25 cycles. Leaving out the write-back would give 3.5."
+  },
+  {
+   "topic": "cache-writes",
+   "type": "one",
+   "q": "A program writes each element of an array of 1024 four-byte words exactly once, in order, and never reads it. Blocks hold 8 words, the array is aligned to a block boundary, and none of it is cached at the start. Compare how many words move between cache and memory with (P) write-through and no-write-allocate, and (Q) write-back and write-allocate, which always reads the whole block on a miss. Count the final writing of dirty blocks.",
+   "options": [
+    "P moves 1024 words and Q moves 1024 words",
+    "P moves 1024 words and Q moves 128 words",
+    "P moves 1024 words and Q moves 2048 words",
+    "P moves 2048 words and Q moves 1024 words"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "With P each write goes straight to memory as one word, and no block is loaded, so 1024 words move. With Q the array covers 128 blocks. Each is read into the cache once and written back once, so 128 × 8 × 2 = 2048 words move. Write-back saves traffic only when a block is written repeatedly. So P moves 1024 words and Q moves 2048 words."
+  },
+  {
+   "topic": "cache-writes",
+   "type": "many",
+   "q": "Which statements about cache write policies are correct?",
+   "options": [
+    "A write-through cache does not need dirty bits",
+    "With no-write-allocate, a write miss loads the block into the cache",
+    "A read miss in a write-back cache can cause a write to memory",
+    "A write buffer guarantees that the processor never stalls on a write"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "In a write-back cache the block replaced on a read miss may be dirty, so it must be written to memory. In a write-through cache memory is always updated, so no block is ever dirty. No-write-allocate sends the write to memory and does not load the block. A write buffer has limited space, so the processor stalls when writes arrive faster than memory can accept them."
+  },
+  {
+   "topic": "io-interface",
+   "type": "number",
+   "q": "A device sends data at 2,000,000 bytes per second through a DMA controller that uses cycle stealing. Each stolen memory cycle moves one 4-byte word and takes 100 ns. What percentage of memory cycles does the DMA controller take? (Answer as a percentage, rounded to one decimal place.)",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "The device needs 2,000,000 ÷ 4 = 500,000 word transfers per second. Each takes 100 ns, so DMA uses 500,000 × 100 ns = 0.05 seconds of memory time every second. That is 5.0% of the memory cycles."
+  },
+  {
+   "topic": "io-interface",
+   "type": "number",
+   "q": "A disk delivers data at 4,000,000 bytes per second in 16-byte chunks, and it raises one interrupt per chunk. Handling an interrupt and moving the chunk takes 500 cycles on a 1 GHz processor. The disk is transferring data only 5% of the time. On average, what percentage of processor time goes to this disk? (Answer as a percentage, rounded to two decimal places.)",
+   "answer": [
+    0.62,
+    0.63
+   ],
+   "solution": "While active, the disk raises 4,000,000 ÷ 16 = 250,000 interrupts per second. These cost 250,000 × 500 = 125,000,000 cycles per second, which is 12.5% of a 1 GHz processor. Interrupts cost nothing while the disk is idle, so the average is 12.5% × 0.05 = 0.625%, or about 0.63%. Polling would have to pay its cost all the time."
+  },
+  {
+   "topic": "io-interface",
+   "type": "one",
+   "q": "A processor has a write-back cache, and its DMA controller reads and writes main memory directly without checking the cache. A program fills a buffer and then starts a DMA transfer that sends the buffer to a disk. What must the system do before the transfer starts to be sure the disk gets the right data?",
+   "options": [
+    "Discard the cache blocks of the buffer without writing them back",
+    "Write the dirty cache blocks of the buffer back to memory",
+    "Disable interrupts until the transfer finishes",
+    "Nothing, because DMA always reads the newest data"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The newest data may exist only in dirty cache blocks, while memory still holds old values. The DMA controller reads memory, so the dirty blocks must be written back first. Discarding them would lose the new data. Discarding without writing back is the right idea for the opposite direction, when a device has written new data into memory. The answer is to write the dirty blocks back to memory."
+  },
+  {
+   "topic": "cpu-performance",
+   "type": "number",
+   "q": "A program runs 2 × 10⁹ instructions on a 2.5 GHz processor. 60% have CPI 1, 25% have CPI 3, and 15% have CPI 5. What is the run time in seconds, to two decimal places?",
+   "answer": [
+    1.67,
+    1.69
+   ],
+   "solution": "Average CPI is 0.6 + 0.75 + 0.75 = 2.1. The time is 2 × 10⁹ × 2.1 ÷ (2.5 × 10⁹) = 1.68 seconds."
+  },
+  {
+   "topic": "cpu-performance",
+   "type": "one",
+   "q": "A new compiler cuts the instruction count by 30% but raises CPI by 20%. The clock is the same. How does the run time change?",
+   "options": [
+    "It rises by 10%",
+    "It falls by 16%",
+    "It falls by 10%",
+    "It falls by 50%"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The new time is 0.7 × 1.2 = 0.84 of the old one, which is 16% less."
+  },
+  {
+   "topic": "branch-prediction",
+   "type": "number",
+   "q": "Ideal CPI is 1. A quarter of the instructions are branches, the predictor is right 92% of the time, and a wrong guess costs 20 cycles. What is the real CPI?",
+   "answer": [
+    1.4,
+    1.4
+   ],
+   "solution": "The extra cost is 0.25 × 0.08 × 20 = 0.4 cycles for each instruction. The real CPI is 1.4."
+  },
+  {
+   "topic": "branch-prediction",
+   "type": "one",
+   "q": "Two instructions write to the same register but do not use each other's results. Which technique lets them run in any order?",
+   "options": [
+    "A larger branch target buffer",
+    "A longer pipeline",
+    "Memory-mapped I/O",
+    "Register renaming"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Renaming gives each write its own physical register. The false conflict over the name disappears."
+  },
+  {
+   "topic": "cache-coherence",
+   "type": "one",
+   "q": "In MESI, core 1 holds a line as Exclusive and core 2 reads the same address. What are the states afterward?",
+   "options": [
+    "Shared in both",
+    "Exclusive in both",
+    "Modified in core 1 and Shared in core 2",
+    "Invalid in core 1 and Exclusive in core 2"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Both now hold a clean copy, so neither is the only owner. The line is Shared in both caches."
+  },
+  {
+   "topic": "cache-coherence",
+   "type": "one",
+   "q": "Two threads write to different variables that sit side by side in memory, and both run slowly. Which change most likely helps?",
+   "options": [
+    "Making both variables read-only",
+    "Placing the variables in different cache lines",
+    "Using a larger data type for the loop counter",
+    "Adding a lock around each write"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The line moves between the cores on every write, which is false sharing. Separate lines stop that, and a lock would only add cost."
+  },
+  {
+   "topic": "memory-interfacing",
+   "type": "number",
+   "q": "How many 32K × 4 memory chips are needed to build a 256K × 16 memory?",
+   "answer": [
+    32,
+    32
+   ],
+   "solution": "Depth needs 256 ÷ 32 = 8 groups, and width needs 16 ÷ 4 = 4 chips in each. The total is 32."
+  },
+  {
+   "topic": "memory-interfacing",
+   "type": "number",
+   "q": "A processor has 20 address lines and addresses single bytes. How many kilobytes, of 1,024 bytes each, can it address?",
+   "answer": [
+    1024,
+    1024
+   ],
+   "solution": "2²⁰ bytes ÷ 1,024 = 1024 kilobytes, which is 1 megabyte."
+  },
+  {
+   "topic": "cpu-performance",
+   "type": "number",
+   "q": "A program runs 3 billion instructions with an average CPI of 1.6 on a 4 GHz processor. How many seconds does it take?",
+   "answer": [
+    1.195,
+    1.205
+   ],
+   "solution": "Cycles = 3 * 10^9 * 1.6 = 4.8 * 10^9. Dividing by 4 * 10^9 cycles per second gives 1.2 s."
+  },
+  {
+   "topic": "cpu-performance",
+   "type": "number",
+   "q": "Half of a program's run time is made 5 times faster. What is the overall speedup? Give two decimals.",
+   "answer": [
+    1.656667,
+    1.676667
+   ],
+   "solution": "Speedup = 1 / (0.5 + 0.5 / 5) = 1 / 0.6 = 1.67."
+  },
+  {
+   "topic": "risc-cisc",
+   "type": "one",
+   "q": "Which instruction would not exist on a pure load-store machine?",
+   "options": [
+    "Load a register from memory",
+    "Add two registers",
+    "Store a register to memory",
+    "Add a register to a value in memory"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "On a load-store machine only loads and stores access memory. An addition must use registers."
+  },
+  {
+   "topic": "risc-cisc",
+   "type": "many",
+   "q": "Which statements are true?",
+   "options": [
+    "RISC means that the chip has very few transistors",
+    "Fixed-length instructions are easier to decode several at a time",
+    "A RISC program always has fewer instructions than a CISC one",
+    "Modern x86 chips split complex instructions into micro-operations"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Fixed length makes the start of each instruction known. Current x86 chips translate to micro-operations. RISC describes simple instructions, not chip size, and RISC programs often have more instructions."
+  },
+  {
+   "topic": "binary-division",
+   "type": "one",
+   "q": "In restoring division, the subtraction gives a negative partial remainder. What happens?",
+   "options": [
+    "The quotient bit is 1 and the divisor is added back",
+    "The quotient bit is 0 and the divisor is added back",
+    "The quotient bit is 0 and the division stops",
+    "The quotient bit is 1 and the result is kept"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A negative result means the divisor did not fit. The bit is 0, and adding the divisor restores the earlier remainder."
+  },
+  {
+   "topic": "binary-division",
+   "type": "number",
+   "q": "Restoring division divides 11 (1011) by 2 (0010) in 4 steps. In how many of the steps does the divisor have to be added back?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "The quotient is 5, which is 0101. Each 0 bit in the quotient means that the subtraction failed and was undone. There are two 0 bits."
+  },
+  {
+   "topic": "cache-performance",
+   "type": "number",
+   "q": "L1 hits take 2 cycles and 4% of accesses miss. L2 takes 12 cycles, and 25% of the requests reaching it miss. Memory takes 120 cycles. What is the average access time in cycles?",
+   "answer": [
+    3.67,
+    3.69
+   ],
+   "solution": "AMAT = 2 + 0.04 * (12 + 0.25 * 120) = 2 + 0.04 * 42 = 3.68 cycles."
+  },
+  {
+   "topic": "cache-performance",
+   "type": "number",
+   "q": "The L1 miss rate is 8%, and the local miss rate of L2 is 30%. What percentage of all processor accesses go to main memory?",
+   "answer": [
+    2.39,
+    2.41
+   ],
+   "solution": "The global miss rate is 0.08 * 0.30 = 0.024, or 2.4%."
+  },
+  {
+   "topic": "branch-prediction",
+   "type": "number",
+   "q": "25% of instructions are branches, 4% of the branches are mispredicted, and each mistake costs 20 cycles. How much is added to the CPI?",
+   "answer": [
+    0.199,
+    0.201
+   ],
+   "solution": "0.25 * 0.04 * 20 = 0.2 extra cycles per instruction."
+  },
+  {
+   "topic": "branch-prediction",
+   "type": "one",
+   "q": "A loop branch is taken 4 times and then not taken, and the loop is entered again and again. In the steady state, how often is a 1-bit predictor wrong in each run of 5 branches?",
+   "options": [
+    "1 time",
+    "3 times",
+    "2 times",
+    "5 times"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "It is wrong at the exit, because the last outcome was taken. It is wrong again at the next entry, because the last outcome was not taken."
+  },
+  {
+   "topic": "superscalar-execution",
+   "type": "one",
+   "q": "Which dependency cannot be removed by register renaming?",
+   "options": [
+    "Two instructions write the same register",
+    "A later instruction writes a register that an earlier one reads",
+    "Two unrelated results use the same register name",
+    "An instruction reads a value that an earlier one produces"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The first case is a true dependency: the value does not exist until the earlier instruction finishes. The others are only name conflicts."
+  },
+  {
+   "topic": "superscalar-execution",
+   "type": "one",
+   "q": "What is the main task of the reorder buffer?",
+   "options": [
+    "To make results official in program order",
+    "To predict the direction of branches",
+    "To translate virtual addresses",
+    "To store recently used memory blocks"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Instructions may finish in any order. The reorder buffer commits them in program order, so errors and interrupts look exact."
+  },
+  {
+   "topic": "hardware-multithreading",
+   "type": "number",
+   "q": "One thread alone reaches 2.0 instructions per cycle. With SMT, two threads reach 1.3 each. By what percentage does the total throughput rise?",
+   "answer": [
+    29.99,
+    30.01
+   ],
+   "solution": "The total is 2.6 instead of 2.0. The gain is 0.6 / 2.0 = 30%."
+  },
+  {
+   "topic": "hardware-multithreading",
+   "type": "one",
+   "q": "What do two SMT threads on one core share?",
+   "options": [
+    "The values of their registers",
+    "The execution units and the caches",
+    "The program counter",
+    "Nothing at all"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each hardware thread has its own registers and program counter. The execution units and caches belong to the core and are shared."
+  },
+  {
+   "topic": "cache-coherence",
+   "type": "one",
+   "q": "In MESI, core 1 holds a block in Exclusive and writes to it. What happens?",
+   "options": [
+    "It must first tell all caches to invalidate the block",
+    "The state becomes Shared",
+    "The state becomes Modified without any message",
+    "The write is sent to core 2"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Exclusive means that no other cache has the block. There is nobody to tell, so the state silently changes to Modified."
+  },
+  {
+   "topic": "cache-coherence",
+   "type": "one",
+   "q": "Two threads update two different counters in the same cache block, and the program is slow. What is the best repair?",
+   "options": [
+    "Put both counters in one variable",
+    "Add more threads",
+    "Use a smaller cache",
+    "Place the counters in separate cache blocks"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "This is false sharing. The block moves between the cores on each write. Separate blocks let each core keep its own."
+  },
+  {
+   "topic": "simd-instructions",
+   "type": "number",
+   "q": "A loop handles 500 numbers of 32 bits each with 512-bit registers. Leftover numbers are handled one at a time. How many arithmetic instructions are executed?",
+   "answer": [
+    35,
+    35
+   ],
+   "solution": "There are 512 / 32 = 16 lanes. 500 / 16 gives 31 full vectors, covering 496 numbers. The 4 left over need 4 more instructions: 31 + 4 = 35."
+  },
+  {
+   "topic": "simd-instructions",
+   "type": "one",
+   "q": "Which loop is hardest to vectorize as written?",
+   "options": [
+    "s[i] = s[i-1] + a[i]",
+    "c[i] = a[i] + b[i]",
+    "c[i] = 2 * a[i]",
+    "c[i] = a[i] * a[i]"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "In the running total each step needs the result of the step before. In the other loops the elements are independent."
+  },
+  {
+   "topic": "system-buses",
+   "type": "number",
+   "q": "A 32-bit bus runs at 50 million transfers per second. A read of 16 bytes takes 1 address cycle, 3 waiting cycles, and 4 data cycles. What is the real bandwidth in MB/s?",
+   "answer": [
+    99.9,
+    100.1
+   ],
+   "solution": "The read takes 8 cycles of 20 ns, which is 160 ns. 16 bytes / 160 ns = 100 MB/s. The peak would be 200 MB/s."
+  },
+  {
+   "topic": "system-buses",
+   "type": "one",
+   "q": "Why do burst transfers use a bus better?",
+   "options": [
+    "They raise the clock rate of the bus",
+    "Several data words share the cost of one address and wait",
+    "They need no arbitration at any time",
+    "They make the bus wider"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The address and waiting cycles carry no data. A burst spreads this overhead over many words."
+  },
+  {
+   "topic": "address-translation-hardware",
+   "type": "number",
+   "q": "A memory access takes 80 ns. The TLB hit rate is 95%, and a miss adds a 4-level walk of 4 memory accesses. Ignoring the TLB's own time, what is the average access time in ns?",
+   "answer": [
+    95.99,
+    96.01
+   ],
+   "solution": "A miss adds 4 * 80 = 320 ns. The average is 80 + 0.05 * 320 = 96 ns."
+  },
+  {
+   "topic": "address-translation-hardware",
+   "type": "number",
+   "q": "A TLB has 128 entries, and pages are 2 MB. What is its reach in MB?",
+   "answer": [
+    256,
+    256
+   ],
+   "solution": "Reach = entries * page size = 128 * 2 MB = 256 MB."
+  }
+ ],
+ "links": {
+  "machine-instructions": [
+   {
+    "title": "Instruction set architecture",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Instruction_set_architecture"
+   },
+   {
+    "title": "ALU Instructions",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/alu-instructions-6-57-/"
+   },
+   {
+    "title": "RISC-V Unprivileged ISA: Introduction",
+    "site": "RISC-V International",
+    "url": "https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html"
+   }
+  ],
+  "addressing-modes": [
+   {
+    "title": "Addressing mode",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Addressing_mode"
+   },
+   {
+    "title": "Memory Access",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/memory-access-2-56-/"
+   }
+  ],
+  "alu-datapath": [
+   {
+    "title": "Arithmetic logic unit",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Arithmetic_logic_unit"
+   },
+   {
+    "title": "Building Blocks",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/building-blocks-10-13-/"
+   },
+   {
+    "title": "ALU Instructions",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/alu-instructions-7-00-/"
+   }
+  ],
+  "control-unit": [
+   {
+    "title": "Control unit",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Control_unit"
+   },
+   {
+    "title": "Beta Control Signals",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/beta-control-signals/"
+   }
+  ],
+  "instruction-pipelining": [
+   {
+    "title": "Instruction pipelining",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Instruction_pipelining"
+   },
+   {
+    "title": "Basic 5-Stage Pipeline",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/basic-5-stage-pipeline-7-01-/"
+   }
+  ],
+  "pipeline-hazards": [
+   {
+    "title": "Hazard (computer architecture)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hazard_(computer_architecture)"
+   },
+   {
+    "title": "Data Hazards",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/data-hazards-14-37-/"
+   },
+   {
+    "title": "Control Hazards",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/control-hazards-11-25-/"
+   }
+  ],
+  "memory-hierarchy": [
+   {
+    "title": "Memory hierarchy",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Memory_hierarchy"
+   },
+   {
+    "title": "The Locality Principle",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/the-locality-principle-7-12-/"
+   },
+   {
+    "title": "Lecture 14: Caching and Cache-Efficient Algorithms",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/lecture-14-caching-and-cache-efficient-algorithms/"
+   }
+  ],
+  "cache-memory": [
+   {
+    "title": "CPU cache",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/CPU_cache"
+   },
+   {
+    "title": "Direct-mapped Caches",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/direct-mapped-caches-7-09-/"
+   },
+   {
+    "title": "Associative Caches",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/associative-caches-9-32-/"
+   }
+  ],
+  "cache-writes": [
+   {
+    "title": "Cache (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cache_(computing)"
+   },
+   {
+    "title": "Write Strategies",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/write-strategies-4-16-/"
+   }
+  ],
+  "io-interface": [
+   {
+    "title": "Direct memory access",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Direct_memory_access"
+   },
+   {
+    "title": "I/O Devices",
+    "site": "OSTEP",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+   }
+  ],
+  "cpu-performance": [
+   {
+    "title": "Cycles per instruction",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cycles_per_instruction"
+   },
+   {
+    "title": "Latency and Throughput",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/latency-and-throughput-6-17-/"
+   }
+  ],
+  "branch-prediction": [
+   {
+    "title": "Branch predictor",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Branch_predictor"
+   },
+   {
+    "title": "Control Hazards",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/control-hazards-11-25-/"
+   }
+  ],
+  "cache-coherence": [
+   {
+    "title": "Cache coherence",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cache_coherence"
+   },
+   {
+    "title": "Cache Coherence",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/cache-coherence-9-30-/"
+   },
+   {
+    "title": "Shared Memory & Caches",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/shared-memory-caches-5-50-/"
+   }
+  ],
+  "memory-interfacing": [
+   {
+    "title": "Dynamic random-access memory",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory"
+   },
+   {
+    "title": "DRAM",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/dram-5-10-/"
+   },
+   {
+    "title": "Memory Technologies",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/memory-technologies-4-16-/"
+   }
+  ]
+ }
+}

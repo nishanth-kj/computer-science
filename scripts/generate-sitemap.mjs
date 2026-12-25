@@ -1,31 +1,15 @@
 import fs from "node:fs";
+import { lessonPath, readLessons, readQuestions, sectionGroups, sectionPath, sections } from "./content.mjs";
+import { siteOrigin } from "./site-origin.mjs";
 
-const cname = fs.existsSync("CNAME") ? fs.readFileSync("CNAME", "utf8").trim() : "";
-const fallbackOrigin = /^[a-z0-9.-]+$/i.test(cname) ? `https://${cname}` : "https://computer-science.site";
-const ORIGIN = (process.env.SITE_ORIGIN?.trim() || fallbackOrigin).replace(/\/+$/, "");
+const ORIGIN = siteOrigin();
 
-const nav = JSON.parse(fs.readFileSync("src/data/content/nav.json", "utf8"));
-const navRest = JSON.parse(fs.readFileSync("src/data/content/nav-rest.json", "utf8"));
-const topics = [...nav, ...navRest];
-const sectionGroups = JSON.parse(fs.readFileSync("src/data/content/section-groups.json", "utf8"));
-
-const PROGRAMMING = new Set(sectionGroups.find((g) => g.id === "programming")?.sections ?? []);
-
-function topicPath(slug, section) {
-  if (PROGRAMMING.has(section)) return `/programming/${section}/${slug}`;
-  return `/${section}/${slug}`;
-}
-
-function sectionPath(section) {
-  if (PROGRAMMING.has(section)) return `/programming/${section}`;
-  return `/${section}`;
-}
-
-const sections = [...new Set(topics.map((t) => t.section))];
+const topics = readLessons();
+const listed = sections.filter(({ id }) => topics.some((topic) => topic.section === id));
+const withQuestions = new Set(readQuestions().map(({ topic }) => topics.find(({ slug }) => slug === topic)?.section));
 
 const urls = [
   { loc: "/", priority: "1.0", changefreq: "weekly" },
-  { loc: "/library", priority: "0.9", changefreq: "weekly" },
   ...sectionGroups
     .filter((g) => g.sections.length > 1)
     .map((g) => ({ loc: `/${g.id}`, priority: "0.8", changefreq: "weekly" })),
@@ -35,8 +19,10 @@ const urls = [
   { loc: "/contact", priority: "0.4", changefreq: "yearly" },
   { loc: "/support", priority: "0.5", changefreq: "monthly" },
   { loc: "/affiliate-disclosure", priority: "0.2", changefreq: "yearly" },
-  ...sections.map((s) => ({ loc: sectionPath(s), priority: "0.8", changefreq: "weekly" })),
-  ...topics.map((t) => ({ loc: topicPath(t.slug, t.section), priority: "0.7", changefreq: "monthly" })),
+  ...listed.map(({ id }) => ({ loc: sectionPath(id), priority: "0.8", changefreq: "weekly" })),
+  ...topics.map((topic) => ({ loc: lessonPath(topic), priority: "0.7", changefreq: "monthly" })),
+  { loc: "/practice", priority: "0.7", changefreq: "weekly" },
+  ...listed.filter(({ id }) => withQuestions.has(id)).map(({ id }) => ({ loc: `/practice/${id}`, priority: "0.6", changefreq: "monthly" })),
 ];
 
 const seen = new Set();
@@ -68,5 +54,14 @@ Allow: /
 
 Sitemap: ${ORIGIN}/sitemap.xml
 `,
+);
+// A plain index of every lesson for AI assistants: https://llmstxt.org
+const lessonList = listed.map(({ id, title }) => {
+  const lines = topics.filter((topic) => topic.section === id).map((topic) => `- [${topic.title}](${ORIGIN}${lessonPath(topic)}): ${topic.summary}`);
+  return `## ${title}\n\n${lines.join("\n")}\n`;
+});
+fs.writeFileSync(
+  "public/llms.txt",
+  `# Computer Science Handbook\n\n> ${topics.length} free lessons on every core computer science subject. Each lesson covers one idea: what it is, why it matters, how it works, and common mistakes.\n\n${lessonList.join("\n")}`,
 );
 console.log(`sitemap ${unique.length} urls -> ${ORIGIN}`);

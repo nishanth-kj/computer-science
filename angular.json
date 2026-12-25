@@ -33,7 +33,9 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"]
+            "styles": [
+              "src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -49,13 +51,7 @@
                   "maximumError": "16kb"
                 }
               ],
-              "outputHashing": "all",
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
-                }
-              ]
+              "outputHashing": "all"
             },
             "development": {
               "optimization": false,
@@ -87,7 +83,9 @@
             "tsConfig": "tsconfig.spec.json",
             "buildTarget": "computer-science:build:development",
             "runner": "vitest",
-            "include": ["src/app/pages/**/*.spec.ts"]
+            "include": [
+              "src/**/*.spec.ts"
+            ]
           }
         }
       }

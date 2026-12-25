@@ -5,6 +5,8 @@ window.__CS_SITE_CONFIG__ = Object.freeze({
   adsensePublisherId: "",
   adsenseSlots: Object.freeze({
     inArticle: "",
+    lessonEnd: "",
+    sectionEnd: "",
   }),
   supportUrl: "",
   digitalProductsUrl: "",

@@ -1,0 +1,2834 @@
+{
+ "lessons": [
+  {
+   "slug": "software-lifecycle",
+   "section": "software-engineering",
+   "title": "Software Development Life Cycle",
+   "summary": "The stages software goes through, from an idea to a system people depend on, and the ways teams order those stages.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "agile-development",
+    "requirements"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "The software development life cycle covers requirements, design, implementation, testing, release, and maintenance. A process model decides how those activities are ordered: once each in sequence, as in waterfall, or repeatedly in small increments.",
+   "why": "Most of a system's cost comes after its first release. Knowing where a mistake enters the cycle tells you where it is cheapest to catch.",
+   "mental": "Building a house and tending a garden both need a plan, but a garden is replanned every season. Most software is a garden.",
+   "points": [
+    "Waterfall finishes one stage before the next begins. It suits work whose requirements are fixed, such as some regulated systems.",
+    "Iterative models build a little, learn from it, and repeat, so a wrong assumption is found in weeks and not years.",
+    "The spiral model adds an explicit risk analysis to every loop.",
+    "The V-model pairs each design stage with the test level that checks it."
+   ],
+   "steps": [
+    "Requirements state what users need",
+    "The team designs the parts and how they connect",
+    "Developers write code and tests together",
+    "A release puts the change in front of users",
+    "Feedback from use becomes the next requirement"
+   ],
+   "usage": [
+    "Planning a product roadmap",
+    "Safety-critical work in medicine and aviation, where each stage must leave evidence"
+   ],
+   "mistakes": [
+    "Treating maintenance as an afterthought instead of the longest stage.",
+    "Picking a process because it is fashionable and not because it fits the risk."
+   ],
+   "interview": [
+    {
+     "q": "When is waterfall a reasonable choice?",
+     "a": "When requirements are stable, well understood, and expensive to change, for example where a contract or safety standard fixes them in advance.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why do iterations reduce risk?",
+     "a": "Each one produces something that can be used and measured, so wrong assumptions surface while they are still cheap to correct.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "agile-development",
+   "section": "software-engineering",
+   "title": "Agile, Scrum, and Kanban",
+   "summary": "Working in short cycles, showing the result, and letting what you learn change the plan.",
+   "level": "beginner",
+   "prereqs": [
+    "software-lifecycle"
+   ],
+   "related": [
+    "estimation",
+    "requirements"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Agile is a set of values that favors working software and frequent feedback over detailed long-range plans. Scrum organizes that into fixed-length sprints with defined roles and meetings, while Kanban manages a continuous flow of work by limiting how much is in progress.",
+   "why": "Requirements are often wrong until someone uses the product. Short cycles make being wrong cheap.",
+   "mental": "Steering a car means many small corrections. Agile is steering, and a yearly plan is aiming once and closing your eyes.",
+   "points": [
+    "Scrum has a Product Owner who orders the backlog, a Scrum Master who looks after the process, and Developers who build the increment.",
+    "A sprint contains planning, a daily scrum, a review of the product, and a retrospective about the process.",
+    "Kanban has no sprints. Its main rule is a work-in-progress limit per column.",
+    "Little's Law: average cycle time = work in progress ÷ throughput. Starting less finishes each item sooner."
+   ],
+   "steps": [
+    "The product owner orders the backlog",
+    "The team picks a small goal for the sprint",
+    "Developers build and test it together",
+    "Users see the working result at the review",
+    "The retrospective changes how the team works next time"
+   ],
+   "usage": [
+    "Product teams with changing requirements",
+    "Support and operations queues, where Kanban fits well"
+   ],
+   "mistakes": [
+    "Running the meetings without changing anything in response to feedback.",
+    "Comparing the story-point velocity of different teams."
+   ],
+   "interview": [
+    {
+     "q": "How does Scrum differ from Kanban?",
+     "a": "Scrum commits to a goal for a fixed timebox and has defined roles. Kanban pulls items continuously and controls flow with work-in-progress limits.",
+     "level": "beginner"
+    },
+    {
+     "q": "A team has 12 items in progress and finishes 4 a week. What is the average cycle time?",
+     "a": "By Little's Law, 12 ÷ 4 = 3 weeks.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "requirements",
+   "section": "software-engineering",
+   "title": "Requirements Engineering",
+   "summary": "Finding out what a system must do and how well, then writing it so that it can be checked.",
+   "level": "beginner",
+   "prereqs": [
+    "software-lifecycle"
+   ],
+   "related": [
+    "uml",
+    "test-levels"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Requirements engineering is discovering, analysing, documenting, and validating what stakeholders need. Functional requirements describe behavior, and non-functional requirements describe qualities such as speed, security, and availability.",
+   "why": "Code that perfectly implements the wrong requirement is still waste. A vague requirement cannot be tested, so nobody can say when it is done.",
+   "mental": "A requirement is a promise with a measuring tape attached. If you cannot measure it, it is only a wish.",
+   "points": [
+    "A user story names a role, a goal, and a reason: \"As a student, I want to resume a lesson so that I do not lose my place.\"",
+    "Acceptance criteria turn a story into checks, often written as Given, When, Then.",
+    "\"Fast\" is not a requirement. \"95% of searches answer within 200 ms at 1,000 requests per second\" is.",
+    "Traceability links each requirement to its design, code, and tests."
+   ],
+   "steps": [
+    "Talk to the people who have the problem",
+    "Separate what they need from the solution they suggest",
+    "Write each need so that a test could check it",
+    "Rank needs by value and risk",
+    "Show a prototype and correct the list"
+   ],
+   "usage": [
+    "Contracts and tenders",
+    "Backlog refinement in product teams"
+   ],
+   "mistakes": [
+    "Recording a proposed solution as if it were the need.",
+    "Leaving performance, security, and accessibility unstated until the end."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between verification and validation?",
+     "a": "Verification asks whether the product matches its specification. Validation asks whether the specification matches what users actually need.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you make \"easy to use\" testable?",
+     "a": "Pick a task, a type of user, and a threshold, such as \"nine of ten first-time users can book a ticket in under two minutes without help\".",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "uml",
+   "section": "software-engineering",
+   "title": "UML and Modeling",
+   "summary": "Standard diagrams for showing a system's structure and behavior before, or instead of, reading its code.",
+   "level": "beginner",
+   "prereqs": [
+    "requirements",
+    "classes-objects"
+   ],
+   "related": [
+    "software-architecture"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "The Unified Modeling Language is a set of diagram types. Structural diagrams such as class and component diagrams show parts and relationships, and behavioral diagrams such as sequence, activity, and state diagrams show what happens over time.",
+   "why": "A good diagram settles in a minute what a paragraph leaves ambiguous. A shared notation means nobody has to explain the arrows.",
+   "mental": "Different maps of one city: the metro map and the street map are both right, and each leaves out what the other is for.",
+   "points": [
+    "A class diagram shows classes, attributes, operations, and associations with multiplicities such as 1 and 0..*.",
+    "A hollow triangle means inheritance. A filled diamond means composition, where the part cannot outlive the whole.",
+    "A sequence diagram reads top to bottom as time and shows messages between participants.",
+    "A state diagram shows which events move an object from one state to another."
+   ],
+   "steps": [
+    "Decide the one question the diagram must answer",
+    "Pick the diagram type that answers it",
+    "Draw only the parts that matter to the question",
+    "Check it against the code or a real scenario"
+   ],
+   "usage": [
+    "Explaining a design in a review",
+    "Documenting protocols and object life cycles"
+   ],
+   "mistakes": [
+    "Drawing every class in the system, so the picture explains nothing.",
+    "Letting diagrams go stale until they mislead."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between aggregation and composition?",
+     "a": "Both are whole–part links. In composition the part belongs to one whole and is destroyed with it. In aggregation the part can exist by itself or be shared.",
+     "level": "beginner"
+    },
+    {
+     "q": "Which diagram would you use to explain a login flow across three services?",
+     "a": "A sequence diagram, because the order of messages between participants is the point.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "software-architecture",
+   "section": "software-engineering",
+   "title": "Software Architecture Styles",
+   "summary": "The few structural decisions that are expensive to change later, and the common shapes they take.",
+   "level": "intermediate",
+   "prereqs": [
+    "solid-principles"
+   ],
+   "related": [
+    "microservices",
+    "api-design"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Architecture is the set of high-level parts, their responsibilities, and the rules for how they communicate. Common styles are layered, hexagonal, client–server, event-driven, pipe-and-filter, monolithic, and microservice.",
+   "why": "Architecture decides which changes will be easy. Choose a shape that puts a boundary around whatever is most likely to change.",
+   "mental": "Load-bearing walls. You can repaint a room at any time, but moving that wall means propping up the house.",
+   "points": [
+    "Layered: each layer calls only the one below. It is simple, but a change can ripple through every layer.",
+    "Hexagonal: the core logic defines ports, and databases or web frameworks plug in as adapters, so dependencies point inward.",
+    "A modular monolith deploys as one unit but keeps strict internal boundaries. It is often a better start than microservices.",
+    "Aim for high cohesion inside a module and low coupling between modules."
+   ],
+   "steps": [
+    "List the qualities the system must have",
+    "Rank them, because they conflict",
+    "Choose a style that favors the top ones",
+    "Record the decision and its cost",
+    "Test the riskiest assumption with a thin slice"
+   ],
+   "usage": [
+    "Starting a new product",
+    "Architecture decision records in long-lived codebases"
+   ],
+   "mistakes": [
+    "Splitting into services before knowing where the boundaries are.",
+    "Letting business rules import the web framework or the database driver."
+   ],
+   "interview": [
+    {
+     "q": "What is coupling, and why reduce it?",
+     "a": "Coupling is how much one module depends on the details of another. Less of it means a change stays local.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does hexagonal architecture make easier?",
+     "a": "Testing and replacing infrastructure, because the core depends on interfaces it owns and not on a specific database or framework.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "version-control",
+   "section": "software-engineering",
+   "title": "Version Control and Git",
+   "summary": "A history of every change, with branches so that people can work in parallel and merge the results.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "code-review",
+    "ci-cd"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Version control records snapshots of a project together with who changed what and why. Git is distributed: every clone holds the full history, and a commit is identified by a hash of its content and its parents.",
+   "why": "It lets you undo, compare, and work at the same time as others without overwriting them. It also answers the question \"why is this line here?\".",
+   "mental": "Save points in a game, except that you can branch from any of them and later join two playthroughs.",
+   "points": [
+    "A commit stores a full snapshot, not a difference. Unchanged files are shared between commits.",
+    "A branch is only a movable name that points at a commit.",
+    "Merge joins two histories with a new commit. Rebase replays your commits on a new base and gives them new hashes.",
+    "`git bisect` finds the commit that introduced a bug by binary search, so 1,000 commits need about 10 tests."
+   ],
+   "steps": [
+    "Create a branch from the main line",
+    "Commit small steps with clear messages",
+    "Fetch the latest main and resolve conflicts",
+    "Open a request so others can review",
+    "Merge, and delete the branch"
+   ],
+   "usage": [
+    "Every team codebase",
+    "Tracking infrastructure and documentation as code"
+   ],
+   "mistakes": [
+    "Rebasing commits that other people have already based work on.",
+    "Committing passwords or keys. They stay in the history even after the file is deleted."
+   ],
+   "interview": [
+    {
+     "q": "When would you merge rather than rebase?",
+     "a": "Merge when the branch is shared, because it keeps existing commits unchanged. Rebase private work when you want a straight history.",
+     "level": "beginner"
+    },
+    {
+     "q": "You committed a secret and pushed it. What do you do first?",
+     "a": "Revoke or rotate the secret. Rewriting history helps later, but copies may already exist.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "code-review",
+   "section": "software-engineering",
+   "title": "Code Review",
+   "summary": "Another person reads a change before it is merged, to catch problems and share knowledge.",
+   "level": "beginner",
+   "prereqs": [
+    "version-control"
+   ],
+   "related": [
+    "refactoring",
+    "test-levels"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Code review is a structured reading of a proposed change by someone who did not write it. It checks correctness, design, tests, and clarity, and leaves a second person who understands the code.",
+   "why": "Reviewers find problems that tests cannot express, such as a confusing name or a missing case. It also spreads knowledge, so one absence does not stop the team.",
+   "mental": "A second pilot reading the checklist aloud. The value is in a fresh pair of eyes, not in rank.",
+   "points": [
+    "Small changes get better reviews. Attention falls quickly past a few hundred lines.",
+    "Let tools check formatting and style, so people can discuss behavior and design.",
+    "Ask questions and give reasons. Say which comments must be fixed and which are only suggestions.",
+    "The author's description should say why the change exists, not only what it does."
+   ],
+   "steps": [
+    "The author describes the problem and the change",
+    "Automated checks run first",
+    "The reviewer reads the tests, then the code",
+    "Comments separate must-fix from nice-to-have",
+    "The author responds and the change is merged"
+   ],
+   "usage": [
+    "Pull requests in open-source and company repositories",
+    "Mentoring new team members"
+   ],
+   "mistakes": [
+    "Approving a large change because reading it is tiring.",
+    "Reviewing the person rather than the code."
+   ],
+   "interview": [
+    {
+     "q": "What do you look at first in a review?",
+     "a": "The purpose and the design. If the approach is wrong, comments on individual lines are wasted.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you keep reviews fast?",
+     "a": "Keep changes small, automate style checks, and agree on a response time.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "test-levels",
+   "section": "software-engineering",
+   "title": "Testing Levels and the Test Pyramid",
+   "summary": "Unit, integration, system, and acceptance tests: what each one can and cannot tell you.",
+   "level": "intermediate",
+   "prereqs": [
+    "testing-debugging"
+   ],
+   "related": [
+    "test-driven-development",
+    "ci-cd"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Tests differ in how much of the system they run. Unit tests check one piece in isolation, integration tests check that pieces work together, system tests exercise the whole product, and acceptance tests check it against what users need.",
+   "why": "Wide tests give confidence but are slow and hard to diagnose. Narrow tests are fast and precise but miss wiring mistakes. You need a deliberate mix.",
+   "mental": "Check each brick, then a wall, then the house. Testing only the house tells you it leaks, but not where.",
+   "points": [
+    "The pyramid suggests many unit tests, fewer integration tests, and very few end-to-end tests.",
+    "Black-box techniques include equivalence partitioning and boundary-value analysis. White-box techniques use the code, such as branch coverage.",
+    "100% line coverage proves that every line ran, not that any result was checked.",
+    "A regression test reproduces a bug before the fix, so that it cannot quietly return."
+   ],
+   "steps": [
+    "Write a unit test for the rule",
+    "Test the rule with the real database",
+    "Run one user journey through the whole system",
+    "Ask the customer to confirm the result"
+   ],
+   "usage": [
+    "Continuous integration pipelines",
+    "Safety standards that require evidence for each level"
+   ],
+   "mistakes": [
+    "Relying only on end-to-end tests, which are slow and fail for unrelated reasons.",
+    "Mocking so much that the test only checks the mocks."
+   ],
+   "interview": [
+    {
+     "q": "What does branch coverage catch that line coverage misses?",
+     "a": "An `if` without an `else`: one test can run every line while never exercising the case where the condition is false.",
+     "level": "intermediate"
+    },
+    {
+     "q": "A test passes and fails without code changes. What are likely causes?",
+     "a": "Shared state, real time or random values, test-order dependence, or waiting a fixed time for asynchronous work.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A field accepts ages 18 to 65. Boundary-value analysis tests 17, 18, 65, and 66, because off-by-one mistakes live at the edges."
+    }
+   ]
+  },
+  {
+   "slug": "test-driven-development",
+   "section": "software-engineering",
+   "title": "Test-Driven Development",
+   "summary": "Write a failing test, make it pass with the simplest code, then clean up.",
+   "level": "intermediate",
+   "prereqs": [
+    "test-levels"
+   ],
+   "related": [
+    "refactoring"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Test-driven development is a short loop. You state the next small behavior as a failing test, write just enough code to pass it, and then refactor while the tests stay green.",
+   "why": "Writing the test first forces you to design the interface from the caller's side. It also guarantees that the test is able to fail.",
+   "mental": "Climbing with a safety rope: fix the next anchor, step up, tidy the rope, and repeat.",
+   "points": [
+    "The cycle is red, green, refactor. Each turn takes minutes.",
+    "Seeing the test fail first proves that it checks something.",
+    "Tests should describe behavior and not private implementation details, or refactoring will break them.",
+    "It fits well-defined logic best. Exploratory interface or research code often starts with a throwaway spike."
+   ],
+   "steps": [
+    "Write one failing test",
+    "Run it and watch it fail",
+    "Write the simplest code that passes",
+    "Refactor with all tests green"
+   ],
+   "usage": [
+    "Parsers, pricing rules, and other precise logic",
+    "Fixing a bug by first reproducing it in a test"
+   ],
+   "mistakes": [
+    "Skipping the refactor step, which leaves working but messy code.",
+    "Writing many tests at once and losing the short feedback loop."
+   ],
+   "interview": [
+    {
+     "q": "Why must you see the test fail?",
+     "a": "A test that has never failed might be unable to, for example because it asserts nothing or runs the wrong code.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does TDD replace other testing?",
+     "a": "No. It drives design at the unit level. You still need integration, performance, security, and exploratory testing.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "refactoring",
+   "section": "software-engineering",
+   "title": "Refactoring and Technical Debt",
+   "summary": "Improving the structure of code without changing what it does, and deciding when that is worth the time.",
+   "level": "intermediate",
+   "prereqs": [
+    "test-levels",
+    "solid-principles"
+   ],
+   "related": [
+    "code-review"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Refactoring is a series of small, behavior-preserving changes that make code easier to understand and modify. Technical debt is the extra effort that future changes cost because of shortcuts in the current design.",
+   "why": "Code is read and changed far more often than it is written. Debt you never repay makes every feature slower.",
+   "mental": "Cooking in a kitchen. You can skip washing up once, but after a week you cannot find a clean pan.",
+   "points": [
+    "Common moves are extract function, rename, move method, and replace a conditional with polymorphism.",
+    "Common smells are duplicated code, long functions, large classes, and one change that touches many files.",
+    "Keep refactoring and behavior changes in separate commits, so that each is easy to review.",
+    "Debt can be a sensible loan, if you know about it, record it, and plan to pay it back."
+   ],
+   "steps": [
+    "Make sure tests cover the behavior",
+    "Name the smell you want to remove",
+    "Make one small change",
+    "Run the tests and commit",
+    "Repeat until the next feature is easy to add"
+   ],
+   "usage": [
+    "Preparing a legacy module for a new feature",
+    "Migrating between frameworks in steps"
+   ],
+   "mistakes": [
+    "Refactoring without tests, so nobody knows whether behavior changed.",
+    "Rewriting everything at once in place of small safe steps."
+   ],
+   "interview": [
+    {
+     "q": "When should you refactor?",
+     "a": "Just before a change that the current structure makes hard, or just after making something work. Code that never changes rarely needs it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the strangler pattern?",
+     "a": "Replacing an old system piece by piece behind the same interface, until nothing uses the old part and it can be removed.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "estimation",
+   "section": "software-engineering",
+   "title": "Estimation and Project Planning",
+   "summary": "Forecasting effort honestly, with ranges, and finding the tasks that decide the finish date.",
+   "level": "intermediate",
+   "prereqs": [
+    "agile-development"
+   ],
+   "related": [
+    "software-metrics"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Estimation predicts how much effort or time work will take, and planning orders that work around its dependencies. The critical path is the longest chain of dependent tasks, and it sets the earliest possible finish.",
+   "why": "Others make commitments based on your estimate. A range with stated assumptions is more useful than one confident wrong number.",
+   "mental": "A weather forecast: the honest answer is \"70% chance of rain\", and it improves as the day gets closer.",
+   "points": [
+    "Three-point (PERT) estimate: (optimistic + 4 × most likely + pessimistic) ÷ 6.",
+    "A task with slack can slip by that amount without moving the end date. Critical-path tasks have no slack.",
+    "Brooks's Law: adding people to a late project makes it later, because of training and communication.",
+    "Communication paths grow as n(n − 1) ÷ 2, so 5 people have 10 and 10 people have 45."
+   ],
+   "steps": [
+    "A task might take 2 days at best, 4 most likely, and 12 at worst.",
+    "The PERT estimate is (2 + 16 + 12) ÷ 6 = 5 days.",
+    "The standard deviation is (12 − 2) ÷ 6 ≈ 1.7 days."
+   ],
+   "usage": [
+    "Release planning",
+    "Bidding for fixed-price work"
+   ],
+   "mistakes": [
+    "Turning an estimate into a promise without discussing the uncertainty.",
+    "Estimating only the coding, and forgetting review, testing, and release."
+   ],
+   "interview": [
+    {
+     "q": "What is the critical path?",
+     "a": "The longest sequence of dependent tasks. Any delay on it delays the whole project.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use relative story points?",
+     "a": "People compare sizes more reliably than they predict hours, and the team's own history converts points into time.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "software-metrics",
+   "section": "software-engineering",
+   "title": "Software Metrics and Quality",
+   "summary": "Numbers that describe code and delivery, and how they mislead when they become targets.",
+   "level": "intermediate",
+   "prereqs": [
+    "test-levels"
+   ],
+   "related": [
+    "refactoring",
+    "estimation"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Software metrics measure a property of the product or the process, such as complexity, defect density, or how often you deploy. They are signals to investigate, not scores to maximize.",
+   "why": "Measurement shows where problems gather. In most systems, a small share of files causes a large share of the bugs.",
+   "mental": "A thermometer tells you there is a fever. It does not name the illness, and cooling the thermometer cures nobody.",
+   "points": [
+    "Cyclomatic complexity of a control-flow graph is E − N + 2P, or the number of decision points + 1 for one function.",
+    "Defect density is defects ÷ size, often per thousand lines of code.",
+    "The DORA delivery measures include deployment frequency, lead time for changes, change failure rate, and time to restore service.",
+    "Goodhart's Law: when a measure becomes a target, it stops being a good measure."
+   ],
+   "steps": [
+    "Software metrics measure a property of the product or the process, such as complexity, defect density, or how often you deploy.",
+    "A function has two `if` statements and one `while` loop.",
+    "That is 3 decision points, so its cyclomatic complexity is 4, and 4 tests are enough to cover a basis set of paths."
+   ],
+   "usage": [
+    "Choosing which modules to refactor first",
+    "Tracking whether delivery is improving"
+   ],
+   "mistakes": [
+    "Rewarding lines of code, which rewards writing more of it.",
+    "Reading a single number without its trend or context."
+   ],
+   "interview": [
+    {
+     "q": "What does high cyclomatic complexity suggest?",
+     "a": "Many independent paths, so the function is harder to test and understand. It is a candidate for splitting.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why pair speed metrics with stability metrics?",
+     "a": "Alone, speed can be improved by shipping broken changes. Watching failure rate and restore time shows whether the speed is real.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "api-design",
+   "section": "software-engineering",
+   "title": "API Design",
+   "summary": "Designing the surface other code depends on, so that it is easy to use and possible to change.",
+   "level": "intermediate",
+   "prereqs": [
+    "http",
+    "encapsulation"
+   ],
+   "related": [
+    "rest-apis",
+    "software-architecture"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "An application programming interface is a contract between a provider and its callers. Good design makes the common case simple, makes misuse hard, and leaves room to evolve without breaking anyone.",
+   "why": "You can rewrite an implementation in a week, but a published interface may have thousands of callers you cannot see.",
+   "mental": "A power socket. Nobody needs to know how the electricity is made, and changing the shape of the holes breaks every appliance.",
+   "points": [
+    "Be consistent in names, argument order, error formats, and paging.",
+    "Adding an optional field is usually safe. Removing, renaming, or changing the meaning of one breaks callers.",
+    "Semantic versioning is MAJOR.MINOR.PATCH, and a breaking change raises MAJOR.",
+    "Hyrum's Law: with enough users, every observable behavior will be depended on by somebody."
+   ],
+   "steps": [
+    "Write the code you wish callers could write",
+    "Turn that into names, inputs, and outputs",
+    "Define what happens on every error",
+    "Document it with a working example",
+    "Publish, then only add"
+   ],
+   "usage": [
+    "Public web services and SDKs",
+    "Boundaries between teams inside one company"
+   ],
+   "mistakes": [
+    "Exposing internal types, so that an internal change breaks callers.",
+    "Returning success with an error message hidden inside it."
+   ],
+   "interview": [
+    {
+     "q": "Which changes are backward compatible?",
+     "a": "Adding an endpoint, an optional parameter, or a response field that clients may ignore. Removing, renaming, or tightening validation is not.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you retire part of an API?",
+     "a": "Mark it as deprecated, document the replacement, measure who still uses it, give a deadline, and only then remove it.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "software-maintenance",
+   "section": "software-engineering",
+   "title": "Software Maintenance",
+   "summary": "Keeping a released system correct, secure, and useful as the world around it changes.",
+   "level": "beginner",
+   "prereqs": [
+    "software-lifecycle"
+   ],
+   "related": [
+    "refactoring",
+    "incident-response"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Maintenance is every change made after release. It is usually divided into corrective work that fixes faults, adaptive work that follows a changing environment, perfective work that improves features, and preventive work that avoids future problems.",
+   "why": "Software does not wear out, but its surroundings change: browsers, laws, dependencies, and users all move. Unmaintained software slowly stops working.",
+   "mental": "Owning a car, not buying one. The purchase is one day, and the servicing is ten years.",
+   "points": [
+    "Lehman's laws observe that a system in use must keep changing, and that its complexity grows unless work is done to reduce it.",
+    "Updating dependencies often, in small steps, is easier than one large jump years later.",
+    "An end-of-life dependency no longer gets security fixes, so it is a risk even if it still works.",
+    "Impact analysis asks what else a change could affect before you make it."
+   ],
+   "steps": [
+    "A report or an alert arrives",
+    "Reproduce the problem",
+    "Find what else the change could affect",
+    "Fix it and add a regression test",
+    "Release and watch"
+   ],
+   "usage": [
+    "Banking and government systems that run for decades",
+    "Security patching"
+   ],
+   "mistakes": [
+    "Assuming that a system nobody touches is safe.",
+    "Fixing the symptom without finding the cause."
+   ],
+   "interview": [
+    {
+     "q": "What kind of maintenance is supporting a new operating system version?",
+     "a": "Adaptive: the requirements are the same, but the environment changed.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why does maintenance cost more than development?",
+     "a": "It lasts far longer, and each change must respect existing behavior, data, and users.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "privacy-law",
+   "section": "software-engineering",
+   "title": "Privacy Law Basics for Developers",
+   "summary": "The rules that shape what personal data you may collect, keep, and share.",
+   "level": "intermediate",
+   "prereqs": [
+    "engineering-ethics",
+    "security-basics"
+   ],
+   "related": [
+    "access-control",
+    "data-reduction",
+    "mobile-power"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Privacy laws give people rights over data about them and give duties to those who use it. The European GDPR is a well-known model. It asks for a legal reason for each use, a clear purpose, and as little data as possible, kept no longer than needed.",
+   "why": "Data you never collected cannot leak. Adding deletion and export after launch is slow and expensive.",
+   "mental": "Borrowing a neighbor's key. You may use it for the purpose agreed, you keep it safe, and you give it back.",
+   "points": [
+    "Personal data is anything about an identifiable person, including an IP address in many cases.",
+    "Consent is only one legal basis. Others include a contract, a legal duty, and legitimate interests.",
+    "People can ask to see, correct, move, or delete their data, with some exceptions.",
+    "Under the GDPR, a breach is reported to the authority within 72 hours of learning of it where feasible, unless a risk to people is unlikely.",
+    "Replacing names with codes is pseudonymization. It is still personal data if someone can link it back.",
+    "Laws differ by place and field, such as HIPAA for health data in the United States. Ask a lawyer for real cases."
+   ],
+   "steps": [
+    "The team plans a feature and lists the data it needs",
+    "The team drops every field without a clear purpose",
+    "The team records the legal reason for each use",
+    "The app tells people plainly what it collects",
+    "The system limits who can read the data",
+    "The system deletes the data when its time is up",
+    "The team answers a request to see or erase it"
+   ],
+   "usage": [
+    "Sign-up forms and analytics",
+    "Choosing outside services"
+   ],
+   "mistakes": [
+    "Copying real customer data to a test system.",
+    "Calling data anonymous after removing names. Postcode, birth date, and sex together identify many people."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a controller and a processor?",
+     "a": "The controller decides why and how data is used. The processor handles it on the controller's instructions, such as a hosting company.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How should an app handle deletion in backups?",
+     "a": "Set a fixed lifetime for backups, keep a list of deleted people, and apply it again after any restore. Tell users about the delay.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A newsletter form asks for name, email, birthday, and phone. Sending the newsletter needs only the email. The team removes the rest, keeps the date of consent, and deletes an address 30 days after the person leaves. A leak would now expose one field for each person and not four."
+    }
+   ]
+  },
+  {
+   "slug": "formal-methods",
+   "section": "software-engineering",
+   "title": "Formal Methods and Program Proofs",
+   "summary": "Using mathematics to show that a program meets its specification for every input.",
+   "level": "advanced",
+   "prereqs": [
+    "propositional-logic",
+    "first-order-logic",
+    "test-levels"
+   ],
+   "related": [
+    "software-reliability",
+    "consensus",
+    "type-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "A formal specification states exactly what must hold. A proof or a model checker then shows that the program or design satisfies it. The basic form is the Hoare triple {P} C {Q}: if P holds and C runs and ends, then Q holds afterward.",
+   "why": "Tests can show a bug, but only for the inputs you tried. Some errors in locks and protocols appear once in a billion runs.",
+   "mental": "Checking a bridge by calculation, in place of driving many trucks over it and hoping you tried the worst one.",
+   "points": [
+    "A precondition is what the caller must provide. A postcondition is what the code promises.",
+    "A loop invariant is true before the loop and after each round. At the end it gives the result.",
+    "To prove that a loop ends, find a whole number that falls each round and cannot go below zero.",
+    "A model checker explores every reachable state of a finite model and shows a failing path if there is one.",
+    "The proof covers the specification. A wrong specification gives a proven wrong program."
+   ],
+   "steps": [
+    "The engineer writes what must always be true",
+    "The engineer models the steps of the design",
+    "The checker starts from the first state",
+    "The checker explores every possible next state",
+    "The checker finds a state that breaks the rule",
+    "The checker prints the exact steps that led there",
+    "The engineer fixes the design and runs it again"
+   ],
+   "usage": [
+    "Cloud protocols and lock designs",
+    "Aircraft, trains, and secure kernels"
+   ],
+   "mistakes": [
+    "Trying to prove a whole large system. Choose the small part where failure is worst.",
+    "Forgetting that the model leaves things out, such as a full disk or a lost message."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between partial and total correctness?",
+     "a": "Partial correctness says the result is right if the program ends. Total correctness also proves that it ends.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why do model checkers struggle with large systems?",
+     "a": "The number of states multiplies with every new variable or process. This is called state explosion.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The loop s = 0, i = 0, while i < n: s = s + a[i], i = i + 1 has the invariant s = sum of the first i items. It holds at the start, where both are 0. Each round adds item i and raises i by one, so it still holds. At the end i = n, so s is the sum of all n items. The value n − i falls to 0, so the loop ends."
+    }
+   ]
+  },
+  {
+   "slug": "process-models",
+   "section": "software-engineering",
+   "title": "Process Models: Waterfall, V-Model, and Spiral",
+   "summary": "Different ways to order the same work of specifying, designing, building, and testing software.",
+   "level": "beginner",
+   "prereqs": [
+    "software-lifecycle"
+   ],
+   "related": [
+    "agile-development",
+    "risk-management",
+    "test-levels"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "A process model says which activities a software project does, in what order, and when it checks the result. The waterfall runs phases once in sequence, the V-model pairs each phase with a test level, and the spiral repeats short cycles driven by risk.",
+   "why": "The order of work decides when mistakes are found. A wrong requirement found after release costs far more to fix than one found in the first weeks.",
+   "mental": "Building a house from finished blueprints, against cooking a new dish and tasting it as you go.",
+   "points": [
+    "Waterfall fits stable, well-understood requirements. Its weakness is late feedback, because working software appears near the end.",
+    "The V-model matches requirements with acceptance tests, system design with system tests, architecture with integration tests, and modules with unit tests.",
+    "In the spiral, each loop sets goals, studies the largest risks, builds something to reduce them, and plans the next loop.",
+    "Incremental delivery adds one finished slice at a time. Iterative development improves the same part again and again. Agile teams do both.",
+    "A throwaway prototype answers a question and is discarded. An evolutionary prototype grows into the product, so it needs product quality."
+   ],
+   "steps": [
+    "The team lists its goals and what is still uncertain",
+    "Uncertain needs make late feedback expensive",
+    "The team picks shorter cycles to get feedback early",
+    "Each cycle builds and checks a small part",
+    "Users react to something real",
+    "Their feedback changes the plan for the next cycle",
+    "Risk falls as each cycle removes one unknown"
+   ],
+   "usage": [
+    "Choosing how to run a new project",
+    "Safety-critical work, where the V-model links each requirement to a test"
+   ],
+   "mistakes": [
+    "Thinking the V-model tests everything only at the end. Its test plans are written during the matching phase on the left side.",
+    "Calling any repeated work a spiral. The spiral is defined by risk analysis at the start of every loop."
+   ],
+   "interview": [
+    {
+     "q": "When is a waterfall a sensible choice?",
+     "a": "When requirements are fixed and well understood, changes are rare, and formal approval of each phase is needed, for example in some regulated hardware projects.",
+     "level": "beginner"
+    },
+    {
+     "q": "What makes the spiral model different from simple iteration?",
+     "a": "Each loop begins by finding the biggest risk and choosing work that reduces it. Plain iteration may simply repeat the same steps.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 12-month waterfall project shows users the product in month 11. If they reject a feature specified in month 1, about 10 months of work rest on a wrong idea. With monthly increments, the same feature is shown at the end of month 1 and at most about 1 month of work is lost."
+    }
+   ]
+  },
+  {
+   "slug": "critical-path",
+   "section": "software-engineering",
+   "title": "Project Scheduling and the Critical Path",
+   "summary": "Finding which tasks decide the finish date by working through their dependencies forward and backward.",
+   "level": "intermediate",
+   "prereqs": [
+    "estimation",
+    "topological-sort"
+   ],
+   "related": [
+    "risk-management",
+    "process-models"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "The critical path method treats a project as a network of tasks with durations and dependencies. It computes the earliest and latest time each task can start, and the tasks with no spare time form the critical path.",
+   "why": "A manager who knows the critical path knows where a one-day delay moves the whole delivery, and where it changes nothing.",
+   "mental": "Cooking dinner. The slow roast sets the time you eat, and you can chop the salad any time while it is in the oven.",
+   "points": [
+    "Forward pass: earliest start is the largest earliest finish among the tasks before it. Earliest finish is earliest start plus duration.",
+    "Backward pass: latest finish is the smallest latest start among the tasks after it. Latest start is latest finish minus duration.",
+    "Slack is latest start minus earliest start. Critical tasks have zero slack.",
+    "Shortening a task off the critical path does not finish the project sooner. Shortening a critical task helps only until another path becomes the longest.",
+    "A Gantt chart draws the same schedule as bars on a calendar.",
+    "The method assumes enough people for parallel tasks. If two tasks need the same person, the real schedule is longer."
+   ],
+   "steps": [
+    "List the tasks, their durations, and their dependencies",
+    "Order the tasks so that each follows its dependencies",
+    "Go forward to find each earliest start and finish",
+    "The largest finish is the project length",
+    "Go backward to find each latest start and finish",
+    "Subtract the starts to get the slack",
+    "The tasks with zero slack form the critical path"
+   ],
+   "complexity": {
+    "time": "O(V + E)",
+    "space": "O(V)",
+    "tradeoffs": [
+     "One forward and one backward pass over V tasks and E dependencies; it ignores limits on people."
+    ]
+   },
+   "usage": [
+    "Planning releases with many dependent teams",
+    "Construction and engineering projects"
+   ],
+   "mistakes": [
+    "Adding up all durations. Parallel tasks overlap, so the length is the longest path, not the total.",
+    "Treating slack as private to one task. Tasks on the same path share it, so using it early leaves less for later ones."
+   ],
+   "interview": [
+    {
+     "q": "Can a project have two critical paths?",
+     "a": "Yes. If two paths tie for the longest length, both are critical, and both must be shortened to finish sooner.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why must the dependency graph have no cycle?",
+     "a": "A cycle would mean a task must finish before it can start, so no valid order exists.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Tasks in days: A 3; B 4 after A; C 2 after A; D 5 after B and C; E 4 after C; F 2 after D and E. Forward: A ends 3, B ends 7, C ends 5, D runs 7 to 12, E runs 5 to 9, and F runs 12 to 14. The project takes 14 days on the path A-B-D-F. Backward: C may end as late as day 7, so its slack is 2. E may end on day 12, so its slack is 3."
+    }
+   ]
+  },
+  {
+   "slug": "risk-management",
+   "section": "software-engineering",
+   "title": "Project Risk Management",
+   "summary": "Listing what could go wrong, ranking it, and acting before it happens.",
+   "level": "beginner",
+   "prereqs": [
+    "software-lifecycle"
+   ],
+   "related": [
+    "critical-path",
+    "process-models",
+    "threat-modeling"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "A risk is an uncertain event that would harm the project if it happened. Risk management finds such events early, estimates their probability and impact, chooses a response for each, and watches for signs that they are starting.",
+   "why": "Most project failures come from problems somebody already suspected. Writing them down with an owner turns a worry into a planned action.",
+   "mental": "Packing for a hike. You cannot stop the rain, but you can check the forecast, carry a coat, and know the way back.",
+   "points": [
+    "Risk exposure = probability × loss. It lets you compare a rare disaster with a common nuisance.",
+    "Four responses: avoid it by changing the plan, reduce its probability or impact, transfer it by contract or insurance, or accept it knowingly.",
+    "Risk reduction leverage = (exposure before − exposure after) ÷ cost of the action. Above 1, the action saves more than it costs on average.",
+    "A mitigation acts before the event. A contingency plan says what to do after it, and a trigger tells you when to start.",
+    "Keep a risk register with the event, its cause, probability, impact, response, owner, and review date."
+   ],
+   "steps": [
+    "The team asks what could stop the project",
+    "Each risk gets a probability and a loss",
+    "Multiplying them gives the exposure",
+    "The largest exposures move to the top",
+    "The team chooses a response and names an owner",
+    "A trigger warns that the risk is becoming real",
+    "The owner starts the contingency plan"
+   ],
+   "usage": [
+    "Planning large projects and migrations",
+    "Deciding which prototype to build first"
+   ],
+   "mistakes": [
+    "Writing the register once and never opening it again. Probabilities change every few weeks.",
+    "Listing problems that have already happened. Those are issues to solve now, not risks."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a risk and an issue?",
+     "a": "A risk may happen, so you plan for it. An issue has already happened, so you deal with it.",
+     "level": "beginner"
+    },
+    {
+     "q": "Is accepting a risk careless?",
+     "a": "No, if it is a decision. When a response costs more than the exposure, recording the risk and accepting it is reasonable.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A supplier's payment service may be late with probability 0.3, costing 40,000 dollars. Exposure is 0.3 × 40,000 = 12,000. A 3,000-dollar adapter for a second supplier cuts the probability to 0.05, so the exposure becomes 2,000. Leverage is (12,000 − 2,000) ÷ 3,000 = 3.3, so the adapter is worth building."
+    }
+   ]
+  },
+  {
+   "slug": "cocomo",
+   "section": "software-engineering",
+   "title": "COCOMO: Estimating Effort from Size",
+   "summary": "A formula that turns the expected size of a program into effort, time, and team size.",
+   "level": "intermediate",
+   "prereqs": [
+    "estimation"
+   ],
+   "related": [
+    "function-points",
+    "software-metrics"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "COCOMO, the Constructive Cost Model, is a set of formulas fitted to data from past projects. Basic COCOMO takes the size in thousands of lines of code (KLOC) and gives effort in person-months, then turns effort into calendar months.",
+   "why": "It shows two facts that intuition misses: effort grows faster than size, and calendar time grows much more slowly than effort.",
+   "mental": "A moving company that quotes from the number of rooms. It has seen many moves, so size alone gives a useful first guess.",
+   "points": [
+    "Effort E = a × KLOC^b person-months. Time T = c × E^d months. Average staff = E ÷ T.",
+    "Organic (small team, familiar work): a 2.4, b 1.05, c 2.5, d 0.38.",
+    "Semi-detached (mixed experience): a 3.0, b 1.12, c 2.5, d 0.35. Embedded (tight constraints): a 3.6, b 1.20, c 2.5, d 0.32.",
+    "Because b is above 1, doubling the size more than doubles the effort. This reflects extra communication and integration.",
+    "Intermediate COCOMO multiplies effort by cost drivers such as required reliability and team skill. COCOMO II updated the model for later methods.",
+    "The numbers were fitted to old projects. Calibrate a and b with your own history before trusting them."
+   ],
+   "steps": [
+    "Estimate the size in thousands of lines",
+    "Choose the project class that fits",
+    "Raise the size to the class exponent",
+    "Multiply by the class constant to get effort",
+    "Put the effort into the time formula",
+    "Divide effort by time to get the average staff",
+    "Compare the result with similar past projects"
+   ],
+   "usage": [
+    "Early budgets and bids",
+    "Comparing an estimate from the team with one from past data"
+   ],
+   "mistakes": [
+    "Dividing effort by a chosen team size to get any schedule you like. The time formula says what is realistic.",
+    "Trusting two decimals. The size itself is a guess, and an error in size passes straight into the effort."
+   ],
+   "interview": [
+    {
+     "q": "Why is effort measured in person-months and not months?",
+     "a": "One person-month is the work of one person for one month. Work and calendar time differ because people work in parallel but must coordinate.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the hardest input to supply?",
+     "a": "The size, because the lines are not written yet. Teams often count function points first and convert them.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An organic project of 32 KLOC. 32^1.05 is about 38.1, so effort is 2.4 × 38.1 = 91 person-months. Time is 2.5 × 91^0.38, about 13.9 months. Average staff is 91 ÷ 13.9, about 6.6 people. Hiring 91 people would not finish it in one month."
+    }
+   ]
+  },
+  {
+   "slug": "function-points",
+   "section": "software-engineering",
+   "title": "Function Point Analysis",
+   "summary": "Measuring the size of software by what it does for the user, before any code exists.",
+   "level": "intermediate",
+   "prereqs": [
+    "estimation",
+    "requirements"
+   ],
+   "related": [
+    "cocomo",
+    "software-metrics"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Function point analysis counts five kinds of things a system offers: inputs, outputs, inquiries, internal files, and files shared from other systems. Each count is multiplied by a weight and added to give a size that does not depend on the programming language.",
+   "why": "Lines of code are known only at the end and reward wordy code. Function points can be counted from the requirements, so they help when an estimate is needed most.",
+   "mental": "Judging the size of a restaurant from its menu and tables, not from how many steps the cook takes.",
+   "points": [
+    "Average weights: external inputs 4, external outputs 5, external inquiries 4, internal files 10, external interface files 7.",
+    "Each item can also be rated simple or complex, with a lower or higher weight.",
+    "The sum is the unadjusted function point count (UFP).",
+    "Fourteen system characteristics are scored 0 to 5. The adjustment factor is 0.65 + 0.01 × their total, so it lies between 0.65 and 1.35.",
+    "Adjusted function points = UFP × adjustment factor. Productivity can then be given as function points per person-month.",
+    "Counting needs training. Two untrained people can give clearly different totals for the same system."
+   ],
+   "steps": [
+    "Read the requirements and mark the system boundary",
+    "Count the five kinds of functions crossing or inside it",
+    "Multiply each count by its weight",
+    "Add the products to get the unadjusted total",
+    "Score the fourteen system characteristics",
+    "Turn the scores into an adjustment factor",
+    "Multiply to get the final size"
+   ],
+   "usage": [
+    "Pricing contracts by delivered function",
+    "Feeding a size into an effort model"
+   ],
+   "mistakes": [
+    "Counting database tables or screens one by one. The method counts what the user sees as one logical function or data group.",
+    "Comparing productivity between teams that count by different rules."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between an output and an inquiry?",
+     "a": "An inquiry simply retrieves stored data. An output also processes it, for example by calculating a total.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why do function points not depend on the language?",
+     "a": "They measure what the user gets, not how it is written. The same report has the same count in C or Python.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A library system has 20 inputs, 10 outputs, 15 inquiries, 6 internal files, and 2 interface files, all average. UFP = 20×4 + 10×5 + 15×4 + 6×10 + 2×7 = 80 + 50 + 60 + 60 + 14 = 264. The characteristics total 40, so the factor is 0.65 + 0.40 = 1.05. The size is 264 × 1.05 = 277.2 function points. At 12 points per person-month, that is about 23 person-months."
+    }
+   ]
+  },
+  {
+   "slug": "white-box-testing",
+   "section": "software-engineering",
+   "title": "White-Box Testing and Cyclomatic Complexity",
+   "summary": "Designing tests from the code itself, so that its statements, branches, and paths are really exercised.",
+   "level": "intermediate",
+   "prereqs": [
+    "test-levels"
+   ],
+   "related": [
+    "black-box-testing",
+    "test-driven-development",
+    "software-metrics"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "White-box testing uses the inside of a program to choose test cases. Coverage measures say how much of the code the tests ran, and cyclomatic complexity counts the independent paths through a function.",
+   "why": "A test suite can pass while half the code never runs. Coverage points at the untested parts, and complexity warns which functions need the most tests.",
+   "mental": "Checking a building with its floor plan in hand, so that you can tick off every corridor and door.",
+   "points": [
+    "Statement coverage: every line runs. Branch coverage: every decision goes both ways. Full branch coverage implies full statement coverage, but not the reverse.",
+    "Condition coverage makes each simple condition true and false. MC/DC also shows that each condition can change the decision by itself, and it is used in avionics.",
+    "Cyclomatic complexity V = E − N + 2 for one connected flow graph with E edges and N nodes.",
+    "For structured code, V is also the number of binary decisions plus 1.",
+    "Basis path testing uses V tests, one per independent path. Covering every path is usually impossible, because loops create too many.",
+    "Coverage shows what was not tested. It does not show that the results were checked."
+   ],
+   "steps": [
+    "Draw the function as nodes and edges",
+    "Count the decisions and add one",
+    "The result tells how many basis paths exist",
+    "Pick inputs that force each path",
+    "Run the tests with a coverage tool",
+    "Uncovered branches show what is missing",
+    "Add tests, or remove code that cannot run"
+   ],
+   "usage": [
+    "Unit testing in continuous integration",
+    "Certifying safety-critical software"
+   ],
+   "mistakes": [
+    "Treating 100% coverage as proof of correctness. A missing requirement has no line to cover.",
+    "Counting a compound condition such as a and b as one decision when the metric in use counts each condition."
+   ],
+   "interview": [
+    {
+     "q": "Why does statement coverage miss an if without else?",
+     "a": "A true test runs every line. The case where the body is skipped has no line of its own, so nothing reports it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What should you do with a function of complexity 30?",
+     "a": "Split it. Smaller functions need fewer tests each, and they are easier to read and change.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A shipping function has three separate if statements without else: member, heavy, and abroad. The complexity is 3 + 1 = 4. One test with all three true runs every statement, so statement coverage is 100%. The false side of each if has not run, so branch coverage is 3 of 6, or 50%. A second test with all three false raises it to 100%. All combinations would need 2 × 2 × 2 = 8 tests."
+    }
+   ]
+  },
+  {
+   "slug": "black-box-testing",
+   "section": "software-engineering",
+   "title": "Black-Box Testing: Partitions and Boundaries",
+   "summary": "Choosing a few strong tests from the specification, without looking at the code.",
+   "level": "beginner",
+   "prereqs": [
+    "test-levels",
+    "requirements"
+   ],
+   "related": [
+    "white-box-testing",
+    "test-driven-development"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Black-box testing treats a program as a closed box with inputs and outputs. Equivalence partitioning splits the inputs into groups that should behave alike, and boundary value analysis tests the edges of those groups, where mistakes gather.",
+   "why": "You can never test every input. These methods pick a small set of tests that still has a good chance of finding the bug.",
+   "mental": "Testing a height limit at a ride. You need someone just under the line, someone just on it, and one tall person, not a hundred tall people.",
+   "points": [
+    "Make partitions for invalid input too: too small, too large, empty, and the wrong type.",
+    "One test per partition is the minimum. Test only one invalid value at a time, or one error may hide another.",
+    "For a range from a to b, two-value boundary testing uses a − 1, a, b, and b + 1. Three-value testing also uses a + 1 and b − 1.",
+    "Decision tables suit rules that combine conditions. With n yes-or-no conditions there are 2^n rule columns before merging.",
+    "State transition testing suits systems that remember, such as a login that locks after three failures.",
+    "Pairwise testing covers every pair of option values with far fewer tests than all combinations."
+   ],
+   "steps": [
+    "Read the rule in the specification",
+    "Split the inputs into groups treated the same way",
+    "Find the edges between the groups",
+    "Choose one value inside each group",
+    "Add the values on both sides of each edge",
+    "Write the expected result before running",
+    "A difference reveals a bug or an unclear rule"
+   ],
+   "usage": [
+    "Testing forms, prices, and business rules",
+    "Acceptance testing by people who did not write the code"
+   ],
+   "mistakes": [
+    "Testing many values from the middle of one partition. They repeat the same check.",
+    "Working out the expected result by running the program. That only proves the program equals itself."
+   ],
+   "interview": [
+    {
+     "q": "Why do bugs gather at boundaries?",
+     "a": "Programmers mix up < and <=, or start a count at the wrong number. Such errors change the result only at the edge.",
+     "level": "beginner"
+    },
+    {
+     "q": "When is a decision table better than partitions?",
+     "a": "When the result depends on a combination of conditions, such as member and large order, and not on one value at a time.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A ticket is half price for ages 5 to 12, and ages below 0 or above 120 are rejected. The partitions are below 0, 0 to 4, 5 to 12, 13 to 120, and above 120. That gives 5 tests such as −3, 2, 8, 40, 130. The boundary tests are −1, 0, 4, 5, 12, 13, 120, 121. A coder who wrote age > 5 passes the test at 8 but fails at 5."
+    }
+   ]
+  },
+  {
+   "slug": "software-documentation",
+   "section": "software-engineering",
+   "title": "Software Documentation",
+   "summary": "Writing down what readers need to use, change, and run a system, and keeping it true.",
+   "level": "beginner",
+   "prereqs": [
+    "software-lifecycle"
+   ],
+   "related": [
+    "api-design",
+    "code-review",
+    "software-maintenance"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Documentation is every written aid that explains software: guides for users, references for callers, design notes for maintainers, and runbooks for operators. Good documentation starts from a reader and a question, not from the code.",
+   "why": "Code shows what a program does, but not why it was built that way. Without notes, that knowledge leaves when its author leaves.",
+   "mental": "Signs in a hospital. Visitors, staff, and repair crews each need different signs, and a wrong sign is worse than none.",
+   "points": [
+    "Four kinds serve different needs: a tutorial teaches, a how-to guide solves one task, a reference lists facts, and an explanation gives reasons.",
+    "A README should say what the project is, how to install it, how to run it, and where to get help.",
+    "An architecture decision record holds one decision in a page: the context, the choice, the alternatives, and the consequences.",
+    "Comments should explain why. Let clear names and small functions show what.",
+    "Keep documents next to the code and change both in the same review, so they do not drift apart.",
+    "Generate references from code or schemas where possible, and run the examples as tests."
+   ],
+   "steps": [
+    "A reader arrives with a question",
+    "The title tells them which page fits",
+    "The page gives the shortest correct answer first",
+    "An example shows it working",
+    "The reader tries it and succeeds",
+    "A code change breaks the example",
+    "The automatic check fails, so the page is fixed"
+   ],
+   "usage": [
+    "Public libraries and APIs",
+    "Handing a system to a new team"
+   ],
+   "mistakes": [
+    "Repeating the code in words, such as writing add one to i beside i = i + 1.",
+    "Mixing a tutorial with a full reference. Beginners get lost, and experts cannot find the fact they need."
+   ],
+   "interview": [
+    {
+     "q": "What does a decision record give that the code cannot?",
+     "a": "The reasons and the rejected options. It stops a later team from repeating an experiment that already failed.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you stop documents from going stale?",
+     "a": "Store them with the code, review them in the same change, test the examples, and delete pages nobody needs.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A team spends 20 minutes explaining the setup to each new person and has 15 joiners a year. That is 300 minutes a year. Writing a tested setup page takes 90 minutes, and each joiner then needs 5 minutes of help, or 75 minutes in total. The first year costs 165 minutes instead of 300, and later years cost 75 plus small updates."
+    }
+   ]
+  },
+  {
+   "slug": "open-source-licenses",
+   "section": "software-engineering",
+   "title": "Open Source and Software Licenses",
+   "summary": "What you may do with other people's code, and what you owe in return.",
+   "level": "beginner",
+   "prereqs": [
+    "version-control"
+   ],
+   "related": [
+    "supply-chain-security",
+    "engineering-ethics",
+    "package-management"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Open source software comes with a license that lets anyone use, study, change, and share the source code. The license is a legal permission with conditions. Code published without any license is still protected by copyright, so others may not freely reuse it.",
+   "why": "Modern programs contain hundreds of open source packages. Breaking one license can force a company to remove code or face a legal claim.",
+   "mental": "Borrowing a recipe. Some cooks ask only for their name on the card. Others ask that any improved recipe you hand out be shared too.",
+   "points": [
+    "Permissive licenses such as MIT, BSD, and Apache 2.0 allow use in closed products if you keep the notices. Apache 2.0 also grants patent rights.",
+    "Strong copyleft, such as the GPL, says that if you distribute a program built from the code, you must offer its source under the same license.",
+    "Weak copyleft, such as the LGPL and MPL, limits that duty to the library or the files themselves.",
+    "The AGPL extends the duty to people who use a modified version over a network.",
+    "Private use of GPL code creates no duty to publish. The duty starts when you distribute the program.",
+    "Licenses can conflict. GPL version 2 only code cannot be combined with Apache 2.0 code in one distributed program."
+   ],
+   "steps": [
+    "A developer finds a useful package",
+    "They read the license file",
+    "The license names its conditions",
+    "The team checks how the product will be distributed",
+    "The conditions either fit or conflict with that plan",
+    "The team adopts it and keeps the notices",
+    "A tool lists every license in each build"
+   ],
+   "usage": [
+    "Choosing dependencies for a product",
+    "Publishing your own project"
+   ],
+   "mistakes": [
+    "Thinking that code on a public website is free to use. No license means no permission.",
+    "Checking only direct packages. A package you never chose may arrive through another one."
+   ],
+   "interview": [
+    {
+     "q": "Can open source software be sold?",
+     "a": "Yes. Open source licenses allow charging money. Under copyleft, the buyers must also receive the source and the right to share it.",
+     "level": "beginner"
+    },
+    {
+     "q": "Which license should a small library use if wide use is the goal?",
+     "a": "A permissive one such as MIT or Apache 2.0, because closed and open projects can both adopt it. Apache 2.0 adds a clear patent grant.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A team ships a closed desktop app with three libraries. Library A is MIT, so they include its copyright notice. Library B is LGPL and linked dynamically, so they offer the source of B and let users replace it. Library C is GPL. Shipping C inside the closed app would require releasing the whole app under the GPL, so they choose another library."
+    }
+   ]
+  },
+  {
+   "slug": "engineering-ethics",
+   "section": "software-engineering",
+   "title": "Ethics in Software Engineering",
+   "summary": "Deciding what should be built, and not only what can be built.",
+   "level": "beginner",
+   "prereqs": [
+    "software-lifecycle"
+   ],
+   "related": [
+    "data-privacy",
+    "requirements",
+    "open-source-licenses"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Engineering ethics is the study of a builder's duties to the people affected by the work. For software it covers safety, honesty, privacy, fairness, and speaking up, and professional bodies such as the ACM and IEEE publish codes that describe these duties.",
+   "why": "One decision in code can affect millions of people who never agreed to it. The person who writes it may be the only one able to see the danger.",
+   "mental": "A bridge engineer. The client pays the bill, but the engineer also owes safety to every stranger who will cross.",
+   "points": [
+    "The public interest comes first, ahead of the employer's and your own.",
+    "Look at everyone affected, including people who never use the system, such as someone refused a loan by it.",
+    "Common pressures are deadlines, unclear ownership, and the belief that somebody else will check.",
+    "Dark patterns are designs that trick people, for example by hiding the cancel button. They may be effective and still wrong.",
+    "Raise a concern with facts, in writing, and with an alternative. Go further up if the danger is serious and ignored.",
+    "The law is a minimum. An act can be legal and still harm people."
+   ],
+   "steps": [
+    "A request arrives that could affect people",
+    "You list everyone it could touch",
+    "You ask how each could be harmed",
+    "You check the law and the professional code",
+    "You propose a safer option with evidence",
+    "The team decides and records the reasons",
+    "Results are watched after release"
+   ],
+   "usage": [
+    "Health, finance, and transport software",
+    "Reviewing automated decisions about people"
+   ],
+   "mistakes": [
+    "Believing that software is neutral. Its data, goals, and defaults are all choices made by people.",
+    "Waiting until launch to raise a concern, when changing course costs the most."
+   ],
+   "interview": [
+    {
+     "q": "You are told to ship despite a known safety bug. What do you do first?",
+     "a": "Explain the danger in writing with evidence and offer options, such as a delay or switching the feature off. If it is ignored and people may be hurt, use the formal routes above your manager.",
+     "level": "beginner"
+    },
+    {
+     "q": "Does user consent make every use of data ethical?",
+     "a": "No. Consent hidden in long terms is weak. The use should also be necessary, expected, and safe.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A hiring filter approves 60 of 100 applicants from group A and 30 of 100 from group B with similar skills. The rates are 60% and 30%, a ratio of 0.5. The developer reports it, finds that the model favors a hobby listed mostly by group A, removes that input, and retests. The new rates are 52% and 48%, a ratio of 0.92. The team adds this check to every release."
+    }
+   ]
+  },
+  {
+   "slug": "domain-driven-design",
+   "section": "software-engineering",
+   "title": "Domain-Driven Design",
+   "summary": "Shaping software around the ideas and words of the business it serves.",
+   "level": "advanced",
+   "prereqs": [
+    "software-architecture",
+    "coupling-cohesion"
+   ],
+   "related": [
+    "microservices",
+    "event-driven-architecture",
+    "requirements"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Domain-driven design builds a model of the business problem together with its experts and keeps the code in line with that model. A large system is split into bounded contexts, and inside each one every word has a single exact meaning.",
+   "why": "Many failures are failures of understanding. When developers and experts use the same words, a wrong rule is noticed in conversation and not in production.",
+   "mental": "Maps of one city. The metro map and the hiking map both show the station, but each keeps only what its reader needs.",
+   "points": [
+    "Ubiquitous language: the same terms appear in talks, tests, class names, and screens.",
+    "An entity has an identity that lasts, such as an order number. A value object is defined only by its values, such as an amount of money, and never changes.",
+    "An aggregate is a group of objects changed together through one root. One transaction should change one aggregate.",
+    "Other aggregates are referred to by ID, and they are kept in step with domain events.",
+    "A context map shows how bounded contexts connect. An anti-corruption layer translates, so that a foreign model does not leak in.",
+    "Use the full method for complex core rules. Simple data entry does not need it."
+   ],
+   "steps": [
+    "Developers and experts describe a real case together",
+    "They agree on exact words for it",
+    "A word with two meanings reveals two contexts",
+    "Each context gets its own model",
+    "Aggregates protect the rules inside a context",
+    "An event tells other contexts what happened",
+    "They translate it into their own words"
+   ],
+   "usage": [
+    "Insurance, banking, and logistics systems",
+    "Deciding where to split a monolith"
+   ],
+   "mistakes": [
+    "Making one giant Product class for the whole company. Every team then breaks every other team.",
+    "Building large aggregates. They lock more data and cause more conflicts between users."
+   ],
+   "interview": [
+    {
+     "q": "How do you find a boundary between contexts?",
+     "a": "Listen for a word that changes meaning or a rule that only one group cares about. Team boundaries are another clue.",
+     "level": "advanced"
+    },
+    {
+     "q": "Is a bounded context the same as a microservice?",
+     "a": "No. It is a boundary of meaning. It can be a module in one program, although it often makes a good service boundary.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "In a shop, sales says product and means a price and a photo, while the warehouse means a weight and a shelf. Two contexts result. In sales, Order is the root over its lines, with a rule that the total may not pass 5,000 dollars. A line of 4,800 exists. Adding 300 goes through Order, which computes 5,100 and refuses. When an order is placed, the event OrderPlaced carries the order ID, and the warehouse creates its own Shipment."
+    }
+   ]
+  },
+  {
+   "slug": "software-reliability",
+   "section": "software-engineering",
+   "title": "Quality Assurance and Software Reliability",
+   "summary": "Building quality into the process, and measuring how often software fails.",
+   "level": "intermediate",
+   "prereqs": [
+    "test-levels",
+    "probability-distributions"
+   ],
+   "related": [
+    "software-metrics",
+    "service-level-objectives",
+    "risk-management"
+   ],
+   "tags": [
+    "core-concept",
+    "software-engineering"
+   ],
+   "what": "Quality assurance improves the way work is done so that fewer defects are made, while quality control finds defects in the result. Reliability is the probability that a system runs without failure for a given time under given conditions.",
+   "why": "Users judge a system by its failures. A measured failure rate tells you whether to release, to keep testing, or to change the design.",
+   "mental": "A bakery. Assurance is a clean kitchen and a good recipe. Control is tasting the bread before it is sold.",
+   "points": [
+    "A fault is a defect in the code. A failure is the wrong behavior a user sees. A fault may stay hidden for years.",
+    "MTTF is the mean time to failure, MTTR is the mean time to repair, and MTBF = MTTF + MTTR.",
+    "Availability = MTTF ÷ (MTTF + MTTR). Faster repair helps as much as rarer failure.",
+    "With a constant failure rate λ, reliability over time t is R(t) = e^(−λt), and MTTF = 1 ÷ λ.",
+    "Parts that are all needed multiply: R = R1 × R2. Two independent copies, where one is enough, give 1 − (1 − R1)(1 − R2).",
+    "Defect removal efficiency = defects found before release ÷ all defects found, before and after."
+   ],
+   "steps": [
+    "The team defines what counts as a failure",
+    "The system runs under realistic use",
+    "Failures and repair times are recorded",
+    "The averages give MTTF and MTTR",
+    "The formulas give availability and reliability",
+    "The result is compared with the target",
+    "Below target, the most frequent causes are fixed first"
+   ],
+   "usage": [
+    "Deciding when a release is ready",
+    "Medical, aviation, and telecom systems"
+   ],
+   "mistakes": [
+    "Calling testing alone quality assurance. Reviews, standards, training, and root-cause analysis prevent defects before testing.",
+    "Assuming two copies of the same program fail independently. The same bug can stop both at once."
+   ],
+   "interview": [
+    {
+     "q": "Can a system be reliable but not very available?",
+     "a": "Yes. It may fail only once a year but take a month to repair. The failures are rare, yet the downtime is large.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Three needed services are each 99% available. What is the total?",
+     "a": "If they fail independently, 0.99 × 0.99 × 0.99 is about 0.970, so 97%.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A server runs 490 hours between failures and takes 10 hours to repair. Availability is 490 ÷ 500 = 98%. The chance of running 49 hours without failure is e^(−49 ÷ 490) = e^(−0.1), about 0.905. Cutting repair to 1 hour gives 490 ÷ 491 = 99.8% without changing any code."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "software-lifecycle",
+   "type": "one",
+   "q": "A team follows the V-model. While designing how the modules divide the work and call one another, they also write a test plan. Which level of testing should that plan describe?",
+   "options": [
+    "Unit testing of the code inside each module",
+    "Acceptance testing against the user needs",
+    "Integration testing of the modules together",
+    "Regression testing of the released product"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Each design stage in the V-model is paired with the test level that checks its output. The division into modules and their interfaces is checked when the modules are combined, which is integration testing. Detailed design pairs with unit tests, and user requirements pair with acceptance tests."
+  },
+  {
+   "topic": "software-lifecycle",
+   "type": "number",
+   "q": "A project would introduce 40 defects in its requirements. Fixing one during a requirements review takes 2 hours, and fixing one during system testing takes 20 hours. A review costs 60 hours to hold and finds 75% of the defects. The rest are fixed in system testing. Compared with holding no review, how many hours does the review save in total?",
+   "answer": [
+    480,
+    480
+   ],
+   "solution": "Without a review, all 40 defects cost 40 × 20 = 800 hours. With it, the review takes 60 hours, 30 defects cost 30 × 2 = 60 hours, and the other 10 cost 10 × 20 = 200 hours, for 320 hours in total. The saving is 800 − 320 = 480 hours."
+  },
+  {
+   "topic": "agile-development",
+   "type": "number",
+   "q": "A Kanban team finishes 5 items in each 5-day working week. It wants an average item to take 8 working days from start to finish. Assuming steady flow, how many items should it keep in progress on average?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "Little's Law says work in progress = throughput × cycle time. The throughput is 5 ÷ 5 = 1 item per working day, so the average work in progress is 1 × 8 = 8 items. Mixing weeks and days gives the wrong answer of 40."
+  },
+  {
+   "topic": "agile-development",
+   "type": "one",
+   "q": "Halfway through a two-week Scrum sprint, the Product Owner learns of a valuable new request. What response fits Scrum best?",
+   "options": [
+    "Renegotiate scope with the Developers, keeping the sprint goal safe",
+    "Extend the sprint by a few days so that the new request also fits",
+    "Have the Scrum Master decide which planned items will be dropped",
+    "Refuse to discuss any change until the next sprint planning begins"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The sprint goal and the length of the sprint stay fixed, but the scope may be clarified and renegotiated between the Product Owner and the Developers as they learn more. The Scrum Master looks after the process and does not choose the work."
+  },
+  {
+   "topic": "requirements",
+   "type": "many",
+   "q": "Which of these are non-functional requirements written so that a test could decide whether they are met?",
+   "options": [
+    "The checkout page must feel fast and modern to shoppers.",
+    "At 500 requests per second, 95% of searches finish within 300 ms.",
+    "A customer can cancel an order that has not been shipped.",
+    "After a server failure, service resumes within 5 minutes."
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The search and recovery statements describe qualities and give measurable limits. \"Feel fast and modern\" has no threshold, so no test can settle it. Canceling an order can be tested, but it describes behavior, so it is a functional requirement."
+  },
+  {
+   "topic": "requirements",
+   "type": "one",
+   "q": "A payroll system passes every test derived from its signed specification. After release, staff find that it cannot handle shared jobs, a need that nobody wrote down. Which statement describes the situation?",
+   "options": [
+    "It was validated by its users but not properly verified",
+    "It was both verified and validated, so nothing was missed",
+    "It was neither verified nor validated before it shipped",
+    "It was verified against the specification but not validated"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Verification asks whether the product matches its specification, and it does. Validation asks whether the specification matches what users really need, and here it did not. The gap is in the requirements, so more tests from the same specification would not have found it."
+  },
+  {
+   "topic": "uml",
+   "type": "one",
+   "q": "Deleting an Order deletes its OrderLines, and a line belongs to exactly one order. Each line refers to a Product that exists whether or not anyone orders it. Which UML relationships fit?",
+   "options": [
+    "Order to OrderLine: association. OrderLine to Product: composition.",
+    "Order to OrderLine: composition. OrderLine to Product: association.",
+    "Order to OrderLine: inheritance. OrderLine to Product: aggregation.",
+    "Order to OrderLine: aggregation. OrderLine to Product: inheritance."
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A part that belongs to one whole and is destroyed with it is shown by composition, a filled diamond at the Order end. A product has a life of its own, so the line only refers to it with a plain association. Neither pair is an \"is a kind of\" relationship, so inheritance does not apply."
+  },
+  {
+   "topic": "uml",
+   "type": "one",
+   "q": "Every course has at least one lecturer. A lecturer may teach several courses or none. On the association line between Course and Lecturer, which multiplicities are correct?",
+   "options": [
+    "0..* at the Lecturer end and 1..* at the Course end",
+    "1..* at the Lecturer end and 0..* at the Course end",
+    "1 at the Lecturer end and 0..* at the Course end",
+    "1..* at the Lecturer end and 1..* at the Course end"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The number at an end says how many objects of that class are linked to one object at the other end. One course has one or more lecturers, so 1..* goes at the Lecturer end. One lecturer has zero or more courses, so 0..* goes at the Course end. Swapping the ends is the usual mistake."
+  },
+  {
+   "topic": "software-architecture",
+   "type": "one",
+   "q": "In a hexagonal design, the order logic must charge a card through an outside payment company. Where should the interface for charging a card be defined?",
+   "options": [
+    "In the adapter, with the core importing that adapter directly",
+    "In the payment company's library, which the core then calls",
+    "In the web layer, which passes the library object to the core",
+    "In the core, with an adapter implementing it for the company"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The core owns the port, written in terms of what the business logic needs. An adapter outside the core implements the port using the payment company's library. Dependencies then point inward, so the company can be replaced, or faked in a test, without touching the core."
+  },
+  {
+   "topic": "software-architecture",
+   "type": "number",
+   "q": "A request passes through five services, and it succeeds only if all five are up. Each service is available 99.9% of the time, independently of the others. What is the availability of the whole request, as a percentage to two decimal places?",
+   "answer": [
+    99.49,
+    99.51
+   ],
+   "solution": "All five must work, so multiply their availabilities: 0.999^5 ≈ 0.99501, or about 99.50%. The chain is down roughly five times as often as one service. This is a real cost of splitting one program into services that call each other synchronously."
+  },
+  {
+   "topic": "version-control",
+   "type": "number",
+   "q": "The last commit known to be good is followed by 500 commits, and the 500th is known to be bad. One of the 500 introduced the bug, and every commit after it is also bad. Using git bisect, how many commits must be tested in the worst case?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "There are 500 candidates, and each test removes about half of them. Since 2^8 = 256 is less than 500 and 2^9 = 512 is at least 500, the worst case is 9 tests."
+  },
+  {
+   "topic": "version-control",
+   "type": "one",
+   "q": "You rebase a branch that a teammate has already built on, and then force-push it. Why does this cause trouble for the teammate?",
+   "options": [
+    "Their work still sits on the old commits, which yours replaced",
+    "Their local commits are deleted as soon as you push the branch",
+    "Git gives their commits new hashes, so their history is changed",
+    "Git locks the branch until they rebase their own work as well"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A commit's hash depends on its parents, so rebasing creates new commits and leaves the originals behind. The teammate's branch still contains the originals, and combining the two gives duplicate changes and conflicts. Nothing in their clone changes until they fetch and integrate your version."
+  },
+  {
+   "topic": "code-review",
+   "type": "one",
+   "q": "You are asked to review a 1,900-line change. Most of it is automatic renaming, but it also contains a 30-line fix to the billing rules. What is the most useful first response?",
+   "options": [
+    "Approve it, because the automated tests have already passed",
+    "Read all the lines in order and comment on naming and layout",
+    "Ask for the renaming and the billing fix as separate changes",
+    "Review the billing fix only and approve the rest on trust"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The small risky part is hidden inside a large mechanical one, and attention drops quickly in long reviews. Splitting the change lets the fix be read closely and the renaming be checked as a simple behavior-preserving step. Passing tests do not show that the billing rule itself is right."
+  },
+  {
+   "topic": "code-review",
+   "type": "many",
+   "q": "Which of these checks are better given to automated tools, so that reviewers can spend their time elsewhere?",
+   "options": [
+    "Whether the code follows the agreed formatting rules",
+    "Whether the change solves the right problem for users",
+    "Whether the names explain the ideas to a new reader",
+    "Whether a dependency has a published vulnerability"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "Formatting rules and lists of known vulnerable versions can be checked mechanically, the same way every time. Whether the change solves the right problem, and whether names communicate well, need someone who understands the purpose of the code."
+  },
+  {
+   "topic": "test-levels",
+   "type": "one",
+   "q": "A function contains three separate if statements in a row, none with an else, and their conditions can be true or false independently. What is the smallest number of tests for full branch coverage, and for full path coverage?",
+   "options": [
+    "1 for branches and 8 for paths",
+    "6 for branches and 8 for paths",
+    "2 for branches and 8 for paths",
+    "2 for branches and 6 for paths"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "One test with all three conditions true and one with all three false exercise every branch, so 2 are enough. Each condition doubles the number of routes, so there are 2 × 2 × 2 = 8 paths. A single test can run every statement, but it never takes the false branches."
+  },
+  {
+   "topic": "test-levels",
+   "type": "number",
+   "q": "A shop gives no discount for 1 to 9 items, 5% off for 10 to 49, and 10% off for 50 to 100. Any other whole number is rejected. Using boundary-value analysis, you test the values immediately on both sides of every boundary. How many different values do you test?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "The outcome changes at four places: between 0 and 1, 9 and 10, 49 and 50, and 100 and 101. Testing both sides gives 0, 1, 9, 10, 49, 50, 100, and 101, which is 8 values. Leaving out 0 and 101 would miss mistakes in rejecting bad input."
+  },
+  {
+   "topic": "test-driven-development",
+   "type": "one",
+   "q": "Following TDD, you write a test for behavior you have not built yet, and it passes at once. What should you do next?",
+   "options": [
+    "Find out why it passes before you write any more code",
+    "Move on to the next test, since this behavior now works",
+    "Delete the test, because the behavior needs no checking",
+    "Refactor now, since the cycle has reached its green step"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A new test should fail for the reason you expect. If it passes at once, the behavior may already exist, the test may assert nothing, or it may be running the wrong code. Until you have seen it fail, you do not know that it can detect a fault."
+  },
+  {
+   "topic": "test-driven-development",
+   "type": "one",
+   "q": "A developer splits one private helper function into two. The results of every public function are unchanged, but 30 unit tests now fail. What does this most likely show?",
+   "options": [
+    "The change was too large to be called refactoring",
+    "The code needs more unit tests for private helpers",
+    "The developer skipped the red step for the helpers",
+    "The tests check internal details instead of behavior"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Refactoring keeps observable behavior the same, so tests of behavior should stay green. Tests that break when private structure changes are tied to the implementation, and they punish exactly the improvement that the third step of the cycle asks for."
+  },
+  {
+   "topic": "refactoring",
+   "type": "one",
+   "q": "Which of these changes is a refactoring?",
+   "options": [
+    "Correcting a rounding error while moving a formula to a function",
+    "Replacing five copies of a tax formula with one shared function",
+    "Caching prices so that a page may show values five minutes old",
+    "Changing an error code so that callers can tell two faults apart"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Refactoring changes the structure and keeps the observable behavior. Extracting identical copies into one function does that. Correcting the rounding, showing older prices, and changing an error code all alter what callers or users see, so they are behavior changes and belong in separate commits."
+  },
+  {
+   "topic": "refactoring",
+   "type": "number",
+   "q": "A shortcut saves a team 10 days now. Because of it, every later change to that module takes 1.25 days longer, and the module is changed twice a month. After how many months has the shortcut cost as much time as it saved?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "The extra cost is 2 × 1.25 = 2.5 days a month. It reaches the 10 days saved after 10 ÷ 2.5 = 4 months. In a module that is almost never changed, the same debt could be left alone for years, which is why how often code changes matters."
+  },
+  {
+   "topic": "estimation",
+   "type": "number",
+   "q": "A project has these tasks, with durations in days: A (3), B (5, after A), C (2, after A), D (4, after B), E (6, after C), and F (2, after both D and E). Task E takes 3 days longer than planned. By how many days does the earliest finish of the project move?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "Path A-B-D-F takes 3 + 5 + 4 + 2 = 14 days, and A-C-E-F takes 3 + 2 + 6 + 2 = 13 days, so E has 1 day of slack. With E at 9 days, its path takes 16 days and becomes critical. The finish moves from 14 to 16, which is 2 days: the 3-day delay minus the 1 day of slack."
+  },
+  {
+   "topic": "estimation",
+   "type": "number",
+   "q": "Basic COCOMO for a small, familiar (organic) project estimates effort = 2.4 × (KLOC)^1.05 person-months and development time = 2.5 × (effort)^0.38 months. For a 32 KLOC project, what average team size does it suggest? Answer to one decimal place.",
+   "answer": [
+    6.5,
+    6.7
+   ],
+   "solution": "Effort = 2.4 × 32^1.05 ≈ 91.3 person-months. Time = 2.5 × 91.3^0.38 ≈ 13.9 months. The average team size is 91.3 ÷ 13.9 ≈ 6.6 people. Time grows much more slowly than effort, so the model says a larger project needs a larger team as well as a longer schedule."
+  },
+  {
+   "topic": "software-metrics",
+   "type": "number",
+   "q": "A function has one while loop. Inside the loop is an if, an else if, and an else. After the loop is a switch with three cases and a default, each ending in a break. Every condition is a single comparison. What is the cyclomatic complexity of the function?",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "Count the decisions and add 1. The while loop gives 1, the if and the else if give 2, and the three cases give 3, for 6 decisions. The else and the default are what happens when the other tests fail, so they add nothing. The complexity is 6 + 1 = 7."
+  },
+  {
+   "topic": "software-metrics",
+   "type": "number",
+   "q": "A system has 10 external inputs, 6 external outputs, 5 inquiries, 3 internal files, and 2 external interface files. The weights are 4, 5, 4, 10, and 7 in that order. The adjustment factor is 0.65 + 0.01 × (total rating), and the total rating is 42. How many adjusted function points is this? Answer to one decimal place.",
+   "answer": [
+    143.3,
+    143.5
+   ],
+   "solution": "The unadjusted total is 40 + 30 + 20 + 30 + 14 = 134. The adjustment factor is 0.65 + 0.42 = 1.07. The result is 134 × 1.07 = 143.38, or about 143.4 function points."
+  },
+  {
+   "topic": "api-design",
+   "type": "many",
+   "q": "An API is already used by many clients that ignore response fields they do not recognize. Which changes can be made without breaking those clients?",
+   "options": [
+    "Add an optional parameter whose default keeps the old result",
+    "Report an existing duration field in seconds, not milliseconds",
+    "Add a new field to the response alongside the existing ones",
+    "Require a request field that clients could previously leave out"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "An optional parameter with a compatible default and an extra response field leave existing calls working. Changing the unit keeps the name but changes the meaning, which breaks clients silently. A newly required field makes requests fail that used to succeed."
+  },
+  {
+   "topic": "api-design",
+   "type": "one",
+   "q": "A library that follows semantic versioning is at version 2.4.1. The next release fixes a bug, adds a new function, and removes a function that was deprecated a year ago. What should its version be?",
+   "options": [
+    "2.5.0",
+    "3.0.0",
+    "2.4.2",
+    "3.4.1"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The most disruptive change decides the number. Removing a public function breaks anyone who still calls it, even after a deprecation notice, so MAJOR rises. When MAJOR rises, MINOR and PATCH are reset to zero, which gives 3.0.0."
+  },
+  {
+   "topic": "software-maintenance",
+   "type": "one",
+   "q": "Which of these tasks is preventive maintenance?",
+   "options": [
+    "Moving to a new database driver because the old one is withdrawn",
+    "Repairing a crash that appears when a report has no rows",
+    "Adding a spreadsheet export that several customers requested",
+    "Simplifying a tangled module before it starts causing faults"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Preventive work reduces the chance of future problems when nothing has failed yet. Following a change in the environment, such as a withdrawn driver, is adaptive. Repairing a crash is corrective, and improving features is perfective."
+  },
+  {
+   "topic": "software-maintenance",
+   "type": "number",
+   "q": "Yearly maintenance effort can be estimated as annual change traffic × original development effort, where annual change traffic is the fraction of the code added or modified in a year. A 40 KLOC system took 150 person-months to build. In a year, 3 KLOC are added and 5 KLOC are modified. What is the estimated maintenance effort in person-months?",
+   "answer": [
+    30,
+    30
+   ],
+   "solution": "The annual change traffic is (3 + 5) ÷ 40 = 0.2. The estimated effort is 0.2 × 150 = 30 person-months a year. At that rate, five years of maintenance would cost as much as building the system."
+  },
+  {
+   "topic": "privacy-law",
+   "type": "one",
+   "q": "A shop replaces customer names with codes and keeps a table that links codes to names. How should it treat the coded data?",
+   "options": [
+    "As personal data that is pseudonymized",
+    "As anonymous data with no rules",
+    "As data that belongs to nobody",
+    "As public data"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The table lets the shop identify people again. The data is safer than before, but it is still personal data."
+  },
+  {
+   "topic": "privacy-law",
+   "type": "one",
+   "q": "A delivery app needs an address for each order. It would also like birthdays for possible future use. Which principle speaks against collecting birthdays?",
+   "options": [
+    "Accuracy",
+    "Data minimization",
+    "Portability",
+    "Transparency"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Only data needed for a clear purpose should be collected. A possible future use is not a clear purpose."
+  },
+  {
+   "topic": "formal-methods",
+   "type": "one",
+   "q": "A loop starts with p = 1, k = 0 and runs while k < n: p = p × 2, k = k + 1. Which statement is an invariant that gives the final result?",
+   "options": [
+    "p = 2 × k",
+    "p = n × k",
+    "p = 2^k",
+    "p < k"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "At the start 2⁰ = 1. Each round doubles p and adds one to k, so the statement still holds. At the end k = n and p = 2^n."
+  },
+  {
+   "topic": "formal-methods",
+   "type": "one",
+   "q": "A program is proved partially correct. What is not yet proved?",
+   "options": [
+    "That its result is right if it ends",
+    "That its precondition is used",
+    "That its loop invariant holds",
+    "That it ends"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Partial correctness says only that any result is right. Total correctness adds a proof that the program ends."
+  },
+  {
+   "topic": "process-models",
+   "type": "one",
+   "q": "A hospital device must be approved, and each requirement must be traced to a planned test. Which model makes that link explicit?",
+   "options": [
+    "V-model",
+    "Spiral model",
+    "Throwaway prototyping",
+    "Kanban"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The V-model pairs every specification phase with a matching test level, so each requirement has a planned test."
+  },
+  {
+   "topic": "process-models",
+   "type": "one",
+   "q": "What starts every loop of the spiral model?",
+   "options": [
+    "A full release to all users",
+    "Writing the acceptance tests of the previous phase",
+    "Setting goals and studying the largest risks",
+    "Freezing all of the requirements"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The spiral is driven by risk. Each loop sets goals and studies the main risks before anything is built."
+  },
+  {
+   "topic": "critical-path",
+   "type": "number",
+   "q": "Task A takes 4 days. B takes 6 days after A. C takes 3 days after A. D takes 5 days after B and C. How many days does the project take?",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "The paths are A-B-D = 4 + 6 + 5 = 15 and A-C-D = 4 + 3 + 5 = 12. The longest path sets the length, 15 days."
+  },
+  {
+   "topic": "critical-path",
+   "type": "number",
+   "q": "Task A takes 4 days. B takes 6 days after A. C takes 3 days after A. D takes 5 days after B and C. What is the slack of C in days?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "C ends as early as day 7. D starts on day 10 because of B, so C may end on day 10. The slack is 10 - 7 = 3."
+  },
+  {
+   "topic": "risk-management",
+   "type": "number",
+   "q": "A failure has probability 0.2 and would cost 50,000 dollars. What is the risk exposure in dollars?",
+   "answer": [
+    10000,
+    10000
+   ],
+   "solution": "Exposure = probability x loss = 0.2 x 50,000 = 10,000 dollars."
+  },
+  {
+   "topic": "risk-management",
+   "type": "number",
+   "q": "An action costs 2,000 dollars and lowers the risk exposure from 9,000 to 4,000 dollars. What is the risk reduction leverage?",
+   "answer": [
+    2.5,
+    2.5
+   ],
+   "solution": "Leverage = (9,000 - 4,000) / 2,000 = 5,000 / 2,000 = 2.5."
+  },
+  {
+   "topic": "cocomo",
+   "type": "number",
+   "q": "Using basic COCOMO for an organic project (a = 2.4, b = 1.05), what is the effort for 10 KLOC in person-months? Round to one decimal place.",
+   "answer": [
+    26.8,
+    27.1
+   ],
+   "solution": "10^1.05 is about 11.22, and 2.4 x 11.22 is about 26.9 person-months."
+  },
+  {
+   "topic": "cocomo",
+   "type": "one",
+   "q": "In COCOMO the size exponent b is greater than 1. What does that mean?",
+   "options": [
+    "Effort falls as the team grows",
+    "Time in months equals effort",
+    "The model works only above 1 KLOC",
+    "Doubling the size more than doubles the effort"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "With b above 1, 2^b is greater than 2, so twice the size needs more than twice the effort."
+  },
+  {
+   "topic": "function-points",
+   "type": "number",
+   "q": "A system has 10 external inputs, 6 external outputs, 5 inquiries, 3 internal files, and 1 interface file. With average weights 4, 5, 4, 10, and 7, what is the unadjusted function point count?",
+   "answer": [
+    127,
+    127
+   ],
+   "solution": "10x4 + 6x5 + 5x4 + 3x10 + 1x7 = 40 + 30 + 20 + 30 + 7 = 127."
+  },
+  {
+   "topic": "function-points",
+   "type": "number",
+   "q": "The unadjusted count is 200 and the fourteen characteristics total 30. What is the adjusted function point count?",
+   "answer": [
+    190,
+    190
+   ],
+   "solution": "The factor is 0.65 + 0.01 x 30 = 0.95, and 200 x 0.95 = 190."
+  },
+  {
+   "topic": "white-box-testing",
+   "type": "number",
+   "q": "A flow graph for one function has 11 edges and 9 nodes. What is its cyclomatic complexity?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "V = E - N + 2 = 11 - 9 + 2 = 4."
+  },
+  {
+   "topic": "white-box-testing",
+   "type": "one",
+   "q": "A function has one if without an else. A single test makes the condition true. Which coverage is reached?",
+   "options": [
+    "Full branch coverage but not full statement coverage",
+    "Full statement coverage but not full branch coverage",
+    "Both statement and branch coverage",
+    "Neither statement nor branch coverage"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Every line runs, so statement coverage is full. The false outcome never happens, so branch coverage is only half."
+  },
+  {
+   "topic": "black-box-testing",
+   "type": "many",
+   "q": "A field accepts whole numbers from 10 to 50. Which values belong to two-value boundary testing?",
+   "options": [
+    "9",
+    "10",
+    "30",
+    "51"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "The boundary values are 9, 10, 50, and 51. The value 30 lies in the middle of the valid partition."
+  },
+  {
+   "topic": "black-box-testing",
+   "type": "number",
+   "q": "A discount rule depends on 4 independent yes-or-no conditions. How many rule columns does the full decision table have before merging?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "Each condition has 2 values, so there are 2^4 = 16 combinations."
+  },
+  {
+   "topic": "software-documentation",
+   "type": "one",
+   "q": "A new user wants to learn a library by following a guided first project. Which kind of document fits?",
+   "options": [
+    "Reference",
+    "Architecture decision record",
+    "Tutorial",
+    "Runbook"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A tutorial teaches by leading a beginner through a complete small task. A reference only lists facts."
+  },
+  {
+   "topic": "software-documentation",
+   "type": "one",
+   "q": "Which content belongs in an architecture decision record?",
+   "options": [
+    "The context, the choice, the alternatives, and the consequences",
+    "The parameters of every public function",
+    "The commands for restarting a failed server",
+    "The list of tasks for the next sprint"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A decision record keeps the reasons for one decision, including the options that were rejected."
+  },
+  {
+   "topic": "open-source-licenses",
+   "type": "one",
+   "q": "A company changes a GPL program and uses it only on its own internal computers. What must it do?",
+   "options": [
+    "Publish the changes on the web",
+    "Nothing about publishing, since it does not distribute the program",
+    "Pay the original authors",
+    "Remove the changes after a year"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The duty to offer source under the GPL starts when the program is distributed to others. Private use does not trigger it."
+  },
+  {
+   "topic": "open-source-licenses",
+   "type": "one",
+   "q": "You find useful code on a public site with no license at all. What may you assume?",
+   "options": [
+    "It is in the public domain",
+    "It is covered by the MIT license",
+    "You may reuse it if you credit the author",
+    "You have no general permission to reuse it"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Copyright applies automatically. Without a license, the author has not granted permission to reuse the code."
+  },
+  {
+   "topic": "engineering-ethics",
+   "type": "one",
+   "q": "According to common professional codes, whose interest comes first?",
+   "options": [
+    "The employer's",
+    "The customer's",
+    "The public's",
+    "The developer's"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Codes such as the ACM/IEEE software engineering code place the public interest first."
+  },
+  {
+   "topic": "engineering-ethics",
+   "type": "one",
+   "q": "A site makes the button to cancel a subscription tiny and hides it behind five pages. What is this called?",
+   "options": [
+    "Progressive disclosure",
+    "A dark pattern",
+    "A usability heuristic",
+    "An access control"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A dark pattern is a design that steers people into something they did not intend, here keeping a subscription."
+  },
+  {
+   "topic": "domain-driven-design",
+   "type": "one",
+   "q": "An amount of 20 dollars is equal to any other amount of 20 dollars and never changes. What is it in this method?",
+   "options": [
+    "A value object",
+    "An entity",
+    "An aggregate root",
+    "A bounded context"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A value object has no identity of its own. It is defined only by its values."
+  },
+  {
+   "topic": "domain-driven-design",
+   "type": "many",
+   "q": "Which statements about aggregates are true?",
+   "options": [
+    "They should contain as many objects as possible",
+    "Other aggregates are referred to by ID",
+    "One transaction should normally change one aggregate",
+    "They are changed through one root object"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "Large aggregates lock more data and cause conflicts, so they should stay small. The other statements are standard rules."
+  },
+  {
+   "topic": "software-reliability",
+   "type": "number",
+   "q": "A system has a mean time to failure of 95 hours and a mean time to repair of 5 hours. What is its availability in percent?",
+   "answer": [
+    95,
+    95
+   ],
+   "solution": "Availability = 95 / (95 + 5) = 0.95, or 95%."
+  },
+  {
+   "topic": "software-reliability",
+   "type": "number",
+   "q": "Two independent copies of a service each work with probability 0.9, and one working copy is enough. What is the probability that the service works?",
+   "answer": [
+    0.99,
+    0.99
+   ],
+   "solution": "Both fail with probability 0.1 x 0.1 = 0.01, so the service works with probability 1 - 0.01 = 0.99."
+  }
+ ],
+ "links": {
+  "software-lifecycle": [
+   {
+    "title": "Systems development life cycle",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Systems_development_life_cycle"
+   },
+   {
+    "title": "NIST SP 800-218: Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+   }
+  ],
+  "agile-development": [
+   {
+    "title": "Agile software development",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Agile_software_development"
+   },
+   {
+    "title": "Principles behind the Agile Manifesto",
+    "site": "Agile Manifesto",
+    "url": "https://agilemanifesto.org/principles.html"
+   },
+   {
+    "title": "Scrum Guide",
+    "site": "Scrum Guides",
+    "url": "https://scrumguides.org/scrum-guide.html"
+   }
+  ],
+  "requirements": [
+   {
+    "title": "Requirements engineering",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Requirements_engineering"
+   },
+   {
+    "title": "Appendix C: How to Write a Good Requirement",
+    "site": "NASA",
+    "url": "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/"
+   }
+  ],
+  "uml": [
+   {
+    "title": "Unified Modeling Language",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Unified_Modeling_Language"
+   },
+   {
+    "title": "Unified Modeling Language Specification",
+    "site": "OMG",
+    "url": "https://www.omg.org/spec/UML/"
+   },
+   {
+    "title": "UML 2.5 Diagrams Overview",
+    "site": "uml-diagrams.org",
+    "url": "https://www.uml-diagrams.org/uml-25-diagrams.html"
+   }
+  ],
+  "software-architecture": [
+   {
+    "title": "Software architecture",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Software_architecture"
+   },
+   {
+    "title": "Software Architecture Guide",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/architecture/"
+   },
+   {
+    "title": "Architecture Styles",
+    "site": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"
+   }
+  ],
+  "version-control": [
+   {
+    "title": "Version control",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Version_control"
+   },
+   {
+    "title": "About Version Control",
+    "site": "Git docs",
+    "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+   },
+   {
+    "title": "gittutorial Documentation",
+    "site": "Git docs",
+    "url": "https://git-scm.com/docs/gittutorial"
+   }
+  ],
+  "code-review": [
+   {
+    "title": "Code review",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Code_review"
+   },
+   {
+    "title": "Introduction to code review",
+    "site": "Google Engineering Practices",
+    "url": "https://google.github.io/eng-practices/review/"
+   }
+  ],
+  "test-levels": [
+   {
+    "title": "Software testing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Software_testing"
+   },
+   {
+    "title": "The Practical Test Pyramid",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   }
+  ],
+  "test-driven-development": [
+   {
+    "title": "Test-driven development",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Test-driven_development"
+   },
+   {
+    "title": "Test Driven Development",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html"
+   }
+  ],
+  "refactoring": [
+   {
+    "title": "Code refactoring",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Code_refactoring"
+   },
+   {
+    "title": "Technical Debt",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/TechnicalDebt.html"
+   },
+   {
+    "title": "Catalog of Refactorings",
+    "site": "refactoring.com",
+    "url": "https://refactoring.com/catalog/"
+   }
+  ],
+  "estimation": [
+   {
+    "title": "Software development effort estimation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Software_development_effort_estimation"
+   }
+  ],
+  "software-metrics": [
+   {
+    "title": "Software metric",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Software_metric"
+   },
+   {
+    "title": "DORA’s software delivery performance metrics",
+    "site": "DORA",
+    "url": "https://dora.dev/guides/dora-metrics/"
+   }
+  ],
+  "api-design": [
+   {
+    "title": "API",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/API"
+   },
+   {
+    "title": "AIP-121: Resource-oriented design",
+    "site": "Google AIP",
+    "url": "https://google.aip.dev/121"
+   },
+   {
+    "title": "Web API Design Best Practices",
+    "site": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+   }
+  ],
+  "software-maintenance": [
+   {
+    "title": "Software maintenance",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Software_maintenance"
+   }
+  ],
+  "privacy-law": [
+   {
+    "title": "Information privacy law",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Information_privacy_law"
+   },
+   {
+    "title": "Art. 5 GDPR – Principles relating to processing of personal data",
+    "site": "GDPR text",
+    "url": "https://gdpr-info.eu/art-5-gdpr/"
+   }
+  ],
+  "formal-methods": [
+   {
+    "title": "Formal methods",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Formal_methods"
+   },
+   {
+    "title": "The TLA+ Home Page",
+    "site": "Leslie Lamport",
+    "url": "https://lamport.azurewebsites.net/tla/tla.html"
+   }
+  ],
+  "process-models": [
+   {
+    "title": "Waterfall model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Waterfall_model"
+   }
+  ],
+  "critical-path": [
+   {
+    "title": "Critical path method",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Critical_path_method"
+   }
+  ],
+  "risk-management": [
+   {
+    "title": "Risk management",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Risk_management"
+   },
+   {
+    "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+   }
+  ],
+  "cocomo": [
+   {
+    "title": "COCOMO",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/COCOMO"
+   }
+  ],
+  "function-points": [
+   {
+    "title": "Function point",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Function_point"
+   }
+  ],
+  "white-box-testing": [
+   {
+    "title": "Cyclomatic complexity",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cyclomatic_complexity"
+   },
+   {
+    "title": "Code metrics - Cyclomatic complexity",
+    "site": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-cyclomatic-complexity"
+   }
+  ],
+  "black-box-testing": [
+   {
+    "title": "Black-box testing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Black-box_testing"
+   }
+  ],
+  "software-documentation": [
+   {
+    "title": "Software documentation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Software_documentation"
+   },
+   {
+    "title": "Diátaxis in five minutes",
+    "site": "Diátaxis",
+    "url": "https://diataxis.fr/start-here/"
+   },
+   {
+    "title": "Overview of technical writing courses",
+    "site": "Google Technical Writing",
+    "url": "https://developers.google.com/tech-writing/overview"
+   }
+  ],
+  "open-source-licenses": [
+   {
+    "title": "Open-source license",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Open-source_license"
+   },
+   {
+    "title": "The Open Source Definition",
+    "site": "Open Source Initiative",
+    "url": "https://opensource.org/osd"
+   },
+   {
+    "title": "Licenses",
+    "site": "Choose a License",
+    "url": "https://choosealicense.com/licenses/"
+   }
+  ],
+  "engineering-ethics": [
+   {
+    "title": "Computer ethics",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Computer_ethics"
+   }
+  ],
+  "domain-driven-design": [
+   {
+    "title": "Domain-driven design",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Domain-driven_design"
+   },
+   {
+    "title": "Bounded Context",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/BoundedContext.html"
+   },
+   {
+    "title": "Domain Driven Design",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/DomainDrivenDesign.html"
+   }
+  ],
+  "software-reliability": [
+   {
+    "title": "Reliability engineering",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Reliability_engineering"
+   },
+   {
+    "title": "Testing for Reliability",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/testing-reliability/"
+   },
+   {
+    "title": "Embracing Risk",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/embracing-risk/"
+   }
+  ]
+ }
+}

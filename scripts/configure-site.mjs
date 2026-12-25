@@ -18,20 +18,26 @@ function validSlotId(value) {
   return typeof value === "string" && /^\d+$/.test(value);
 }
 
+function slotId(name) {
+  const value = process.env[name]?.trim() ?? "";
+  return validSlotId(value) ? value : "";
+}
+
 function validAnalyticsId(value) {
   return typeof value === "string" && /^G-[A-Z0-9]+$/.test(value);
 }
 
 const rawPublisherId = process.env.ADSENSE_PUBLISHER_ID?.trim() ?? "";
 const publisherId = validPublisherId(rawPublisherId) ? rawPublisherId : "";
-const rawSlotId = process.env.ADSENSE_IN_ARTICLE_SLOT?.trim() ?? "";
 const rawAnalyticsId = process.env.GA_MEASUREMENT_ID?.trim() ?? "";
 
 const config = {
   analyticsMeasurementId: validAnalyticsId(rawAnalyticsId) ? rawAnalyticsId : "",
   adsensePublisherId: publisherId,
   adsenseSlots: {
-    inArticle: validSlotId(rawSlotId) ? rawSlotId : "",
+    inArticle: slotId("ADSENSE_IN_ARTICLE_SLOT"),
+    lessonEnd: slotId("ADSENSE_LESSON_END_SLOT"),
+    sectionEnd: slotId("ADSENSE_SECTION_END_SLOT"),
   },
   supportUrl: validHttpsUrl(process.env.SUPPORT_URL ?? ""),
   digitalProductsUrl: validHttpsUrl(process.env.DIGITAL_PRODUCTS_URL ?? ""),
@@ -52,6 +58,14 @@ if (publisherId) {
     throw new Error("Cannot add AdSense verification tag: dist/index.html has no head element");
   }
   indexHtml = indexHtml.replace(/<head([^>]*)>/i, `<head$1>\n    ${verificationTag}`);
+}
+
+// Ownership tags for Google Search Console and Bing Webmaster Tools.
+for (const [variable, name] of [["GOOGLE_SITE_VERIFICATION", "google-site-verification"], ["BING_SITE_VERIFICATION", "msvalidate.01"]]) {
+  const code = process.env[variable]?.trim() ?? "";
+  if (!code) continue;
+  if (!/^[\w-]+$/.test(code)) throw new Error(`${variable} must be only the code from the tag's content attribute`);
+  indexHtml = indexHtml.replace(/<head([^>]*)>/i, `<head$1>\n    <meta name="${name}" content="${code}" />`);
 }
 fs.writeFileSync(indexPath, indexHtml);
 

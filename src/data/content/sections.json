@@ -1,51 +1,248 @@
 [
   {
-    "id": "os",
-    "title": "Operating Systems",
-    "short": "OS",
-    "blurb": "Processes, memory, scheduling, and the kernel abstractions every program sits on.",
-    "icon": "Monitor"
-  },
-  {
-    "id": "networks",
-    "title": "Computer Networks",
-    "short": "Networks",
-    "blurb": "Layers, TCP/IP, routing, and the path a packet takes from socket to wire.",
-    "icon": "Network"
-  },
-  {
-    "id": "dbms",
-    "title": "Databases / DBMS",
-    "short": "DBMS",
-    "blurb": "Relational theory, SQL, storage engines, transactions, and how queries get fast.",
-    "icon": "Database"
-  },
-  {
     "id": "fundamentals",
     "title": "Programming Fundamentals",
     "short": "Fundamentals",
-    "blurb": "Variables, types, control flow, functions, recursion, memory, errors, and testing: the ideas every language shares.",
-    "icon": "Code"
+    "blurb": "Variables, types, control flow, functions, recursion, memory, errors, and testing: the ideas every language shares."
   },
   {
     "id": "languages",
     "title": "Programming Languages",
     "short": "Languages",
-    "blurb": "How languages run and how they differ: execution models, type systems, memory management, and a tour of Python, C, C++, Java, JavaScript, and TypeScript.",
-    "icon": "Braces"
+    "blurb": "How languages run and how they differ: execution models, type systems, memory management, and a tour of Python, C, C++, Java, JavaScript, and TypeScript."
   },
   {
     "id": "oop",
     "title": "Object-Oriented Design",
     "short": "OOP",
-    "blurb": "Classes, encapsulation, inheritance, polymorphism, and the design principles and patterns that keep code easy to change.",
-    "icon": "Boxes"
+    "blurb": "Classes, encapsulation, inheritance, polymorphism, and the design principles and patterns that keep code easy to change."
   },
   {
     "id": "dsa",
     "title": "Data Structures & Algorithms",
     "short": "DSA",
-    "blurb": "Big-O, arrays to graphs, sorting and searching, and dynamic programming: choosing a shape for the data and a way to walk it.",
-    "icon": "Binary"
+    "blurb": "Big-O, arrays to graphs, sorting and searching, and dynamic programming: choosing a shape for the data and a way to walk it."
+  },
+  {
+    "id": "learn-c",
+    "title": "C Programming",
+    "short": "C",
+    "blurb": "Types, pointers, memory, structs, and files, following the C standard."
+  },
+  {
+    "id": "learn-cpp",
+    "title": "C++ Programming",
+    "short": "C++",
+    "blurb": "Classes, templates, RAII, smart pointers, and the standard library."
+  },
+  {
+    "id": "learn-rust",
+    "title": "Rust Programming",
+    "short": "Rust",
+    "blurb": "Ownership, borrowing, traits, error handling, and safe concurrency."
+  },
+  {
+    "id": "learn-java",
+    "title": "Java Programming",
+    "short": "Java",
+    "blurb": "Classes, generics, collections, streams, and threads."
+  },
+  {
+    "id": "learn-python",
+    "title": "Python Programming",
+    "short": "Python",
+    "blurb": "Data types, functions, classes, iterators, modules, and async code."
+  },
+  {
+    "id": "learn-javascript",
+    "title": "JavaScript Programming",
+    "short": "JavaScript",
+    "blurb": "Values, closures, prototypes, promises, and the event loop."
+  },
+  {
+    "id": "learn-typescript",
+    "title": "TypeScript Programming",
+    "short": "TypeScript",
+    "blurb": "Types, narrowing, generics, and safer JavaScript programs."
+  },
+  {
+    "id": "discrete-math",
+    "title": "Discrete Mathematics",
+    "short": "Discrete Math",
+    "blurb": "Logic, sets, relations, counting, recurrences, and graph theory."
+  },
+  {
+    "id": "engineering-math",
+    "title": "Engineering Mathematics",
+    "short": "Engineering Math",
+    "blurb": "Linear algebra, calculus, probability, and statistics for computing."
+  },
+  {
+    "id": "digital-logic",
+    "title": "Digital Logic",
+    "short": "Digital Logic",
+    "blurb": "Number systems, Boolean algebra, combinational circuits, and sequential circuits."
+  },
+  {
+    "id": "architecture",
+    "title": "Computer Organization & Architecture",
+    "short": "Architecture",
+    "blurb": "Instructions, data paths, pipelining, caches, and input and output."
+  },
+  {
+    "id": "embedded",
+    "title": "Embedded Systems & IoT",
+    "short": "Embedded",
+    "blurb": "Microcontrollers, interrupts, sensors, buses, and real-time software."
+  },
+  {
+    "id": "os",
+    "title": "Operating Systems",
+    "short": "OS",
+    "blurb": "Processes, memory, scheduling, and the kernel abstractions every program sits on."
+  },
+  {
+    "id": "linux",
+    "title": "Linux & the Shell",
+    "short": "Linux",
+    "blurb": "Files, permissions, processes, pipes, and shell scripts."
+  },
+  {
+    "id": "dbms",
+    "title": "Databases / DBMS",
+    "short": "DBMS",
+    "blurb": "Relational theory, SQL, storage engines, transactions, and how queries get fast."
+  },
+  {
+    "id": "networks",
+    "title": "Computer Networks",
+    "short": "Networks",
+    "blurb": "Layers, TCP/IP, routing, and the path a packet takes from socket to wire."
+  },
+  {
+    "id": "theory",
+    "title": "Theory of Computation",
+    "short": "Theory",
+    "blurb": "Automata, grammars, Turing machines, decidability, and complexity."
+  },
+  {
+    "id": "compilers",
+    "title": "Compiler Design",
+    "short": "Compilers",
+    "blurb": "Lexing, parsing, translation, optimization, and code generation."
+  },
+  {
+    "id": "software-engineering",
+    "title": "Software Engineering",
+    "short": "Software Eng.",
+    "blurb": "Requirements, design, testing, estimation, and working in a team."
+  },
+  {
+    "id": "web",
+    "title": "Web Development",
+    "short": "Web",
+    "blurb": "How pages are built, styled, scripted, served, and kept fast."
+  },
+  {
+    "id": "mobile",
+    "title": "Mobile Development",
+    "short": "Mobile",
+    "blurb": "App lifecycles, layouts, storage, networking, and releasing an app."
+  },
+  {
+    "id": "devops",
+    "title": "DevOps & Cloud",
+    "short": "DevOps",
+    "blurb": "Version control, automated delivery, containers, cloud, and monitoring."
+  },
+  {
+    "id": "hci",
+    "title": "Human–Computer Interaction",
+    "short": "HCI",
+    "blurb": "Design interfaces that people can understand and use."
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity",
+    "short": "Security",
+    "blurb": "Cryptography, authentication, common attacks, and how to defend against them."
+  },
+  {
+    "id": "distributed",
+    "title": "Distributed Systems",
+    "short": "Distributed",
+    "blurb": "Clocks, replication, consensus, and staying correct when machines fail."
+  },
+  {
+    "id": "system-design",
+    "title": "System Design",
+    "short": "System Design",
+    "blurb": "Load balancing, caching, sharding, and the shape of large services."
+  },
+  {
+    "id": "parallel",
+    "title": "Parallel Computing",
+    "short": "Parallel",
+    "blurb": "Speedup, threads, message passing, and programming the GPU."
+  },
+  {
+    "id": "ai",
+    "title": "Artificial Intelligence",
+    "short": "AI",
+    "blurb": "Search, games, logic, planning, and reasoning under uncertainty."
+  },
+  {
+    "id": "ml",
+    "title": "Machine Learning",
+    "short": "ML",
+    "blurb": "Regression, classification, trees, neural networks, and measuring a model."
+  },
+  {
+    "id": "deep-learning",
+    "title": "Deep Learning",
+    "short": "Deep Learning",
+    "blurb": "Training deep networks, convolutions, recurrence, attention, and generative models."
+  },
+  {
+    "id": "nlp",
+    "title": "Natural Language Processing",
+    "short": "NLP",
+    "blurb": "Turning text into numbers, tagging, parsing, translating, and answering."
+  },
+  {
+    "id": "llm",
+    "title": "Large Language Models",
+    "short": "LLMs",
+    "blurb": "Transformers, training, fine-tuning, retrieval, agents, and evaluation."
+  },
+  {
+    "id": "vision",
+    "title": "Computer Vision",
+    "short": "Vision",
+    "blurb": "Filters, features, detection, segmentation, and geometry from images."
+  },
+  {
+    "id": "ir",
+    "title": "Search & Recommendation",
+    "short": "Search",
+    "blurb": "Indexes, ranking, evaluation, and recommending what comes next."
+  },
+  {
+    "id": "robotics",
+    "title": "Robotics",
+    "short": "Robotics",
+    "blurb": "Motion, sensing, localization, planning, and control."
+  },
+  {
+    "id": "graphics",
+    "title": "Computer Graphics",
+    "short": "Graphics",
+    "blurb": "Transforms, rasterization, lighting, and curves."
+  },
+  {
+    "id": "aptitude",
+    "title": "Reasoning & Aptitude",
+    "short": "Aptitude",
+    "blurb": "Numbers, ratios, logic, data interpretation, and clear English."
   }
 ]

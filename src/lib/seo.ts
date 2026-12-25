@@ -1,5 +1,5 @@
 import {
-  ALL_NAV,
+  CATALOG,
   SECTION_BY_ID,
   SECTION_GROUPS,
   getTopic,
@@ -10,9 +10,9 @@ import type { SectionId } from "./content/types";
 export const SITE_NAME = "Computer Science Handbook";
 export const SITE_TAGLINE = "Learn computer science in depth";
 export const SITE_DESCRIPTION =
-  "Free computer science guides with examples and diagrams for programming, algorithms, operating systems, networks, and databases.";
+  "Free computer science lessons with narrated walkthroughs, simulations, and practice questions: programming, algorithms, math, systems, networks, databases, security, and AI.";
 export const SITE_IMAGE = "/og.jpg";
-export const SITE_THEME_COLOR = "#0c0e11";
+export const SITE_THEME_COLOR = "#141414";
 export const SITE_LOCALE = "en_US";
 
 export type SeoKind = "website" | "article" | "collection" | "notfound";
@@ -54,23 +54,17 @@ export function describePath(path: string): SeoPage {
   const [head, ...rest] = parts;
   const last = parts.at(-1)!;
 
-  if ((head === "library" || head === "topics") && rest.length === 0) {
+  if (head === "practice" && rest.length <= 1 && (rest.length === 0 || last in SECTION_BY_ID)) {
+    const section = SECTION_BY_ID[last as SectionId];
     return page({
       kind: "collection",
-      description: `A library of ${ALL_NAV.length} computer science pages across programming, systems, networks, databases, and more.`,
+      description: section
+        ? `Original ${section.title} practice questions with worked solutions.`
+        : "Original computer science practice questions with worked solutions, by subject.",
       breadcrumbs: [
         { name: SITE_NAME, path: "/" },
-        { name: "Library", path: "/library" },
-      ],
-    });
-  }
-
-  if ((head === "quiz" || head === "interview-mode") && rest.length === 0) {
-    return page({
-      description: "Interview-style questions drawn from the computer science documentation.",
-      breadcrumbs: [
-        { name: SITE_NAME, path: "/" },
-        { name: "Interview", path: "/quiz" },
+        { name: "Practice", path: "/practice" },
+        ...(section ? [{ name: section.title, path: `/practice/${last}` }] : []),
       ],
     });
   }
@@ -150,7 +144,7 @@ export function describePath(path: string): SeoPage {
   if (group && rest.length === 0 && !(head in SECTION_BY_ID)) {
     return page({
       kind: "collection",
-      description: group.sections.map((id) => SECTION_BY_ID[id].title).join(", ") + ".",
+      description: `${group.blurb} Courses: ${group.sections.map((id) => SECTION_BY_ID[id].title).join(", ")}.`,
       breadcrumbs: [
         { name: SITE_NAME, path: "/" },
         { name: group.title, path: `/${group.id}` },

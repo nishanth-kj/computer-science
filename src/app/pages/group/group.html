@@ -1,0 +1,16 @@
+@if (group(); as g) {
+  <div class="group">
+    <h1>{{ subject(g.title) }}</h1>
+    <p>{{ subject(g.blurb) }}</p>
+    <ul class="courses">
+      @for (course of courses(); track course.id) {
+        <li>
+          <h2><a [routerLink]="topicHref(course.id)">{{ subject(course.title) }}</a></h2>
+          <p>{{ subject(course.blurb) }}</p>
+          <p class="courses__facts">{{ text("lessons.count", { n: course.lessons.length }) }} · {{ course.time }}</p>
+          <a class="button button--main" [routerLink]="topicHref(course.lessons[0].slug)" [queryParams]="{ play: 1 }"><cs-icon name="play" /> {{ text("course.start") }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+}

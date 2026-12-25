@@ -1,6 +1,6 @@
 # Editorial standards for the Computer Science Handbook
 
-The goal is to teach a concept clearly, not to fill a route with words. A topic marked as editorial should help a reader explain the mechanism, trace a small example, identify failure modes, and connect it to adjacent concepts.
+The goal is to teach a concept clearly, not to fill a route with words. Every lesson should help a reader explain the mechanism, trace a small example, identify failure modes, and connect it to adjacent concepts.
 
 ## Required structure
 
@@ -28,14 +28,8 @@ Add code only if it makes the concept more concrete and ensure it is correct for
 
 ## Add or improve a lesson
 
-1. Find the topic's slug, exact title, summary, prerequisites, related concepts and next topic in `src/data/content/nav.json` or `src/data/content/nav-rest.json`.
-2. Add the full lesson to a JSON file in `src/data/content/topics/`, or add a topic-specific group where it makes maintenance easier. Full lessons are imported through `src/lib/content/index.ts`.
-3. Confirm the slug appears once in the catalog and that every related slug resolves.
-4. Run `npm test` and `npm run build`. The build audits the prerendered routes, metadata, sitemap and editorial coverage.
-5. Review the rendered page on mobile and desktop, including code blocks, tables, the table of contents and related-topic links.
+The [content guide](content-guide.md) covers the file, the fields, and the checks. Afterwards, review the rendered page on a phone and a wide screen, including code, tables, the flow diagram, and related links.
 
-## Coverage quality gate
+## Passing the check is not enough
 
-The editorial audit counts topics with a definition, rationale, mental model, three or more learning points, and two or more interview questions. The production build currently requires at least 95% of catalog topics to meet that structure. The current authored lesson expansion is a baseline; the audit expects essentially the entire published catalogue to remain editorial; the warning list exposes any regression: passing the threshold does not mean every remaining summary page is ready for advertising. Prioritize foundational topics and pages receiving real search demand.
-
-The target is high-quality coverage, not merely passing a percentage threshold.
+The content check proves that a lesson has every part. It cannot tell whether the text is correct, clear, or specific to its topic. Judge that by reading it against the rules above.

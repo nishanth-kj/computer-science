@@ -1,8 +1,10 @@
-import { Component, computed, input } from "@angular/core";
+import { Component, computed, input, inject } from "@angular/core";
+import type { Level } from "@/lib/content/types";
+import { I18n } from "@/lib/i18n";
 
 @Component({
   selector: "cs-badge",
-  template: `<span class="badge" [class]="'badge--' + tone()">{{ value() }}</span>`,
+  template: `<span class="badge" [class]="'badge--' + tone()">{{ label() }}</span>`,
   styles: `
     :host {
       display: inline-flex;
@@ -37,7 +39,9 @@ import { Component, computed, input } from "@angular/core";
   `,
 })
 export class Badge {
-  readonly value = input.required<string>();
+  readonly text = inject(I18n).text;
+  readonly value = input.required<Level>();
+  readonly label = computed(() => this.text(`level.${this.value()}`));
   readonly tone = computed(() => {
     const v = this.value();
     if (v === "beginner") return "ok";

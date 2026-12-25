@@ -1,33 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { lessonPath, readLessons, readLinks, readMinutes, readQuestions, sectionById, sectionGroups, sectionPath } from "./content.mjs";
+import { siteOrigin } from "./site-origin.mjs";
 
-const cname = fs.existsSync("CNAME") ? fs.readFileSync("CNAME", "utf8").trim() : "";
-const fallbackOrigin = /^[a-z0-9.-]+$/i.test(cname) ? `https://${cname}` : "https://computer-science.site";
-const ORIGIN = (process.env.SITE_ORIGIN?.trim() || fallbackOrigin).replace(/\/+$/, "");
-const sectionGroups = JSON.parse(fs.readFileSync("src/data/content/section-groups.json", "utf8"));
-const PROGRAMMING = new Set(sectionGroups.find((g) => g.id === "programming")?.sections ?? []);
-const sectionMeta = Object.fromEntries(
-  JSON.parse(fs.readFileSync("src/data/content/sections.json", "utf8")).map((s) => [s.id, s]),
-);
-
-function sectionTitle(id) {
-  return sectionMeta[id]?.title ?? id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-function parseNav(file) {
-  return JSON.parse(fs.readFileSync(file, "utf8"));
-}
-
-function topicUrl(slug, section) {
-  if (PROGRAMMING.has(section)) return `/programming/${section}/${slug}`;
-  return `/${section}/${slug}`;
-}
-
-function sectionUrl(section) {
-  if (PROGRAMMING.has(section)) return `/programming/${section}`;
-  return `/${section}`;
-}
-
+const ORIGIN = siteOrigin();
 const templatePath = "dist/index.html";
 if (!fs.existsSync(templatePath)) {
   console.error("dist/index.html not found! Run ng build first.");
@@ -35,26 +11,20 @@ if (!fs.existsSync(templatePath)) {
 }
 const template = fs.readFileSync(templatePath, "utf8");
 
-const navItems = [
-  ...parseNav("src/data/content/nav.json"),
-  ...parseNav("src/data/content/nav-rest.json"),
-];
-const sectionsList = [...new Set(navItems.map((n) => n.section))];
+const navItems = readLessons();
+const sectionsList = [...new Set(navItems.map((topic) => topic.section))];
 const navBySlug = new Map(navItems.map((topic) => [topic.slug, topic]));
-const topicDetails = new Map();
-for (const file of fs.readdirSync("src/data/content/topics").filter((name) => name.endsWith(".json"))) {
-  const entries = JSON.parse(fs.readFileSync(path.join("src/data/content/topics", file), "utf8"));
-  for (const topic of Array.isArray(entries) ? entries : []) {
-    if (topic && typeof topic.slug === "string") topicDetails.set(topic.slug, topic);
-  }
-}
+const linksBySlug = readLinks();
+const questionsBySection = Map.groupBy(readQuestions(), ({ topic }) => navBySlug.get(topic)?.section);
+const sectionTitle = (id) => sectionById[id].title;
+const minutes = readMinutes();
 const baseHref = template.match(/<base\s+href="([^"]+)"/)?.[1] ?? "/";
 const basePrefix = baseHref.endsWith("/") ? baseHref : `${baseHref}/`;
 function localHref(route) {
   return `${basePrefix}${String(route).replace(/^\/+/, "")}`;
 }
 function topicLink(topic) {
-  return `<a href="${escapeHtml(localHref(topicUrl(topic.slug, topic.section)))}">${escapeHtml(topic.title)}</a>`;
+  return `<a href="${escapeHtml(localHref(lessonPath(topic)))}">${escapeHtml(topic.title)}</a>`;
 }
 function topicList(items, includeSummary = false) {
   if (!items.length) return "<p>No pages are listed in this section yet.</p>";
@@ -80,8 +50,7 @@ function renderExtraBlock(block) {
   if (block.type === "flow") return `<ol>${(block.steps ?? []).map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
   return "";
 }
-function renderTopicBody(navTopic, sectionTitleText) {
-  const detail = topicDetails.get(navTopic.slug);
+function renderLesson(lesson, sectionTitleText) {
   const relationLinks = (label, slugs) => {
     const links = (slugs ?? []).map((slug) => {
       const related = navBySlug.get(slug);
@@ -89,30 +58,28 @@ function renderTopicBody(navTopic, sectionTitleText) {
     }).filter(Boolean).join("");
     return links ? `<section><h2>${label}</h2><ul>${links}</ul></section>` : "";
   };
-  const intro = `<p><a href="${escapeHtml(localHref(sectionUrl(navTopic.section)))}">${escapeHtml(sectionTitleText)}</a></p><h1>${escapeHtml(navTopic.title)}</h1><p>${escapeHtml(navTopic.summary)}</p><p>Level: ${escapeHtml(navTopic.level)}</p>`;
-  if (!detail) {
-    return `<article>${intro}${relationLinks("Prerequisites", navTopic.prereqs)}${relationLinks("Related concepts", navTopic.related)}${relationLinks("Continue learning", navTopic.next ? [navTopic.next] : [])}<p><a href="${escapeHtml(localHref("/library"))}">Browse the full computer science library</a></p></article>`;
-  }
+  const intro = `<p><a href="${escapeHtml(localHref(sectionPath(lesson.section)))}">${escapeHtml(sectionTitleText)}</a></p><h1>${escapeHtml(lesson.title)}</h1><p>${escapeHtml(lesson.summary)}</p><p>Level: ${escapeHtml(lesson.level)}</p>`;
   const section = (heading, value) => value ? `<section><h2>${heading}</h2><p>${escapeHtml(value)}</p></section>` : "";
   const listSection = (heading, values) => values?.length ? `<section><h2>${heading}</h2><ul>${values.map((value) => `<li>${escapeHtml(value)}</li>`).join("")}</ul></section>` : "";
-  const details = [
-    section("What is it?", detail.what),
-    section("Why does it matter?", detail.why),
-    section("Mental model", detail.mental),
-    listSection("How it works", detail.points),
-    listSection("Steps", detail.steps),
-    detail.code ? `<section><h2>Code example: ${escapeHtml(detail.code.title ?? detail.code.lang)}</h2><pre><code>${escapeHtml(detail.code.code ?? "")}</code></pre></section>` : "",
-    section("Implementation", detail.implementation),
-    detail.complexity ? `<section><h2>Complexity and trade-offs</h2>${detail.complexity.time ? `<p>Time: ${escapeHtml(detail.complexity.time)}</p>` : ""}${detail.complexity.space ? `<p>Space: ${escapeHtml(detail.complexity.space)}</p>` : ""}${listSection("Trade-offs", detail.complexity.tradeoffs)}</section>` : "",
-    listSection("Real-world usage", detail.usage),
-    listSection("Common mistakes", detail.mistakes),
-    detail.interview?.length ? `<section><h2>Interview questions</h2>${detail.interview.map((item) => `<details><summary>${escapeHtml(item.q)}</summary><p>${escapeHtml(item.a)}</p>${item.followUp ? `<p>Follow-up: ${escapeHtml(item.followUp)}</p>` : ""}</details>`).join("")}</section>` : "",
-    detail.extra?.map(renderExtraBlock).join("") ?? "",
-    relationLinks("Prerequisites", navTopic.prereqs),
-    relationLinks("Related concepts", navTopic.related),
-    relationLinks("Continue learning", navTopic.next ? [navTopic.next] : []),
+  const sections = [
+    section("What is it?", lesson.what),
+    section("Why does it matter?", lesson.why),
+    section("Mental model", lesson.mental),
+    listSection("How it works", lesson.points),
+    listSection("Steps", lesson.steps),
+    lesson.code ? `<section><h2>Code example: ${escapeHtml(lesson.code.title ?? lesson.code.lang)}</h2><pre><code>${escapeHtml(lesson.code.code ?? "")}</code></pre></section>` : "",
+    section("Implementation", lesson.implementation),
+    lesson.complexity ? `<section><h2>Complexity and trade-offs</h2>${lesson.complexity.time ? `<p>Time: ${escapeHtml(lesson.complexity.time)}</p>` : ""}${lesson.complexity.space ? `<p>Space: ${escapeHtml(lesson.complexity.space)}</p>` : ""}${listSection("Trade-offs", lesson.complexity.tradeoffs)}</section>` : "",
+    listSection("Real-world usage", lesson.usage),
+    listSection("Common mistakes", lesson.mistakes),
+    lesson.interview?.length ? `<section><h2>Interview questions</h2>${lesson.interview.map((item) => `<details><summary>${escapeHtml(item.q)}</summary><p>${escapeHtml(item.a)}</p>${item.followUp ? `<p>Follow-up: ${escapeHtml(item.followUp)}</p>` : ""}</details>`).join("")}</section>` : "",
+    lesson.extra?.map(renderExtraBlock).join("") ?? "",
+    linksBySlug[lesson.slug] ? `<section><h2>Learn more elsewhere</h2><ul>${linksBySlug[lesson.slug].map((link) => `<li><a href="${escapeHtml(link.url)}" rel="noopener noreferrer">${escapeHtml(link.title)}</a> · ${escapeHtml(link.site)}</li>`).join("")}</ul></section>` : "",
+    relationLinks("Prerequisites", lesson.prereqs),
+    relationLinks("Related concepts", lesson.related),
+    relationLinks("Continue learning", lesson.next ? [lesson.next] : []),
   ].join("");
-  return `<article>${intro}${details}<p><a href="${escapeHtml(localHref("/library"))}">Browse the full computer science library</a></p></article>`;
+  return `<article>${intro}${sections}<p><a href="${escapeHtml(localHref("/"))}">Browse all subjects</a></p></article>`;
 }
 function externalHttpsUrl(name) {
   const value = process.env[name]?.trim();
@@ -125,36 +92,38 @@ function externalHttpsUrl(name) {
   }
 }
 
+function studyTime(lessons) {
+  const total = lessons.reduce((sum, { slug }) => sum + minutes[slug], 0);
+  return total < 90 ? `about ${total} minutes` : `about ${Math.round(total / 60)} hours`;
+}
+
+function renderQuestion(question) {
+  const options = question.options ? `<ol type="A">${question.options.map((option) => `<li>${escapeHtml(option)}</li>`).join("")}</ol>` : "";
+  return `<li><p style="white-space: pre-wrap;">${escapeHtml(question.q)}</p>${options}<details><summary>Solution</summary><p>${escapeHtml(question.solution)}</p></details></li>`;
+}
+
 function renderStaticPageBody(page) {
   if (page.path === "/") {
-    const prioritySlugs = ["what-is-programming", "arrays", "big-o", "processes", "cpu-scheduling", "osi-model", "tcp", "sql", "transactions", "indexes"];
-    const featured = prioritySlugs.map((slug) => navBySlug.get(slug)).filter(Boolean);
-    const sectionLinks = sectionsList.slice(0, 12).map((section) => {
-      const items = navItems.filter((topic) => topic.section === section);
-      if (!items.length) return "";
-      return `<li><a href="${escapeHtml(localHref(sectionUrl(section)))}">${escapeHtml(sectionTitle(section))}</a> — ${items.length} topics</li>`;
-    }).filter(Boolean).join("");
+    const road = sectionGroups.map((group) => {
+      const lessons = navItems.filter((topic) => group.sections.includes(topic.section));
+      const href = group.sections.length > 1 ? `/${group.id}` : sectionPath(group.sections[0]);
+      const courses = group.sections.length > 1 ? `<ul>${group.sections.map((id) => `<li><a href="${escapeHtml(localHref(sectionPath(id)))}">${escapeHtml(sectionTitle(id))}</a></li>`).join("")}</ul>` : "";
+      return `<li><a href="${escapeHtml(localHref(href))}">${escapeHtml(group.title)}</a>: ${escapeHtml(group.blurb)} ${lessons.length} lessons, ${studyTime(lessons)}.${courses}</li>`;
+    }).join("");
     return `
       <main style="max-width: 60rem; margin: 0 auto; padding: 3rem 1.5rem;">
-        <header>
-          <p>Computer Science Handbook</p>
-          <h1>${escapeHtml(page.h1)}</h1>
-          <p>${escapeHtml(page.desc)}</p>
-          <p><a href="${escapeHtml(localHref("/library"))}">Browse the full catalog</a> · <a href="${escapeHtml(localHref("/programming"))}">Start with programming</a></p>
-        </header>
-        <section><h2>Explore by field</h2><ul>
-          <li><a href="${escapeHtml(localHref("/programming"))}">Programming</a> — fundamentals, languages, and object-oriented design</li>
-          <li><a href="${escapeHtml(localHref("/os"))}">Operating systems</a> — processes, threads, scheduling, synchronization, and memory</li>
-          <li><a href="${escapeHtml(localHref("/networks"))}">Networking</a> — IP, routing, transport, HTTP, and secure communication</li>
-          <li><a href="${escapeHtml(localHref("/dbms"))}">Databases</a> — relational modeling, SQL, joins, indexes, and transactions</li>
-          <li><a href="${escapeHtml(localHref("/library"))}">Full topic library</a> — search across the complete catalog</li>
-        </ul></section>
-        <section><h2>Start with these topics</h2>${topicList(featured, true)}</section>
-        <section><h2>Explore the curriculum</h2><ul>${sectionLinks}</ul></section>
-        <section><h2>A repeatable learning method</h2><ol><li>Understand the definition and the guarantee the concept provides.</li><li>Trace a small example or state transition from input to result.</li><li>Test an edge case and explain the trade-off or failure mode.</li></ol></section>
-        <section><h2>Help keep the handbook useful</h2><p>Report corrections or discuss clearly labelled educational partnerships through the <a href="${escapeHtml(localHref("/support"))}">support and sponsorship page</a>.</p></section>
+        <h1>${escapeHtml(page.h1)}</h1>
+        <p>${escapeHtml(page.desc)}</p>
+        <p><a href="${escapeHtml(localHref(lessonPath(navItems.find((topic) => topic.section === sectionGroups[0].sections[0]))))}">Start the course</a></p>
+        <h2>The road to mastering computer science</h2>
+        <ol>${road}</ol>
+        <p><a href="${escapeHtml(localHref("/practice"))}">Practice questions with worked solutions</a></p>
       </main>
-    `
+    `;
+  }
+  if (page.path === "/practice") {
+    const subjects = sectionsList.filter((id) => questionsBySection.has(id)).map((id) => `<li><a href="${escapeHtml(localHref(`/practice/${id}`))}">${escapeHtml(sectionTitle(id))}</a>: ${questionsBySection.get(id).length} questions</li>`);
+    return `<main style="max-width: 48rem; margin: 0 auto; padding: 3rem 1.5rem;"><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.desc)}</p><ul>${subjects.join("")}</ul></main>`;
   }
   if (page.path === "/support") {
     const supportUrl = externalHttpsUrl("SUPPORT_URL");
@@ -166,21 +135,21 @@ function renderStaticPageBody(page) {
     return `<main style="max-width: 48rem; margin: 0 auto; padding: 3rem 1.5rem;"><h1>Affiliate Disclosure</h1><p>As of the latest site update, this handbook does not intentionally publish affiliate links. If affiliate links are added in the future, they will be clearly identified near the recommendation and this page will be updated.</p><p>Recommendations should be relevant to computer science education and based on editorial usefulness, not solely on commission. Affiliate relationships will not change the price paid by the reader unless explicitly stated.</p><p>Questions about a partnership or recommendation can be sent to <a href="mailto:neurokodes@gmail.com">neurokodes@gmail.com</a>.</p></main>`;
   }
   const additional = page.path === "/contact" ? '<p><a href="mailto:neurokodes@gmail.com">neurokodes@gmail.com</a></p>' : "";
-  return `<main style="max-width: 48rem; margin: 0 auto; padding: 3rem 1.5rem;"><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.desc)}</p>${additional}<p><a href="${escapeHtml(localHref("/library"))}">Browse the library</a></p></main>`;
+  return `<main style="max-width: 48rem; margin: 0 auto; padding: 3rem 1.5rem;"><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.desc)}</p>${additional}<p><a href="${escapeHtml(localHref("/"))}">Browse all subjects</a></p></main>`;
 }
 
 const staticPages = [
   {
-    path: "/",
-    title: "Computer Science Handbook — Learn CS in Depth",
-    desc: "Free computer science explanations, worked examples, and structured learning routes for programming, operating systems, networking, and databases.",
-    h1: "Learn the whole of computer science.",
+    path: "/practice",
+    title: "Computer science practice questions · CS",
+    desc: "Original computer science practice questions with worked solutions, by subject: algorithms, operating systems, databases, networks, math, and more.",
+    h1: "Practice",
   },
   {
-    path: "/library",
-    title: "Library · CS",
-    desc: "The full computer science catalog covering programming, operating systems, databases, and networking in depth.",
-    h1: "Library",
+    path: "/",
+    title: "Computer Science Handbook — Learn CS in Depth",
+    desc: `One road from your first program to expert level: ${navItems.length} free computer science lessons with narrated walkthroughs, simulations, and practice questions.`,
+    h1: "Learn how computers actually work.",
   },
   {
     path: "/about",
@@ -226,7 +195,7 @@ staticPages.push(
     .map((g) => ({
       path: `/${g.id}`,
       title: `${g.title} · CS`,
-      desc: g.sections.map(sectionTitle).join(", ") + ".",
+      desc: `${g.blurb} Courses: ${g.sections.map(sectionTitle).join(", ")}.`,
       h1: g.title,
     })),
 );
@@ -315,15 +284,8 @@ function renderHtml(p, title, desc, bodyContent, schema, robots = "index, follow
       parts.forEach((part, index) => {
         currentPath += `/${part}`;
         const final = index === parts.length - 1;
-        const navTopic = navBySlug.get(part);
-        const group = sectionGroups.find((item) => item.id === part);
-        const name = final
-          ? title
-          : navTopic
-            ? navTopic.title
-            : group
-              ? group.title
-              : sectionMeta[part]?.title ?? sectionTitle(part);
+        const parent = part === "practice" ? "Practice" : (sectionGroups.find(({ id }) => id === part)?.title ?? sectionById[part]?.title);
+        const name = final ? title : parent;
         itemListElement.push({
           "@type": "ListItem",
           position: index + 2,
@@ -382,40 +344,62 @@ for (const page of staticPages) {
 
 // 2. Sections
 for (const s of sectionsList) {
-  const routePath = sectionUrl(s);
+  const routePath = sectionPath(s);
   const routeDir = path.join("dist", routePath.replace(/^\//, ""));
   fs.mkdirSync(routeDir, { recursive: true });
 
   const sTitle = sectionTitle(s);
   const title = `${sTitle} · Computer Science Handbook`;
-  const desc = `In-depth curriculum and reference guide for ${sTitle}.`;
   const sectionTopics = navItems.filter((topic) => topic.section === s);
+  const desc = `${sectionById[s].blurb} ${sectionTopics.length} free lessons, ${studyTime(sectionTopics)}.`;
   const body = `
     <main style="max-width: 52rem; margin: 0 auto; padding: 3rem 1.5rem;">
       <h1>${escapeHtml(sTitle)}</h1>
-      <p>${escapeHtml(sectionMeta[s]?.blurb ?? desc)}</p>
-      <p>Topics in this field: ${sectionTopics.length}</p>
+      <p>${escapeHtml(desc)}</p>
       ${topicList(sectionTopics, true)}
-      <p><a href="${escapeHtml(localHref("/library"))}">Return to the full library</a></p>
+      <p><a href="${escapeHtml(localHref("/"))}">Browse all subjects</a></p>
     </main>
   `;
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: title,
+    "@type": "Course",
+    name: sTitle,
     description: desc,
     url: `${ORIGIN}${routePath}`,
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    provider: { "@type": "Organization", name: "Computer Science Handbook", url: ORIGIN },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      courseWorkload: `PT${Math.max(1, Math.round(sectionTopics.reduce((sum, { slug }) => sum + minutes[slug], 0) / 60))}H`,
+    },
+    offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "USD" },
+    hasPart: sectionTopics.map((topic) => ({ "@type": "LearningResource", name: topic.title, url: `${ORIGIN}${lessonPath(topic)}` })),
   };
 
-  const html = renderHtml(routePath, title, desc, body, schema, "index, follow, max-image-preview:large", "article");
+  const html = renderHtml(routePath, title, desc, body, schema);
   fs.writeFileSync(path.join(routeDir, "index.html"), html);
+  count++;
+}
+
+// 3. Practice questions by subject
+for (const [id, questions] of questionsBySection) {
+  const routePath = `/practice/${id}`;
+  const routeDir = path.join("dist", routePath.slice(1));
+  fs.mkdirSync(routeDir, { recursive: true });
+  const title = `${sectionTitle(id)} practice questions · CS`;
+  const desc = `${questions.length} original ${sectionTitle(id)} practice questions with worked solutions.`;
+  const body = `<main style="max-width: 48rem; margin: 0 auto; padding: 3rem 1.5rem;"><h1>${escapeHtml(sectionTitle(id))} practice questions</h1><p>${escapeHtml(desc)}</p><p><a href="${escapeHtml(localHref(sectionPath(id)))}">Read the lessons</a></p><ol>${questions.map(renderQuestion).join("")}</ol></main>`;
+  const schema = { "@type": "LearningResource", name: title, description: desc, url: `${ORIGIN}${routePath}`, learningResourceType: "Practice problems", isAccessibleForFree: true, inLanguage: "en" };
+  fs.writeFileSync(path.join(routeDir, "index.html"), renderHtml(routePath, title, desc, body, schema));
   count++;
 }
 
 // 4. Topics
 for (const t of navItems) {
-  const routePath = topicUrl(t.slug, t.section);
+  const routePath = lessonPath(t);
   const routeDir = path.join("dist", routePath.replace(/^\//, ""));
   fs.mkdirSync(routeDir, { recursive: true });
 
@@ -424,36 +408,33 @@ for (const t of navItems) {
   const desc = t.summary;
   const canonicalUrl = `${ORIGIN}${routePath}`;
 
-  const body = renderTopicBody(t, sTitle);
+  const body = renderLesson(t, sTitle);
 
-  const detail = topicDetails.get(t.slug);
   const schema = {
     "@context": "https://schema.org",
-    "@type": detail ? "TechArticle" : "WebPage",
+    "@type": ["TechArticle", "LearningResource"],
     name: t.title,
-    ...(detail ? { headline: t.title, educationalLevel: t.level } : {}),
+    headline: t.title, educationalLevel: t.level, learningResourceType: "Lesson", teaches: t.title, timeRequired: `PT${minutes[t.slug]}M`, isAccessibleForFree: true, inLanguage: "en", image: `${ORIGIN}/og.jpg`,
     description: t.summary,
     url: canonicalUrl,
-    ...(detail ? {
-      author: {
-        "@type": "Organization",
-        name: "Computer Science Handbook",
-        url: ORIGIN,
+    author: {
+      "@type": "Organization",
+      name: "Computer Science Handbook",
+      url: ORIGIN,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Computer Science Handbook",
+      url: ORIGIN,
+      logo: {
+        "@type": "ImageObject",
+        url: `${ORIGIN}/logo.svg`,
       },
-      publisher: {
-        "@type": "Organization",
-        name: "Computer Science Handbook",
-        url: ORIGIN,
-        logo: {
-          "@type": "ImageObject",
-          url: `${ORIGIN}/logo.svg`,
-        },
-      },
-    } : {}),
+    },
     mainEntityOfPage: canonicalUrl,
   };
 
-  const html = renderHtml(routePath, title, desc, body, schema);
+  const html = renderHtml(routePath, title, desc, body, schema, undefined, "article");
   fs.writeFileSync(path.join(routeDir, "index.html"), html);
   count++;
 }
@@ -467,7 +448,7 @@ const notFoundHtml = renderHtml(
   `<main style="max-width: 44rem; margin: 0 auto; padding: 3rem 1.5rem;">
     <p style="font-size: 0.8rem; color: #888;">404</p>
     <h1 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 1rem;">Page not found</h1>
-    <p style="font-size: 1.1rem; color: #888;">Try the library or return to the home page.</p>
+    <p style="font-size: 1.1rem; color: #888;">Use search or return to the home page.</p>
   </main>`,
   null,
   "noindex, nofollow",

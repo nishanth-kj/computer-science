@@ -1,8 +1,7 @@
 import { ApplicationConfig, provideZonelessChangeDetection } from "@angular/core";
-import { provideRouter, TitleStrategy, withComponentInputBinding, withInMemoryScrolling, withPreloading } from "@angular/router";
+import { provideRouter, TitleStrategy, withComponentInputBinding, withInMemoryScrolling } from "@angular/router";
 import { routes } from "./app.routes";
-import { HubPreload } from "./hub-preload";
-import { SeoTitleStrategy } from "./seo";
+import { SeoTitleStrategy } from "./services/seo";
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -10,8 +9,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      withInMemoryScrolling({ scrollPositionRestoration: "enabled", anchorScrolling: "enabled" }),
-      withPreloading(HubPreload),
+      withInMemoryScrolling({ scrollPositionRestoration: "enabled", anchorScrolling: "enabled" }),
     ),
     { provide: TitleStrategy, useClass: SeoTitleStrategy },
   ],

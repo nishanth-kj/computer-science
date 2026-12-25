@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.group {
+  max-width: 64rem;
+  padding: 2.25rem var(--page-x) 4rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.group > p {
+  max-width: 40rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.courses li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+h2 a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.courses p {
+  margin: 0.4rem 0 0;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.courses .courses__facts {
+  margin: 0.9rem 0 1.25rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.courses .button {
+  margin-top: auto;
+}

@@ -1,0 +1,680 @@
+{
+ "lessons": [
+  {
+   "slug": "microcontrollers",
+   "section": "embedded",
+   "title": "Microcontrollers",
+   "summary": "A whole small computer on one chip, built into the thing it controls.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-instructions"
+   ],
+   "related": [
+    "embedded-interrupts",
+    "sensors-actuators",
+    "c-language"
+   ],
+   "tags": [
+    "core-concept",
+    "embedded"
+   ],
+   "what": "A microcontroller holds a processor, memory, and input and output circuits on one chip. The program lives in flash memory that keeps its contents without power, and the code controls the hardware by reading and writing special addresses called registers.",
+   "why": "Washing machines, car brakes, and door locks need a computer that costs little, uses little power, and does one job for years.",
+   "mental": "A tiny kitchen where the cook, the shelf, and the stove are all within arm's reach. It serves one dish, and it is always ready.",
+   "points": [
+    "RAM is often a few kilobytes to a few hundred kilobytes, so every buffer is planned.",
+    "Registers are mapped into memory. Writing one bit can set a pin high.",
+    "In C, mark registers volatile, so that the compiler does not remove or merge the accesses.",
+    "Many programs have no operating system: some setup, and then one endless loop.",
+    "A watchdog timer resets the chip if the program stops checking in."
+   ],
+   "steps": [
+    "Power arrives and the chip leaves reset",
+    "The processor reads the start address from flash",
+    "Startup code copies the initial values into RAM",
+    "The program sets up the clock and the pins",
+    "The main loop reads the inputs",
+    "The loop computes and writes the outputs",
+    "The loop resets the watchdog and starts again"
+   ],
+   "usage": [
+    "Home appliances and toys",
+    "Car electronics"
+   ],
+   "mistakes": [
+    "Writing a whole register to change one pin, and changing seven others with it.",
+    "Using dynamic memory freely in a device that runs for years, until the memory is in small pieces."
+   ],
+   "interview": [
+    {
+     "q": "How does a microcontroller differ from a microprocessor?",
+     "a": "A microcontroller has memory and input and output on the chip. A microprocessor is mainly the processor and needs those as separate parts.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why is volatile needed for a hardware register?",
+     "a": "The value can change without the program writing it. Volatile forces a real read or write every time.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A lamp is on pin 5 of a port whose output register holds 0b00000001. To switch it on without touching other pins, the code does reg |= (1 << 5), and the register becomes 0b00100001. To switch it off, it does reg &= ~(1 << 5), and the register returns to 0b00000001."
+    }
+   ]
+  },
+  {
+   "slug": "embedded-interrupts",
+   "section": "embedded",
+   "title": "Interrupts and Timers in Embedded Systems",
+   "summary": "Reacting to an event at once, and keeping exact time without waiting in a loop.",
+   "level": "intermediate",
+   "prereqs": [
+    "microcontrollers",
+    "interrupts-os"
+   ],
+   "related": [
+    "real-time-scheduling",
+    "race-conditions",
+    "sensors-actuators"
+   ],
+   "tags": [
+    "core-concept",
+    "embedded"
+   ],
+   "what": "An interrupt makes the processor pause the main program, run a short function called a handler, and then continue where it was. A hardware timer counts clock ticks by itself and can cause an interrupt at exact intervals.",
+   "why": "A loop that checks everything in turn can miss a short pulse and wastes power. Interrupts let the chip sleep until something happens.",
+   "mental": "Cooking with a kitchen timer. You read a book, and the bell tells you when to look at the oven.",
+   "points": [
+    "Keep a handler short: record the event, set a flag, and leave the slow work to the main loop.",
+    "Data shared with a handler must be volatile, and changes that take several steps must be protected.",
+    "Latency is the time from the event to the first instruction of its handler.",
+    "Higher-priority interrupts can pause lower ones on many chips.",
+    "A button bounces for a few milliseconds, so one press can look like many."
+   ],
+   "steps": [
+    "A hardware timer counts clock ticks",
+    "The count reaches the chosen limit",
+    "The timer raises an interrupt",
+    "The processor saves its place and registers",
+    "The processor runs the handler, which sets a flag",
+    "The processor restores its place",
+    "The main loop sees the flag and does the work"
+   ],
+   "usage": [
+    "Motor control and pulse counting",
+    "Waking a battery device"
+   ],
+   "mistakes": [
+    "Printing text or waiting inside a handler, which delays every other interrupt.",
+    "Reading a 32-bit counter on an 8-bit chip while a handler can change it halfway."
+   ],
+   "interview": [
+    {
+     "q": "When is polling the better choice?",
+     "a": "When events come so often that interrupts would take most of the time, or when the check fits naturally into a loop that runs anyway.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you protect a value shared with a handler?",
+     "a": "Turn interrupts off for the few instructions that read or change it, or use an operation the chip performs in one step.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The clock runs at 16 MHz and a prescaler divides it by 64. The timer therefore ticks 250,000 times per second. For an interrupt every millisecond it needs 250 ticks. The timer counts from 0, so the limit is set to 249."
+    }
+   ]
+  },
+  {
+   "slug": "sensors-actuators",
+   "section": "embedded",
+   "title": "Sensors, Converters, and Actuators",
+   "summary": "Turning temperature, light, and sound into numbers, and numbers back into motion.",
+   "level": "beginner",
+   "prereqs": [
+    "microcontrollers"
+   ],
+   "related": [
+    "serial-buses",
+    "signals",
+    "embedded-interrupts"
+   ],
+   "tags": [
+    "core-concept",
+    "embedded"
+   ],
+   "what": "A sensor turns a physical quantity into an electrical signal. An analog-to-digital converter, or ADC, measures the voltage and gives a number. An actuator such as a motor or heater does the reverse, often driven by fast on and off pulses.",
+   "why": "A control system is only as good as its measurements. Knowing range, resolution, and noise tells you what the numbers really mean.",
+   "mental": "A thermometer read by a person who may only answer in whole degrees, a few times each minute.",
+   "points": [
+    "An n-bit converter divides its voltage range into 2ⁿ steps.",
+    "Sample at more than twice the highest frequency in the signal, or false slow signals appear. This is called aliasing.",
+    "Pulse-width modulation sets the average power by changing how long each pulse is on.",
+    "Averaging several readings reduces random noise, but not a constant error. Calibration fixes that.",
+    "A pin cannot power a motor. A transistor or a driver chip switches the larger current."
+   ],
+   "steps": [
+    "The sensor turns heat into a small voltage",
+    "The converter samples the voltage and gives a number",
+    "The program converts the number to degrees",
+    "The program averages the last few readings",
+    "The program compares the result with the target",
+    "The program changes the pulse width of the heater",
+    "The room warms and the sensor sees the change"
+   ],
+   "usage": [
+    "Thermostats and weather stations",
+    "Drones and robots"
+   ],
+   "mistakes": [
+    "Treating every digit of a reading as accurate. Resolution is not accuracy.",
+    "Switching a heater on and off around one exact value. Use two limits with a gap between them."
+   ],
+   "interview": [
+    {
+     "q": "What does a 25% duty cycle at 12 volts give a motor?",
+     "a": "An average of 3 volts, since the pulse is on for a quarter of the time.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why filter before sampling?",
+     "a": "Frequencies above half the sampling rate fold down into the signal and cannot be removed afterward.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 12-bit converter covers 0 to 3.3 volts in 4096 steps, about 0.8 millivolts each. It returns 1024. The voltage is 1024 ÷ 4096 × 3.3 = 0.825 volts. If the sensor gives 10 millivolts per degree, the temperature is 82.5 degrees."
+    }
+   ]
+  },
+  {
+   "slug": "serial-buses",
+   "section": "embedded",
+   "title": "UART, I2C, and SPI",
+   "summary": "Three common ways for chips on a board to talk over a few wires.",
+   "level": "intermediate",
+   "prereqs": [
+    "microcontrollers"
+   ],
+   "related": [
+    "sensors-actuators",
+    "framing",
+    "embedded-interrupts"
+   ],
+   "tags": [
+    "core-concept",
+    "embedded"
+   ],
+   "what": "A serial bus sends bits one after another over a small number of wires. UART links two devices with no shared clock, I2C joins many devices on two wires using addresses, and SPI is fast and uses a separate select wire for each device.",
+   "why": "Nearly every sensor, screen, and memory chip speaks one of these. Choosing well saves pins, power, and days of debugging.",
+   "mental": "UART is a phone call between two people, I2C is a classroom where the teacher calls names, and SPI is a fast private line switched from desk to desk.",
+   "points": [
+    "UART: both sides must agree on the speed. A start bit marks each byte and a stop bit ends it.",
+    "I2C: data and clock wires with pull-up resistors. Addresses usually have 7 bits, and the receiver acknowledges every byte.",
+    "SPI: a clock, one data wire in each direction, and a select wire per device. It can send and receive at once.",
+    "I2C commonly runs at 100 or 400 kilobits per second. SPI often runs at several megabits per second or more.",
+    "SPI has no addresses and no acknowledgment, so a missing device can look like a quiet one."
+   ],
+   "steps": [
+    "The controller sends a start signal on the I2C wires",
+    "The controller sends a 7-bit address and a write bit",
+    "The matching sensor pulls the data wire low to acknowledge",
+    "The controller sends the register number it wants",
+    "The controller repeats the start and asks to read",
+    "The sensor sends the value one bit per clock",
+    "The controller sends a stop signal"
+   ],
+   "usage": [
+    "Reading sensors and memory chips",
+    "Debug output from a board"
+   ],
+   "mistakes": [
+    "Forgetting to join the grounds of two boards, so neither reads the other's signals correctly.",
+    "Putting two I2C sensors with the same fixed address on one bus."
+   ],
+   "interview": [
+    {
+     "q": "Why does I2C need pull-up resistors?",
+     "a": "Devices can only pull a wire low or let it go. The resistor brings the wire back to high when everyone lets go.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Which would you choose for a color screen?",
+     "a": "SPI, because a screen needs many bytes quickly and one extra select wire is a small price.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A UART runs at 115,200 bits per second with one start bit, eight data bits, and one stop bit. Each byte takes 10 bits, so the link carries 11,520 bytes per second. A 1,152-byte message takes 0.1 seconds."
+    }
+   ]
+  },
+  {
+   "slug": "real-time-scheduling",
+   "section": "embedded",
+   "title": "Real-Time Scheduling",
+   "summary": "Making sure that every task finishes before its deadline, not just quickly on average.",
+   "level": "advanced",
+   "prereqs": [
+    "cpu-scheduling",
+    "embedded-interrupts"
+   ],
+   "related": [
+    "priority-scheduling",
+    "semaphore",
+    "processes"
+   ],
+   "tags": [
+    "core-concept",
+    "embedded"
+   ],
+   "what": "A real-time system is correct only if its answers arrive in time. Each periodic task has a period and a worst-case run time, and the scheduler uses priorities to make sure every task meets its deadline. A missed hard deadline counts as a failure.",
+   "why": "An airbag that opens a second late is useless, however fast it is on most days. Here you must prove the worst case.",
+   "mental": "A juggler. Each ball must be touched before it falls, and the quickest ball needs attention most often.",
+   "points": [
+    "Hard deadlines must never be missed. Soft deadlines may be missed now and then, with worse quality.",
+    "Utilization is the sum of run time ÷ period over all tasks.",
+    "Rate-monotonic scheduling gives a fixed, higher priority to tasks with shorter periods.",
+    "n tasks are safe under rate-monotonic if utilization is at most n(2^(1/n) − 1). For large n this approaches 69.3%.",
+    "Earliest deadline first can use up to 100% of one processor when deadlines equal periods.",
+    "Priority inversion: a low task holds a lock that a high task needs, while a middle task runs. Priority inheritance fixes it."
+   ],
+   "steps": [
+    "A timer releases the short-period task",
+    "The scheduler sees that its priority is highest",
+    "The scheduler pauses the running long task",
+    "The short task runs and finishes before its deadline",
+    "The scheduler resumes the long task",
+    "The long task finishes before its own deadline"
+   ],
+   "usage": [
+    "Engine and brake control",
+    "Medical devices"
+   ],
+   "mistakes": [
+    "Judging a real-time design by its average response time.",
+    "Giving the highest priority to the task that feels most important, and not to the one with the shortest period."
+   ],
+   "interview": [
+    {
+     "q": "Does failing the utilization test mean a deadline will be missed?",
+     "a": "No. The rate-monotonic bound is sufficient but not necessary. Some task sets above it still work, which an exact check can show.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does priority inheritance help?",
+     "a": "The low task that holds the lock temporarily gets the high task's priority. The middle task can no longer delay it, so the lock is released soon.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Task A runs 1 ms every 4 ms and task B runs 2 ms every 5 ms. Utilization is 0.25 + 0.40 = 0.65. The limit for two tasks is 2(√2 − 1) ≈ 0.828, so rate-monotonic scheduling meets every deadline. Add C, 2 ms every 10 ms, and the total is 0.85, above the limit of about 0.780 for three. That does not prove failure, so an exact response-time check is needed."
+    }
+   ]
+  },
+  {
+   "slug": "iot-protocols",
+   "section": "embedded",
+   "title": "IoT Protocols: MQTT and CoAP",
+   "summary": "How small devices report to the cloud with little power and unreliable links.",
+   "level": "intermediate",
+   "prereqs": [
+    "microcontrollers",
+    "tcp",
+    "udp"
+   ],
+   "related": [
+    "message-queues",
+    "serial-buses",
+    "wifi"
+   ],
+   "tags": [
+    "core-concept",
+    "embedded"
+   ],
+   "what": "Connected devices often use protocols designed for small messages. MQTT keeps a TCP connection to a broker, which passes each message to everyone who subscribed to its topic. CoAP works like a small version of HTTP over UDP.",
+   "why": "A sensor on a small battery cannot afford heavy web requests, and nobody will visit ten thousand of them to press restart.",
+   "mental": "MQTT is a notice board with sections. You pin a note under one heading, and the clerk copies it to everyone who follows that heading.",
+   "points": [
+    "MQTT has three delivery levels: at most once, at least once, and exactly once between a client and the broker.",
+    "A retained message is kept by the broker and given at once to each new subscriber.",
+    "A last will is a message the broker sends for a device that disappears.",
+    "CoAP has a fixed header of 4 bytes and uses methods such as GET and PUT.",
+    "Wi-Fi is fast but uses much power. Bluetooth Low Energy suits short range, and LoRaWAN carries a few bytes for kilometers.",
+    "Give each device its own identity, encrypt the traffic, and plan for signed updates."
+   ],
+   "steps": [
+    "The device wakes and joins the network",
+    "The device opens a protected connection to the broker",
+    "The device leaves its last will with the broker",
+    "The device publishes a reading to its topic",
+    "The broker finds the subscribers of that topic",
+    "The broker sends the reading to each of them",
+    "The device goes back to sleep"
+   ],
+   "usage": [
+    "Smart meters and home sensors",
+    "Tracking goods and vehicles"
+   ],
+   "mistakes": [
+    "Shipping every device with the same default password.",
+    "Using at-least-once delivery for a command such as open one step, where a duplicate changes the result."
+   ],
+   "interview": [
+    {
+     "q": "Why use a broker and not connect devices directly?",
+     "a": "Senders and receivers need not know each other or be online at the same moment, and there is only one address to configure.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When does CoAP fit better than MQTT?",
+     "a": "When a device mostly answers occasional requests and sleeps in between, since CoAP needs no lasting connection.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A greenhouse sensor publishes to farm/house2/temperature. A screen subscribes to farm/house2/# and gets everything from house 2. An alarm subscribes to farm/+/temperature and gets the temperature of every house. Neither needs the address of the sensor."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "microcontrollers",
+   "type": "one",
+   "q": "A register holds 0b10110010. What does it hold after reg &= ~(1 << 4)?",
+   "options": [
+    "0b10110010",
+    "0b10010010",
+    "0b10100010",
+    "0b00010000"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Bit 4 has the value 16 and is set. The mask keeps every bit except bit 4, so the result is 0b10100010."
+  },
+  {
+   "topic": "microcontrollers",
+   "type": "one",
+   "q": "Why should a pointer to a hardware input register be volatile in C?",
+   "options": [
+    "It makes the register read-only",
+    "It places the register in flash memory",
+    "It makes the access faster",
+    "It forces a real read each time, since hardware may change the value"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Without volatile, the compiler may keep an old copy in a processor register and never see the new input."
+  },
+  {
+   "topic": "embedded-interrupts",
+   "type": "number",
+   "q": "A microcontroller runs at 8 MHz and its timer uses a prescaler of 32. The timer counts from 0 to a limit and then restarts. Which limit gives an interrupt every 2 ms?",
+   "answer": [
+    499,
+    499
+   ],
+   "solution": "The timer ticks 8,000,000 ÷ 32 = 250,000 times per second. In 2 ms there are 500 ticks. Counting starts at 0, so the limit is 499."
+  },
+  {
+   "topic": "embedded-interrupts",
+   "type": "one",
+   "q": "Which work belongs inside an interrupt handler for a serial port?",
+   "options": [
+    "Copying the received byte into a buffer",
+    "Waiting for the user to press a key",
+    "Writing a report to a memory card",
+    "Waiting for the next byte of the message"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A handler should be short. Saving the byte is quick, and the main loop can do the slow work later."
+  },
+  {
+   "topic": "sensors-actuators",
+   "type": "number",
+   "q": "A 10-bit converter covers 0 to 5 volts in 1024 equal steps. It returns 410. What is the voltage, to two decimal places?",
+   "answer": [
+    1.99,
+    2.01
+   ],
+   "solution": "Each step is 5 ÷ 1024 volts. The voltage is 410 × 5 ÷ 1024 ≈ 2.00 volts."
+  },
+  {
+   "topic": "sensors-actuators",
+   "type": "one",
+   "q": "A vibration has parts up to 400 Hz. Which sampling rate can capture it without aliasing?",
+   "options": [
+    "400 samples per second",
+    "1,000 samples per second",
+    "600 samples per second",
+    "800 samples per second at most"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The rate must be higher than twice the highest frequency, which is 800 per second. Of the choices, only 1,000 is above that."
+  },
+  {
+   "topic": "serial-buses",
+   "type": "number",
+   "q": "A UART link runs at 9,600 bits per second. Each byte is sent with 1 start bit, 8 data bits, 1 parity bit, and 1 stop bit. How many milliseconds does a message of 96 bytes take?",
+   "answer": [
+    110,
+    110
+   ],
+   "solution": "Each byte uses 11 bits, so the message has 96 × 11 = 1,056 bits. The time is 1,056 ÷ 9,600 = 0.11 s, which is 110 ms."
+  },
+  {
+   "topic": "serial-buses",
+   "type": "one",
+   "q": "Six different sensors must share as few microcontroller pins as possible, and speed is not important. Which choice fits best?",
+   "options": [
+    "UART with one port for each sensor",
+    "SPI with one select wire for each sensor",
+    "I2C with a different address for each sensor",
+    "One analog pin for each sensor"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "I2C needs two wires for all six. SPI would need three shared wires and six select wires."
+  },
+  {
+   "topic": "real-time-scheduling",
+   "type": "number",
+   "q": "Three periodic tasks need 1 ms every 5 ms, 2 ms every 10 ms, and 5 ms every 20 ms. What is the total processor utilization, in percent?",
+   "answer": [
+    65,
+    65
+   ],
+   "solution": "The shares are 0.20, 0.20, and 0.25. The sum is 0.65, which is 65%."
+  },
+  {
+   "topic": "real-time-scheduling",
+   "type": "one",
+   "q": "Two independent tasks have deadlines equal to their periods and a total utilization of 0.95. Which statement is correct for one processor with preemption?",
+   "options": [
+    "Rate-monotonic scheduling is guaranteed to work",
+    "No scheduler can meet the deadlines",
+    "Both methods must fail",
+    "Earliest deadline first is guaranteed to work"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Earliest deadline first succeeds whenever utilization is at most 1. The rate-monotonic bound for two tasks is about 0.828, so there is no guarantee from it."
+  },
+  {
+   "topic": "iot-protocols",
+   "type": "many",
+   "q": "Which topics match the MQTT subscription home/+/light?",
+   "options": [
+    "home/light",
+    "home/hall/light",
+    "home/floor1/hall/light",
+    "home/kitchen/light"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "A plus sign stands for exactly one level. home/light has no middle level, and home/floor1/hall/light has two."
+  },
+  {
+   "topic": "iot-protocols",
+   "type": "one",
+   "q": "A sensor reports the total count of cars every minute. Reports may arrive twice, but none should be lost. Which MQTT level is the cheapest that fits?",
+   "options": [
+    "At least once",
+    "At most once",
+    "Exactly once",
+    "No MQTT level can do this"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A repeated total does no harm, so duplicates are fine. At least once prevents loss with fewer messages than exactly once."
+  }
+ ],
+ "links": {
+  "microcontrollers": [
+   {
+    "title": "Microcontroller",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Microcontroller"
+   },
+   {
+    "title": "Digital Pins",
+    "site": "Arduino docs",
+    "url": "https://docs.arduino.cc/learn/microcontrollers/digital-pins/"
+   }
+  ],
+  "embedded-interrupts": [
+   {
+    "title": "Interrupt",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Interrupt"
+   },
+   {
+    "title": "attachInterrupt()",
+    "site": "Arduino docs",
+    "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/"
+   }
+  ],
+  "sensors-actuators": [
+   {
+    "title": "Sensor",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sensor"
+   },
+   {
+    "title": "Analog Input Pins",
+    "site": "Arduino docs",
+    "url": "https://docs.arduino.cc/learn/microcontrollers/analog-input/"
+   },
+   {
+    "title": "Basics of PWM (Pulse Width Modulation)",
+    "site": "Arduino docs",
+    "url": "https://docs.arduino.cc/learn/microcontrollers/analog-output/"
+   }
+  ],
+  "serial-buses": [
+   {
+    "title": "Serial communication",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Serial_communication"
+   },
+   {
+    "title": "Inter-Integrated Circuit (I2C) Protocol",
+    "site": "Arduino docs",
+    "url": "https://docs.arduino.cc/learn/communication/wire/"
+   },
+   {
+    "title": "Serial Peripheral Interface (SPI)",
+    "site": "Arduino docs",
+    "url": "https://docs.arduino.cc/learn/communication/spi/"
+   }
+  ],
+  "real-time-scheduling": [
+   {
+    "title": "Rate-monotonic scheduling",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rate-monotonic_scheduling"
+   },
+   {
+    "title": "Deadline Task Scheduling",
+    "site": "Linux kernel docs",
+    "url": "https://docs.kernel.org/scheduler/sched-deadline.html"
+   },
+   {
+    "title": "sched(7)",
+    "site": "Linux man-pages",
+    "url": "https://man7.org/linux/man-pages/man7/sched.7.html"
+   }
+  ],
+  "iot-protocols": [
+   {
+    "title": "MQTT",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/MQTT"
+   },
+   {
+    "title": "MQTT Version 5.0",
+    "site": "OASIS",
+    "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+   },
+   {
+    "title": "RFC 7252: The Constrained Application Protocol (CoAP)",
+    "site": "RFC Editor",
+    "url": "https://www.rfc-editor.org/rfc/rfc7252.html"
+   }
+  ]
+ }
+}

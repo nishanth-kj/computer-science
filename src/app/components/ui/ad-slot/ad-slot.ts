@@ -1,5 +1,6 @@
 import { Component, effect, inject, input, signal } from "@angular/core";
 import { AdsenseService } from "@/app/services/adsense";
+import type { AdPlacement } from "@/app/site-config";
 import { PrivacyPreferences } from "@/app/services/privacy-preferences";
 
 @Component({
@@ -9,7 +10,7 @@ import { PrivacyPreferences } from "@/app/services/privacy-preferences";
   host: { "[class.ad-enabled]": "enabled()" },
 })
 export class AdSlot {
-  readonly placement = input.required<"inArticle">();
+  readonly placement = input.required<AdPlacement>();
   readonly format = input<"auto" | "horizontal" | "rectangle">("auto");
   readonly enabled = signal(false);
   readonly adsense = inject(AdsenseService);

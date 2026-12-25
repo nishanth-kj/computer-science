@@ -1,31 +1,31 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__grid">
-      <div>
-        <p class="site-footer__mark">CS</p>
-        <p class="site-footer__blurb">A free computer science handbook. No account required.</p>
-      </div>
-      <nav aria-label="Catalog">
-        <p>Catalog</p>
-        <a routerLink="/library">Library</a>
-      </nav>
-      <nav aria-label="Fields">
-        <p>Fields</p>
-        <a routerLink="/networks">Networks</a>
-        <a routerLink="/os">Operating systems</a>
-        <a routerLink="/dbms">Databases</a>
-      </nav>
-      <nav aria-label="Site">
-        <p>Site</p>
-        <a routerLink="/about">About</a>
-        <a routerLink="/privacy">Privacy</a>
-        <a routerLink="/terms">Terms</a>
-        <a routerLink="/contact">Contact</a>
-        <a routerLink="/support">Support the handbook</a>
-        <a routerLink="/affiliate-disclosure">Affiliate disclosure</a>
-        <a href="https://github.com/nishanth-kj/computer-science" rel="noopener noreferrer" target="_blank">GitHub</a>
-      </nav>
+    <div class="site-footer__brand">
+      <span class="logo-mark"></span>
+      <p><strong>Computer Science</strong>{{ text("footer.blurb") }}</p>
     </div>
-    <p class="site-footer__copy">© {{ year }} CS.</p>
+    <nav [attr.aria-label]="text('footer.about')">
+      <a routerLink="/practice">{{ text("footer.practice") }}</a>
+      <a routerLink="/about">{{ text("footer.about") }}</a>
+      <a routerLink="/contact">{{ text("footer.contact") }}</a>
+      <a routerLink="/support">{{ text("footer.support") }}</a>
+      <a href="https://github.com/nishanth-kj/computer-science" rel="noopener noreferrer" target="_blank">GitHub</a>
+      <a routerLink="/privacy">{{ text("footer.privacy") }}</a>
+      <a routerLink="/terms">{{ text("footer.terms") }}</a>
+      <a routerLink="/affiliate-disclosure">{{ text("footer.affiliate") }}</a>
+      <button type="button" (click)="privacy.reviewing.set(true)">{{ text("footer.cookies") }}</button>
+    </nav>
+  </div>
+  <div class="site-footer__end">
+    <p>© {{ year }} Computer Science Handbook</p>
+    <label>
+      <cs-icon name="globe" />
+      <span class="sr-only">{{ text("footer.language") }}</span>
+      <select (change)="i18n.use($any($event.target).value)">
+        @for (l of languages; track l.code) {
+          <option [value]="l.code" [selected]="l.code === i18n.language()" [attr.lang]="l.code">{{ l.name }}</option>
+        }
+      </select>
+    </label>
   </div>
 </footer>

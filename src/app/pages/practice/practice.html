@@ -1,0 +1,23 @@
+<div class="practice">
+  @if (title(); as name) {
+    <h1>{{ text("practice.title") }}: {{ subject(name) }}</h1>
+    @if (questions().length) {
+      <cs-quiz [questions]="questions()">
+        <a class="button" routerLink="/practice">{{ text("search.sections") }} <cs-icon name="arrow" /></a>
+      </cs-quiz>
+    }
+  } @else {
+    <h1>{{ text("practice.title") }}</h1>
+    <p>{{ text("practice.text", { n: total }) }}</p>
+    <ul>
+      @for (s of subjects; track s.id) {
+        <li>
+          <a [routerLink]="'/practice/' + s.id">
+            <strong>{{ subject(s.title) }}</strong>
+            <span>{{ text("practice.count", { n: s.count }) }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

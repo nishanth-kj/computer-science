@@ -1,0 +1,1066 @@
+{
+ "lessons": [
+  {
+   "slug": "image-features",
+   "section": "vision",
+   "title": "Corners, SIFT, and RANSAC",
+   "summary": "Finding points that can be recognized again in another photo, and trusting only matches that agree.",
+   "level": "intermediate",
+   "prereqs": [
+    "image-processing",
+    "eigenvalues"
+   ],
+   "related": [
+    "camera-geometry",
+    "convolutional-networks",
+    "slam"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "A feature detector finds distinctive points such as corners. A descriptor summarizes the patch around each point as a vector that changes little under rotation, scale, or lighting. RANSAC then finds a transformation that most of the matches support and ignores the wrong ones.",
+   "why": "Joining photos into a panorama or tracking a camera needs exact point pairs, not only the name of the object. These methods need no training data.",
+   "mental": "Meeting a friend in a crowd. You look for a corner with a red door, not for a stretch of plain wall.",
+   "points": [
+    "In a flat area nothing changes when a window moves. Along an edge it changes in one direction. At a corner it changes in every direction.",
+    "The Harris detector measures this with a 2 × 2 matrix of gradients. Two large eigenvalues mean a corner.",
+    "SIFT searches several scales, assigns a main direction, and describes each patch with 128 numbers.",
+    "The ratio test keeps a match only if the best distance is clearly smaller than the second best, for example below 0.8 of it.",
+    "RANSAC needs about ln(1 − p) ÷ ln(1 − wˢ) rounds, for success chance p, inlier share w, and s points per sample."
+   ],
+   "steps": [
+    "The detector finds corners in both photos",
+    "The descriptor turns each patch into a vector",
+    "The matcher pairs vectors that are close",
+    "RANSAC picks a few pairs and computes a transformation",
+    "It counts how many other pairs agree",
+    "The transformation with the most support aligns the photos"
+   ],
+   "usage": [
+    "Panorama stitching",
+    "Tracking a phone's position for augmented reality"
+   ],
+   "mistakes": [
+    "Fitting one transformation to all matches by least squares. A few wrong matches can ruin it.",
+    "Looking for features on blank walls or repeated tiles, where every patch looks alike."
+   ],
+   "interview": [
+    {
+     "q": "Why is an edge a poor feature?",
+     "a": "Sliding along the edge changes nothing, so the exact position is ambiguous. This is the aperture problem.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What happens to RANSAC when inliers become rare?",
+     "a": "The number of rounds grows quickly, because all points of a sample must be right at once.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Aligning two photos with a homography takes s = 4 pairs. If half of the matches are right, one sample is clean with probability 0.5⁴ = 1/16. For a 99% chance of at least one clean sample, we need ln 0.01 ÷ ln(15/16) ≈ 71.4, so 72 rounds."
+    }
+   ]
+  },
+  {
+   "slug": "camera-geometry",
+   "section": "vision",
+   "title": "Camera Models and Stereo Depth",
+   "summary": "How a 3D point lands on a pixel, and how two views bring back the lost depth.",
+   "level": "intermediate",
+   "prereqs": [
+    "transformations-3d",
+    "matrices"
+   ],
+   "related": [
+    "image-features",
+    "slam",
+    "ray-tracing"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "The pinhole model projects a point (X, Y, Z) to image position f X ÷ Z and f Y ÷ Z, plus the image center. One photo loses depth, because every point on a ray hits the same pixel. Two cameras recover it from the shift between their images.",
+   "why": "Robots and cars must know how far away things are, not only what they are. Measuring with a camera needs this geometry.",
+   "mental": "Hold up a finger and close one eye, then the other. The finger jumps a lot, and the far wall hardly moves.",
+   "points": [
+    "Intrinsic parameters describe the camera: focal length in pixels and image center. Extrinsic parameters describe its position and direction.",
+    "Calibration estimates these values from photos of a known pattern, along with the lens distortion.",
+    "For two parallel cameras with baseline B, depth is Z = f B ÷ d, where d is the disparity in pixels.",
+    "A match for a point must lie on one line in the other image, the epipolar line. The search is one-dimensional.",
+    "The error in depth grows roughly with the square of the distance."
+   ],
+   "steps": [
+    "Light from a point passes through both camera centers",
+    "Each camera records the point at a slightly different column",
+    "Calibration straightens the images so that rows line up",
+    "The matcher searches along one row for the same patch",
+    "The difference between the columns gives the disparity",
+    "The formula turns the disparity into depth"
+   ],
+   "usage": [
+    "Depth cameras and driver assistance",
+    "Building 3D models from photos"
+   ],
+   "mistakes": [
+    "Mixing units, for example a focal length in millimeters with a disparity in pixels.",
+    "Expecting stereo to work on a plain white wall, where no patch can be matched."
+   ],
+   "interview": [
+    {
+     "q": "Why can one photo not give true size?",
+     "a": "A small object near the camera and a large one far away can fill the same pixels. Some known length or a second view is needed.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does a wider baseline help?",
+     "a": "It improves depth accuracy at a distance, but the two views differ more, so matching is harder and nearby objects may leave one view.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two cameras have f = 800 pixels and are 0.12 m apart. A disparity of 16 pixels gives Z = 800 × 0.12 ÷ 16 = 6 m. A matching error of one pixel, d = 15, gives 6.4 m. For a close object with d = 32, the depth is 3 m, and one pixel changes it by only about 0.1 m."
+    }
+   ]
+  },
+  {
+   "slug": "object-detection",
+   "section": "vision",
+   "title": "Object Detection",
+   "summary": "Saying what is in an image and drawing a box around each thing.",
+   "level": "intermediate",
+   "prereqs": [
+    "convolutional-networks",
+    "model-evaluation"
+   ],
+   "related": [
+    "image-segmentation",
+    "vision-transformers"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "An object detector outputs a set of boxes, each with a class and a confidence score. Two-stage detectors first propose regions and then classify them. One-stage detectors predict boxes and classes directly in one pass over the image.",
+   "why": "A label such as \"street\" does not help a car brake. It must know that there is a person, and where.",
+   "mental": "A teacher marking a group photo with a pen: a box around each face, a name, and a question mark where unsure.",
+   "points": [
+    "Overlap is measured by IoU: area of intersection ÷ area of union.",
+    "Non-maximum suppression keeps the most confident box and removes others of the same class that overlap it too much.",
+    "A prediction counts as correct if its IoU with an unused true box reaches a threshold, often 0.5.",
+    "Average precision is the area under the precision–recall curve of one class. mAP is the mean over classes.",
+    "Most image positions are background, so losses such as focal loss give easy background less weight.",
+    "Some transformer detectors predict a fixed set of boxes, match them one-to-one with the truth, and need no suppression step."
+   ],
+   "steps": [
+    "A backbone network turns the image into feature maps",
+    "The detection head predicts boxes, classes, and scores",
+    "Weak boxes are dropped",
+    "Suppression keeps the strongest box in each cluster",
+    "It removes the overlapping duplicates",
+    "The remaining boxes are the detections"
+   ],
+   "usage": [
+    "Driver assistance and traffic counting",
+    "Finding defects on a production line"
+   ],
+   "mistakes": [
+    "Setting the suppression threshold very low in crowds, which deletes people who stand close together.",
+    "Comparing mAP values that use different IoU thresholds."
+   ],
+   "interview": [
+    {
+     "q": "Two boxes detect the same car with IoU 0.8 to the truth. How are they counted?",
+     "a": "The more confident one is a true positive. The other is a false positive, because the true box is already taken.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When would you choose a one-stage detector?",
+     "a": "When speed matters, as in live video. Two-stage designs have often been more accurate for small objects, at a higher cost.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One box covers x from 0 to 10 and y from 0 to 10. Another covers x from 5 to 15 and y from 0 to 10. The intersection is 5 × 10 = 50, and the union is 100 + 100 − 50 = 150. The IoU is 1/3, so with a suppression threshold of 0.5 both boxes stay."
+    }
+   ]
+  },
+  {
+   "slug": "image-segmentation",
+   "section": "vision",
+   "title": "Image Segmentation",
+   "summary": "Giving every pixel a label, so that shapes have exact outlines.",
+   "level": "intermediate",
+   "prereqs": [
+    "convolutional-networks",
+    "image-processing"
+   ],
+   "related": [
+    "object-detection",
+    "clustering",
+    "graphs"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "Segmentation divides an image into meaningful regions. Semantic segmentation labels each pixel with a class, instance segmentation separates individual objects, and panoptic segmentation does both. Many networks shrink the image to understand it and then enlarge it again to draw precise borders.",
+   "why": "A box around a tumor or a road includes many wrong pixels. Measuring area or steering along an edge needs the real outline.",
+   "mental": "A coloring book filled in by a careful child. Every spot gets exactly one color, and the lines matter.",
+   "points": [
+    "Classic methods include thresholding, region growing, and grouping pixels by color.",
+    "An encoder–decoder such as U-Net joins early detailed maps to late ones, so that borders stay sharp.",
+    "Transposed convolutions or interpolation make the small maps large again.",
+    "IoU = overlap ÷ union. Dice = 2 × overlap ÷ (sum of the two areas). Dice = 2 IoU ÷ (1 + IoU).",
+    "Pixel accuracy misleads when the object is small. Labeling everything as background can score 99%."
+   ],
+   "steps": [
+    "The encoder shrinks the image and gathers its meaning",
+    "The deepest layer knows what is there but not exactly where",
+    "The decoder enlarges the map step by step",
+    "Skip connections bring back fine detail from early layers",
+    "The last layer scores every class at every pixel",
+    "Each pixel takes the class with the highest score"
+   ],
+   "usage": [
+    "Outlining organs in medical scans",
+    "Background removal in video calls"
+   ],
+   "mistakes": [
+    "Training with plain pixel loss when the object fills 1% of the image. Use a weighted or Dice loss.",
+    "Resizing a label mask with smooth interpolation, which invents classes that do not exist. Use nearest neighbor."
+   ],
+   "interview": [
+    {
+     "q": "How does instance segmentation differ from semantic segmentation?",
+     "a": "Semantic segmentation paints two touching cars as one car region. Instance segmentation gives each car its own mask.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does U-Net need skip connections?",
+     "a": "Shrinking discards exact positions. The skip paths carry that detail to the decoder.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A predicted mask has 100 pixels, the true mask has 80, and 60 pixels are in both. The union is 100 + 80 − 60 = 120, so IoU = 0.5. Dice is 120 ÷ 180 ≈ 0.667. The check 2 × 0.5 ÷ 1.5 gives the same value."
+    }
+   ]
+  },
+  {
+   "slug": "vision-transformers",
+   "section": "vision",
+   "title": "Vision Transformers",
+   "summary": "Cutting an image into patches and reading them like the words of a sentence.",
+   "level": "advanced",
+   "prereqs": [
+    "transformers",
+    "convolutional-networks",
+    "multi-head-attention"
+   ],
+   "related": [
+    "contrastive-learning",
+    "residual-networks",
+    "object-detection"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "A vision transformer splits an image into fixed square patches, turns each into a vector, adds position information, and runs a standard transformer over them. A class token or an average of the outputs gives the prediction.",
+   "why": "One architecture can then serve text, images, and both together. Every patch can also relate to every other from the first layer on, while a convolution sees only a small neighborhood.",
+   "mental": "A jigsaw puzzle laid out in rows. Each piece looks at all the others and works out what the whole picture shows.",
+   "points": [
+    "An image of H × W with patches of size P gives HW ÷ P² patches.",
+    "Without position information, the model would treat a shuffled image like the original.",
+    "Convolutions build in locality and shift equivariance. A vision transformer has much less of this and must learn it.",
+    "In the original study, it trailed similar residual networks when trained on medium data sets and overtook them after pretraining on very large ones.",
+    "Attention cost grows with the square of the number of patches, so halving P makes attention about 16 times more expensive.",
+    "Windowed designs limit attention to nearby patches and suit detection and segmentation."
+   ],
+   "steps": [
+    "The image is cut into equal square patches",
+    "A linear layer turns each patch into a vector",
+    "Position information tells the model where each patch was",
+    "A class token joins the sequence",
+    "Attention layers let all patches exchange information",
+    "The final class token goes to the classifier"
+   ],
+   "usage": [
+    "Image encoders in models that read text and images",
+    "Satellite and medical image analysis"
+   ],
+   "mistakes": [
+    "Training one from scratch on a few thousand images. Start from pretrained weights.",
+    "Changing the input resolution without adapting the learned position embeddings."
+   ],
+   "interview": [
+    {
+     "q": "What is an inductive bias?",
+     "a": "An assumption built into a model before it sees data. Convolution assumes that nearby pixels belong together and that a pattern means the same in every place.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why can masking most patches serve as pretraining?",
+     "a": "Images are highly redundant. Rebuilding the hidden patches forces the model to learn shapes and context without labels.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 224 × 224 image with 16 × 16 patches gives 14 × 14 = 196 patches, or 197 tokens with the class token. Each RGB patch holds 16 × 16 × 3 = 768 numbers. With 32 × 32 patches there are only 49. With 8 × 8 patches there are 784, and the number of pairs grows by a factor of 16."
+    }
+   ]
+  },
+  {
+   "slug": "contrastive-learning",
+   "section": "vision",
+   "title": "Self-Supervised and Contrastive Learning",
+   "summary": "Learning to see without labels by asking which two pictures belong together.",
+   "level": "advanced",
+   "prereqs": [
+    "convolutional-networks",
+    "multiclass-classification"
+   ],
+   "related": [
+    "word-embeddings",
+    "vision-transformers",
+    "vector-search"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "Self-supervised learning creates its own training signal from raw data. In contrastive learning, two altered views of one image form a positive pair, and views of other images are negatives. Training moves positives together and negatives apart in the embedding space.",
+   "why": "Labels cost money and expert time, while raw images are plentiful. A good representation learned without labels needs only a few labeled examples afterwards.",
+   "mental": "Recognizing a friend in a hat, in the rain, or from the side. The changes do not matter, and who it is does.",
+   "points": [
+    "The loss for one item is softmax cross-entropy over similarities divided by a temperature τ. The positive pair is the correct class.",
+    "The choice of image changes defines what the model ignores. Random crops with color changes worked especially well in SimCLR.",
+    "Many negatives help, so large batches or a stored queue are common.",
+    "Collapse means that every image gets the same vector. Negatives, or special designs without them, prevent it.",
+    "CLIP pairs images with their captions. It can then classify an image by comparing it with sentences such as \"a photo of a dog\"."
+   ],
+   "steps": [
+    "Two random changes turn one image into two views",
+    "The encoder maps every view in the batch to a vector",
+    "The loss compares each view with all the others",
+    "Matching views are pulled together",
+    "Views of different images are pushed apart",
+    "A small classifier later tests how useful the vectors are"
+   ],
+   "usage": [
+    "Searching images with words",
+    "Pretraining for medical images with few labels"
+   ],
+   "mistakes": [
+    "Using color changes when color is what matters, for example when judging ripe fruit.",
+    "Reporting success by the contrastive loss alone. Test the vectors on a real task."
+   ],
+   "interview": [
+    {
+     "q": "What is zero-shot classification with CLIP?",
+     "a": "Each class name is written as a sentence and encoded. The image is assigned to the class whose sentence vector is closest, without training on those classes.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is a false negative in this setting?",
+     "a": "Another image in the batch that shows the same kind of thing. The loss pushes it away although it is similar.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One view has similarity 0.9 with its partner and 0.1 with a single negative. With τ = 1, softmax gives the partner e^0.9 ÷ (e^0.9 + e^0.1) ≈ 0.69. With τ = 0.1 the scores are 9 and 1, and the partner gets about 0.9997. A low temperature makes the loss care mostly about the hardest negatives."
+    }
+   ]
+  },
+  {
+   "slug": "edge-detection",
+   "section": "vision",
+   "title": "Edge Detection and Image Filtering",
+   "summary": "Finding the places in an image where brightness changes sharply.",
+   "level": "intermediate",
+   "prereqs": [
+    "image-processing",
+    "partial-derivatives"
+   ],
+   "related": [
+    "image-features",
+    "convolutional-networks",
+    "optical-flow"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "An edge is a place where neighboring pixels differ strongly, often at the border of an object. Edge detectors slide small grids of numbers, called filters or kernels, over the image to measure the change in each direction, and then keep only thin, strong lines.",
+   "why": "Outlines carry much of the information in a picture with far less data. The same sliding filters are also the basic step of convolutional networks.",
+   "mental": "Running a finger over a table with your eyes closed. Flat areas say nothing, and a sudden step tells you where something ends.",
+   "points": [
+    "A filter multiplies the pixels under it by its weights and adds them up. A blur uses positive weights that add to 1.",
+    "The Sobel filters estimate the change across x and across y while smoothing a little.",
+    "The gradient size is sqrt(gx^2 + gy^2). Its direction points across the edge, not along it.",
+    "Noise also makes sharp changes, so blur with a Gaussian first. A wider blur removes more noise and more detail.",
+    "Canny: blur, find gradients, thin the lines, then use two thresholds.",
+    "A weak edge pixel is kept only if it connects to a strong one."
+   ],
+   "steps": [
+    "The image is blurred to reduce noise",
+    "Two filters measure change across and down",
+    "The two numbers give strength and direction",
+    "Pixels that are not the local peak are removed",
+    "Pixels above the high threshold are kept",
+    "Weak pixels that touch strong ones are kept",
+    "Thin connected outlines remain"
+   ],
+   "complexity": {
+    "time": "O(pixels x kernel size)",
+    "space": "O(pixels)",
+    "tradeoffs": [
+     "More blur means less noise but less exact positions"
+    ]
+   },
+   "usage": [
+    "Lane and document border detection",
+    "Measuring parts in factories"
+   ],
+   "mistakes": [
+    "Skipping the blur, so grain in the photo becomes thousands of tiny edges.",
+    "Using the same thresholds for dark and bright photos."
+   ],
+   "interview": [
+    {
+     "q": "Why use two thresholds?",
+     "a": "One high threshold breaks outlines into pieces, and one low threshold lets in noise. Together they keep weak parts only if they continue a strong line.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Is an edge always an object border?",
+     "a": "No. Shadows, printed patterns, and folds make edges too.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 3 x 3 patch has rows 10 10 50, three times the same. The Sobel x filter has rows -1 0 1, then -2 0 2, then -1 0 1. The sum is (50 - 10) x (1 + 2 + 1) = 160. The y filter gives 0, because all rows are equal. The strength is 160, and the direction is horizontal, so the edge itself runs vertically."
+    }
+   ]
+  },
+  {
+   "slug": "optical-flow",
+   "section": "vision",
+   "title": "Optical Flow and Object Tracking",
+   "summary": "Measuring how things move from one video frame to the next.",
+   "level": "advanced",
+   "prereqs": [
+    "edge-detection",
+    "least-squares"
+   ],
+   "related": [
+    "image-features",
+    "kalman-filter",
+    "object-detection"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "Optical flow estimates a small motion arrow for each pixel or chosen point between two frames. Tracking follows whole objects through a video and keeps the same identity for each one, even when it is hidden for a moment.",
+   "why": "A single image shows where things are. Cars, robots, and sports analysis also need to know where things are going.",
+   "mental": "Watching leaves on a stream. Each leaf's small shift tells you how the water moves at that point.",
+   "points": [
+    "Brightness constancy: a moving point keeps its brightness. This gives Ix u + Iy v + It = 0 for each pixel.",
+    "That is one equation with two unknowns. Through a small hole you see only motion across an edge, the aperture problem.",
+    "Lucas-Kanade assumes that a small window moves together and solves many equations by least squares.",
+    "Large motion breaks the small-step assumption, so methods start on a shrunken image and refine on larger ones.",
+    "Tracking by detection finds objects in each frame and links them with predicted positions and box overlap.",
+    "Overlap is measured by IoU: the shared area divided by the combined area."
+   ],
+   "steps": [
+    "A detector finds objects in the new frame",
+    "A motion model predicts where old tracks should be",
+    "Overlap is computed for each pair",
+    "The best pairs are matched",
+    "Matched tracks are updated",
+    "Unmatched objects start new tracks",
+    "Tracks unseen for long are ended"
+   ],
+   "usage": [
+    "Video stabilization and compression",
+    "Counting and following people or vehicles"
+   ],
+   "mistakes": [
+    "Computing flow on a blank wall. With no texture, every motion looks the same.",
+    "Matching tracks only by position, so that two people who cross paths swap identities."
+   ],
+   "interview": [
+    {
+     "q": "Why does flow fail when a lamp is switched on?",
+     "a": "All brightness changes without any motion, which breaks the constancy assumption.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does a tracker survive a short disappearance?",
+     "a": "It predicts the position for a few frames and looks for the object again near that place.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Look along one row of pixels. The brightness rises by 4 per pixel, so Ix = 4. At a fixed pixel the brightness falls by 8 between frames, so It = -8. From 4u - 8 = 0 the motion is u = 2 pixels to the right. That fits: a pattern that shifts right by 2 puts a value under the pixel that is 2 x 4 = 8 darker."
+    }
+   ]
+  },
+  {
+   "slug": "structure-from-motion",
+   "section": "vision",
+   "title": "3D Reconstruction from Images",
+   "summary": "Building a 3D model of a scene from ordinary photos taken at different places.",
+   "level": "advanced",
+   "prereqs": [
+    "camera-geometry",
+    "image-features",
+    "least-squares"
+   ],
+   "related": [
+    "slam",
+    "ray-tracing",
+    "singular-value-decomposition"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "Structure from motion finds two things at once from overlapping photos: where each camera stood and where the visible points lie in space. Dense methods then add many more points, and the result becomes a mesh or another 3D model.",
+   "why": "It turns a phone into a 3D scanner. Maps, films, and archaeologists use it without costly laser equipment.",
+   "mental": "Closing one eye and then the other. Near things jump more than far things, and the size of the jump reveals the distance.",
+   "points": [
+    "The same point is found in several photos by matching local features. RANSAC removes wrong matches.",
+    "The essential matrix of two calibrated views holds their relative rotation and direction of movement.",
+    "Triangulation finds a point as the place where the rays from two cameras nearly meet.",
+    "Bundle adjustment changes all cameras and points together to make the total reprojection error as small as possible.",
+    "Photos alone cannot give the true size. A toy house and a real one can look the same, so one known length is needed.",
+    "Newer methods fit a radiance field or many small Gaussian blobs that can be viewed from new angles."
+   ],
+   "steps": [
+    "Many overlapping photos are taken",
+    "Features are found and matched",
+    "Wrong matches are removed",
+    "Two photos give the first camera positions",
+    "Matching rays are crossed to place points",
+    "New photos are added one by one",
+    "All positions are refined together",
+    "Dense points form the surface"
+   ],
+   "usage": [
+    "3D maps from drone photos",
+    "Digital copies of buildings and objects"
+   ],
+   "mistakes": [
+    "Turning the camera without moving it. Without a baseline there is no depth information.",
+    "Photographing shiny or plain surfaces, where no stable features exist."
+   ],
+   "interview": [
+    {
+     "q": "Why does a very small step between two photos give poor depth?",
+     "a": "The rays are almost parallel, so a tiny error in the image becomes a large error in depth.",
+     "level": "advanced"
+    },
+    {
+     "q": "How is this different from SLAM?",
+     "a": "SLAM works live and in order on a moving robot. Structure from motion often works later on a mixed set of photos.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A camera has focal length 800 pixels and image center x = 320. The current model puts a point at x = 0.5 m, depth 4 m. It should appear at 320 + 800 x 0.5 / 4 = 420. The photo shows it at 423, so the reprojection error is 3 pixels. Bundle adjustment moves the point and the camera slightly until the sum of all squared errors is smallest."
+    }
+   ]
+  },
+  {
+   "slug": "pose-estimation",
+   "section": "vision",
+   "title": "Face Recognition and Pose Estimation",
+   "summary": "Locating body joints or facial points, and comparing faces as vectors.",
+   "level": "advanced",
+   "prereqs": [
+    "convolutional-networks",
+    "contrastive-learning"
+   ],
+   "related": [
+    "object-detection",
+    "fairness-in-ml",
+    "computer-animation"
+   ],
+   "tags": [
+    "core-concept",
+    "vision"
+   ],
+   "what": "Pose estimation finds the positions of key points, such as elbows and knees, in an image. Face recognition turns a face into a vector called an embedding, so that two pictures of one person are close together and different people are far apart.",
+   "why": "Machines can then follow movement, coach an exercise, or unlock a phone. The same power raises serious questions about privacy and bias.",
+   "mental": "Pose estimation is drawing a stick figure over a photo. Face recognition is giving each face a point on a map where relatives of the same photo sit together.",
+   "points": [
+    "A heatmap for each joint shows how likely it is at each pixel. The peak gives the position.",
+    "Top-down methods find each person first and then the joints. Bottom-up methods find all joints and then group them.",
+    "Verification asks: are these the same person? Identification asks: which of many people is this?",
+    "A similarity threshold trades false accepts against false rejects. A stricter one rejects more real users.",
+    "Searching a large list multiplies the chances of a false match.",
+    "A flat photo can fool a simple system, so liveness checks look for depth or movement."
+   ],
+   "steps": [
+    "The detector finds a face",
+    "Eyes and mouth are used to straighten it",
+    "A network turns the face into a vector",
+    "The vector is scaled to length 1",
+    "It is compared with the stored vector",
+    "A similarity above the threshold means a match",
+    "Otherwise the system refuses"
+   ],
+   "usage": [
+    "Phone unlock",
+    "Sports, physical therapy, and animation"
+   ],
+   "mistakes": [
+    "Treating a match in a large database as proof of identity.",
+    "Collecting face data without consent. In many places, special laws protect it."
+   ],
+   "interview": [
+    {
+     "q": "Why does the error rate differ between groups?",
+     "a": "If some groups are rare in the training data, their faces are separated less well. Results must be measured for each group.",
+     "level": "advanced"
+    },
+    {
+     "q": "How is a hidden elbow handled?",
+     "a": "The network guesses it from the other joints and gives it a low confidence.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two unit vectors are (0.6, 0.8) and (0.8, 0.6). Their similarity is 0.48 + 0.48 = 0.96, above a threshold of 0.9, so they match. Now take a false accept rate of 1 in 100,000 per comparison. One phone check is safe. A search through 1,000,000 people gives about 10 wrong matches for a single photo."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "image-features",
+   "type": "number",
+   "q": "A transformation needs samples of 3 matches, and 60% of the matches are right. How many RANSAC rounds are needed for at least a 95% chance of one clean sample? Round up.",
+   "answer": [
+    13,
+    13
+   ],
+   "solution": "One sample is clean with probability 0.6³ = 0.216. We need ln 0.05 ÷ ln 0.784 ≈ 12.31, so 13 rounds."
+  },
+  {
+   "topic": "image-features",
+   "type": "one",
+   "q": "At a window, the gradient matrix has eigenvalues 950 and 3. What is most likely there?",
+   "options": [
+    "An isolated bright speck",
+    "An edge",
+    "A flat area",
+    "A corner"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "One large and one small eigenvalue mean that brightness changes strongly in one direction only. That is an edge. A corner or a small speck gives two large values, and a flat area gives two small ones."
+  },
+  {
+   "topic": "camera-geometry",
+   "type": "number",
+   "q": "A stereo pair has a focal length of 600 pixels and a baseline of 0.2 m. A point has a disparity of 24 pixels. How far away is it, in meters?",
+   "answer": [
+    4.999,
+    5.001
+   ],
+   "solution": "Z = f × B ÷ d = 600 × 0.2 ÷ 24 = 5 m."
+  },
+  {
+   "topic": "camera-geometry",
+   "type": "one",
+   "q": "A pinhole camera has a focal length of 500 pixels and its image center at column 320. In which column does a point at X = 0.4 m and depth Z = 2 m appear?",
+   "options": [
+    "420",
+    "360",
+    "720",
+    "100"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The offset is f × X ÷ Z = 500 × 0.4 ÷ 2 = 100 pixels. Adding the center gives column 420."
+  },
+  {
+   "topic": "object-detection",
+   "type": "number",
+   "q": "Box A covers x from 0 to 8 and y from 0 to 6. Box B covers x from 4 to 12 and y from 2 to 8. What is their IoU?",
+   "answer": [
+    0.199,
+    0.201
+   ],
+   "solution": "The overlap covers x from 4 to 8 and y from 2 to 6, so its area is 4 × 4 = 16. Each box has area 48, and the union is 48 + 48 − 16 = 80. The IoU is 16 ÷ 80 = 0.2."
+  },
+  {
+   "topic": "object-detection",
+   "type": "many",
+   "q": "An image shows two people standing very close together. The detector finds both, but only one box is shown after suppression. Which changes could keep both boxes?",
+   "options": [
+    "Raise the IoU threshold at which suppression removes a box",
+    "Lower the IoU threshold at which suppression removes a box",
+    "Use a detector that is trained to give one box per object without suppression",
+    "Raise the minimum confidence score for a box"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "The two true boxes overlap a lot, so suppression treats one as a duplicate. A higher overlap threshold tolerates this, and a one-to-one design avoids the step. A lower threshold removes even more, and a higher score limit never adds boxes."
+  },
+  {
+   "topic": "image-segmentation",
+   "type": "number",
+   "q": "A segmentation result has an IoU of 0.6 with the true mask. What is its Dice score?",
+   "answer": [
+    0.749,
+    0.751
+   ],
+   "solution": "Dice = 2 × IoU ÷ (1 + IoU) = 1.2 ÷ 1.6 = 0.75."
+  },
+  {
+   "topic": "image-segmentation",
+   "type": "one",
+   "q": "Two touching cells must be counted and measured one by one under a microscope. Which kind of output is needed?",
+   "options": [
+    "Image classification",
+    "Semantic segmentation",
+    "Instance segmentation",
+    "Pixel accuracy"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Semantic segmentation gives both cells the same class label, so they merge into one region. Instance segmentation gives each cell its own mask. Pixel accuracy is a measure, not an output."
+  },
+  {
+   "topic": "vision-transformers",
+   "type": "number",
+   "q": "An image of 384 × 384 pixels is cut into patches of 16 × 16, and one class token is added. How many tokens enter the transformer?",
+   "answer": [
+    577,
+    577
+   ],
+   "solution": "There are 384 ÷ 16 = 24 patches per side, so 24 × 24 = 576 patches. With the class token, that is 577."
+  },
+  {
+   "topic": "vision-transformers",
+   "type": "one",
+   "q": "You have 3,000 labeled images and no pretrained weights available. Why is a convolutional network usually a safer choice than a vision transformer?",
+   "options": [
+    "A vision transformer cannot use position information",
+    "A vision transformer cannot process color images",
+    "A convolutional network has no weights to overfit",
+    "Convolution already assumes that nearby pixels belong together, so it needs less data to learn this"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Weight sharing and local filters build useful assumptions into the network. A vision transformer must learn much of this from data. With pretrained weights, the choice would be more open."
+  },
+  {
+   "topic": "contrastive-learning",
+   "type": "number",
+   "q": "One view has similarity 0.8 to its partner and 0.3 to each of two negatives. The temperature is 0.5. What softmax probability does the partner receive?",
+   "answer": [
+    0.574117,
+    0.578117
+   ],
+   "solution": "Dividing by 0.5 gives scores 1.6, 0.6, and 0.6. The probability is e^1.6 ÷ (e^1.6 + 2 × e^0.6) = 1 ÷ (1 + 2 × e^(−1)) ≈ 0.576."
+  },
+  {
+   "topic": "contrastive-learning",
+   "type": "many",
+   "q": "You pretrain with contrastive learning on photos of flowers, and later classify them by color. Which views are suitable for the positive pairs?",
+   "options": [
+    "Horizontal flips",
+    "Random crops",
+    "Conversion to grayscale",
+    "Strong random changes of hue"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "Positive pairs teach the model what to ignore. Changing hue or removing color would teach it to ignore exactly the property that you need. Crops and flips keep the color."
+  },
+  {
+   "topic": "edge-detection",
+   "type": "number",
+   "q": "The gradients at a pixel are gx = 30 and gy = 40. What is the gradient size?",
+   "answer": [
+    49.999,
+    50.001
+   ],
+   "solution": "sqrt(900 + 1600) = sqrt(2500) = 50."
+  },
+  {
+   "topic": "edge-detection",
+   "type": "one",
+   "q": "The gradient at a pixel points straight to the right. How does the edge run?",
+   "options": [
+    "Horizontally",
+    "Vertically",
+    "Diagonally",
+    "There is no edge"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The gradient crosses the edge at a right angle, so a horizontal gradient means a vertical edge."
+  },
+  {
+   "topic": "optical-flow",
+   "type": "number",
+   "q": "In one dimension, Ix = 5 and It = -15. What is the motion u in pixels per frame?",
+   "answer": [
+    2.999,
+    3.001
+   ],
+   "solution": "5u - 15 = 0, so u = 3."
+  },
+  {
+   "topic": "optical-flow",
+   "type": "number",
+   "q": "Two boxes have areas 40 and 60 and share an area of 20. What is their IoU?",
+   "answer": [
+    0.249,
+    0.251
+   ],
+   "solution": "The combined area is 40 + 60 - 20 = 80, and 20 / 80 = 0.25."
+  },
+  {
+   "topic": "structure-from-motion",
+   "type": "number",
+   "q": "The focal length is 1000 pixels and the image center is x = 500. Where does a point at x = 0.3 m and depth 2 m appear?",
+   "answer": [
+    649.999,
+    650.001
+   ],
+   "solution": "500 + 1000 x 0.3 / 2 = 500 + 150 = 650."
+  },
+  {
+   "topic": "structure-from-motion",
+   "type": "one",
+   "q": "What can photos alone never tell you without extra information?",
+   "options": [
+    "The shape of an object",
+    "The relative camera direction",
+    "The true size of the scene",
+    "Which points match"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Scaling the scene and the camera movements by the same factor gives identical images."
+  },
+  {
+   "topic": "pose-estimation",
+   "type": "number",
+   "q": "A keypoint counts as correct if its error is at most 20 pixels. The errors are 5, 12, 25, and 18 pixels. What percentage is correct?",
+   "answer": [
+    74.999,
+    75.001
+   ],
+   "solution": "5, 12, and 18 are within 20, and 25 is not. That is 3 of 4, or 75 percent."
+  },
+  {
+   "topic": "pose-estimation",
+   "type": "one",
+   "q": "A face lock lets in too many strangers. How should the similarity threshold change?",
+   "options": [
+    "Lower it",
+    "Set it to zero",
+    "Leave it and add more users",
+    "Raise it"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A higher threshold demands closer vectors, so fewer strangers pass. More real users will also be refused."
+  }
+ ],
+ "links": {
+  "image-features": [
+   {
+    "title": "Scale-invariant feature transform",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Scale-invariant_feature_transform"
+   },
+   {
+    "title": "Introduction to SIFT (Scale-Invariant Feature Transform)",
+    "site": "OpenCV docs",
+    "url": "https://docs.opencv.org/4.x/da/df5/tutorial_py_sift_intro.html"
+   },
+   {
+    "title": "Feature Matching + Homography to find Objects",
+    "site": "OpenCV docs",
+    "url": "https://docs.opencv.org/4.x/d1/de0/tutorial_py_feature_homography.html"
+   }
+  ],
+  "camera-geometry": [
+   {
+    "title": "Pinhole camera model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pinhole_camera_model"
+   },
+   {
+    "title": "Depth Map from Stereo Images",
+    "site": "OpenCV docs",
+    "url": "https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html"
+   },
+   {
+    "title": "Camera Calibration",
+    "site": "OpenCV docs",
+    "url": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html"
+   }
+  ],
+  "object-detection": [
+   {
+    "title": "Object detection",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Object_detection"
+   },
+   {
+    "title": "Object Detection and Bounding Boxes",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_computer-vision/bounding-box.html"
+   },
+   {
+    "title": "You Only Look Once: Unified, Real-Time Object Detection",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1506.02640"
+   }
+  ],
+  "image-segmentation": [
+   {
+    "title": "Image segmentation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Image_segmentation"
+   },
+   {
+    "title": "Semantic Segmentation and the Dataset",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_computer-vision/semantic-segmentation-and-dataset.html"
+   },
+   {
+    "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1505.04597"
+   }
+  ],
+  "vision-transformers": [
+   {
+    "title": "Vision transformer",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vision_transformer"
+   },
+   {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/2010.11929"
+   },
+   {
+    "title": "Vision Transformer (ViT)",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_transformers/vision-transformer.html"
+   }
+  ],
+  "contrastive-learning": [
+   {
+    "title": "Self-supervised learning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Self-supervised_learning"
+   },
+   {
+    "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/2002.05709"
+   },
+   {
+    "title": "Contrastive Representation Learning",
+    "site": "Lil'Log",
+    "url": "https://lilianweng.github.io/posts/2021-05-31-contrastive/"
+   }
+  ]
+ }
+}

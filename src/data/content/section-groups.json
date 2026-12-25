@@ -1,14 +1,67 @@
 [
   {
+    "id": "programming",
+    "title": "Programming",
+    "icon": "code",
+    "blurb": "How code runs, how to keep it readable, and how to make it fast.",
+    "sections": [
+      "fundamentals",
+      "languages",
+      "oop",
+      "dsa"
+    ]
+  },
+  {
+    "id": "languages-in-depth",
+    "title": "Languages in Depth",
+    "icon": "terminal",
+    "blurb": "C, C++, Rust, Java, Python, JavaScript, and TypeScript, each taught from its official documentation.",
+    "sections": [
+      "learn-c",
+      "learn-cpp",
+      "learn-rust",
+      "learn-java",
+      "learn-python",
+      "learn-javascript",
+      "learn-typescript"
+    ]
+  },
+  {
+    "id": "mathematics",
+    "title": "Mathematics",
+    "icon": "sigma",
+    "blurb": "Logic, sets, counting, graphs, matrices, calculus, and probability: the language of proofs and models.",
+    "sections": [
+      "discrete-math",
+      "engineering-math"
+    ]
+  },
+  {
+    "id": "hardware",
+    "title": "Computer Hardware",
+    "icon": "cpu",
+    "blurb": "From logic gates to pipelines and caches: how a machine carries out instructions.",
+    "sections": [
+      "digital-logic",
+      "architecture",
+      "embedded"
+    ]
+  },
+  {
     "id": "os",
     "title": "Operating Systems",
+    "icon": "layers",
+    "blurb": "Processes, memory, scheduling, and the kernel abstractions every program sits on.",
     "sections": [
-      "os"
+      "os",
+      "linux"
     ]
   },
   {
     "id": "dbms",
     "title": "Databases",
+    "icon": "database",
+    "blurb": "Relational theory, SQL, storage engines, transactions, and how queries get fast.",
     "sections": [
       "dbms"
     ]
@@ -16,18 +69,79 @@
   {
     "id": "networks",
     "title": "Networks",
+    "icon": "network",
+    "blurb": "Layers, TCP/IP, routing, and the path a packet takes from socket to wire.",
     "sections": [
       "networks"
     ]
   },
   {
-    "id": "programming",
-    "title": "Programming",
+    "id": "theory-and-compilers",
+    "title": "Theory & Compilers",
+    "icon": "puzzle",
+    "blurb": "What machines can compute, and how source code becomes a running program.",
     "sections": [
-      "fundamentals",
-      "languages",
-      "oop",
-      "dsa"
+      "theory",
+      "compilers"
+    ]
+  },
+  {
+    "id": "software",
+    "title": "Software Engineering",
+    "icon": "hammer",
+    "blurb": "Plan, build, test, ship, and maintain software that people can use.",
+    "sections": [
+      "software-engineering",
+      "web",
+      "mobile",
+      "devops",
+      "hci"
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity",
+    "icon": "shield",
+    "blurb": "Cryptography, authentication, common attacks, and how to defend against them.",
+    "sections": [
+      "cybersecurity"
+    ]
+  },
+  {
+    "id": "large-systems",
+    "title": "Large Systems",
+    "icon": "server",
+    "blurb": "Many computers acting as one: consensus, scaling, caching, and parallel work.",
+    "sections": [
+      "distributed",
+      "system-design",
+      "parallel"
+    ]
+  },
+  {
+    "id": "ai-and-graphics",
+    "title": "AI & Graphics",
+    "icon": "brain",
+    "blurb": "Search, learning from data, neural networks, and drawing three-dimensional scenes.",
+    "sections": [
+      "ai",
+      "ml",
+      "deep-learning",
+      "nlp",
+      "llm",
+      "vision",
+      "ir",
+      "robotics",
+      "graphics"
+    ]
+  },
+  {
+    "id": "aptitude",
+    "title": "Aptitude",
+    "icon": "calculator",
+    "blurb": "Numbers, ratios, logic, data interpretation, and clear English.",
+    "sections": [
+      "aptitude"
     ]
   }
 ]

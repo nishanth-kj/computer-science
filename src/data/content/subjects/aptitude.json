@@ -1,0 +1,2057 @@
+{
+ "lessons": [
+  {
+   "slug": "percentages-ratios",
+   "section": "aptitude",
+   "title": "Percentages and Ratios",
+   "summary": "Comparing quantities by scale, and chaining changes without losing track of the base.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "averages-mixtures",
+    "data-interpretation"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "A ratio compares two quantities by division. A percentage is a ratio whose second number is 100. A percentage change is always measured against a starting value, called the base, so the same change in units can be a different percentage from the other side.",
+   "why": "Profit, growth, discounts, and speedups are all quoted this way. Most mistakes come from using the wrong base.",
+   "mental": "Zooming a picture. Zooming by 1.2 and then by 1.5 gives 1.8 times the size, not 1.7 times.",
+   "points": [
+    "A rise of r% multiplies by 1 + r ÷ 100. A fall of r% multiplies by 1 − r ÷ 100.",
+    "Successive changes multiply. A rise of a% and then b% is a total rise of a + b + ab ÷ 100 percent.",
+    "To undo a rise of r%, fall by 100r ÷ (100 + r) percent, which is less than r%.",
+    "To split a total in the ratio a : b, give a ÷ (a + b) of it to the first part.",
+    "A percentage point is a difference between two percentages: 20% to 25% is 5 points, but a 25% rise."
+   ],
+   "steps": [
+    "Name the base of each percentage",
+    "Turn every change into a multiplier",
+    "Multiply the multipliers in a chain",
+    "Subtract 1 to read the overall change",
+    "Test the answer on a base of 100"
+   ],
+   "usage": [
+    "Comparing benchmark results and cost reports",
+    "Discounts, taxes, and interest"
+   ],
+   "mistakes": [
+    "Adding successive percentages. A 10% rise and then a 10% fall gives 1.1 × 0.9 = 0.99, a loss of 1%.",
+    "Reading \"A is 25% more than B\" as \"B is 25% less than A\". B is only 20% less."
+   ],
+   "interview": [
+    {
+     "q": "A : B = 2 : 3 and B : C = 4 : 5. What is A : B : C?",
+     "a": "Make the B parts equal: 8 : 12 and 12 : 15, so 8 : 12 : 15.",
+     "level": "beginner"
+    },
+    {
+     "q": "After a 20% discount a book costs 240. What was the full price?",
+     "a": "240 ÷ 0.8 = 300. Adding 20% to 240 gives 288, which uses the wrong base.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A price rises 25% and is then cut by 20%. The multiplier is 1.25 × 0.80 = 1.00, so the price returns to where it started. The cut is a smaller percentage of a larger base."
+    }
+   ]
+  },
+  {
+   "slug": "averages-mixtures",
+   "section": "aptitude",
+   "title": "Averages and Mixtures",
+   "summary": "Weighted averages, and finding the blend that hits a target.",
+   "level": "beginner",
+   "prereqs": [
+    "percentages-ratios"
+   ],
+   "related": [
+    "data-interpretation",
+    "time-and-work"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "An average is a total divided by a count. When groups of different sizes are combined, the result is a weighted average, pulled toward the larger group. A mixture problem is a weighted average in which the weights are the unknowns.",
+   "why": "The average of two averages is usually wrong. Working with totals makes these problems routine.",
+   "mental": "A seesaw. The balance point sits closer to the heavier side.",
+   "points": [
+    "Work with totals: total = average × count. Totals can be added, but averages cannot.",
+    "Weighted average = (n₁a₁ + n₂a₂) ÷ (n₁ + n₂).",
+    "Alligation: to reach mean m from values a < m < b, mix them in the ratio (b − m) : (m − a).",
+    "Replacing a fraction f of a mixture with water k times leaves (1 − f)ᵏ of the original substance.",
+    "The average speed over equal distances is the harmonic mean, not the arithmetic mean."
+   ],
+   "steps": [
+    "Turn each average into a total",
+    "Add or remove totals and counts",
+    "Divide the new total by the new count",
+    "For a blend, find each distance from the target",
+    "Swap the distances to get the ratio"
+   ],
+   "usage": [
+    "Combining statistics from groups of different sizes",
+    "Average memory access time, which is a weighted average"
+   ],
+   "mistakes": [
+    "Averaging two averages without weights. This works only when the groups have equal size.",
+    "Reversing the alligation ratio. The part closer to the target is needed in the larger amount."
+   ],
+   "interview": [
+    {
+     "q": "The average of 5 numbers is 12. One number is removed and the average becomes 10. Which was removed?",
+     "a": "The total was 60 and is now 40, so the number was 20.",
+     "level": "beginner"
+    },
+    {
+     "q": "A tank holds 40 liters of pure juice. Twice, 10 liters are replaced with water. How much juice is left?",
+     "a": "40 × (3 ÷ 4)² = 22.5 liters.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Mix a 20% solution with a 50% solution to get 30%. The distances from 30 are 10 and 20. Swapped, the ratio is 20 : 10 = 2 : 1. Check: (2 × 20 + 1 × 50) ÷ 3 = 30."
+    }
+   ]
+  },
+  {
+   "slug": "time-and-work",
+   "section": "aptitude",
+   "title": "Time and Work",
+   "summary": "Adding rates of work, for people, pipes, and machines.",
+   "level": "beginner",
+   "prereqs": [
+    "percentages-ratios"
+   ],
+   "related": [
+    "speed-distance",
+    "averages-mixtures"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "If a worker finishes a job in T days, the worker's rate is 1 ÷ T of the job per day. Rates of workers who work together add up, and the time needed is the job divided by the combined rate.",
+   "why": "Times do not add, but rates do. The same idea explains throughput in computer systems.",
+   "mental": "Two taps filling one bucket. You add the flows, not the filling times.",
+   "points": [
+    "Two workers with times a and b together need ab ÷ (a + b).",
+    "Choose the total work as the least common multiple of the times to avoid fractions.",
+    "A leak or a drain is a negative rate.",
+    "Worker-days: if m equal workers need d days, the job is m × d worker-days.",
+    "For the same job, being k times as fast means taking 1 ÷ k of the time."
+   ],
+   "steps": [
+    "Choose a convenient total amount of work",
+    "Convert each time into a rate",
+    "Add the rates of everyone working",
+    "Subtract the rate of any drain",
+    "Divide the work left by the rate"
+   ],
+   "usage": [
+    "Estimating the throughput of parallel workers",
+    "Planning staff for a project"
+   ],
+   "mistakes": [
+    "Averaging the times. Two workers who need 10 and 20 days need 6⅔ days together, not 15.",
+    "Treating workers who leave early as if they stayed until the end."
+   ],
+   "interview": [
+    {
+     "q": "6 machines make 6 parts in 6 minutes. How long do 12 machines need for 12 parts?",
+     "a": "6 minutes. Each machine makes one part in 6 minutes.",
+     "level": "beginner"
+    },
+    {
+     "q": "A pipe fills a tank in 4 hours and a leak empties it in 12. How long does filling take with both?",
+     "a": "The rate is 1/4 − 1/12 = 1/6 of the tank per hour, so 6 hours.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A needs 12 days and B needs 18. Let the job be 36 units, so the rates are 3 and 2 per day. They work together for 4 days and do 20 units. B finishes the other 16 units in 16 ÷ 2 = 8 days, so the job takes 12 days."
+    }
+   ]
+  },
+  {
+   "slug": "speed-distance",
+   "section": "aptitude",
+   "title": "Speed, Distance, and Time",
+   "summary": "Relative speed, average speed, trains, and boats.",
+   "level": "beginner",
+   "prereqs": [
+    "percentages-ratios"
+   ],
+   "related": [
+    "time-and-work",
+    "averages-mixtures"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Distance equals speed multiplied by time. For two moving objects, use relative speed: subtract the speeds when they move in the same direction and add them when they move toward each other.",
+   "why": "Relative speed turns a two-body problem into one object moving past a fixed point.",
+   "mental": "Watching the next train from your own window. It seems to crawl when it goes your way and to flash past when it does not.",
+   "points": [
+    "Average speed is total distance divided by total time.",
+    "Over two equal distances at speeds u and v, the average speed is 2uv ÷ (u + v).",
+    "To convert km/h to m/s, multiply by 5/18.",
+    "A train passes a pole in its own length, but passes a platform in its own length plus the platform's.",
+    "Boats: the speed downstream is b + s and upstream it is b − s, where s is the speed of the stream."
+   ],
+   "steps": [
+    "Convert everything to one set of units",
+    "Decide which distance must be covered",
+    "Find the relative speed",
+    "Divide the distance by that speed",
+    "Check that the units and size make sense"
+   ],
+   "usage": [
+    "Travel and delivery planning",
+    "Reasoning about signals and packets on a link"
+   ],
+   "mistakes": [
+    "Averaging speeds over equal distances. 40 km/h out and 60 km/h back average 48 km/h, not 50.",
+    "Forgetting to add both lengths when one train passes another."
+   ],
+   "interview": [
+    {
+     "q": "Two people 60 km apart walk toward each other at 4 and 6 km/h. When do they meet?",
+     "a": "Relative speed 10 km/h, so after 6 hours.",
+     "level": "beginner"
+    },
+    {
+     "q": "A boat goes 24 km downstream in 2 hours and returns in 3. How fast is the stream?",
+     "a": "The speeds are 12 and 8 km/h, so the stream runs at (12 − 8) ÷ 2 = 2 km/h.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 150 m train at 54 km/h passes a 210 m platform. The speed is 54 × 5/18 = 15 m/s and the distance is 150 + 210 = 360 m. The time is 360 ÷ 15 = 24 s."
+    }
+   ]
+  },
+  {
+   "slug": "number-properties",
+   "section": "aptitude",
+   "title": "Number Properties",
+   "summary": "Divisors, remainders, last digits, and factorials.",
+   "level": "intermediate",
+   "prereqs": [],
+   "related": [
+    "probability-puzzles",
+    "percentages-ratios"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Every whole number above 1 is a product of primes in exactly one way. That factorization answers questions about divisors, common multiples, and trailing zeros. Remainders follow their own simple arithmetic, which makes huge powers easy to handle.",
+   "why": "Questions about enormous numbers become questions about small ones once you work with remainders and prime exponents.",
+   "mental": "A clock. After 12 it starts again, so only the remainder tells you where the hand points.",
+   "points": [
+    "If n = pᵃ × qᵇ, then n has (a + 1)(b + 1) divisors.",
+    "gcd(a, b) × lcm(a, b) = a × b for two positive integers.",
+    "Remainders can be taken at every step of a sum or a product.",
+    "The last digits of powers repeat with a cycle whose length divides 4.",
+    "The number of zeros at the end of n! is ⌊n ÷ 5⌋ + ⌊n ÷ 25⌋ + ⌊n ÷ 125⌋ + …"
+   ],
+   "steps": [
+    "Write the number as a product of primes",
+    "Choose the property the question needs",
+    "Replace large values by their remainders",
+    "Look for a cycle that repeats",
+    "Test the rule on a small case"
+   ],
+   "usage": [
+    "Hash functions and modular arithmetic",
+    "Public-key cryptography"
+   ],
+   "mistakes": [
+    "Counting 1 as a prime. The smallest prime is 2.",
+    "Using gcd × lcm = product for three numbers. It holds in general only for two."
+   ],
+   "interview": [
+    {
+     "q": "How many divisors does 360 have?",
+     "a": "360 = 2³ × 3² × 5, so 4 × 3 × 2 = 24.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many zeros end 100!?",
+     "a": "20 + 4 = 24.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the last digit of 7¹⁰³. The last digits of powers of 7 repeat as 7, 9, 3, 1. Since 103 leaves remainder 3 when divided by 4, the last digit is the third in the cycle, 3."
+    }
+   ]
+  },
+  {
+   "slug": "probability-puzzles",
+   "section": "aptitude",
+   "title": "Probability Puzzles",
+   "summary": "Counting equally likely cases, and updating them when you learn something.",
+   "level": "intermediate",
+   "prereqs": [
+    "number-properties",
+    "percentages-ratios"
+   ],
+   "related": [
+    "logical-deduction",
+    "data-interpretation"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "When all outcomes are equally likely, a probability is the number of favorable outcomes divided by the number of possible ones. New information removes outcomes, and the probability must be computed again over those that remain.",
+   "why": "Intuition is often wrong here. Listing the cases takes a minute and settles the argument.",
+   "mental": "A deck of cards face down. Each card you see changes the odds for the rest.",
+   "points": [
+    "P(at least one) = 1 − P(none). This is often much shorter.",
+    "Independent events multiply. Dependent events need P(A and B) = P(A) × P(B given A).",
+    "P(A or B) = P(A) + P(B) − P(A and B).",
+    "Bayes: P(A given B) = P(B given A) × P(A) ÷ P(B).",
+    "The expected number of tries until the first success is 1 ÷ p."
+   ],
+   "steps": [
+    "Describe one single outcome precisely",
+    "Count all equally likely outcomes",
+    "Remove outcomes the information rules out",
+    "Count the favorable ones that remain",
+    "Divide, and check the result is sensible"
+   ],
+   "usage": [
+    "Reading medical tests and spam filters",
+    "Estimating collisions and failures in systems"
+   ],
+   "mistakes": [
+    "Treating outcomes as equally likely when they are not. The sums 2 and 7 of two dice differ.",
+    "Confusing P(A given B) with P(B given A)."
+   ],
+   "interview": [
+    {
+     "q": "Two dice are rolled. What is the chance of at least one six?",
+     "a": "1 − (5/6)² = 11/36.",
+     "level": "intermediate"
+    },
+    {
+     "q": "A test is right 99% of the time for both sick and healthy people, and 1% of people are sick. You test positive. How likely are you to be sick?",
+     "a": "50%. True and false positives are equally common: 0.99 × 0.01 each.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A family has two children, and at least one is a girl. The equally likely cases are GG, GB, and BG. One of the three has two girls, so the probability is 1/3, not 1/2."
+    }
+   ]
+  },
+  {
+   "slug": "data-interpretation",
+   "section": "aptitude",
+   "title": "Data Interpretation",
+   "summary": "Reading tables and charts accurately, and not concluding more than they show.",
+   "level": "beginner",
+   "prereqs": [
+    "percentages-ratios",
+    "averages-mixtures"
+   ],
+   "related": [
+    "probability-puzzles",
+    "logical-deduction"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Data interpretation means taking the right numbers from a table or a chart, combining them, and judging which statements they support. The arithmetic is easy. The difficulty lies in units, bases, and missing information.",
+   "why": "A chart can be correct and still mislead. Reading the axes and totals first protects you.",
+   "mental": "Reading a map. The scale and the legend come before the roads.",
+   "points": [
+    "Read the title, units, axes, and footnotes before any value.",
+    "A share of a pie is a percentage of that pie. Two pies can be compared only if the totals are known.",
+    "Growth from x to y is (y − x) ÷ x. The largest increase in units need not be the largest in percent.",
+    "Estimate first. Often the options are far enough apart to need no exact division.",
+    "An axis that does not start at zero makes small differences look large."
+   ],
+   "steps": [
+    "Read the title, units, and axes",
+    "Restate the question in your own words",
+    "Mark only the values you need",
+    "Estimate before you calculate",
+    "Check the units of the answer"
+   ],
+   "usage": [
+    "Reading dashboards and reports",
+    "Checking claims in the news"
+   ],
+   "mistakes": [
+    "Comparing percentages from two charts whose totals differ.",
+    "Reading a trend as a cause. The data show only that two things changed together."
+   ],
+   "interview": [
+    {
+     "q": "Exports are 30% of 500 in one year and 25% of 640 in the next. Did they fall?",
+     "a": "No. They rose from 150 to 160, although their share fell.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can you find the average of a whole group from the averages of its parts?",
+     "a": "Only if you also know the size of each part.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Sales go from 40 to 50 in one shop and from 200 to 230 in another. The second gained more units, 30 against 10, but the first grew faster, 25% against 15%."
+    }
+   ]
+  },
+  {
+   "slug": "logical-deduction",
+   "section": "aptitude",
+   "title": "Logical Deduction",
+   "summary": "Finding what must be true from arrangements, conditions, and statements.",
+   "level": "intermediate",
+   "prereqs": [],
+   "related": [
+    "reading-and-grammar",
+    "probability-puzzles"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Logical deduction starts from given statements and finds what follows from them in every possible case. A conclusion must hold in all cases that fit the facts. One case that fits the facts and breaks the conclusion is enough to reject it.",
+   "why": "It is the skill behind debugging: separate what must be true from what is only possible.",
+   "mental": "A detective with a list of suspects, who crosses names off and does not guess.",
+   "points": [
+    "\"If P then Q\" also gives \"if not Q then not P\". It gives neither \"if Q then P\" nor \"if not P then not Q\".",
+    "\"All A are B\" and \"some B are C\" do not together give \"some A are C\".",
+    "\"Only if\" introduces the necessary condition: P only if Q means P implies Q.",
+    "In an ordering puzzle, place the most restricted item first.",
+    "To test a claim, try to build a case in which it is false."
+   ],
+   "steps": [
+    "Write each statement in short symbols",
+    "Place the facts that are fixed",
+    "Split into cases on the tightest rule",
+    "Cross out cases that break a rule",
+    "Keep what is true in every case"
+   ],
+   "usage": [
+    "Debugging by elimination",
+    "Reading contracts and specifications"
+   ],
+   "mistakes": [
+    "Reversing a condition. Rain makes the street wet, but a wet street does not prove rain.",
+    "Accepting a conclusion because it is true in the real world. Only the given statements count."
+   ],
+   "interview": [
+    {
+     "q": "Every red box is heavy, and this box is not heavy. What follows?",
+     "a": "It is not red, by the contrapositive.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Ann is taller than Bo, and Cy is shorter than Bo. Who is shortest?",
+     "a": "Cy, since Ann > Bo > Cy.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A says, \"B lies.\" B says, \"We are both liars.\" If B told the truth, B would be a liar, which is a contradiction. So B lies. Then A's statement is true, so A tells the truth, and this fits all the facts."
+    }
+   ]
+  },
+  {
+   "slug": "spatial-reasoning",
+   "section": "aptitude",
+   "title": "Spatial Reasoning",
+   "summary": "Folding, cutting, rotating, and counting shapes without drawing every step.",
+   "level": "intermediate",
+   "prereqs": [],
+   "related": [
+    "number-properties",
+    "logical-deduction"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Spatial reasoning is working out how shapes look after they are turned, folded, cut, or painted. Most problems can be solved by tracking a few features, such as opposite faces, corners, or lines of symmetry, instead of the whole figure.",
+   "why": "Picturing the whole shape is hard and unreliable. Counting its features is easy and exact.",
+   "mental": "Folding a paper box. You follow the few faces that matter and ignore the rest.",
+   "points": [
+    "In a cube net, squares two apart in a straight row are opposite faces and never touch.",
+    "Paint an n × n × n cube and cut it into unit cubes: 8 have three painted faces, 12(n − 2) have two, 6(n − 2)² have one, and (n − 2)³ have none.",
+    "Each fold of a paper doubles the holes made by one punch through all layers away from the folds.",
+    "A mirror swaps left and right. A rotation never turns a shape into its mirror image unless the shape has mirror symmetry.",
+    "Scaling lengths by k scales areas by k² and volumes by k³."
+   ],
+   "steps": [
+    "Pick the features that will not change",
+    "Mark opposite faces or lines of symmetry",
+    "Apply one fold or turn at a time",
+    "Undo the folds in reverse order",
+    "Reject options that break a marked feature"
+   ],
+   "usage": [
+    "Graphics, robotics, and packaging design",
+    "Reading technical drawings"
+   ],
+   "mistakes": [
+    "Counting edge cubes twice. An edge cube belongs to two faces but is one cube.",
+    "Mixing up reflection and rotation."
+   ],
+   "interview": [
+    {
+     "q": "A cube is doubled in edge length. What happens to its volume?",
+     "a": "It becomes 2³ = 8 times as large.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Adjacent faces 1, 2, and 3 meet at a corner. Can 1 and 2 be opposite?",
+     "a": "No. Opposite faces share no edge or corner.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A painted 5 × 5 × 5 cube is cut into unit cubes. No painted face: 3³ = 27. One face: 6 × 3² = 54. Two faces: 12 × 3 = 36. Three faces: 8. The total is 125, as it should be."
+    }
+   ]
+  },
+  {
+   "slug": "reading-and-grammar",
+   "section": "aptitude",
+   "title": "Reading and Grammar",
+   "summary": "Finding what a passage really says, and spotting errors in a sentence.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "logical-deduction",
+    "data-interpretation"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Reading questions ask what a passage states, what it implies, and what the author wants to achieve. Grammar questions ask whether the parts of a sentence agree with one another. Both reward close attention to small words such as only, some, and although.",
+   "why": "A wrong option is often true in life but absent from the passage. Clear writing also prevents bugs in specifications.",
+   "mental": "A contract. You are bound by what it says, not by what you assume it says.",
+   "points": [
+    "An inference must follow from the passage. Outside knowledge does not count.",
+    "The main idea covers the whole passage, not one detail.",
+    "A verb agrees with its subject, not with the nearest noun: \"The list of items is long.\"",
+    "\"Neither A nor B\" and \"either A or B\" take a verb that agrees with the nearer subject.",
+    "A phrase that opens a sentence must describe the subject that follows it."
+   ],
+   "steps": [
+    "Read the question before the passage",
+    "Find the sentence that decides it",
+    "Restate that sentence in simple words",
+    "Reject options that say too much",
+    "Check the winner against the text"
+   ],
+   "usage": [
+    "Reading documentation and requirements",
+    "Writing clear reports and messages"
+   ],
+   "mistakes": [
+    "Choosing an option that is stronger than the text, such as \"all\" where the passage says \"many\".",
+    "Matching the verb to the nearest noun when words come between it and the subject."
+   ],
+   "interview": [
+    {
+     "q": "Which is correct: \"Each of the servers has failed\" or \"have failed\"?",
+     "a": "\"Has failed\", because the subject is each, which is singular.",
+     "level": "beginner"
+    },
+    {
+     "q": "A passage says, \"Few users changed the default.\" May you infer that most users kept it?",
+     "a": "Yes. If few changed it, then most did not.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "\"Walking home, the rain soaked Maya.\" This says that the rain was walking home. Corrected: \"Walking home, Maya was soaked by the rain.\" Now the opening phrase describes the subject, Maya."
+    }
+   ]
+  },
+  {
+   "slug": "interest-profit",
+   "section": "aptitude",
+   "title": "Interest, Profit, and Discount",
+   "summary": "Percentages applied to money: what you earn, what you owe, and what you save.",
+   "level": "beginner",
+   "prereqs": [
+    "percentages-ratios"
+   ],
+   "related": [
+    "averages-mixtures",
+    "data-interpretation",
+    "mensuration"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Profit and loss compare the selling price with the cost price. A discount lowers the marked price. Interest is the price of borrowing money: simple interest is counted on the first amount only, while compound interest is also counted on earlier interest.",
+   "why": "These sums decide whether a sale makes money and how fast a debt grows. Many mistakes come from taking the percentage of the wrong amount.",
+   "mental": "Simple interest is a flower that adds the same number of petals each year. Compound interest is a plant whose new branches also grow branches.",
+   "points": [
+    "Profit percent = profit / cost price x 100. It is based on cost unless something else is stated.",
+    "Discount percent is based on the marked price.",
+    "Simple interest = P x r x t / 100. Compound amount = P x (1 + r / 100)^t for yearly compounding.",
+    "For two years, the difference between compound and simple interest is P x (r / 100)^2.",
+    "Two changes in a row multiply. A discount of 20 percent and then 10 percent is 0.8 x 0.9 = 0.72, a total of 28 percent.",
+    "For half-yearly compounding, halve the rate and double the number of periods."
+   ],
+   "steps": [
+    "Find the cost price",
+    "Add the markup to get the marked price",
+    "Take the discount from the marked price",
+    "The result is the selling price",
+    "Subtract the cost to find the profit",
+    "Divide by the cost to get the percent"
+   ],
+   "usage": [
+    "Pricing goods in a shop",
+    "Comparing loans and savings"
+   ],
+   "mistakes": [
+    "Adding two discounts in a row, as if 20 percent and 10 percent made 30 percent.",
+    "Thinking that a 10 percent rise and a 10 percent fall cancel. 1.1 x 0.9 = 0.99, a loss of 1 percent."
+   ],
+   "interview": [
+    {
+     "q": "Two items sell at the same price, one with 10 percent profit and one with 10 percent loss. What is the result?",
+     "a": "A loss of 1 percent overall, because the item sold at a loss had the higher cost.",
+     "level": "beginner"
+    },
+    {
+     "q": "How long does money take to double?",
+     "a": "Divide 72 by the yearly rate for a good estimate. At 8 percent it takes about 9 years.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A lamp costs 400 and is marked at 600. A 20 percent discount gives 600 x 0.8 = 480. The profit is 80, which is 80 / 400 = 20 percent. Now borrow 10,000 at 10 percent for 2 years. Simple interest is 2,000. Compound interest is 10,000 x 1.21 - 10,000 = 2,100. The difference is 100 = 10,000 x 0.1^2."
+    }
+   ]
+  },
+  {
+   "slug": "clocks-calendars",
+   "section": "aptitude",
+   "title": "Clocks and Calendars",
+   "summary": "Puzzles about the angles of clock hands and the weekday of a date.",
+   "level": "intermediate",
+   "prereqs": [
+    "number-properties",
+    "speed-distance"
+   ],
+   "related": [
+    "modular-arithmetic",
+    "number-series-coding",
+    "seating-arrangements"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Clock puzzles treat the two hands as runners on a round track with different speeds. Calendar puzzles count days and keep only the remainder after dividing by 7, because weekdays repeat every 7 days.",
+   "why": "They train a skill used in scheduling software: working with things that go around in circles.",
+   "mental": "Two runners on a circular track. The fast one laps the slow one again and again, always after the same time.",
+   "points": [
+    "The minute hand moves 6 degrees per minute and the hour hand 0.5. The gap changes by 5.5 degrees per minute.",
+    "At H hours and M minutes the angle is |30H - 5.5M|. If it is above 180, subtract it from 360.",
+    "The hands meet every 720 / 11 = 65.45 minutes, so 11 times in 12 hours.",
+    "An ordinary year has 365 = 52 x 7 + 1 days, so a date moves 1 weekday forward. It moves 2 if February 29 lies between.",
+    "A year is a leap year if 4 divides it, except for century years, which must be divisible by 400."
+   ],
+   "steps": [
+    "Read the known date and its weekday",
+    "Count the days to the wanted date",
+    "Count each full year as one extra day",
+    "Add one more for each leap day passed",
+    "Divide the total by 7",
+    "Move the weekday forward by the remainder"
+   ],
+   "usage": [
+    "Date and time code",
+    "Planning repeated events"
+   ],
+   "mistakes": [
+    "Leaving the hour hand fixed on the number. At 3:40 it is already two thirds of the way to 4.",
+    "Calling 1900 a leap year. 100 divides it, but 400 does not."
+   ],
+   "interview": [
+    {
+     "q": "How often are the hands at a right angle in 12 hours?",
+     "a": "22 times. The gap passes 90 and 270 degrees once in each of the 11 relative rounds.",
+     "level": "intermediate"
+    },
+    {
+     "q": "A clock gains 5 minutes per hour. How long until it shows the right time again on a 12-hour dial?",
+     "a": "It must gain 720 minutes, so 720 / 5 = 144 hours, or 6 days.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "At 3:40 the angle is |30 x 3 - 5.5 x 40| = |90 - 220| = 130 degrees. For a calendar case, suppose June 5 is a Monday. What day is September 12 in the same year? The days are 25 left in June, 31 in July, 31 in August, and 12 in September, 99 in total. 99 = 14 x 7 + 1, so it is a Tuesday."
+    }
+   ]
+  },
+  {
+   "slug": "seating-arrangements",
+   "section": "aptitude",
+   "title": "Seating Arrangements",
+   "summary": "Placing people in a row or circle so that every clue holds, or counting the ways.",
+   "level": "intermediate",
+   "prereqs": [
+    "logical-deduction",
+    "permutations-combinations"
+   ],
+   "related": [
+    "blood-relations",
+    "clocks-calendars",
+    "constraint-satisfaction"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "An arrangement puzzle gives clues about who sits where, such as next to, two places left of, or at the end. Some questions ask for the one order that fits all clues, and others ask how many orders are possible.",
+   "why": "It trains careful bookkeeping. Schedules, room plans, and table layouts are the same problem with other names.",
+   "mental": "Filling a jigsaw. You begin with the corner pieces that fit in only one place, and each piece limits the next.",
+   "points": [
+    "Begin with clues that fix a place, then clues that tie two people together, and use not clues last.",
+    "n people can sit in a row in n! ways and around a circle in (n - 1)! ways, since turning the circle changes nothing.",
+    "People who must sit together are glued into one block: count the blocks, then multiply by the orders inside each block.",
+    "To keep people apart, count all orders and subtract those where they are together.",
+    "In a circle facing the center, your neighbor on the left is the next one clockwise. Facing outward reverses this.",
+    "When a clue leaves two cases, draw both and cross out the one that breaks a later clue."
+   ],
+   "steps": [
+    "Draw the empty seats",
+    "Place the person with a fixed seat",
+    "Add people tied to that person",
+    "Split into cases when two places fit",
+    "Check every case against the other clues",
+    "Cross out cases that break a clue",
+    "Fill the last seats in the case that remains"
+   ],
+   "usage": [
+    "Table and room plans",
+    "Placing servers or parts under rules"
+   ],
+   "mistakes": [
+    "Mixing up your own left with the left of the person in the drawing.",
+    "Stopping at the first order that works without checking whether another one works too."
+   ],
+   "interview": [
+    {
+     "q": "Why does a circle give (n - 1)! orders?",
+     "a": "Each circular order appears n times among the row orders, once for each turn, so n! is divided by n.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many ways can 5 people sit in a row if two of them refuse to sit together?",
+     "a": "120 in total minus 48 with them together (4! x 2), which gives 72.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Five people sit in a row of seats 1 to 5. C is in the middle. A is at an end. B is directly right of C. D is not next to C. C takes seat 3 and B takes seat 4. D cannot take seat 2, so D takes 1 or 5, and E must take seat 2. If A is at 1, D is at 5. If A is at 5, D is at 1. Two orders fit: A E C B D and D E C B A. A clue such as A sits next to E leaves only the first."
+    }
+   ]
+  },
+  {
+   "slug": "number-series-coding",
+   "section": "aptitude",
+   "title": "Number Series and Coding Puzzles",
+   "summary": "Finding the hidden rule in a row of numbers or in a coded word.",
+   "level": "beginner",
+   "prereqs": [
+    "number-properties",
+    "percentages-ratios"
+   ],
+   "related": [
+    "logical-deduction",
+    "clocks-calendars",
+    "symmetric-encryption"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "In a series puzzle, each term follows from the earlier ones by a rule you must discover. In a coding puzzle, words are changed by a secret letter rule. In both, you guess a rule from the examples, test it on all of them, and then use it.",
+   "why": "Spotting a rule and testing it is the core of debugging and data analysis, not only of puzzles.",
+   "mental": "Footprints in the snow. A few prints show the length of the step, and then you can tell where the next one will be.",
+   "points": [
+    "First take the differences between neighbors. If they are not constant, take the differences again.",
+    "If the terms grow very fast, look at ratios instead. Also check squares, cubes, and primes.",
+    "Two series can be woven together. Then look at every second term.",
+    "Give letters numbers: A = 1 to Z = 26. A shift past Z starts again at A.",
+    "The opposite letter of position p is 27 - p, so A pairs with Z and B with Y.",
+    "Accept a rule only if it fits every given term."
+   ],
+   "steps": [
+    "Look at how fast the terms grow",
+    "Write the differences or ratios",
+    "Search these for a simple pattern",
+    "State a rule in words",
+    "Test the rule on every given term",
+    "Use it to find the missing term"
+   ],
+   "usage": [
+    "Finding patterns in data",
+    "Simple ciphers and check digits"
+   ],
+   "mistakes": [
+    "Fixing on a rule after two terms. Almost any rule fits two terms.",
+    "Forgetting to wrap around, so that Y moved by 3 is not found. It is B."
+   ],
+   "interview": [
+    {
+     "q": "Can a finite series have more than one correct continuation?",
+     "a": "Yes, in strict math. Puzzles look for the simplest rule that fits all terms.",
+     "level": "beginner"
+    },
+    {
+     "q": "What if the differences are 2, 4, 8, 16?",
+     "a": "They double, so each term is a power of 2 plus a constant.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The series is 3, 8, 15, 24, 35. The differences are 5, 7, 9, 11, so the next one is 13 and the next term is 48. The terms are also 2^2 - 1, 3^2 - 1, and so on, which gives 7^2 - 1 = 48 as well. For a code, CAT becomes DCW. The shifts are +1, +2, +3. By this rule, DOG becomes E, Q, J: EQJ."
+    }
+   ]
+  },
+  {
+   "slug": "blood-relations",
+   "section": "aptitude",
+   "title": "Family Relation Puzzles",
+   "summary": "Working out how two people are related from a chain of clues.",
+   "level": "beginner",
+   "prereqs": [
+    "logical-deduction"
+   ],
+   "related": [
+    "seating-arrangements",
+    "syllogisms",
+    "graph-theory"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Family puzzles describe relatives in words, sometimes in a twisted way, such as the only son of my father. You draw a small family tree from the clues and read the asked relation from it.",
+   "why": "The skill is turning confusing sentences into a clear diagram. The same skill helps with database links and organization charts.",
+   "mental": "Drawing a map while someone gives directions. You do not need to remember the words, only the drawing.",
+   "points": [
+    "Draw generations as levels: parents above, children below, and brothers, sisters, and spouses on one level.",
+    "Mark what is known about gender with a sign, and leave a question mark if it is not stated.",
+    "Read long sentences from the end. Replace each phrase with one person at a time.",
+    "My mother's only daughter is the speaker if she is a woman. If the speaker is a man, it is his sister.",
+    "Never guess gender from a name or a job. If the clues do not tell it, the answer may be cannot be determined.",
+    "Uncle, aunt, and cousin can come from either side of the family."
+   ],
+   "steps": [
+    "Find the person the sentence starts from",
+    "Read the last phrase first",
+    "Replace it with one person in the tree",
+    "Take the next phrase and move again",
+    "Mark gender only when it is stated",
+    "Trace the path between the two people",
+    "Name the relation in the asked direction"
+   ],
+   "usage": [
+    "Reading and drawing family records",
+    "Practice in modeling relations as a graph"
+   ],
+   "mistakes": [
+    "Answering in the wrong direction. If A is the uncle of B, then B is the nephew or niece of A.",
+    "Assuming that a person called the parent of someone is the father."
+   ],
+   "interview": [
+    {
+     "q": "A is B's sister. Is B the sister of A?",
+     "a": "Not certain. B may be a brother. The clue gives only A's gender.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does brother-in-law cover?",
+     "a": "A spouse's brother or a sister's husband, so a puzzle must make clear which one it means.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A woman points to a boy and says: he is the son of the only son of my father. Start at the end. My father has only one son, so that is the woman's brother. The boy is the brother's son, so he is her nephew, and she is his aunt. If a man said the same words, the only son of his father would be himself, and the boy would be his own son."
+    }
+   ]
+  },
+  {
+   "slug": "syllogisms",
+   "section": "aptitude",
+   "title": "Syllogisms",
+   "summary": "Deciding what must follow from statements such as all, some, and no.",
+   "level": "intermediate",
+   "prereqs": [
+    "logical-deduction",
+    "sets-relations"
+   ],
+   "related": [
+    "first-order-logic",
+    "venn-puzzles",
+    "blood-relations"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "A syllogism gives two or more statements about groups and asks which conclusions must be true. You accept the statements as true, even when they are strange, and test whether a conclusion holds in every possible picture of them.",
+   "why": "It separates what was said from what we assume. The same care is needed when reading contracts, search filters, and database conditions.",
+   "mental": "Overlapping rings drawn on paper. A conclusion counts only if you cannot redraw the rings to break it.",
+   "points": [
+    "All A are B: the ring A lies inside B. It does not say that all B are A.",
+    "No A is B: the rings do not touch. This works in both directions.",
+    "Some A are B: at least one member is shared. This also works in both directions.",
+    "Some A are not B says nothing about B that are not A.",
+    "Two some statements never force a conclusion. Two no statements never do either.",
+    "To reject a conclusion, one picture that fits the statements and breaks the conclusion is enough."
+   ],
+   "steps": [
+    "Read each statement as rings",
+    "Draw the statements with all or no first",
+    "Add the some statements with an open overlap",
+    "Look at the conclusion",
+    "Try to redraw the rings so that it fails",
+    "If you cannot, the conclusion follows",
+    "If you can, it does not follow"
+   ],
+   "usage": [
+    "Checking arguments",
+    "Reading rules and database filters"
+   ],
+   "mistakes": [
+    "Turning all A are B into all B are A.",
+    "Using knowledge of the real world instead of the given statements."
+   ],
+   "interview": [
+    {
+     "q": "All A are B, and no B is C. What follows?",
+     "a": "No A is C. A lies inside B, and B does not touch C.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does all A are B prove that some A are B?",
+     "a": "In everyday puzzles, yes, since groups are taken to have members. In modern logic, no, because A might be empty.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Statements: all pens are tools, and some tools are red. Conclusion: some pens are red. Draw pens inside tools and put the red overlap in a part of tools without pens. Both statements hold, but no pen is red, so the conclusion does not follow. Change the first statement to all tools are pens. Now the red tools are pens, so some pens are red does follow."
+    }
+   ]
+  },
+  {
+   "slug": "venn-puzzles",
+   "section": "aptitude",
+   "title": "Sets and Venn Puzzles",
+   "summary": "Counting people in overlapping groups by drawing circles.",
+   "level": "beginner",
+   "prereqs": [
+    "sets-relations",
+    "inclusion-exclusion"
+   ],
+   "related": [
+    "syllogisms",
+    "data-interpretation",
+    "probability-puzzles"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "A Venn puzzle tells how many people belong to certain groups and how many belong to several at once. You draw one circle for each group, fill in the overlaps, and read off the asked number, such as only tea or neither.",
+   "why": "Adding group sizes counts people in the overlap twice. Survey results and marketing numbers often contain this error.",
+   "mental": "Hoops lying on the floor. A person standing in two hoops is still one person.",
+   "points": [
+    "Two groups: at least one = A + B - both.",
+    "Exactly one of two groups = A + B - 2 x both. Neither = total - at least one.",
+    "Three groups: at least one = A + B + C - AB - BC - CA + ABC.",
+    "Fill the middle first. Then subtract it from each pair overlap, and finally fill the only regions.",
+    "Exactly two of three groups = AB + BC + CA - 3 x ABC.",
+    "For the smallest possible overlap of two groups use A + B - total, but never below 0."
+   ],
+   "steps": [
+    "Draw a circle for each group",
+    "Write the number for all groups in the center",
+    "Subtract it from each pair overlap",
+    "Subtract the overlaps from each circle",
+    "Add all regions inside the circles",
+    "Subtract from the total to find neither"
+   ],
+   "usage": [
+    "Reading survey results",
+    "Estimating how audiences overlap"
+   ],
+   "mistakes": [
+    "Reading 20 drink tea and coffee as 20 drink only these two when a third group exists.",
+    "Adding the group sizes without removing the overlap."
+   ],
+   "interview": [
+    {
+     "q": "70 percent like A and 60 percent like B. What is the smallest share that likes both?",
+     "a": "30 percent, since 70 + 60 - 100 = 30 percent must overlap.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the largest share that could like both?",
+     "a": "60 percent, the size of the smaller group, if it lies fully inside the larger one.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Of 100 people, 60 drink tea, 45 drink coffee, and 20 drink both. Only tea is 40, only coffee is 25, and at least one is 40 + 25 + 20 = 85. So 15 drink neither. For three groups of 50, 40, and 30 with pair overlaps 15, 10, and 8 and a center of 5, at least one = 120 - 33 + 5 = 92, and exactly two = 33 - 15 = 18."
+    }
+   ]
+  },
+  {
+   "slug": "sentence-completion",
+   "section": "aptitude",
+   "title": "Vocabulary and Sentence Completion",
+   "summary": "Choosing the word that fits the meaning, tone, and grammar of a sentence.",
+   "level": "beginner",
+   "prereqs": [
+    "reading-and-grammar"
+   ],
+   "related": [
+    "logical-deduction",
+    "text-preprocessing",
+    "syllogisms"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "A completion task leaves out one or two words and asks for the best fit. The sentence itself holds the clues: linking words show whether the missing idea agrees with the rest or contrasts with it, and grammar shows which form is needed.",
+   "why": "You can often find the right word without knowing every option. The same reading skill helps you understand new terms in technical texts.",
+   "mental": "Finding a missing puzzle piece. You study the shape of the hole before you look at the pieces.",
+   "points": [
+    "Agreement signals: and, because, therefore, similarly. Contrast signals: but, although, despite, yet, rather than.",
+    "Predict your own word first, then look for the closest option.",
+    "Check the tone. Thrifty and stingy both mean careful with money, but only one is praise.",
+    "Word parts help: bene is good, mal is bad, in and un often mean not, and -logy is a field of study.",
+    "With two gaps, test the easier one first and drop every pair that fails it.",
+    "Watch fixed pairs: capable of, independent of, prefer A to B, differ from."
+   ],
+   "steps": [
+    "Read the whole sentence",
+    "Mark the linking words",
+    "Decide whether the gap agrees or contrasts",
+    "Predict a simple word of your own",
+    "Compare it with the options",
+    "Check the grammar and the tone",
+    "Read the finished sentence once more"
+   ],
+   "usage": [
+    "Clear writing and editing",
+    "Reading unfamiliar technical text"
+   ],
+   "mistakes": [
+    "Choosing an impressive word because it sounds right, without checking its meaning.",
+    "Missing a small not, hardly, or unless that reverses the sentence."
+   ],
+   "interview": [
+    {
+     "q": "What if two options seem equal?",
+     "a": "Look for a small difference in strength, tone, or grammar. The sentence usually contains one word that decides it.",
+     "level": "beginner"
+    },
+    {
+     "q": "How can you guess an unknown word?",
+     "a": "Split it into parts and use the sentence around it. An illegible note is one that cannot be read: il- means not, and leg relates to reading.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The sentence is: Although the instructions were ___, most users finished the setup without help. Although signals a contrast. Finishing without help suggests easy, so the gap must mean the opposite: hard to follow. The options are clear, vague, brief, and helpful. Clear and helpful agree with the result, and brief says nothing about difficulty. Vague fits."
+    }
+   ]
+  },
+  {
+   "slug": "mensuration",
+   "section": "aptitude",
+   "title": "Geometry and Mensuration",
+   "summary": "Finding lengths, areas, and volumes of common shapes.",
+   "level": "beginner",
+   "prereqs": [
+    "percentages-ratios"
+   ],
+   "related": [
+    "interest-profit",
+    "maxima-minima",
+    "spatial-reasoning"
+   ],
+   "tags": [
+    "core-concept",
+    "aptitude"
+   ],
+   "what": "Mensuration is the part of geometry that deals with measuring. A few formulas cover most shapes, and harder figures are cut into simple ones or found by subtracting one shape from another.",
+   "why": "Paint, fences, tanks, and packages all need these sums. Scaling rules also explain why small changes in size have large effects.",
+   "mental": "Building with blocks. Any odd shape becomes easy once you see which simple pieces it is made of.",
+   "points": [
+    "Triangle: base x height / 2. In a right triangle, a^2 + b^2 = c^2.",
+    "Circle: circumference 2 pi r, area pi r^2. A sector takes the share angle / 360 of either one.",
+    "Cylinder: volume pi r^2 h, curved surface 2 pi r h. A cone has one third of that volume.",
+    "Sphere: volume 4/3 pi r^3, surface 4 pi r^2.",
+    "If all lengths grow by a factor k, areas grow by k^2 and volumes by k^3.",
+    "Keep units equal before computing. One cubic meter is 1000 liters."
+   ],
+   "steps": [
+    "Sketch the figure and write the known sizes",
+    "Bring all sizes to the same unit",
+    "Cut the figure into simple shapes",
+    "Choose the formula for each part",
+    "Compute each part",
+    "Add the parts or subtract the holes",
+    "Check the unit and the rough size"
+   ],
+   "usage": [
+    "Building, painting, and packing",
+    "Layout and graphics calculations"
+   ],
+   "mistakes": [
+    "Adding the width of a path only once. It adds on both sides.",
+    "Using the diameter in a formula that needs the radius, which makes an area 4 times too large."
+   ],
+   "interview": [
+    {
+     "q": "The radius of a circle grows by 10 percent. How much does the area grow?",
+     "a": "21 percent, because 1.1^2 = 1.21.",
+     "level": "beginner"
+    },
+    {
+     "q": "A ball is melted into balls with half the radius. How many are there?",
+     "a": "8, because half the radius gives one eighth of the volume.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A cylindrical tank has radius 7 dm and height 10 dm. Its volume is pi x 49 x 10 = 1539.4 cubic decimeters, which is 1539.4 liters. A path 1 m wide runs around a garden of 20 m by 10 m, outside it. The outer size is 22 by 12, so the path area is 264 - 200 = 64 square meters."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "percentages-ratios",
+   "type": "one",
+   "q": "A shop raises a price by 20%, then gives a 25% discount on the new price, and finally adds a tax of 10% on the discounted price. How does the amount paid compare with the original price?",
+   "options": [
+    "1% less",
+    "5% more",
+    "1% more",
+    "10% less"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Turn each change into a multiplier: 1.20, 0.75, and 1.10. Their product is 1.20 × 0.75 × 1.10 = 0.99. The customer pays 99% of the original price. Adding the percentages, 20 − 25 + 10 = 5, is wrong because each percentage has a different base. The answer is 1% less."
+  },
+  {
+   "topic": "percentages-ratios",
+   "type": "number",
+   "q": "Two candidates stand in an election. Of all the votes cast, 8% are invalid. The winner gets 55% of the valid votes and wins by 4,600 votes. How many votes were cast in total, including the invalid ones? Give an integer.",
+   "answer": [
+    50000,
+    50000
+   ],
+   "solution": "The winner has 55% and the loser 45% of the valid votes, so the lead is 10% of the valid votes. That gives 4,600 ÷ 0.10 = 46,000 valid votes. Valid votes are 92% of all votes, so the total is 46,000 ÷ 0.92 = 50,000."
+  },
+  {
+   "topic": "percentages-ratios",
+   "type": "many",
+   "q": "Ana earns 25% more than Ben, and Ben earns 20% less than Cara. Which statements are true? Select all that apply.",
+   "options": [
+    "Ana and Cara earn the same",
+    "Ben earns 20% less than Ana",
+    "Cara earns 20% more than Ben",
+    "Ana and Cara together earn 2.5 times as much as Ben"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "Let Cara earn 100. Then Ben earns 80, and Ana earns 80 × 1.25 = 100. Ana and Cara earn the same, so Ben is 20% below both of them. Going up from Ben to Cara is 20 ÷ 80 = 25%, so \"Cara earns 20% more than Ben\" is false. Together Ana and Cara earn 200, which is 2.5 × 80."
+  },
+  {
+   "topic": "averages-mixtures",
+   "type": "number",
+   "q": "The average score of 30 students is 62. The five highest scorers have an average of 80. What is the average score of the other 25 students? Give the answer to one decimal place.",
+   "answer": [
+    58.4,
+    58.4
+   ],
+   "solution": "The total for all students is 30 × 62 = 1,860. The top five account for 5 × 80 = 400. The other 25 have 1,860 − 400 = 1,460 in total. Their average is 1,460 ÷ 25 = 58.4."
+  },
+  {
+   "topic": "averages-mixtures",
+   "type": "one",
+   "q": "A 60-liter mixture holds milk and water in the ratio 7 : 3. How many liters of water must be added to change the ratio of milk to water to 3 : 2?",
+   "options": [
+    "6",
+    "10",
+    "12",
+    "28"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The mixture has 42 liters of milk and 18 liters of water. The milk does not change, so the new amount of water must be 42 × 2 ÷ 3 = 28 liters. The water to add is 28 − 18 = 10 liters. Choosing 28 confuses the final amount with the amount added."
+  },
+  {
+   "topic": "averages-mixtures",
+   "type": "one",
+   "q": "Adding the number 50 to a list raises its average by 2. Adding the number 20 to the original list instead lowers its average by 1. How many numbers are in the original list?",
+   "options": [
+    "9",
+    "10",
+    "14",
+    "15"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Let the list have n numbers with average A. A new number equals the old average plus the change times the new count. So 50 = A + 2(n + 1) and 20 = A − (n + 1). Subtracting gives 30 = 3(n + 1), so n + 1 = 10 and n = 9. The value 10 is the count after the addition, not before it."
+  },
+  {
+   "topic": "time-and-work",
+   "type": "number",
+   "q": "Ana can finish a job alone in 20 days and Ben can finish it alone in 30 days. They start together, but Ana leaves 5 days before the job is finished, and Ben completes it alone. How many days does the whole job take? Give an integer.",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "Let the job be 60 units, so Ana does 3 units per day and Ben does 2. If the job takes T days, Ben works T days and Ana works T − 5. Then 3(T − 5) + 2T = 60, so 5T = 75 and T = 15 days."
+  },
+  {
+   "topic": "time-and-work",
+   "type": "one",
+   "q": "Pipe P fills an empty tank in 6 hours, pipe Q fills it in 8 hours, and drain R empties a full tank in 12 hours. All three are opened together on an empty tank, and R is closed after 4 hours. How long after the start is the tank full?",
+   "options": [
+    "4 4/5 hours",
+    "4 4/7 hours",
+    "5 hours",
+    "3 3/7 hours"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Let the tank hold 24 units. P adds 4 units per hour, Q adds 3, and R removes 2, so the net rate is 5 units per hour. After 4 hours the tank holds 20 units. The last 4 units flow in at 4 + 3 = 7 units per hour and take 4/7 hour. The total is 4 4/7 hours. The value 4 4/5 hours assumes that R stays open."
+  },
+  {
+   "topic": "time-and-work",
+   "type": "one",
+   "q": "Twelve equally fast workers can finish a job in 20 days. After 8 days, 4 of them leave. How many more days do the remaining workers need?",
+   "options": [
+    "12",
+    "16",
+    "18",
+    "30"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The job is 12 × 20 = 240 worker-days. In 8 days the team completes 12 × 8 = 96, which leaves 144 worker-days. Eight workers remain, so they need 144 ÷ 8 = 18 more days. The value 12 is what the full team would have needed."
+  },
+  {
+   "topic": "speed-distance",
+   "type": "number",
+   "q": "Two trains, 180 m and 220 m long, travel toward each other on parallel tracks at 50 km/h and 40 km/h. How many seconds pass from the moment their fronts meet until their rear ends have passed each other? Give an integer.",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "The trains move toward each other, so the relative speed is 50 + 40 = 90 km/h = 25 m/s. To clear each other completely they must cover both lengths, 180 + 220 = 400 m. The time is 400 ÷ 25 = 16 seconds."
+  },
+  {
+   "topic": "speed-distance",
+   "type": "one",
+   "q": "A car covers the first half of a route, measured by distance, at 30 km/h. At what speed must it cover the second half so that its average speed over the whole route is 60 km/h?",
+   "options": [
+    "90 km/h",
+    "120 km/h",
+    "No finite speed is enough",
+    "45 km/h"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Let the route be 60 km long. An average of 60 km/h requires the whole trip to take 1 hour. The first 30 km at 30 km/h already takes 1 hour, so no time is left for the second half. The value 90 km/h comes from averaging the two speeds, which is wrong for equal distances. No finite speed is enough."
+  },
+  {
+   "topic": "speed-distance",
+   "type": "number",
+   "q": "A boat moves at 15 km/h in still water. It travels 30 km downstream and then 30 km back upstream in a total of 4.5 hours. What is the speed of the stream in km/h? Give an integer.",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Let the stream run at s km/h. Then 30 ÷ (15 + s) + 30 ÷ (15 − s) = 4.5. The left side equals 900 ÷ (225 − s²), so 225 − s² = 200. This gives s² = 25, so the stream runs at 5 km/h."
+  },
+  {
+   "topic": "number-properties",
+   "type": "number",
+   "q": "What is the remainder when 3¹⁰⁰ is divided by 7? Give an integer.",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "The powers of 3 leave the remainders 3, 2, 6, 4, 5, 1 when divided by 7, and then the pattern repeats every 6 steps. Since 100 = 6 × 16 + 4, the remainder is the fourth in the pattern. That is 4."
+  },
+  {
+   "topic": "number-properties",
+   "type": "one",
+   "q": "How many zeros are at the end of 130! (the product of the integers from 1 to 130)?",
+   "options": [
+    "26",
+    "30",
+    "31",
+    "32"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Each final zero needs a factor 10 = 2 × 5, and factors of 5 are the scarcer ones. Multiples of 5 give ⌊130 ÷ 5⌋ = 26 factors, multiples of 25 give 5 more, and 125 gives 1 more. The total is 26 + 5 + 1 = 32. The value 26 counts numbers such as 25 only once."
+  },
+  {
+   "topic": "number-properties",
+   "type": "one",
+   "q": "How many positive divisors of 720 are perfect squares?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "15"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Factor 720 = 2⁴ × 3² × 5. In a square divisor every exponent is even. The exponent of 2 can be 0, 2, or 4, the exponent of 3 can be 0 or 2, and the exponent of 5 must be 0. That gives 3 × 2 × 1 = 6 divisors: 1, 4, 9, 16, 36, and 144."
+  },
+  {
+   "topic": "probability-puzzles",
+   "type": "one",
+   "q": "A bag holds 3 red balls and 2 blue balls. Two balls are drawn at random without replacement. You are told that at least one of them is red. What is the probability that both are red?",
+   "options": [
+    "3/10",
+    "1/2",
+    "2/5",
+    "1/3"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "There are 10 equally likely pairs of balls. Three pairs are both red, six are mixed, and one is both blue. Knowing that at least one ball is red leaves 9 pairs, and 3 of them are both red. The probability is 3/9 = 1/3. The value 3/10 ignores the information given."
+  },
+  {
+   "topic": "probability-puzzles",
+   "type": "number",
+   "q": "In a mailbox, 20% of messages are spam. A filter flags 90% of the spam and, by mistake, 5% of the other messages. A message is flagged. What is the probability that it is spam? Round to two decimal places.",
+   "answer": [
+    0.81,
+    0.82
+   ],
+   "solution": "Out of 100 messages, 20 are spam and 80 are not. The filter flags 0.90 × 20 = 18 spam messages and 0.05 × 80 = 4 good ones. So 18 of the 22 flagged messages are spam. The probability is 18 ÷ 22 = 0.82. The value 0.90 is the chance that spam is flagged, which is a different question."
+  },
+  {
+   "topic": "probability-puzzles",
+   "type": "number",
+   "q": "A fair six-sided die is rolled again and again until two different faces have appeared. What is the expected number of rolls? Give the answer to one decimal place.",
+   "answer": [
+    2.2,
+    2.2
+   ],
+   "solution": "The first roll always shows a new face. After that, each roll shows a different face with probability 5/6. The expected number of further rolls is 1 ÷ (5/6) = 1.2. The total is 1 + 1.2 = 2.2 rolls."
+  },
+  {
+   "topic": "data-interpretation",
+   "type": "one",
+   "q": "The table shows the revenue and cost of a firm in thousands of dollars.\n\nYear | Revenue | Cost\n1 | 400 | 328\n2 | 500 | 400\n3 | 600 | 486\n4 | 660 | 541\n\nIn which year was profit the largest share of revenue?",
+   "options": [
+    "Year 1",
+    "Year 2",
+    "Year 3",
+    "Year 4"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The profits are 72, 100, 114, and 119. As shares of revenue they are 72/400 = 18%, 100/500 = 20%, 114/600 = 19%, and 119/660 ≈ 18%. The largest share is in Year 2. Year 4 has the largest profit in dollars, but on a larger revenue."
+  },
+  {
+   "topic": "data-interpretation",
+   "type": "many",
+   "q": "A household spent 8,000 dollars in the first year and 10,000 dollars in the second. The table shows how the money was divided.\n\nItem | Year 1 | Year 2\nFood | 30% | 25%\nTransport | 20% | 22%\nRent | 35% | 34%\nOther | 15% | 19%\n\nWhich statements are true? Select all that apply.",
+   "options": [
+    "Spending on food rose",
+    "Spending on rent rose by 600 dollars",
+    "Spending on transport rose by 10%",
+    "Rent had the largest increase in dollars"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "Food went from 2,400 to 2,500, so it rose although its share fell. Rent went from 2,800 to 3,400, a rise of 600. Transport went from 1,600 to 2,200, a rise of 37.5%; the figure 10% compares only the shares. Other went from 1,200 to 1,900, a rise of 700, which is more than the rise in rent."
+  },
+  {
+   "topic": "data-interpretation",
+   "type": "one",
+   "q": "The table shows how many applicants passed a test in two departments.\n\nDepartment | Women passed | Men passed\nX | 8 of 10 | 70 of 100\nY | 30 of 100 | 2 of 10\n\nWhich statement is correct?",
+   "options": [
+    "Women have the higher pass rate in each department, but men have the higher rate overall",
+    "Women have the higher pass rate in each department and overall",
+    "Men have the higher pass rate in each department and overall",
+    "The overall pass rates cannot be found from the table"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "In X, women pass at 80% and men at 70%. In Y, women pass at 30% and men at 20%. Women lead in each department. Overall, 38 of 110 women pass (about 35%) and 72 of 110 men pass (about 65%). Most women applied to the harder department, so men have the higher rate overall. The overall rates can be found because the group sizes are given."
+  },
+  {
+   "topic": "logical-deduction",
+   "type": "one",
+   "q": "Five people P, Q, R, S, and T sit in a row of seats numbered 1 to 5 from left to right. T sits in seat 3. P sits immediately to the left of Q. S does not sit at either end. R does not sit next to T. Which statement must be true?",
+   "options": [
+    "R sits in seat 5",
+    "S sits next to T",
+    "P sits in seat 1",
+    "Q sits next to T"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "With T in seat 3, P and Q must fill seats 1 and 2 or seats 4 and 5. In the first case S cannot be at the end, so S takes seat 4 and R takes seat 5. In the second case S takes seat 2 and R takes seat 1. S is next to T in both cases. Each of the other statements holds in only one case."
+  },
+  {
+   "topic": "logical-deduction",
+   "type": "many",
+   "q": "Assume these statements are true: all routers are devices; some devices are faulty; no faulty thing is certified. Which conclusions must follow? Select all that apply.",
+   "options": [
+    "Some devices are not certified",
+    "Some routers are faulty",
+    "No certified thing is faulty",
+    "No router is certified"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "At least one device is faulty, and nothing faulty is certified, so that device is not certified. \"No faulty thing is certified\" can be turned around, so no certified thing is faulty. The faulty devices may all be things other than routers, so \"some routers are faulty\" does not follow. A router that is not faulty may be certified, so \"no router is certified\" does not follow either."
+  },
+  {
+   "topic": "logical-deduction",
+   "type": "one",
+   "q": "A prize is in exactly one of three boxes. The label on box 1 says \"The prize is here.\" The label on box 2 says \"The prize is not here.\" The label on box 3 says \"The prize is not in box 1.\" Exactly one label is true. Where is the prize?",
+   "options": [
+    "Box 1",
+    "Box 2",
+    "Box 3",
+    "It cannot be determined"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "If the prize is in box 1, labels 1 and 2 are both true, which is too many. If it is in box 3, labels 2 and 3 are both true, which is again too many. If it is in box 2, labels 1 and 2 are false and only label 3 is true. The prize is in box 2."
+  },
+  {
+   "topic": "spatial-reasoning",
+   "type": "number",
+   "q": "A 6 × 6 × 6 cube is painted on all its outer faces and then cut into 216 unit cubes. How many unit cubes have at least two painted faces? Give an integer.",
+   "answer": [
+    56,
+    56
+   ],
+   "solution": "Unit cubes with three painted faces are at the 8 corners. Those with exactly two lie along the 12 edges, not counting the corners, which is 12 × (6 − 2) = 48. The total is 48 + 8 = 56."
+  },
+  {
+   "topic": "spatial-reasoning",
+   "type": "one",
+   "q": "A cube net has four squares in a straight row, numbered 1, 2, 3, 4 from left to right. Square 5 is attached above square 2, and square 6 is attached below square 3. The net is folded into a cube. Which pair of faces is opposite?",
+   "options": [
+    "1 and 4",
+    "2 and 5",
+    "1 and 3",
+    "3 and 6"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "In a straight row, squares that are two apart become opposite faces. So 1 is opposite 3, and 2 is opposite 4. The two squares on the sides, 5 and 6, are opposite each other. Squares 1 and 4 look far apart in the net, but they meet when the row wraps around."
+  },
+  {
+   "topic": "spatial-reasoning",
+   "type": "one",
+   "q": "A clock with hands but no numbers is seen in a mirror hung on the opposite wall. In the mirror it seems to show 4:20. What is the actual time?",
+   "options": [
+    "8:40",
+    "7:20",
+    "8:20",
+    "7:40"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A mirror reverses left and right, so the angle of each hand measured clockwise becomes the same angle measured counterclockwise. The actual time is therefore 12:00 minus the time seen. This gives 11:60 − 4:20 = 7:40. The value 8:40 comes from reflecting the hours and the minutes separately and forgetting to borrow an hour."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "one",
+   "q": "Which sentence is grammatically correct in standard written English?",
+   "options": [
+    "Neither the manager nor the engineers were aware of the failure.",
+    "Neither the engineers nor the manager were aware of the failure.",
+    "The list of failed jobs were sent to the team.",
+    "Each of the servers have been updated."
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "With \"neither ... nor\", the verb agrees with the nearer subject. In \"Neither the manager nor the engineers were\", the nearer subject is \"engineers\", so the plural verb is correct. When \"the manager\" is nearer, the verb must be \"was\". The subject \"list\" is singular and needs \"was\", and \"each\" is singular and needs \"has been\"."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "one",
+   "q": "Read the passage: \"The new compiler produces faster programs. Even so, some teams still use the old one, because their build scripts depend on options that it never documented.\" Which statement can be inferred?",
+   "options": [
+    "Most teams still use the old compiler",
+    "For some teams, faster programs have not been enough reason to switch",
+    "The new compiler has no undocumented options",
+    "The old compiler will soon be withdrawn"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The passage says that some teams keep the old compiler although the new one produces faster programs. So speed alone has not persuaded them. \"Most teams\" is stronger than the \"some teams\" of the passage. Nothing is said about undocumented options in the new compiler or about withdrawing the old one. The supported statement is that faster programs have not been enough reason for some teams to switch."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "many",
+   "q": "In which sentences does the opening phrase correctly describe the subject that follows it? Select all that apply.",
+   "options": [
+    "Having finished the test, the students left the room.",
+    "Having finished the test, the room was left empty.",
+    "After reading the log, the error was obvious to Priya.",
+    "Running at full load, the server overheated."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "An opening phrase like these describes the subject of the main clause. The students finished the test, and the server was running at full load, so those two sentences are correct. A room cannot finish a test. In the sentence about the log, the phrase attaches to \"the error\", as if the error had read the log; it should say that Priya saw the error."
+  },
+  {
+   "topic": "interest-profit",
+   "type": "number",
+   "q": "What is the compound interest on 5,000 at 8 percent per year for 2 years, compounded yearly?",
+   "answer": [
+    831.99,
+    832.01
+   ],
+   "solution": "5,000 x 1.08^2 = 5,832. The interest is 5,832 - 5,000 = 832."
+  },
+  {
+   "topic": "interest-profit",
+   "type": "one",
+   "q": "An item sells for 540 at a loss of 10 percent. What did it cost?",
+   "options": [
+    "594",
+    "600",
+    "590",
+    "486"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The selling price is 90 percent of the cost, so the cost is 540 / 0.9 = 600."
+  },
+  {
+   "topic": "clocks-calendars",
+   "type": "number",
+   "q": "What is the smaller angle in degrees between the hands at 7:20?",
+   "answer": [
+    99.999,
+    100.001
+   ],
+   "solution": "|30 x 7 - 5.5 x 20| = |210 - 110| = 100 degrees."
+  },
+  {
+   "topic": "clocks-calendars",
+   "type": "one",
+   "q": "Today is Wednesday. What day will it be in 100 days?",
+   "options": [
+    "Thursday",
+    "Saturday",
+    "Friday",
+    "Wednesday"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "100 = 14 x 7 + 2, so move two days forward from Wednesday to Friday."
+  },
+  {
+   "topic": "seating-arrangements",
+   "type": "number",
+   "q": "In how many ways can 6 people sit around a circular table if two of them must sit together?",
+   "answer": [
+    48,
+    48
+   ],
+   "solution": "Glue the two into one block. Five units around a circle give 4! = 24, times 2 orders inside the block, gives 48."
+  },
+  {
+   "topic": "seating-arrangements",
+   "type": "one",
+   "q": "P, Q, R, and S sit in a row. Q is at the left end. S is directly right of Q. R is not at an end. Who sits at the right end?",
+   "options": [
+    "R",
+    "S",
+    "Q",
+    "P"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Q is in seat 1 and S in seat 2. R cannot be in seat 4, so R is in seat 3 and P is in seat 4."
+  },
+  {
+   "topic": "number-series-coding",
+   "type": "number",
+   "q": "What is the next term of 2, 6, 12, 20, 30?",
+   "answer": [
+    42,
+    42
+   ],
+   "solution": "The differences are 4, 6, 8, 10, so the next is 12 and 30 + 12 = 42. The terms are also n(n + 1)."
+  },
+  {
+   "topic": "number-series-coding",
+   "type": "one",
+   "q": "In a code, each letter moves 3 places forward, and Z is followed by A. How is BOX written?",
+   "options": [
+    "ERA",
+    "ERZ",
+    "YLU",
+    "DQZ"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "B moves to E, O to R, and X moves past Y and Z to A."
+  },
+  {
+   "topic": "blood-relations",
+   "type": "one",
+   "q": "Maria says: his mother is the only daughter of my mother. How is Maria related to him?",
+   "options": [
+    "She is his aunt",
+    "She is his mother",
+    "She is his sister",
+    "She is his grandmother"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Maria is a woman, so the only daughter of her mother is Maria herself. She is his mother."
+  },
+  {
+   "topic": "blood-relations",
+   "type": "one",
+   "q": "P is the father of Q. R is the brother of Q. S is the mother of R, and P is married to S. What is Q to S?",
+   "options": [
+    "A daughter",
+    "A son",
+    "A child, gender unknown",
+    "A sister"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Q and R are siblings, and S is married to their father and is the mother of R, so Q is her child. No clue gives Q's gender."
+  },
+  {
+   "topic": "syllogisms",
+   "type": "one",
+   "q": "All cats are quiet. No quiet thing is a bell. What must be true?",
+   "options": [
+    "Some cats are bells",
+    "All bells are cats",
+    "All quiet things are cats",
+    "No cat is a bell"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Cats lie inside the quiet group, and that group shares nothing with bells."
+  },
+  {
+   "topic": "syllogisms",
+   "type": "many",
+   "q": "Some A are B. All B are C. Which conclusions must be true?",
+   "options": [
+    "Some A are C",
+    "Some C are B",
+    "All A are C",
+    "Some C are A"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "The shared A and B members are also C, so some A are C and some C are A. B has members, and they are all C, so some C are B. Other A members may lie outside C."
+  },
+  {
+   "topic": "venn-puzzles",
+   "type": "number",
+   "q": "In a class of 40, 25 play chess, 18 play music, and 8 do both. How many do neither?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "At least one: 25 + 18 - 8 = 35. Neither: 40 - 35 = 5."
+  },
+  {
+   "topic": "venn-puzzles",
+   "type": "number",
+   "q": "Three pair overlaps are 12, 9, and 7, each including the 4 people in all three groups. How many are in exactly two groups?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "The people in all three are counted in each pair, so subtract 3 x 4 = 12. 28 - 12 = 16."
+  },
+  {
+   "topic": "sentence-completion",
+   "type": "one",
+   "q": "Despite his ___ manner, the new manager was kind and patient with everyone. Which word fits best?",
+   "options": [
+    "stern",
+    "gentle",
+    "friendly",
+    "cheerful"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Despite signals a contrast with kind and patient. Only stern contrasts with them."
+  },
+  {
+   "topic": "sentence-completion",
+   "type": "one",
+   "q": "The two reports do not agree: the first praises the plan, while the second is ___ of it. Which word fits both meaning and grammar?",
+   "options": [
+    "supportive",
+    "critical",
+    "proud",
+    "against"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "While signals a contrast with praise, and critical of is the correct pair. Against does not work before of."
+  },
+  {
+   "topic": "mensuration",
+   "type": "number",
+   "q": "A cube has edges of 6 cm. It is cut into cubes with edges of 2 cm. How many small cubes are there?",
+   "answer": [
+    27,
+    27
+   ],
+   "solution": "Three small cubes fit along each edge, so there are 3 x 3 x 3 = 27."
+  },
+  {
+   "topic": "mensuration",
+   "type": "number",
+   "q": "A right triangle has legs of 9 and 12. What is its perimeter?",
+   "answer": [
+    35.999,
+    36.001
+   ],
+   "solution": "The long side is sqrt(81 + 144) = 15, so the perimeter is 9 + 12 + 15 = 36."
+  }
+ ],
+ "links": {
+  "percentages-ratios": [
+   {
+    "title": "Percentage",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Percentage"
+   },
+   {
+    "title": "Understand Percent",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent"
+   },
+   {
+    "title": "Ratios and Rate",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate"
+   }
+  ],
+  "averages-mixtures": [
+   {
+    "title": "Weighted arithmetic mean",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Weighted_arithmetic_mean"
+   },
+   {
+    "title": "Solve Mixture Applications",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/elementary-algebra-2e/pages/3-3-solve-mixture-applications"
+   }
+  ],
+  "time-and-work": [
+   {
+    "title": "Solve Uniform Motion and Work Applications",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/elementary-algebra-2e/pages/8-8-solve-uniform-motion-and-work-applications"
+   }
+  ],
+  "speed-distance": [
+   {
+    "title": "Speed",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Speed"
+   },
+   {
+    "title": "Solve Uniform Motion Applications",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/elementary-algebra-2e/pages/3-5-solve-uniform-motion-applications"
+   }
+  ],
+  "number-properties": [
+   {
+    "title": "Divisor",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Divisor"
+   },
+   {
+    "title": "Prime and Composite Numbers",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/contemporary-mathematics/pages/3-1-prime-and-composite-numbers"
+   },
+   {
+    "title": "Lecture 4: Number Theory I",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-4-number-theory-i/"
+   }
+  ],
+  "probability-puzzles": [
+   {
+    "title": "Probability",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Probability"
+   },
+   {
+    "title": "Lecture 18: Probability Introduction",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-18-probability-introduction/"
+   },
+   {
+    "title": "Basic Concepts of Probability",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability"
+   }
+  ],
+  "data-interpretation": [
+   {
+    "title": "Data and information visualization",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Data_and_information_visualization"
+   },
+   {
+    "title": "Visualizing Data",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/contemporary-mathematics/pages/8-2-visualizing-data"
+   }
+  ],
+  "logical-deduction": [
+   {
+    "title": "Deductive reasoning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Deductive_reasoning"
+   },
+   {
+    "title": "Logical Arguments",
+    "site": "OpenStax",
+    "url": "https://openstax.org/books/contemporary-mathematics/pages/2-7-logical-arguments"
+   }
+  ],
+  "spatial-reasoning": [
+   {
+    "title": "Spatial ability",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Spatial_ability"
+   }
+  ],
+  "reading-and-grammar": [
+   {
+    "title": "Reading comprehension",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Reading_comprehension"
+   },
+   {
+    "title": "Grammar Introduction",
+    "site": "Purdue OWL",
+    "url": "https://owl.purdue.edu/owl/general_writing/grammar/index.html"
+   }
+  ]
+ }
+}

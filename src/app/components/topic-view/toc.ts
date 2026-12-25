@@ -1,20 +1,25 @@
-import { AfterViewInit, Component, DestroyRef, inject, signal } from "@angular/core";
+import { Component, DestroyRef, afterRenderEffect, inject, input, signal } from "@angular/core";
+import type { Subject, Topic } from "@/lib/content/types";
+import { I18n } from "@/lib/i18n";
+
+type Heading = { id: string; label: string };
 
 @Component({
   selector: "cs-toc",
   template: `
     @if (items().length) {
-      <nav class="sticky top-20">
-        <p class="mb-2 text-[11px] font-medium tracking-wide text-muted uppercase">On this page</p>
-        <ul class="space-y-1 border-l border-border">
+      <nav [attr.aria-label]="text('lesson.toc')">
+        <p class="mb-3 text-sm font-semibold">{{ text("lesson.toc") }}</p>
+        <ul class="border-l border-border">
           @for (h of items(); track h.id) {
             <li>
               <a
-                [href]="'#' + h.id"
-                class="block border-l-2 py-1 pl-3 text-[13px] text-muted hover:text-fg"
-                [class.border-primary]="active() === h.id"
+                [href]="path() + '#' + h.id"
+                class="-ml-px block border-l-2 py-1 pl-4 text-sm text-muted hover:text-fg"
+                [class.border-link]="active() === h.id"
                 [class.text-fg]="active() === h.id"
                 [class.border-transparent]="active() !== h.id"
+                (click)="go($event, h.id)"
                 >{{ h.label }}</a
               >
             </li>
@@ -24,32 +29,47 @@ import { AfterViewInit, Component, DestroyRef, inject, signal } from "@angular/c
     }
   `,
 })
-export class Toc implements AfterViewInit {
-  readonly items = signal<{ id: string; label: string }[]>([]);
+export class Toc {
+  readonly text = inject(I18n).text;
+  // The headings change with the lesson, and again when its questions and links arrive.
+  readonly lesson = input.required<Topic>();
+  readonly subject = input<Subject>();
+  readonly items = signal<Heading[]>([]);
   readonly active = signal("");
-  private readonly destroy = inject(DestroyRef);
+  readonly path = signal("");
+  private observer?: IntersectionObserver;
 
-  ngAfterViewInit() {
-    queueMicrotask(() => this.scan());
+  constructor() {
+    afterRenderEffect(() => {
+      this.lesson();
+      this.subject();
+      this.text("lesson.toc"); // headings change with the language
+      this.scan();
+    });
+    inject(DestroyRef).onDestroy(() => this.observer?.disconnect());
+  }
+
+  // The router owns the URL and the page scrolls inside a frame, so scroll by hand.
+  go(event: Event, id: string) {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView();
+    history.replaceState(history.state, "", `${this.path()}#${id}`);
+    this.active.set(id);
   }
 
   private scan() {
-    const hs = [...document.querySelectorAll("article h2[id]")].map((el) => ({
-      id: el.id,
-      label: el.textContent?.trim() || el.id,
-    }));
-    this.items.set(hs);
-    if (hs[0]) this.active.set(hs[0].id);
-    const els = hs.map((h) => document.getElementById(h.id)).filter((el): el is HTMLElement => Boolean(el));
-    if (!els.length) return;
-    const obs = new IntersectionObserver(
+    const headings = [...document.querySelectorAll<HTMLElement>("article h2[id]")];
+    this.path.set(location.pathname);
+    this.items.set(headings.map((el) => ({ id: el.id, label: el.textContent?.trim() || el.id })));
+    this.active.set(headings[0]?.id ?? "");
+    this.observer?.disconnect();
+    this.observer = new IntersectionObserver(
       (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (vis[0]?.target.id) this.active.set(vis[0].target.id);
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible) this.active.set(visible.target.id);
       },
-      { rootMargin: "-20% 0px -60% 0px", threshold: [0, 1] },
+      { rootMargin: "0px 0px -70% 0px" },
     );
-    els.forEach((el) => obs.observe(el));
-    this.destroy.onDestroy(() => obs.disconnect());
+    headings.forEach((el) => this.observer!.observe(el));
   }
 }

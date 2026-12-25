@@ -1,6 +1,7 @@
-import { Component, input } from "@angular/core";
+import { Component, input, inject } from "@angular/core";
 import { Sim } from "@/lib/sim";
 import { Icon } from "@/app/components/ui/icon";
+import { I18n } from "@/lib/i18n";
 
 @Component({
   selector: "cs-sim-shell",
@@ -14,18 +15,18 @@ import { Icon } from "@/app/components/ui/icon";
           <span class="mr-auto"></span>
         }
         <div class="flex items-center gap-1">
-          <button type="button" class="inline-flex size-8 items-center justify-center rounded-md text-fg hover:bg-surface-2" [attr.aria-label]="sim().playing() ? 'Pause' : 'Play'" (click)="sim().playing() ? sim().pause() : sim().play()">
+          <button type="button" class="inline-flex size-8 items-center justify-center rounded-md text-fg hover:bg-surface-2" [attr.aria-label]="text(sim().playing() ? 'player.pause' : 'player.play')" (click)="sim().playing() ? sim().pause() : sim().play()">
             <cs-icon [name]="sim().playing() ? 'pause' : 'play'" />
           </button>
-          <button type="button" class="inline-flex size-8 items-center justify-center rounded-md text-fg hover:bg-surface-2" aria-label="Step" (click)="sim().next()">
+          <button type="button" class="inline-flex size-8 items-center justify-center rounded-md text-fg hover:bg-surface-2" [attr.aria-label]="text('sim.step')" (click)="sim().next()">
             <cs-icon name="step" />
           </button>
-          <button type="button" class="inline-flex size-8 items-center justify-center rounded-md text-fg hover:bg-surface-2" aria-label="Reset" (click)="sim().reset()">
+          <button type="button" class="inline-flex size-8 items-center justify-center rounded-md text-fg hover:bg-surface-2" [attr.aria-label]="text('sim.reset')" (click)="sim().reset()">
             <cs-icon name="reset" />
           </button>
         </div>
         <label class="flex items-center gap-2 text-[11px] text-muted">
-          Speed
+          {{ text("sim.speed") }}
           <input type="range" min="1" max="5" [value]="sim().speed()" (input)="onSpeed($event)" class="w-20 accent-primary" />
         </label>
         <ng-content select="[extra]" />
@@ -35,6 +36,7 @@ import { Icon } from "@/app/components/ui/icon";
   `,
 })
 export class SimShell {
+  readonly text = inject(I18n).text;
   readonly title = input<string | undefined>(undefined);
   readonly sim = input.required<Sim>();
 

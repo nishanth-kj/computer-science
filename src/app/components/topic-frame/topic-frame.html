@@ -1,37 +1,41 @@
 <div class="frame" [class.frame--open]="sidebar.open()">
-  <aside class="frame__sidebar">
-    @if (sidebar.open()) {
-      <div class="frame__sidebar-bar">
-        <span>Library</span>
-      </div>
-      <cs-sidebar />
-    }
-    <button
-      type="button"
-      class="frame__rail-btn"
-      [attr.aria-expanded]="sidebar.open()"
-      [attr.aria-label]="sidebar.open() ? 'Close library' : 'Open library'"
-      title="Library ([)"
-      (click)="sidebar.toggle()"
-    >
-      <cs-icon name="chevron" />
-    </button>
-  </aside>
-  @if (sidebar.open()) {
+  @if (sidebar.available()) {
+    <aside class="frame__sidebar">
+      @if (sidebar.open()) {
+        <div class="frame__sidebar-bar">
+          <span>{{ text("lessons") }}</span>
+        </div>
+        <cs-sidebar />
+      }
+      <button
+        type="button"
+        class="frame__rail-btn"
+        [attr.aria-expanded]="sidebar.open()"
+        [attr.aria-label]="text(sidebar.open() ? 'lessons.close' : 'lessons.open')"
+        [title]="text('lessons') + ' ([)'"
+        (click)="sidebar.toggle()"
+      >
+        <cs-icon name="chevron" />
+      </button>
+    </aside>
+  }
+  @if (sidebar.available() && sidebar.open()) {
     <div class="frame__drawer">
-      <button type="button" class="frame__scrim" aria-label="Close library" (click)="sidebar.hide()"></button>
+      <button type="button" class="frame__scrim" [attr.aria-label]="text('lessons.close')" (click)="sidebar.hide()"></button>
       <div class="frame__sheet">
-        <button type="button" class="frame__icon-btn frame__sheet-close" aria-label="Close library" (click)="sidebar.hide()">
+        <button type="button" class="frame__icon-btn frame__sheet-close" [attr.aria-label]="text('lessons.close')" (click)="sidebar.hide()">
           <cs-icon name="x" />
         </button>
+        <div class="frame__sidebar-bar">
+          <span>{{ text("lessons") }}</span>
+        </div>
         <cs-sidebar (navigated)="sidebar.hideOverlay()" />
       </div>
     </div>
   }
-  <div class="frame__content scroll">
+  <div #content class="frame__content scroll">
     <div class="frame__stack">
       <div class="frame__page">
-        <cs-breadcrumb />
         <ng-content />
       </div>
       <cs-footer />

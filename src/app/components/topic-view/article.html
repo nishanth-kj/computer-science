@@ -1,0 +1,193 @@
+@let t = topic();
+<article class="lesson">
+  <header class="lesson__head">
+    <h1>{{ t.title }}</h1>
+    <p class="lesson__summary">{{ t.summary }}</p>
+    <div class="lesson__meta">
+      <cs-badge [value]="t.level" />
+      <p>{{ text("lesson.place", place()) }}</p>
+      <p class="lesson__time"><cs-icon name="clock" /> {{ time() }}</p>
+      @if (t.prereqs.length) {
+        <p>
+          {{ text("lesson.readFirst") }}
+          @for (slug of t.prereqs; track slug; let last = $last) {
+            <a [routerLink]="topicHref(slug)">{{ titleOf(slug) }}</a>{{ last ? "" : ", " }}
+          }
+        </p>
+      }
+    </div>
+  </header>
+
+  <section>
+    <h2 id="what-is-it"><cs-icon name="book" />{{ text("lesson.what") }}</h2>
+    <p>{{ t.what }}</p>
+  </section>
+
+  @if (t.points.length) {
+    @if (t.steps?.length) {
+      <section>
+        <h2 id="watch"><cs-icon name="play" />{{ text("lesson.watch") }}</h2>
+        <cs-walkthrough [label]="t.title" [intro]="t.summary" [steps]="t.steps!" [autoplay]="course()" (finished)="afterWalkthrough()" />
+        <details class="lesson__steps">
+          <summary><cs-icon name="chevron" /><span>{{ text("lesson.allSteps") }}</span></summary>
+          <cs-pipeline [steps]="t.steps!" />
+        </details>
+      </section>
+    }
+
+    @if (vizId(); as id) {
+      <section>
+        <h2 id="lab"><cs-icon name="step" />{{ text("lesson.try") }}</h2>
+        <p>{{ text("lesson.tryText") }}</p>
+        <cs-viz [id]="id" />
+      </section>
+    }
+
+    <section>
+      <h2 id="why-it-matters"><cs-icon name="info" />{{ text("lesson.why") }}</h2>
+      <p>{{ t.why }}</p>
+    </section>
+
+    <section>
+      <h2 id="mental-model"><cs-icon name="tip" />{{ text("lesson.mental") }}</h2>
+      <p class="lesson__model">{{ t.mental }}</p>
+    </section>
+
+    <section>
+      <h2 id="how-it-works"><cs-icon name="layers" />{{ text("lesson.how") }}</h2>
+      <ul>
+        @for (point of t.points; track point) {
+          <li>{{ point }}</li>
+        }
+      </ul>
+      @for (block of t.extra ?? []; track $index) {
+        @switch (block.type) {
+          @case ("p") { <p>{{ $any(block).text }}</p> }
+          @case ("h3") { <h3 [id]="$any(block).id">{{ $any(block).text }}</h3> }
+          @case ("ul") {
+            <ul>
+              @for (item of $any(block).items; track item) { <li>{{ item }}</li> }
+            </ul>
+          }
+          @case ("ol") {
+            <ol>
+              @for (item of $any(block).items; track item) { <li>{{ item }}</li> }
+            </ol>
+          }
+          @case ("code") { <cs-code [code]="$any(block).code" [lang]="$any(block).lang" [title]="$any(block).title" /> }
+          @case ("callout") { <cs-callout [kind]="$any(block).kind" [title]="$any(block).title" [text]="$any(block).text" /> }
+          @case ("flow") { <cs-pipeline [steps]="$any(block).steps" /> }
+          @case ("viz") {
+            @if (hasViz($any(block).id)) { <cs-viz [id]="$any(block).id" /> }
+          }
+          @case ("table") { <cs-table [headers]="$any(block).headers" [rows]="$any(block).rows" /> }
+        }
+      }
+    </section>
+
+    @if (t.code; as sample) {
+      <section>
+        <h2 id="code-example"><cs-icon name="code" />{{ text("lesson.code") }}</h2>
+        <cs-code [code]="sample.code" [lang]="sample.lang" [title]="sample.title" />
+      </section>
+    }
+
+    @if (t.implementation) {
+      <section>
+        <h2 id="internal-implementation"><cs-icon name="cpu" />{{ text("lesson.internals") }}</h2>
+        <p>{{ t.implementation }}</p>
+      </section>
+    }
+
+    @if (t.complexity; as cost) {
+      <section>
+        <h2 id="complexity"><cs-icon name="scale" />{{ text("lesson.cost") }}</h2>
+        <dl class="lesson__cost">
+          @if (cost.time) {
+            <div><dt>{{ text("lesson.time") }}</dt><dd>{{ cost.time }}</dd></div>
+          }
+          @if (cost.space) {
+            <div><dt>{{ text("lesson.space") }}</dt><dd>{{ cost.space }}</dd></div>
+          }
+        </dl>
+        <ul>
+          @for (item of cost.tradeoffs; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (t.usage.length) {
+      <section>
+        <h2 id="real-world"><cs-icon name="globe" />{{ text("lesson.usage") }}</h2>
+        <ul>
+          @for (item of t.usage; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (t.mistakes.length) {
+      <section>
+        <h2 id="common-mistakes"><cs-icon name="warn" />{{ text("lesson.mistakes") }}</h2>
+        <ul class="lesson__mistakes">
+          @for (item of t.mistakes; track item) {
+            <li><cs-icon name="x" /><span>{{ item }}</span></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <cs-ad-slot placement="inArticle" format="auto" />
+
+    @if (questions().length) {
+      <section>
+        <h2 id="check-yourself"><cs-icon name="question" />{{ text("lesson.check") }}</h2>
+        <cs-quiz [questions]="questions()">
+          @if (around().next; as next) {
+            <a class="lesson__continue" [routerLink]="topicHref(next.slug)" [queryParams]="courseParams"><cs-icon name="play" /> {{ text("lesson.continue") }}</a>
+          }
+        </cs-quiz>
+      </section>
+    }
+  }
+
+  @if (links().length) {
+    <section>
+      <h2 id="learn-more"><cs-icon name="external" />{{ text("lesson.links") }}</h2>
+      <ul>
+        @for (link of links(); track link.url) {
+          <li><a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.title }}</a> · {{ link.site }}</li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (t.related.length) {
+    <section>
+      <h2 id="related"><cs-icon name="link" />{{ text("lesson.related") }}</h2>
+      <ul class="lesson__related">
+        @for (slug of t.related; track slug) {
+          <li><a [routerLink]="topicHref(slug)">{{ titleOf(slug) }}</a></li>
+        }
+      </ul>
+    </section>
+  }
+
+  <p class="lesson__report">
+    <a [href]="report()" target="_blank" rel="noopener noreferrer">{{ text("lesson.report") }}</a>
+  </p>
+
+  <cs-ad-slot placement="lessonEnd" />
+
+  <nav class="lesson__pager" [attr.aria-label]="text('lessons')">
+    @if (around().previous; as previous) {
+      <a [routerLink]="topicHref(previous.slug)" rel="prev"><span>{{ text("lesson.previous") }}</span>{{ previous.title }}</a>
+    }
+    @if (around().next; as next) {
+      <a class="lesson__next" [routerLink]="topicHref(next.slug)" rel="next"><span>{{ text("lesson.next") }}</span>{{ next.title }}</a>
+    }
+  </nav>
+</article>

@@ -1,0 +1,1036 @@
+# Computer Science Handbook
+
+> 910 free lessons on every core computer science subject. Each lesson covers one idea: what it is, why it matters, how it works, and common mistakes.
+
+## Programming Fundamentals
+
+- [What is Programming?](https://computer-science.site/programming/fundamentals/what-is-programming): Writing precise instructions a machine can execute, and choosing the data those instructions work on.
+- [Variables](https://computer-science.site/programming/fundamentals/variables): A name bound to a value in memory. Assignment rebinds or overwrites; scope decides where the name is visible.
+- [Data Types](https://computer-science.site/programming/fundamentals/data-types): The kind of value: integers, floats, booleans, text, and collections. The type decides the operations, the memory, and the pitfalls.
+- [Conditionals](https://computer-science.site/programming/fundamentals/conditionals): Branching: run one path or another based on a Boolean expression. The first decision a program can make.
+- [Loops](https://computer-science.site/programming/fundamentals/loops): Repeat work while a condition holds or for each item in a collection. The source of both power and infinite loops.
+- [Functions](https://computer-science.site/programming/fundamentals/functions): A named, reusable computation with inputs (parameters) and an output (return value). The unit of abstraction and of testing.
+- [Recursion](https://computer-science.site/programming/fundamentals/recursion): A function that solves a problem by calling itself on a smaller piece. It needs a base case and progress toward it.
+- [Stack and Heap](https://computer-science.site/programming/fundamentals/stack-and-heap): Where a running program keeps its data: the fast, automatic call stack and the flexible, longer-lived heap.
+- [Pointers and References](https://computer-science.site/programming/fundamentals/pointers): A value that is a memory address. Pointers let code share, modify, and link data without copying it.
+- [Error Handling](https://computer-science.site/programming/fundamentals/error-handling): Deciding what a program does when something goes wrong: raise, return, retry, or stop — and always clean up.
+- [Testing and Debugging](https://computer-science.site/programming/fundamentals/testing-debugging): Checking behavior against expectations, and finding why it differs. Reproduce, hypothesize, observe, fix, lock in with a test.
+- [Bit Manipulation](https://computer-science.site/programming/fundamentals/bit-manipulation): Reading and changing single bits inside a number.
+- [Memory Layout and Pointer Arithmetic in C](https://computer-science.site/programming/fundamentals/c-memory-layout): Where each variable lives, how structures are padded, and what adding to a pointer means.
+- [Text and Character Encoding](https://computer-science.site/programming/fundamentals/character-encoding): How letters, accents, and emoji become bytes, and why text sometimes turns to garbage.
+- [Algorithms and Pseudocode](https://computer-science.site/programming/fundamentals/algorithms-pseudocode): Planning a solution as clear steps before writing it in any real language.
+- [Operators and Expressions](https://computer-science.site/programming/fundamentals/operators-expressions): How a program combines values with symbols such as +, <, and AND, and in which order it does so.
+- [Strings](https://computer-science.site/programming/fundamentals/strings-basics): Storing and working with text as a sequence of characters.
+- [Modules and Scope](https://computer-science.site/programming/fundamentals/modules-and-scope): Deciding where a name can be seen, and splitting a program into files with clear borders.
+- [Parameter Passing](https://computer-science.site/programming/fundamentals/parameter-passing): What a function really receives when you call it: a copy, a reference, or a copy of a reference.
+- [Files and Input/Output](https://computer-science.site/programming/fundamentals/file-input-output): Reading data from a file and writing results that stay after the program ends.
+- [Clean Code and Naming](https://computer-science.site/programming/fundamentals/clean-code): Writing code that the next person can read, trust, and change.
+- [Debugging with a Debugger](https://computer-science.site/programming/fundamentals/using-a-debugger): Pausing a running program to look inside it, instead of guessing.
+- [Dates, Times, and Time Zones](https://computer-science.site/programming/fundamentals/dates-and-times): Storing moments correctly when clocks, time zones, and calendars disagree.
+- [Concurrency for Beginners](https://computer-science.site/programming/fundamentals/concurrency-basics): Handling several tasks in overlapping time, and the new kind of mistakes that this brings.
+- [Regular Expressions in Practice](https://computer-science.site/programming/fundamentals/practical-regex): Describing a text pattern in one short line, and using it to find, check, or change text.
+
+## Programming Languages
+
+- [Compiled vs Interpreted](https://computer-science.site/programming/languages/compiled-vs-interpreted): How source text becomes behavior: translated ahead of time, executed by a program, or both. A property of implementations, not languages.
+- [Type Systems](https://computer-science.site/programming/languages/type-systems): The rules a language uses to classify values and reject nonsense: static or dynamic, nominal or structural, with or without inference.
+- [Garbage Collection](https://computer-science.site/programming/languages/garbage-collection): Automatic memory management: the runtime finds objects nothing can reach any more and reclaims them.
+- [Python](https://computer-science.site/programming/languages/python): A readable, dynamically typed, batteries-included language. Fast to write, slower to run, dominant for scripting, data, and glue.
+- [C](https://computer-science.site/programming/languages/c-language): A small, compiled language close to the hardware. Manual memory, pointers, and no safety net — the language operating systems are written in.
+- [C++](https://computer-science.site/programming/languages/cpp): C plus abstractions with no run-time tax: classes, templates, and RAII. Powerful and large.
+- [Java](https://computer-science.site/programming/languages/java): A statically typed, class-based language that compiles to bytecode for the JVM. Portable, safe, and everywhere in back ends.
+- [JavaScript](https://computer-science.site/programming/languages/javascript): The language of the browser and, through Node.js, of servers. Dynamic, function-first, and single-threaded on an event loop.
+- [TypeScript](https://computer-science.site/programming/languages/typescript): JavaScript with a static type system on top. The checker runs at build time and the types are erased before the code runs.
+- [Functional Programming](https://computer-science.site/programming/languages/functional-programming): Building programs from functions that only compute and never change things behind your back.
+- [Logic Programming](https://computer-science.site/programming/languages/logic-programming): Stating facts and rules, and letting the computer search for the answers.
+- [Asynchronous and Event-Driven Programming](https://computer-science.site/programming/languages/async-programming): Doing other work while you wait, using one loop and many small tasks.
+- [Scope Rules and Closures](https://computer-science.site/programming/languages/closures-scope): How an inner function finds outer variables, and how it keeps them alive.
+- [Evaluation Strategies and Laziness](https://computer-science.site/programming/languages/evaluation-strategies): Whether a language computes an argument before the call, or only when the value is needed.
+- [Exceptions vs Result Types](https://computer-science.site/programming/languages/exceptions-vs-results): Two ways for a function to say "I failed": jump out, or return a value that says so.
+- [Memory Management: Manual, RAII, Ownership](https://computer-science.site/programming/languages/memory-management-styles): Who gives memory back when it is no longer needed: you, the scope, the compiler, or a collector.
+- [Generics and Parametric Types](https://computer-science.site/programming/languages/generics): Writing code once for many types, while the compiler still checks each use.
+- [Iterators and Generators](https://computer-science.site/programming/languages/iterators-generators): Producing the items of a sequence one at a time, only when someone asks.
+- [Algebraic Data Types and Pattern Matching](https://computer-science.site/programming/languages/algebraic-data-types): Modeling data as "this and that" or "one of these", and letting the compiler check every case.
+- [Reflection and Metaprogramming](https://computer-science.site/programming/languages/metaprogramming): Code that inspects, changes, or creates other code.
+- [How to Choose a Programming Language](https://computer-science.site/programming/languages/choosing-a-language): Matching a language to the job, the team, and the years ahead.
+
+## Object-Oriented Design
+
+- [Classes and Objects](https://computer-science.site/programming/oop/classes-objects): A class is a blueprint that bundles data with the operations on it; an object is one instance with its own state.
+- [Encapsulation](https://computer-science.site/programming/oop/encapsulation): Hide an object's state behind a small interface so it can protect its own invariants.
+- [Abstraction and Interfaces](https://computer-science.site/programming/oop/abstraction): Depend on what something does, not how it does it. Interfaces name the behavior and hide the implementation.
+- [Inheritance](https://computer-science.site/programming/oop/inheritance): A subclass reuses and extends a superclass. It models 'is-a' relationships — and creates the tightest coupling in OOP.
+- [Polymorphism](https://computer-science.site/programming/oop/polymorphism): One call, many behaviors: the actual method that runs depends on the object's type at run time.
+- [Composition vs Inheritance](https://computer-science.site/programming/oop/composition-vs-inheritance): Build behavior by combining objects (has-a) rather than extending classes (is-a). It is looser, more flexible, and easier to change.
+- [SOLID Principles](https://computer-science.site/programming/oop/solid-principles): Five heuristics for object-oriented design that keep code easy to change: single responsibility, open/closed, Liskov, interface segregation, dependency inversion.
+- [Design Patterns](https://computer-science.site/programming/oop/design-patterns): Named, reusable solutions to recurring design problems: creational, structural, and behavioral.
+- [Coupling, Cohesion, and Dependency Injection](https://computer-science.site/programming/oop/coupling-cohesion): Keeping related things together, and unrelated things apart.
+- [Interfaces vs Abstract Classes](https://computer-science.site/programming/oop/interfaces-abstract-classes): Two ways to promise behavior: a pure contract, or a half-built class.
+- [Constructors and Object Lifetime](https://computer-science.site/programming/oop/object-lifetime): How an object is born valid, lives, and is cleaned up.
+- [Method Overriding and Dynamic Dispatch](https://computer-science.site/programming/oop/dynamic-dispatch): Choosing at run time which version of a method to run, based on the real object.
+- [Creational Patterns: Factory, Builder, Singleton](https://computer-science.site/programming/oop/creational-patterns): Known ways to create objects without tying callers to exact classes.
+- [Structural Patterns: Adapter, Decorator, Facade](https://computer-science.site/programming/oop/structural-patterns): Known ways to fit objects together into larger, flexible structures.
+- [Behavioral Patterns: Strategy, Observer, State](https://computer-science.site/programming/oop/behavioral-patterns): Known ways to divide work and messages between objects while a program runs.
+- [Dependency Injection in Practice](https://computer-science.site/programming/oop/dependency-injection-code): Giving an object the helpers it needs, instead of letting it fetch them.
+- [Class Relations: From UML to Code](https://computer-science.site/programming/oop/uml-relations-code): What each line in a class diagram means when you write the class.
+- [Immutability and Value Objects](https://computer-science.site/programming/oop/value-objects): Small objects that never change and are equal when their contents are equal.
+- [Domain Modeling](https://computer-science.site/programming/oop/domain-modeling): Turning the rules of a real business into classes that enforce them.
+
+## Data Structures & Algorithms
+
+- [Big-O and Complexity](https://computer-science.site/programming/dsa/big-o): How an algorithm's cost grows with input size, ignoring constants. The language for comparing solutions before you run them.
+- [Arrays](https://computer-science.site/programming/dsa/arrays): A contiguous block of same-sized elements. Constant-time indexing, cache-friendly scans, and costly middle inserts.
+- [Linked Lists](https://computer-science.site/programming/dsa/linked-lists): Nodes that each hold a value and a pointer to the next. Cheap splicing, no random access.
+- [Stacks](https://computer-science.site/programming/dsa/stack-ds): Last in, first out. Push and pop at one end in constant time — the structure behind calls, undo, and depth-first search.
+- [Queues](https://computer-science.site/programming/dsa/queue): First in, first out. Enqueue at the back and dequeue at the front — the shape of fairness, buffers, and breadth-first search.
+- [Hash Tables](https://computer-science.site/programming/dsa/hash-tables): Turn a key into an array index with a hash function. Average constant-time lookup, insert, and delete.
+- [Sorting](https://computer-science.site/programming/dsa/sorting): Arrange items in order. Comparison sorts cannot beat O(n log n); merge sort and quicksort get there by dividing the problem.
+- [Binary Search](https://computer-science.site/programming/dsa/binary-search): Halve a sorted search space each step. O(log n) lookups — and a template for searching on any monotonic condition.
+- [Binary Search Trees](https://computer-science.site/programming/dsa/bst): A tree where left descendants are smaller and right descendants are larger. Ordered data with O(log n) operations — when balanced.
+- [Heaps and Priority Queues](https://computer-science.site/programming/dsa/heaps): A tree stored in an array where every parent is smaller (min-heap) than its children. Constant-time min and logarithmic push/pop.
+- [Tries](https://computer-science.site/programming/dsa/tries): A tree keyed by characters or bits that shares prefixes. Prefix search and longest-prefix match in time proportional to the key length.
+- [Graphs](https://computer-science.site/programming/dsa/graphs): Vertices connected by edges. The general model for networks, maps, dependencies, and relationships.
+- [Breadth-First Search](https://computer-science.site/programming/dsa/bfs): Explore a graph level by level using a queue. Finds shortest paths in unweighted graphs.
+- [Depth-First Search](https://computer-science.site/programming/dsa/dfs): Follow one path as far as it goes, then backtrack. The basis for cycle detection, topological sort, and exhaustive search.
+- [Dijkstra's Algorithm](https://computer-science.site/programming/dsa/dijkstra): Shortest paths from one vertex in a graph with non-negative weights, by repeatedly settling the closest unsettled vertex.
+- [Dynamic Programming](https://computer-science.site/programming/dsa/dynamic-programming): Solve a problem by combining solutions to overlapping subproblems, computed once each. Recursion plus a table.
+- [Asymptotic Notation](https://computer-science.site/programming/dsa/asymptotic-notation): O, Ω, and Θ stated precisely, with the growth order of common functions.
+- [Recurrences and the Master Theorem](https://computer-science.site/programming/dsa/recurrences): Turning a recursive algorithm into an equation for its running time, and solving it.
+- [Divide and Conquer](https://computer-science.site/programming/dsa/divide-and-conquer): Split a problem into independent parts, solve each one, and combine the answers.
+- [Merge Sort](https://computer-science.site/programming/dsa/merge-sort): Sort each half and merge them: guaranteed O(n log n), stable, and good for data on disk.
+- [Quicksort](https://computer-science.site/programming/dsa/quick-sort): Partition around a pivot and recurse. Fast on average, quadratic when unlucky.
+- [Counting, Radix, and Bucket Sort](https://computer-science.site/programming/dsa/linear-sorting): Sorting without comparisons, and so beating the n log n barrier when the keys allow it.
+- [Binary Trees and Traversals](https://computer-science.site/programming/dsa/binary-trees): Trees with at most two children per node, and the orders for visiting them.
+- [AVL Trees](https://computer-science.site/programming/dsa/avl-trees): Binary search trees that rebalance themselves with rotations.
+- [Infix, Prefix, and Postfix](https://computer-science.site/programming/dsa/expression-notation): Three ways to write an expression, and the stack algorithms for converting and evaluating them.
+- [Collision Resolution in Hashing](https://computer-science.site/programming/dsa/hash-collisions): What to do when two keys land in the same slot: chain them or probe for another.
+- [Greedy Algorithms](https://computer-science.site/programming/dsa/greedy-algorithms): Take the best-looking option now and never revisit it, when that can be proved safe.
+- [Huffman Coding](https://computer-science.site/programming/dsa/huffman-coding): Shorter codes for frequent symbols, built by repeatedly joining the two rarest.
+- [Minimum Spanning Trees](https://computer-science.site/programming/dsa/minimum-spanning-tree): The cheapest set of edges that connects every vertex, found by Kruskal or Prim.
+- [Bellman–Ford Algorithm](https://computer-science.site/programming/dsa/bellman-ford): Shortest paths from one source that allow negative edges and detect negative cycles.
+- [Floyd–Warshall Algorithm](https://computer-science.site/programming/dsa/floyd-warshall): Shortest paths between all pairs, with three nested loops.
+- [Topological Sort](https://computer-science.site/programming/dsa/topological-sort): Ordering tasks so that every dependency comes before what needs it.
+- [0/1 Knapsack](https://computer-science.site/programming/dsa/knapsack): Choosing whole items for the greatest value within a weight limit.
+- [Longest Common Subsequence and Matrix Chains](https://computer-science.site/programming/dsa/lcs): Two classic table-filling problems: aligning sequences, and choosing the best order of multiplication.
+- [Strongly Connected Components](https://computer-science.site/programming/dsa/strongly-connected-components): The groups of vertices in a directed graph that can all reach one another.
+- [Red-Black Trees](https://computer-science.site/programming/dsa/red-black-trees): A search tree kept roughly balanced by coloring its nodes and following four rules.
+- [Union-Find: Disjoint Sets](https://computer-science.site/programming/dsa/union-find): Answering are these two connected in almost constant time, while groups keep merging.
+- [String Matching: KMP and Rabin-Karp](https://computer-science.site/programming/dsa/string-matching): Finding a word in a long text without starting again after each mismatch.
+- [Segment Trees and Fenwick Trees](https://computer-science.site/programming/dsa/segment-trees): Asking about any range, and changing any item, both in logarithmic time.
+- [Bloom Filters](https://computer-science.site/programming/dsa/bloom-filters): A tiny memory that says definitely not or probably yes.
+- [Backtracking and Branch and Bound](https://computer-science.site/programming/dsa/backtracking): Trying choices one at a time, and going back as soon as a path cannot work.
+- [Network Flow and Minimum Cut](https://computer-science.site/programming/dsa/network-flow): How much can pass through a network at once, and which links limit it.
+- [Amortized Analysis](https://computer-science.site/programming/dsa/amortized-analysis): Fairly spreading the cost of a rare slow step over many fast ones.
+- [Approximation and Randomized Algorithms](https://computer-science.site/programming/dsa/approximation-algorithms): Fast answers that are provably close to the best, or correct with high probability.
+- [The Two-Pointer Technique](https://computer-science.site/programming/dsa/two-pointers): Walking through data with two positions at once to replace a slow double loop.
+- [The Sliding-Window Technique](https://computer-science.site/programming/dsa/sliding-window-technique): Moving a frame over a sequence and updating its result instead of computing it again.
+- [Prefix Sums and Difference Arrays](https://computer-science.site/programming/dsa/prefix-sums): Preparing running totals once, so that the sum of any range takes one subtraction.
+- [Monotonic Stack](https://computer-science.site/programming/dsa/monotonic-stack): A stack kept in sorted order that finds the next larger or smaller item for every position.
+- [Heap Sort](https://computer-science.site/programming/dsa/heap-sort): Sorting in place by taking the largest item from a heap again and again.
+- [Quickselect: Finding the k-th Smallest](https://computer-science.site/programming/dsa/quickselect): Finding the median or the k-th smallest item without sorting everything.
+- [Sparse Tables](https://computer-science.site/programming/dsa/sparse-tables): Answering "what is the smallest item in this range?" in constant time for data that never changes.
+- [Skip Lists](https://computer-science.site/programming/dsa/skip-lists): A sorted linked list with random express lanes that make searching fast.
+- [Edit Distance](https://computer-science.site/programming/dsa/edit-distance): Counting the fewest single-letter changes that turn one word into another.
+- [Longest Increasing Subsequence](https://computer-science.site/programming/dsa/longest-increasing-subsequence): Finding the longest rising chain in a list when you may skip items.
+- [Bitmask Dynamic Programming](https://computer-science.site/programming/dsa/bitmask-dp): Using the bits of a number to remember which items are already used.
+- [Bridges and Articulation Points](https://computer-science.site/programming/dsa/bridges-articulation): Finding the single links and nodes whose loss would split a network.
+- [Suffix Arrays](https://computer-science.site/programming/dsa/suffix-arrays): Sorting all endings of a text so that any word in it can be found by binary search.
+- [Convex Hull and Orientation Tests](https://computer-science.site/programming/dsa/convex-hull): Finding the smallest fence with straight sides that surrounds a set of points.
+- [Shuffling and Reservoir Sampling](https://computer-science.site/programming/dsa/random-sampling-shuffling): Mixing a list fairly, and choosing fair samples from a stream of unknown length.
+- [Stable Sorting and External Sorting](https://computer-science.site/programming/dsa/external-sorting): Keeping equal items in order, and sorting data that does not fit in memory.
+- [Cache-Aware Algorithms](https://computer-science.site/programming/dsa/cache-aware-algorithms): Arranging work so that data is already close to the processor when it is needed.
+
+## C Programming
+
+- [C: Your First Program and How It Is Compiled](https://computer-science.site/learn-c/c-first-program): Write, compile, and run a C program, and see what each build stage does.
+- [C: Types, Operators, and Conversions](https://computer-science.site/learn-c/c-types-operators): Integer and floating types, integer division, and the conversions C applies silently.
+- [C: Control Flow](https://computer-science.site/learn-c/c-control-flow): if, switch, while, do, and for, with break, continue, and switch fall-through.
+- [C: Functions, Scope, and Storage Duration](https://computer-science.site/learn-c/c-functions-scope): Pass by value, prototypes, scope, and static variables that keep their value.
+- [C: Arrays and Strings](https://computer-science.site/learn-c/c-arrays-strings): Fixed-size arrays, array-to-pointer conversion, and strings that end with a null character.
+- [C: Pointers](https://computer-science.site/learn-c/c-pointers): Addresses, dereferencing, pointer arithmetic, and pointers to functions.
+- [C: Dynamic Memory](https://computer-science.site/learn-c/c-dynamic-memory): Request memory with malloc, grow it with realloc, and release it with free.
+- [C: Structs, Unions, and Enums](https://computer-science.site/learn-c/c-structs-unions): Group related data in a struct, share storage in a union, and name values in an enum.
+- [C: Files and the Preprocessor](https://computer-science.site/learn-c/c-files-preprocessor): Read and write files through FILE streams, and use macros and headers with care.
+
+## C++ Programming
+
+- [C++: From C to C++](https://computer-science.site/learn-cpp/cpp-from-c): Streams, std::string, std::vector, auto, overloads, and the range-based for loop.
+- [C++: References and const](https://computer-science.site/learn-cpp/cpp-references-const): Another name for an object, and a promise not to change it.
+- [C++: Classes, Constructors, and RAII](https://computer-science.site/learn-cpp/cpp-classes-raii): Tie each resource to an object so that cleanup always happens.
+- [C++: Smart Pointers and Move Semantics](https://computer-science.site/learn-cpp/cpp-smart-pointers-move): Own heap objects with unique_ptr or shared_ptr, and transfer them by moving.
+- [C++: Templates and Concepts](https://computer-science.site/learn-cpp/cpp-templates): Write code once for many types, and state what those types must support.
+- [C++: Standard Containers and Algorithms](https://computer-science.site/learn-cpp/cpp-stl-containers-algorithms): vector, map, and unordered_map, and the algorithms that work on iterators.
+- [C++: Inheritance and Virtual Functions](https://computer-science.site/learn-cpp/cpp-inheritance-virtual): Derived classes, dynamic dispatch, abstract classes, and virtual destructors.
+- [C++: Lambda Expressions](https://computer-science.site/learn-cpp/cpp-lambdas): Small unnamed functions that can capture variables around them.
+- [C++: Exceptions and Concurrency](https://computer-science.site/learn-cpp/cpp-exceptions-concurrency): Report errors by throwing, and share data between threads without races.
+
+## Rust Programming
+
+- [Rust: Your First Program and Cargo](https://computer-science.site/learn-rust/rust-first-program): Write a program, print with println!, and let Cargo build and run it.
+- [Rust: Variables, Types, and Expressions](https://computer-science.site/learn-rust/rust-variables-types): Immutable by default, shadowing, fixed-size integers, and blocks that return values.
+- [Rust: Ownership and Moves](https://computer-science.site/learn-rust/rust-ownership): One owner per value, moves on assignment, and automatic cleanup.
+- [Rust: Borrowing and Lifetimes](https://computer-science.site/learn-rust/rust-borrowing-lifetimes): Use a value without owning it, and prove that no reference outlives its data.
+- [Rust: Structs, Enums, and match](https://computer-science.site/learn-rust/rust-structs-enums-match): Model data with structs and enums, and handle every case with match.
+- [Rust: Result and Error Handling](https://computer-science.site/learn-rust/rust-result-errors): Return Result for expected failures, pass errors up with ?, and panic only for bugs.
+- [Rust: Traits and Generics](https://computer-science.site/learn-rust/rust-traits-generics): Describe shared behavior with traits, and write code for any type that has it.
+- [Rust: Collections and Iterators](https://computer-science.site/learn-rust/rust-collections-iterators): Vec, HashMap, and String, and lazy iterator chains that process them.
+- [Rust: Fearless Concurrency](https://computer-science.site/learn-rust/rust-concurrency): Threads, channels, and Arc<Mutex<T>>, with data races stopped at compile time.
+
+## Java Programming
+
+- [Java: Your First Program and the JVM](https://computer-science.site/learn-java/java-first-program): Compile a class to bytecode, run it on the Java Virtual Machine, and print output.
+- [Java: Types and Strings](https://computer-science.site/learn-java/java-types-strings): Eight primitive types, reference types, integer rules, and immutable strings.
+- [Java: Control Flow and Methods](https://computer-science.site/learn-java/java-control-flow-methods): Loops, switch expressions, method overloading, and variable arguments.
+- [Java: Classes, Objects, and Records](https://computer-science.site/learn-java/java-classes-objects): Fields, constructors, static members, equals, and compact data classes.
+- [Java: Inheritance and Interfaces](https://computer-science.site/learn-java/java-inheritance-interfaces): extends, overriding, abstract classes, interfaces, and sealed types.
+- [Java: Generics and Collections](https://computer-science.site/learn-java/java-generics-collections): List, Set, and Map with type parameters, wildcards, and type erasure.
+- [Java: Exceptions](https://computer-science.site/learn-java/java-exceptions): Checked and unchecked exceptions, finally, and try-with-resources.
+- [Java: Lambdas and Streams](https://computer-science.site/learn-java/java-streams-lambdas): Pass behavior as a value, and process data with lazy pipelines.
+- [Java: Threads and Virtual Threads](https://computer-science.site/learn-java/java-threads): Run tasks with executors, protect shared data, and use cheap virtual threads.
+
+## Python Programming
+
+- [Python: First Program and Indentation](https://computer-science.site/learn-python/python-first-program): Write and run a Python file, and see how indentation marks which lines belong together.
+- [Python: Types and Names](https://computer-science.site/learn-python/python-types-and-names): Names point to objects, objects have types, and some objects can change in place.
+- [Python: Strings and Formatting](https://computer-science.site/learn-python/python-strings): Index, slice, search, and join text, then print it neatly with f-strings.
+- [Python: Lists, Tuples, and Slicing](https://computer-science.site/learn-python/python-lists-tuples): Ordered collections you can grow, slice, sort, and unpack.
+- [Python: Dictionaries and Sets](https://computer-science.site/learn-python/python-dicts-sets): Look things up by key, count items, and test membership quickly.
+- [Python: Functions and Arguments](https://computer-science.site/learn-python/python-functions): Define functions, pass arguments by position or name, and avoid the default-value trap.
+- [Python: Comprehensions and Generators](https://computer-science.site/learn-python/python-comprehensions-generators): Build collections in one expression, or produce values one at a time as they are needed.
+- [Python: Classes and Dunder Methods](https://computer-science.site/learn-python/python-classes): Bundle data with behavior, and make your objects work with operators, len, and print.
+- [Python: Exceptions and Context Managers](https://computer-science.site/learn-python/python-context-managers-errors): Handle errors where you can fix them, and release resources every time with the with statement.
+- [Python: Modules, Packages, and Virtual Environments](https://computer-science.site/learn-python/python-modules-venv): Split code into files, import it, and give each project its own set of libraries.
+- [Python: Decorators](https://computer-science.site/learn-python/python-decorators): Wrap a function with extra behavior by writing one line above it.
+- [Python: Type Hints and asyncio](https://computer-science.site/learn-python/python-typing-asyncio): Describe types for tools to check, and run many waiting tasks at once on one thread.
+
+## JavaScript Programming
+
+- [JavaScript: First Program and Where It Runs](https://computer-science.site/learn-javascript/js-first-program): Run JavaScript in a browser or in Node.js, and know what each place provides.
+- [JavaScript: Values, Types, and Coercion](https://computer-science.site/learn-javascript/js-values-types): The seven primitive types, objects, and how values change type on their own.
+- [JavaScript: Scope, let, and const](https://computer-science.site/learn-javascript/js-scope): Where a name can be seen, and why let and const are safer than var.
+- [JavaScript: Functions and Closures](https://computer-science.site/learn-javascript/js-functions-closures): Functions are values, and they remember the variables around the place they were created.
+- [JavaScript: Objects and Prototypes](https://computer-science.site/learn-javascript/js-objects-prototypes): Objects hold named properties and borrow missing ones through the prototype chain.
+- [JavaScript: Arrays and Iteration](https://computer-science.site/learn-javascript/js-arrays): Transform lists with map, filter, and reduce, and know which methods change the array.
+- [JavaScript: Iterators and Generators](https://computer-science.site/learn-javascript/js-iterators-generators): The small protocol behind for...of and spread, and functions that can pause.
+- [JavaScript: this and Classes](https://computer-science.site/learn-javascript/js-this-classes): How a call decides the value of this, and how classes build on prototypes.
+- [JavaScript: Promises and async/await](https://computer-science.site/learn-javascript/js-promises-async): Handle results that arrive later without blocking, and predict the order things run.
+- [JavaScript: Modules](https://computer-science.site/learn-javascript/js-modules): Split code into files with export and import, and load code only when it is needed.
+- [JavaScript: Errors](https://computer-science.site/learn-javascript/js-errors): Throw useful errors, catch the ones you can handle, and always clean up.
+
+## TypeScript Programming
+
+- [TypeScript: Why Types, and How It Compiles](https://computer-science.site/learn-typescript/ts-first-program): TypeScript checks your JavaScript for mistakes, then removes the types and leaves plain JavaScript.
+- [TypeScript: Basic and Inferred Types](https://computer-science.site/learn-typescript/ts-basic-types): Annotate what you must, let inference do the rest, and choose unknown over any.
+- [TypeScript: Unions and Narrowing](https://computer-science.site/learn-typescript/ts-unions-narrowing): Say that a value can be one of several types, then let checks prove which one it is.
+- [TypeScript: Interfaces and Type Aliases](https://computer-science.site/learn-typescript/ts-interfaces-aliases): Name the shape of your objects, combine shapes, and know when to use each form.
+- [TypeScript: Functions](https://computer-science.site/learn-typescript/ts-functions): Type parameters, results, callbacks, and overloads so that wrong calls are caught.
+- [TypeScript: Generics](https://computer-science.site/learn-typescript/ts-generics): Write code once that works for many types and still remembers which one it got.
+- [TypeScript: keyof, Mapped, and Conditional Types](https://computer-science.site/learn-typescript/ts-type-operators): Compute new types from existing ones, so that one definition drives the rest.
+- [TypeScript: Utility Types](https://computer-science.site/learn-typescript/ts-utility-types): Built-in helpers such as Partial, Pick, Omit, and Record that reshape types you already have.
+- [TypeScript: Classes and Modules](https://computer-science.site/learn-typescript/ts-classes-modules): Add typed fields, access rules, and contracts to classes, and import types safely.
+- [TypeScript: tsconfig and Strict Mode](https://computer-science.site/learn-typescript/ts-tsconfig-strict): Set up a project with tsconfig.json, and see what each strict check protects you from.
+
+## Discrete Mathematics
+
+- [Propositional Logic](https://computer-science.site/discrete-math/propositional-logic): Statements that are true or false, the connectives that combine them, and the rules for deriving new truths.
+- [First-Order Logic](https://computer-science.site/discrete-math/first-order-logic): Logic with predicates and quantifiers, able to talk about all objects or some object in a domain.
+- [Sets and Relations](https://computer-science.site/discrete-math/sets-relations): Collections of distinct objects, and relations that say which pairs of objects are connected.
+- [Functions (Mathematics)](https://computer-science.site/discrete-math/math-functions): Rules that give every input exactly one output, classified as injective, surjective, or bijective.
+- [Partial Orders and Lattices](https://computer-science.site/discrete-math/partial-orders): Orderings in which some pairs cannot be compared, and the special ones where every pair has a join and a meet.
+- [Monoids and Groups](https://computer-science.site/discrete-math/monoids-groups): Sets with one operation, ranked by which laws hold: associativity, identity, inverses, commutativity.
+- [Graph Theory Basics](https://computer-science.site/discrete-math/graph-theory): Vertices, edges, and degrees, with the counting facts that constrain every graph.
+- [Graph Connectivity](https://computer-science.site/discrete-math/graph-connectivity): Which vertices can reach each other, what breaks the graph apart, and when a single tour covers it.
+- [Matching in Graphs](https://computer-science.site/discrete-math/graph-matching): Choosing edges that share no endpoints, as when pairing workers with jobs.
+- [Graph Coloring](https://computer-science.site/discrete-math/graph-coloring): Assigning colors so neighbors differ, using as few colors as possible.
+- [Counting and Combinatorics](https://computer-science.site/discrete-math/counting): Permutations, combinations, pigeonhole, and inclusion–exclusion for counting without listing.
+- [Recurrence Relations](https://computer-science.site/discrete-math/recurrence-relations): Sequences defined by earlier terms, and how to turn them into closed forms.
+- [Generating Functions](https://computer-science.site/discrete-math/generating-functions): Packing a whole sequence into the coefficients of one power series.
+- [Translating English into Quantifiers](https://computer-science.site/discrete-math/nested-quantifiers): Turning everyday sentences into precise statements built from "for all" and "there exists".
+- [Proof Techniques](https://computer-science.site/discrete-math/proof-techniques): Direct proof, contrapositive, contradiction, cases, and counterexample, and when to use each.
+- [Mathematical Induction](https://computer-science.site/discrete-math/mathematical-induction): Prove a first case, prove that each case leads to the next, and conclude all of them.
+- [The Pigeonhole Principle](https://computer-science.site/discrete-math/pigeonhole-principle): More items than boxes means some box holds at least two, with surprisingly strong results.
+- [Inclusion–Exclusion](https://computer-science.site/discrete-math/inclusion-exclusion): Count a union by adding the sets, subtracting the overlaps, and adding back what was removed twice.
+- [Permutations and Combinations](https://computer-science.site/discrete-math/permutations-combinations): Decide whether order matters and whether repeats are allowed, then pick the matching formula.
+- [Modular Arithmetic](https://computer-science.site/discrete-math/modular-arithmetic): Arithmetic that keeps only remainders, where numbers wrap around like the hours on a clock.
+- [GCD and the Extended Euclidean Algorithm](https://computer-science.site/discrete-math/extended-euclid): Find the greatest common divisor by repeated remainders, then write it as a combination of the inputs.
+- [Fermat's and Euler's Theorems](https://computer-science.site/discrete-math/fermat-euler): Powers repeat in a cycle modulo n, so gigantic exponents shrink to small ones.
+- [The Chinese Remainder Theorem](https://computer-science.site/discrete-math/chinese-remainder): Remainders for coprime moduli pin down one number, up to the product of the moduli.
+- [Counting Trees: Cayley and Catalan](https://computer-science.site/discrete-math/counting-trees): How many labeled trees and how many binary tree shapes exist for a given number of nodes.
+- [Planar Graphs and Euler's Formula](https://computer-science.site/discrete-math/planar-graphs): Graphs that can be drawn without crossing edges, and the formula that limits how many edges they have.
+- [Euler and Hamilton Paths](https://computer-science.site/discrete-math/euler-hamilton-paths): Using every edge once is easy to test. Visiting every vertex once is hard in general.
+- [Boolean Lattices](https://computer-science.site/discrete-math/boolean-lattices): Orders in which every pair has a meet and a join and every element has an opposite.
+- [Properties of Trees](https://computer-science.site/discrete-math/tree-properties): Facts about connected graphs that contain no cycle.
+- [Primes, Factorization, and the Sieve](https://computer-science.site/discrete-math/prime-sieve): Finding prime numbers quickly and using them to take numbers apart.
+- [RSA Worked with Small Numbers](https://computer-science.site/discrete-math/rsa-arithmetic): Following every number through key making, locking, and unlocking.
+
+## Engineering Mathematics
+
+- [Matrices](https://computer-science.site/engineering-math/matrices): Rectangular arrays of numbers that represent linear maps, with rank as the key measure.
+- [Determinants](https://computer-science.site/engineering-math/determinants): One number that tells whether a square matrix can be inverted and how it scales volume.
+- [Systems of Linear Equations](https://computer-science.site/engineering-math/linear-equations): When Ax = b has no solution, one solution, or infinitely many, and how to find it.
+- [LU Decomposition](https://computer-science.site/engineering-math/lu-decomposition): Factor a matrix into lower and upper triangles so repeated solves become cheap.
+- [Eigenvalues and Eigenvectors](https://computer-science.site/engineering-math/eigenvalues): Directions a matrix only stretches, and the stretch factors.
+- [Limits, Continuity, and Differentiability](https://computer-science.site/engineering-math/limits-continuity): What a function approaches, whether it has breaks, and whether it has a slope.
+- [Maxima, Minima, and the Mean Value Theorem](https://computer-science.site/engineering-math/maxima-minima): Finding peaks and valleys with derivatives, and the theorem linking average and instantaneous slope.
+- [Integration](https://computer-science.site/engineering-math/integration): Accumulating infinitely many small pieces, and the theorem that ties it to derivatives.
+- [Conditional Probability and Bayes' Theorem](https://computer-science.site/engineering-math/conditional-probability): Updating probabilities when you learn something, and reversing the direction of a condition.
+- [Random Variables](https://computer-science.site/engineering-math/random-variables): Numbers attached to random outcomes, summarized by expectation and variance.
+- [Probability Distributions](https://computer-science.site/engineering-math/probability-distributions): The uniform, binomial, Poisson, exponential, and normal patterns that keep recurring.
+- [Mean, Median, Mode, and Standard Deviation](https://computer-science.site/engineering-math/statistics): Summaries of a data set: where its center is and how spread out it is.
+- [Vector Spaces and Basis](https://computer-science.site/engineering-math/vector-spaces): Spaces built from adding and scaling vectors, and the smallest set of directions that describes them.
+- [Rank, Null Space, and Nullity](https://computer-science.site/engineering-math/rank-nullity): How many directions a matrix keeps, how many it crushes to zero, and why they add up.
+- [Orthogonality and Projections](https://computer-science.site/engineering-math/orthogonality-projections): Perpendicular vectors, and how to find the closest point on a line or in a subspace.
+- [Singular Value Decomposition](https://computer-science.site/engineering-math/singular-value-decomposition): Split any matrix into a rotation, a stretch, and another rotation, ordered by importance.
+- [Positive Definite Matrices and Quadratic Forms](https://computer-science.site/engineering-math/positive-definite-matrices): Symmetric matrices whose quadratic form is always positive, shaped like an upward bowl.
+- [Derivatives and the Chain Rule](https://computer-science.site/engineering-math/derivatives): The rate at which an output changes with its input, and the rules for finding it.
+- [Taylor Series](https://computer-science.site/engineering-math/taylor-series): Replace a complicated function by a polynomial that matches its value and slopes at one point.
+- [Partial Derivatives and the Gradient](https://computer-science.site/engineering-math/partial-derivatives): Slopes of a function of several variables, collected into a vector that points uphill.
+- [Lagrange Multipliers](https://computer-science.site/engineering-math/lagrange-multipliers): Find the best value of a function when the variables must satisfy an equation.
+- [Differential Equations Basics](https://computer-science.site/engineering-math/differential-equations): Equations about rates of change, whose solutions are whole functions rather than numbers.
+- [The Normal Distribution and Central Limit Theorem](https://computer-science.site/engineering-math/central-limit-theorem): Averages of many independent values follow a bell curve, whatever the original distribution.
+- [Joint Distributions, Covariance, and Correlation](https://computer-science.site/engineering-math/joint-distributions): How two random quantities behave together, and a single number for how strongly they move together.
+- [Hypothesis Testing and Confidence Intervals](https://computer-science.site/engineering-math/hypothesis-testing): Decide whether a difference is real or just noise, and state how uncertain an estimate is.
+- [The Math of Linear Regression](https://computer-science.site/engineering-math/least-squares): The line that makes the total squared error as small as possible, found with exact formulas.
+- [Markov Chains](https://computer-science.site/engineering-math/markov-chains): Random movement between states where only the current state affects what happens next.
+- [Information Theory and Entropy](https://computer-science.site/engineering-math/information-entropy): Measure surprise in bits, and learn the limit on how far data can be compressed.
+- [Root Finding: Bisection and Newton's Method](https://computer-science.site/engineering-math/root-finding): Solve f(x) = 0 by closing in on the answer, slowly and safely or quickly with care.
+- [Interpolation](https://computer-science.site/engineering-math/interpolation): Build a curve that passes exactly through given points, then read values in between.
+- [Numerical Integration](https://computer-science.site/engineering-math/numerical-integration): Approximate the area under a curve by adding simple shapes over small strips.
+- [Linear Programming](https://computer-science.site/engineering-math/linear-programming): Maximize or minimize a linear goal while obeying linear limits.
+- [Complex Numbers](https://computer-science.site/engineering-math/complex-numbers): Numbers with a second part that turns multiplication into rotation.
+- [The Fourier Transform](https://computer-science.site/engineering-math/fourier-transform): Splitting a signal into the pure waves that add up to it.
+- [Vector Calculus: Divergence, Curl, and Flux](https://computer-science.site/engineering-math/vector-calculus): Describing flow, spin, and change in fields that fill space.
+- [Convex Optimization](https://computer-science.site/engineering-math/convex-optimization): Problems shaped like a bowl, where any local lowest point is the lowest of all.
+- [Norms and Condition Numbers](https://computer-science.site/engineering-math/condition-numbers): Measuring the size of vectors and how strongly a problem magnifies small errors.
+- [Stochastic Processes and Queues](https://computer-science.site/engineering-math/queueing-theory): Predicting waiting times when arrivals and service times are random.
+- [Maximum Likelihood Estimation](https://computer-science.site/engineering-math/maximum-likelihood): Choosing the parameter values that make the observed data most probable.
+
+## Digital Logic
+
+- [Number Representation](https://computer-science.site/digital-logic/number-systems): Binary, octal, and hexadecimal, and how two's complement stores negative integers.
+- [Floating-Point Representation](https://computer-science.site/digital-logic/floating-point): Scientific notation in binary: a sign, an exponent, and a fraction, as set out in IEEE 754.
+- [Boolean Algebra](https://computer-science.site/digital-logic/boolean-algebra): Algebra on two values, used to simplify logic before it becomes hardware.
+- [Logic Gates](https://computer-science.site/digital-logic/logic-gates): The physical building blocks AND, OR, NOT, NAND, NOR, XOR, and XNOR.
+- [Karnaugh Maps and Minimization](https://computer-science.site/digital-logic/k-maps): A picture of the truth table in which adjacent 1s merge into simpler terms.
+- [Combinational Circuits](https://computer-science.site/digital-logic/combinational-circuits): Adders, multiplexers, and decoders: circuits whose output depends only on the present input.
+- [Latches and Flip-Flops](https://computer-science.site/digital-logic/flip-flops): Circuits with feedback that remember a single bit.
+- [Sequential Circuits and State Machines](https://computer-science.site/digital-logic/sequential-circuits): Logic plus memory: the output depends on the input and on what happened before.
+- [Counters and Registers](https://computer-science.site/digital-logic/counters-registers): Flip-flops grouped to hold a word, shift it, or step through a sequence.
+- [Binary Multiplication and Booth's Algorithm](https://computer-science.site/digital-logic/binary-multiplication): How hardware multiplies with shifts and adds, and how Booth's method handles signs.
+- [Setup, Hold, and Clock Speed](https://computer-science.site/digital-logic/logic-timing): Why a circuit has a top speed, and what goes wrong beyond it.
+- [Complements and Signed Arithmetic](https://computer-science.site/digital-logic/signed-arithmetic): How two's complement lets one adder handle both addition and subtraction, and how to spot overflow.
+- [Adders and Subtractors](https://computer-science.site/digital-logic/adders-subtractors): Building a circuit that adds whole words, turning it into a subtractor, and making its carries fast.
+- [Multiplexers, Decoders, and Encoders](https://computer-science.site/digital-logic/multiplexers-decoders): The circuits that choose one signal from many, or switch on one line out of many.
+- [Designing a Synchronous Counter](https://computer-science.site/digital-logic/synchronous-counter-design): A step-by-step method for building a counter that follows any sequence you choose.
+- [Designing Finite State Machines: Mealy and Moore](https://computer-science.site/digital-logic/finite-state-machine-design): Turning a behavior described in words into states, tables, and a working circuit.
+- [Clock Timing: Setup, Hold, and Metastability](https://computer-science.site/digital-logic/setup-hold-timing): The timing rules that decide how fast a circuit can be clocked and when it fails.
+- [Hazards and Glitches in Logic Circuits](https://computer-science.site/digital-logic/circuit-hazards): Why a correct circuit can flash a wrong value for a moment, and how to prevent it.
+- [Programmable Logic: PLA, PAL, and FPGA](https://computer-science.site/digital-logic/programmable-logic): Chips whose logic you configure after they are made.
+- [Hardware Description Languages](https://computer-science.site/digital-logic/hardware-description-languages): Describing circuits in text, so that tools can simulate them and build them.
+- [Memory Devices: ROM, SRAM, and DRAM](https://computer-science.site/digital-logic/memory-devices): How the main kinds of memory chip store a bit, and why their speed, size, and cost differ.
+
+## Computer Organization & Architecture
+
+- [Machine Instructions](https://computer-science.site/architecture/machine-instructions): The operations a processor understands, and how their fields are packed into bits.
+- [Addressing Modes](https://computer-science.site/architecture/addressing-modes): The ways an instruction can say where its operand is.
+- [ALU and Datapath](https://computer-science.site/architecture/alu-datapath): The arithmetic unit, registers, and buses through which an instruction's data flows.
+- [Control Unit](https://computer-science.site/architecture/control-unit): The part that turns an instruction into the timed signals that steer the datapath.
+- [Instruction Pipelining](https://computer-science.site/architecture/instruction-pipelining): Overlapping instructions like work on an assembly line, to finish one per cycle.
+- [Pipeline Hazards](https://computer-science.site/architecture/pipeline-hazards): Situations that stop the next instruction from proceeding: resource, data, and control conflicts.
+- [Memory Hierarchy](https://computer-science.site/architecture/memory-hierarchy): Small fast storage in front of large slow storage, made effective by locality.
+- [Cache Memory and Mapping](https://computer-science.site/architecture/cache-memory): How an address is split into tag, index, and offset, and where a block may live.
+- [Cache Write Policies](https://computer-science.site/architecture/cache-writes): When a store reaches main memory: at once, or only when the block is evicted.
+- [I/O Interface: Polling, Interrupts, and DMA](https://computer-science.site/architecture/io-interface): Three ways to move data between devices and memory, each taking less of the processor's time.
+- [The CPU Performance Equation](https://computer-science.site/architecture/cpu-performance): Working out how long a program takes from its instructions, cycles, and clock speed.
+- [Branch Prediction](https://computer-science.site/architecture/branch-prediction): Guessing which way a branch will go, so that the pipeline does not have to wait.
+- [Cache Coherence and the MESI Protocol](https://computer-science.site/architecture/cache-coherence): Keeping the copies of one memory block in many caches in agreement.
+- [Memory Chips and Interfacing](https://computer-science.site/architecture/memory-interfacing): Building a large memory from small chips, and giving each device its own addresses.
+- [RISC and CISC](https://computer-science.site/architecture/risc-cisc): Two styles of instruction set: many simple instructions, or fewer powerful ones.
+- [Binary Division: Restoring and Non-Restoring](https://computer-science.site/architecture/binary-division): Long division in hardware, one quotient bit at a time.
+- [Cache Performance and Average Access Time](https://computer-science.site/architecture/cache-performance): Measuring how much a cache helps, and choosing changes that reduce waiting.
+- [Superscalar and Out-of-Order Execution](https://computer-science.site/architecture/superscalar-execution): How one processor core runs several instructions per cycle, and not always in program order.
+- [Hardware Multithreading and Multicore](https://computer-science.site/architecture/hardware-multithreading): Sharing one core between threads, and putting many cores on one chip.
+- [SIMD and Vector Processing](https://computer-science.site/architecture/simd-instructions): One instruction that works on many numbers at the same time.
+- [Buses and Interconnects](https://computer-science.site/architecture/system-buses): The shared paths that carry addresses, data, and control signals between the parts of a computer.
+- [Hardware Support for Virtual Memory](https://computer-science.site/architecture/address-translation-hardware): How the processor translates every address without slowing down each access.
+
+## Embedded Systems & IoT
+
+- [Microcontrollers](https://computer-science.site/embedded/microcontrollers): A whole small computer on one chip, built into the thing it controls.
+- [Interrupts and Timers in Embedded Systems](https://computer-science.site/embedded/embedded-interrupts): Reacting to an event at once, and keeping exact time without waiting in a loop.
+- [Sensors, Converters, and Actuators](https://computer-science.site/embedded/sensors-actuators): Turning temperature, light, and sound into numbers, and numbers back into motion.
+- [UART, I2C, and SPI](https://computer-science.site/embedded/serial-buses): Three common ways for chips on a board to talk over a few wires.
+- [Real-Time Scheduling](https://computer-science.site/embedded/real-time-scheduling): Making sure that every task finishes before its deadline, not just quickly on average.
+- [IoT Protocols: MQTT and CoAP](https://computer-science.site/embedded/iot-protocols): How small devices report to the cloud with little power and unreliable links.
+
+## Operating Systems
+
+- [What is an OS?](https://computer-science.site/os/what-is-os): The program that multiplexes hardware and offers processes a usable machine.
+- [Kernel](https://computer-science.site/os/kernel): The privileged core of the OS: syscalls, scheduling, virtual memory, drivers.
+- [System Calls](https://computer-science.site/os/system-calls): The trap into the kernel: the only legal way a user program asks for privileged work.
+- [User Mode](https://computer-science.site/os/user-mode): Unprivileged execution. Page faults and syscalls are how you leave it.
+- [Kernel Mode](https://computer-science.site/os/kernel-mode): Privileged execution: the CPU will honor instructions that touch control registers and I/O.
+- [Processes](https://computer-science.site/os/processes): An OS abstraction: address space, at least one thread, and a pile of kernel metadata.
+- [Threads](https://computer-science.site/os/threads): A schedulable execution context. Threads in one process share an address space.
+- [Process States](https://computer-science.site/os/process-states): New, ready, running, waiting, terminated — and the events that move a process between them.
+- [Context Switching](https://computer-science.site/os/context-switching): Saving one thread's registers and loading another's so the CPU can change jobs.
+- [CPU Scheduling](https://computer-science.site/os/cpu-scheduling): The policy that picks the next ready thread. Fairness, latency, and throughput trade off.
+- [FCFS](https://computer-science.site/os/fcfs): First-come, first-served. Simple, convoy-prone, no preemption required.
+- [SJF](https://computer-science.site/os/sjf): Shortest job first. Optimal average waiting time if you magically know run times.
+- [Round Robin](https://computer-science.site/os/round-robin): Time slices in a cycle. The quantum is the whole design.
+- [Priority Scheduling](https://computer-science.site/os/priority-scheduling): Run the highest-priority ready thread. Starvation and aging come with it.
+- [Synchronization](https://computer-science.site/os/synchronization): Coordinating threads that share state so the result could have been sequential.
+- [Race Conditions](https://computer-science.site/os/race-conditions): When the result depends on an unlucky interleaving of concurrent accesses.
+- [Critical Sections](https://computer-science.site/os/critical-sections): Code that must run as if atomic with respect to other threads touching the same data.
+- [Mutex](https://computer-science.site/os/mutex): Mutual exclusion: at most one holder. The lock you actually want most of the time.
+- [Semaphore](https://computer-science.site/os/semaphore): A counter with wait/signal. Mutexes are semaphores of 1; producer-consumer uses more.
+- [Monitors](https://computer-science.site/os/monitors): A language-level construct: a mutex plus condition variables bundled with the data.
+- [Deadlocks](https://computer-science.site/os/deadlocks): A cycle of waits. Coffman conditions, detection, and the ways out.
+- [Deadlock Prevention](https://computer-science.site/os/deadlock-prevention): Break a Coffman condition so a cycle cannot form: no hold-and-wait, preemption, ordering.
+- [Deadlock Avoidance](https://computer-science.site/os/deadlock-avoidance): Admit a request only if the resulting state is safe. Banker's algorithm is the classic.
+- [Banker's Algorithm](https://computer-science.site/os/bankers-algorithm): Dijkstra's safety algorithm: pretend to allocate, see if a finish order exists.
+- [Memory Management](https://computer-science.site/os/memory-management): How the OS carves physical memory for processes: allocation, protection, sharing.
+- [Paging](https://computer-science.site/os/paging): Fixed-size pages and frames. The idea that makes virtual memory practical.
+- [Segmentation](https://computer-science.site/os/segmentation): Variable-sized logical regions (code, heap, stack) with base and limit.
+- [Virtual Memory](https://computer-science.site/os/virtual-memory): Each process sees its own address space, backed by RAM and disk as needed.
+- [Page Tables](https://computer-science.site/os/page-tables): The map from virtual page to frame (or disk). Multi-level to keep them sparse.
+- [TLB](https://computer-science.site/os/tlb): A cache of page-table entries so every load does not walk the page table.
+- [Page Replacement](https://computer-science.site/os/page-replacement): Which resident page to evict on a fault. The policy is the whole game.
+- [LRU](https://computer-science.site/os/lru): Replace the page unused for the longest time. Stack algorithms and clock approximations.
+- [FIFO Replacement](https://computer-science.site/os/fifo-replacement): Evict the oldest page. Belady's anomaly is the interview sting.
+- [Thrashing](https://computer-science.site/os/thrashing): When the working set does not fit, the system spends its time paging, not computing.
+- [File Systems](https://computer-science.site/os/file-systems): The on-disk (and in-memory) structures that turn bytes into files, directories, and mounts.
+- [Disk Scheduling](https://computer-science.site/os/disk-scheduling): FCFS, SSTF, SCAN — algorithms from the HDD era that still show up in interviews.
+- [I/O](https://computer-science.site/os/io): How the kernel talks to devices: programmed I/O, interrupts, DMA, block vs character.
+- [Interrupts (OS)](https://computer-science.site/os/interrupts-os): The kernel's view: interrupt context, bottom halves, and why you cannot sleep in a handler.
+- [Signals](https://computer-science.site/os/os-signals): Software interrupts to a process: SIGINT, SIGCHLD, handlers, and async-signal-safety.
+- [IPC](https://computer-science.site/os/ipc): Pipes, sockets, shared memory, message queues — how processes exchange data.
+- [Linux Process Model](https://computer-science.site/os/linux-process-model): Tasks, fork, clone, copy-on-write, namespaces, and cgroups as the real Unix.
+- [fork()](https://computer-science.site/os/fork): Copy a process: the child gets 0, the parent gets a pid. Copy-on-write makes the copy cheap until a write.
+- [Working Set](https://computer-science.site/os/working-set): The pages a process is actually using. If they do not fit in RAM, the system thrashes.
+- [SRTF and Multilevel Queue Scheduling](https://computer-science.site/os/multilevel-queue-scheduling): Preempting for the shortest remaining job, and ranking processes by how they behave.
+- [Classical Synchronization Problems](https://computer-science.site/os/classical-synchronization): Producer–consumer, readers–writers, and dining philosophers: the three patterns behind most concurrent code.
+- [Contiguous Allocation and Fragmentation](https://computer-science.site/os/memory-allocation): Fitting processes into memory holes, and the space that is lost along the way.
+- [Optimal Replacement and Belady's Anomaly](https://computer-science.site/os/optimal-replacement): The best possible page replacement, and why more memory sometimes makes FIFO worse.
+- [File Allocation Methods and Inodes](https://computer-science.site/os/file-allocation): Contiguous, linked, and indexed placement of a file's blocks on disk.
+- [User Threads, Kernel Threads, and Threading Models](https://computer-science.site/os/threading-models): How the threads in your program are matched to the threads the kernel can see.
+- [RAID](https://computer-science.site/os/raid): Several disks that act as one, for more speed, for safety, or for both.
+- [Journaling and Crash Consistency](https://computer-science.site/os/journaling): Writing down what you are about to change, so that a power cut leaves no mess.
+- [Solid-State Drives and Wear Leveling](https://computer-science.site/os/flash-storage): Storage with no moving parts that must erase before it can write again.
+- [Device Drivers](https://computer-science.site/os/device-drivers): The translators that let one kernel speak to thousands of different devices.
+- [The Boot Process](https://computer-science.site/os/boot-process): The chain of programs that turns a powered-off machine into a running system.
+- [Inside a Hypervisor](https://computer-science.site/os/hypervisors): The techniques that let a guest operating system run as if it owned the hardware.
+- [How Containers Work: Namespaces and Cgroups](https://computer-science.site/os/namespaces-cgroups): The two kernel features that make an ordinary process feel like a separate machine.
+- [Copy-on-Write](https://computer-science.site/os/copy-on-write): Sharing one copy until somebody changes it, and only then making a second.
+- [Memory-Mapped Files](https://computer-science.site/os/memory-mapped-files): Making a file appear as part of a program's memory.
+- [Multiprocessor Scheduling](https://computer-science.site/os/multiprocessor-scheduling): Deciding not only which thread runs next, but also on which processor.
+- [Protection and the Access Matrix](https://computer-science.site/os/protection-domains): A simple table of who may do what to which object, and the two ways to store it.
+- [Kernel Designs: Monolithic, Microkernel, and Hybrid](https://computer-science.site/os/kernel-architectures): How much of the operating system should run with full power, and what that choice costs.
+- [Kernel Memory Allocators: Buddy and Slab](https://computer-science.site/os/kernel-allocators): How the kernel hands out memory quickly, in page-sized blocks and in small objects.
+- [Blocking, Non-Blocking, and Multiplexed I/O](https://computer-science.site/os/io-multiplexing): Ways for one program to wait for thousands of slow connections at the same time.
+
+## Linux & the Shell
+
+- [The Shell and the File Tree](https://computer-science.site/linux/linux-shell): The text window where you name a program, and the single tree of files it works on.
+- [Pipes and Redirection](https://computer-science.site/linux/pipes-redirection): Sending the output of one program into a file or straight into the next program.
+- [Users, Groups, and Permissions](https://computer-science.site/linux/linux-permissions): Three permissions for three kinds of people decide who can touch each file.
+- [Managing Processes and Jobs](https://computer-science.site/linux/linux-processes): Seeing what is running, what it uses, and how to stop it politely or by force.
+- [Services and Logs](https://computer-science.site/linux/linux-services): Programs that start at boot, run in the background, and are restarted when they fail.
+- [Packages and Dependencies](https://computer-science.site/linux/package-management): One tool that installs software, brings in what it needs, and keeps everything updated.
+- [Shell Scripting](https://computer-science.site/linux/shell-scripting): Saving commands in a file so that a task runs the same way every time.
+
+## Databases / DBMS
+
+- [Database Fundamentals](https://computer-science.site/dbms/database-fundamentals): A database is a managed collection of data with a query language, integrity rules, and a storage engine.
+- [Relational Databases](https://computer-science.site/dbms/relational-databases): Data as relations (tables), queried with algebra/calculus, constrained by keys.
+- [SQL](https://computer-science.site/dbms/sql): The declarative language of relational databases: SELECT describes the result, not the plan.
+- [Tables](https://computer-science.site/dbms/tables): Named relations: a heading of columns and a body of rows. Duplicates depend on whether you mean bag or set.
+- [Primary Keys](https://computer-science.site/dbms/primary-keys): A column (or set) that uniquely identifies a row. The handle the rest of the schema points at.
+- [Foreign Keys](https://computer-science.site/dbms/foreign-keys): A column that must match a key in another table. Referential integrity as a constraint, not a hope.
+- [Constraints](https://computer-science.site/dbms/constraints): Declarations the engine enforces: NOT NULL, UNIQUE, CHECK, FK — integrity that survives a bad insert.
+- [Joins](https://computer-science.site/dbms/joins): Combining rows from two relations by a predicate: inner, left, right, full, cross, and the nested-loop vs hash implementations.
+- [Aggregation](https://computer-science.site/dbms/dbms-aggregation): GROUP BY, HAVING, and the reduction of many rows to a statistic.
+- [Subqueries](https://computer-science.site/dbms/subqueries): A query used as a value, a table, or a predicate. Correlated vs uncorrelated is the performance fork.
+- [Indexes](https://computer-science.site/dbms/indexes): Auxiliary structures (usually B+ trees) that make predicates cheap at the cost of writes and space.
+- [Views](https://computer-science.site/dbms/views): Named queries. Virtual by default; materialized when you cache the result.
+- [Transactions](https://computer-science.site/dbms/transactions): A grouping of reads and writes that should succeed or fail as a unit.
+- [ACID](https://computer-science.site/dbms/acid): Atomicity, Consistency, Isolation, Durability — the classical transaction contract.
+- [Isolation Levels](https://computer-science.site/dbms/isolation-levels): Read uncommitted through serializable: which anomalies you tolerate for concurrency.
+- [Locks (DB)](https://computer-science.site/dbms/locks-db): Shared/exclusive, row/table, intention locks. Two-phase locking as a correctness argument.
+- [MVCC](https://computer-science.site/dbms/mvcc): Readers see a snapshot; writers create versions. Postgres and InnoDB's answer to blocking reads.
+- [Database Concurrency](https://computer-science.site/dbms/concurrency-db): Interleaving transactions without losing integrity. Conflict serializability is the theory.
+- [Normalization](https://computer-science.site/dbms/normalization): Decomposing schemas to remove redundancy. Normal forms are tests, not decorations.
+- [1NF](https://computer-science.site/dbms/1nf): Atomic values in cells; no repeating groups. The floor of the relational model.
+- [2NF](https://computer-science.site/dbms/2nf): 1NF plus no partial dependence of a non-key attribute on part of a composite key.
+- [3NF](https://computer-science.site/dbms/3nf): 2NF plus no transitive dependence of a non-key attribute on the key.
+- [BCNF](https://computer-science.site/dbms/bcnf): Every determinant is a candidate key. Stricter than 3NF; sometimes you lose a dependency.
+- [Query Optimization](https://computer-science.site/dbms/query-optimization): Turning SQL into a cheap plan: statistics, join order, and access paths.
+- [Query Planners](https://computer-science.site/dbms/query-planners): Cost-based vs rule-based planners, EXPLAIN, and why the optimizer is the real engine.
+- [Storage Engines](https://computer-science.site/dbms/storage-engines): The physical implementation: heap files, clustered indexes, InnoDB vs MyISAM vs LSM.
+- [Buffer Pool](https://computer-science.site/dbms/buffer-pool): The database's cache of disk pages. Replacement policy, dirty pages, and checkpoints.
+- [Write-Ahead Log](https://computer-science.site/dbms/wal): Log the change before the page. Redo/undo, crash recovery, and replication's raw feed.
+- [B-Trees](https://computer-science.site/dbms/b-trees): Balanced multiway trees. Internal nodes hold keys and children; used widely in filesystems and DBs.
+- [B+ Trees](https://computer-science.site/dbms/bplus-trees): All values in leaves, leaves linked. The index structure behind almost every relational PK.
+- [Replication (DB)](https://computer-science.site/dbms/replication-db): Copying data to other nodes: statement vs row, sync vs async, failover.
+- [Sharding](https://computer-science.site/dbms/sharding): Partitioning rows across machines by a key. Hotspots and resharding are the cost.
+- [Partitioning](https://computer-science.site/dbms/partitioning): Splitting a table by range, list, or hash — within one instance or across them.
+- [Key-Value Stores](https://computer-science.site/dbms/key-value): The simplest NoSQL: get/put by key. Redis, Dynamo-style systems.
+- [Document Stores](https://computer-science.site/dbms/document-stores): JSON/BSON documents with secondary indexes. Schema-on-read, query-on-fields.
+- [Column Stores](https://computer-science.site/dbms/column-stores): Values stored by column, not row. Analytics, compression, and vectorized execution.
+- [Graph Databases](https://computer-science.site/dbms/graph-databases): First-class nodes and edges. Index-free adjacency and graph query languages.
+- [ER Model](https://computer-science.site/dbms/er-model): Drawing entities, relationships, and their cardinalities before creating any table.
+- [Relational Algebra](https://computer-science.site/dbms/relational-algebra): The operators that queries are made of: select, project, join, union, difference, and division.
+- [Relational Calculus](https://computer-science.site/dbms/tuple-calculus): Describing the result you want in logic, without saying how to compute it.
+- [Functional Dependencies and Keys](https://computer-science.site/dbms/functional-dependencies): Which columns determine which others, and how closures reveal the keys.
+- [Lossless Join and Dependency Preservation](https://computer-science.site/dbms/lossless-decomposition): Splitting a table so that it can be rebuilt exactly and its rules can still be checked.
+- [File Organization and Index Types](https://computer-science.site/dbms/file-organization): How records are placed in disk blocks, and which index each arrangement allows.
+- [Serialisability](https://computer-science.site/dbms/serializability): Deciding whether an interleaved schedule is as good as running transactions one by one.
+- [Recoverable, Cascadeless, and Strict Schedules](https://computer-science.site/dbms/recoverability): Which interleavings can be undone safely when a transaction aborts.
+- [Two-Phase Locking](https://computer-science.site/dbms/two-phase-locking): Acquire all locks before releasing any, and conflict serialisability follows.
+- [Timestamp Ordering](https://computer-science.site/dbms/timestamp-ordering): Give each transaction a start time and reject any operation that arrives too late.
+- [Multivalued Dependencies and 4NF](https://computer-science.site/dbms/fourth-normal-form): Splitting a table that mixes two independent lists about the same thing.
+- [Hash Indexes: Extendible and Linear Hashing](https://computer-science.site/dbms/extendible-hashing): Hash files on disk that grow one bucket at a time without a full rebuild.
+- [Query Processing and Join Algorithms](https://computer-science.site/dbms/join-algorithms): How a database turns a query into steps, and three ways to match two tables.
+- [Crash Recovery and Checkpoints](https://computer-science.site/dbms/crash-recovery): Bringing a database back to a correct state after a sudden stop.
+- [Views, Stored Procedures, and Triggers](https://computer-science.site/dbms/triggers-procedures): Code that lives inside the database and runs close to the data.
+- [NoSQL Data Models Compared](https://computer-science.site/dbms/nosql-models): Four families of non-relational databases, and the kind of question each one suits.
+- [Data Warehouses and Star Schemas](https://computer-science.site/dbms/data-warehousing): A separate database shaped for questions about history, not for daily transactions.
+- [OLAP Cubes and Concept Hierarchies](https://computer-science.site/dbms/olap): Moving up, down, and across totals until the answer appears.
+- [Normalizing and Discretizing Data](https://computer-science.site/dbms/data-transformation): Putting numbers on a common scale, and turning them into useful groups.
+- [Sampling and Data Compression](https://computer-science.site/dbms/data-reduction): Working with less data and reaching nearly the same answer.
+- [SQL Window Functions](https://computer-science.site/dbms/window-functions): Calculations across related rows that keep every row in the result.
+- [NULL and Three-Valued Logic](https://computer-science.site/dbms/null-logic): Why a missing value is not equal to anything, and how that changes query results.
+- [CTEs and Recursive SQL](https://computer-science.site/dbms/common-table-expressions): Naming a query so that another can use it, and letting a query call itself to walk a tree.
+- [LSM Trees](https://computer-science.site/dbms/lsm-trees): A storage design that turns random writes into fast sequential ones and tidies up later.
+- [Distributed SQL and Two-Phase Commit](https://computer-science.site/dbms/distributed-sql): One SQL database spread over many machines that still gives real transactions.
+- [Designing a Schema Step by Step](https://computer-science.site/dbms/schema-design): From a paragraph of requirements to tables, keys, and rules, shown on a small library.
+- [Time-Series Databases](https://computer-science.site/dbms/time-series-databases): Storage built for measurements that arrive all the time and are read by time range.
+- [Vector Databases](https://computer-science.site/dbms/vector-databases): Storing lists of numbers that describe meaning, and finding the closest ones with filters and updates.
+- [Database Security](https://computer-science.site/dbms/database-security): Layers of protection for data: who may connect, what they may see, and what is recorded.
+- [Backup and Point-in-Time Recovery](https://computer-science.site/dbms/database-backup): Making copies you can truly restore, and going back to the moment before a mistake.
+- [ORMs and the N+1 Query Problem](https://computer-science.site/dbms/orm-queries): Working with rows as objects, and avoiding the hidden flood of small queries.
+
+## Computer Networks
+
+- [What is Networking?](https://computer-science.site/networks/what-is-networking): Independent machines exchanging messages over a shared, unreliable medium.
+- [LAN](https://computer-science.site/networks/lan): A local area network: one broadcast domain or a few, under one administration.
+- [WAN](https://computer-science.site/networks/wan): A wide-area network spanning sites and usually several providers.
+- [MAN](https://computer-science.site/networks/man): A metropolitan network: a city-scale fabric, often provider-owned fiber.
+- [PAN](https://computer-science.site/networks/pan): A personal area network: Bluetooth, USB, the devices around one person.
+- [Network Topology](https://computer-science.site/networks/network-topology): Bus, star, ring, mesh, hybrid — how nodes are wired, logically and physically.
+- [Client/Server](https://computer-science.site/networks/client-server): A role split: clients initiate, servers wait and respond. Most of the internet.
+- [Peer-to-Peer](https://computer-science.site/networks/peer-to-peer): Nodes that are both client and server. BitTorrent, some overlay networks, some blockchains.
+- [Network Devices](https://computer-science.site/networks/network-devices): The box-level view: hubs, switches, routers, firewalls, and where each sits in the stack.
+- [Hub](https://computer-science.site/networks/hub): A physical-layer repeater: every bit out every port. Collision domain = the whole hub.
+- [Switch](https://computer-science.site/networks/switch): A data-link device that forwards frames by MAC and splits collision domains.
+- [Router](https://computer-science.site/networks/router): A network-layer device that forwards packets between subnets using a routing table.
+- [Bridge](https://computer-science.site/networks/bridge): Connects two L2 segments and learns MACs. A switch is a multi-port bridge.
+- [Gateway](https://computer-science.site/networks/gateway): A node that translates between networks or protocols — often just 'the router'.
+- [Repeater](https://computer-science.site/networks/repeater): Amplifies or retimes a signal to extend a physical segment.
+- [Modem](https://computer-science.site/networks/modem): Modulator-demodulator: analog carrier on, bits off, and the reverse.
+- [Access Point](https://computer-science.site/networks/access-point): A bridge between wireless stations and a wired LAN, with association and encryption.
+- [Firewall](https://computer-science.site/networks/firewall): A policy box: filter, NAT, or proxy traffic by rule. Host or network, stateful or not.
+- [OSI Model](https://computer-science.site/networks/osi-model): Seven layers of function, from photons to application messages. The shared language of networking.
+- [Layer 7 — Application](https://computer-science.site/networks/l7-application): The OSI layer where applications meet the network: HTTP, DNS, SMTP, and their data.
+- [Layer 6 — Presentation](https://computer-science.site/networks/l6-presentation): Syntax and encryption: encoding, compression, TLS as it is often taught at this layer.
+- [Layer 5 — Session](https://computer-science.site/networks/l5-session): Dialogs: setup, teardown, and checkpoints. Thin in TCP/IP, explicit in some RPC systems.
+- [Layer 4 — Transport](https://computer-science.site/networks/l4-transport): Process-to-process: ports, reliability, and congestion control. TCP and UDP live here.
+- [Layer 3 — Network](https://computer-science.site/networks/l3-network): Host-to-host across hops: IP, routing, ICMP. Packets and logical addresses.
+- [Layer 2 — Data Link](https://computer-science.site/networks/l2-data-link): Hop-to-hop frames: MAC addresses, Ethernet, switches, and error detection.
+- [Layer 1 — Physical](https://computer-science.site/networks/l1-physical): Bits on a medium: voltage, light, radio, connectors, and the limits of Shannon.
+- [TCP/IP Model](https://computer-science.site/networks/tcp-ip-model): Four layers the internet actually runs: application, transport, internet, network access.
+- [OSI vs TCP/IP](https://computer-science.site/networks/osi-vs-tcpip): A seven-layer teaching model versus a four-layer running model. Same ideas, different cuts.
+- [Signals](https://computer-science.site/networks/signals): The physical representation of bits: analog vs digital, encoding, and noise.
+- [Bandwidth](https://computer-science.site/networks/bandwidth): How much spectrum or bit-rate a channel offers. Not the same thing as throughput.
+- [Latency](https://computer-science.site/networks/latency): One-way or round-trip delay. Propagation, transmission, queueing, processing.
+- [Transmission Media](https://computer-science.site/networks/transmission-media): Copper, fiber, and wireless — each with a noise, cost, and distance story.
+- [Fiber](https://computer-science.site/networks/fiber): Light in glass. Huge bandwidth, long reach, immunity to electrical noise.
+- [Copper](https://computer-science.site/networks/copper): Twisted pair and coax. Cheap, familiar, and still how most desks are wired.
+- [Wireless](https://computer-science.site/networks/wireless-phy): Shared spectrum, fading, and a MAC that is nothing like a wire.
+- [Modulation](https://computer-science.site/networks/modulation): Imprinting bits on a carrier: AM, FM, PSK, QAM — the physical alphabet.
+- [Frames](https://computer-science.site/networks/frames): The data-link PDU: header, payload, trailer. Ethernet's 14-byte header is the one you will draw.
+- [MAC Addresses](https://computer-science.site/networks/mac-addresses): 48-bit link-layer identifiers. Unique-ish, local or universal, unicast or group.
+- [Ethernet](https://computer-science.site/networks/ethernet): The LAN technology: CSMA/CD history, switching present, 802.3 framing.
+- [Switching](https://computer-science.site/networks/switching): Learn MACs, flood unknowns, forward knowns, filter the rest. CAM tables and STP.
+- [ARP](https://computer-science.site/networks/arp): Resolve IPv4 to MAC on a LAN. The cache, the timeout, and the spoof.
+- [Error Detection](https://computer-science.site/networks/error-detection): Parity, checksums, CRC. Detecting corruption is cheaper than preventing it.
+- [VLANs](https://computer-science.site/networks/vlan): One physical switch, many broadcast domains. 802.1Q tags and trunk ports.
+- [IP](https://computer-science.site/networks/ip): The internet's network protocol: best-effort datagrams and hierarchical addresses.
+- [IPv4](https://computer-science.site/networks/ipv4): 32-bit addresses, dotted quad, fragmentation, and a header you should be able to sketch.
+- [IPv6](https://computer-science.site/networks/ipv6): 128-bit addresses, no NAT-as-crutch, SLAAC, and a simpler header.
+- [Subnetting](https://computer-science.site/networks/subnetting): Carving a prefix into smaller networks. Masks, hosts, and the all-zero/all-one rules.
+- [CIDR](https://computer-science.site/networks/cidr): Classless addressing: a prefix and a length. Aggregation is the point.
+- [Routing](https://computer-science.site/networks/routing): Choosing a next hop. Tables, longest prefix match, and intra- vs inter-domain.
+- [ICMP](https://computer-science.site/networks/icmp): IP's control plane for errors and diagnostics. Ping and traceroute ride it.
+- [NAT](https://computer-science.site/networks/nat): Rewriting addresses (and usually ports) so many hosts share a public IP.
+- [Routing Protocols](https://computer-science.site/networks/routing-protocols): RIP, OSPF, BGP: how routers learn paths they did not configure by hand.
+- [TCP](https://computer-science.site/networks/tcp): Reliable, ordered, congestion-controlled byte streams between two ports.
+- [UDP](https://computer-science.site/networks/udp): Datagrams with ports and a checksum. No connection, no retransmission, no congestion control.
+- [Ports](https://computer-science.site/networks/ports): 16-bit transport addresses that multiplex a host. Well-known, registered, ephemeral.
+- [TCP Handshake](https://computer-science.site/networks/tcp-handshake): SYN, SYN-ACK, ACK. Sequence numbers exchanged so a connection can start.
+- [TCP Teardown](https://computer-science.site/networks/tcp-teardown): Four-way (or three-way with FIN-ACK) close, TIME-WAIT, and why half-open exists.
+- [Flow Control](https://computer-science.site/networks/flow-control): Stopping a fast sender from drowning a slow receiver. TCP's window.
+- [Congestion Control](https://computer-science.site/networks/congestion-control): Protecting the network from collapse: slow start, AIMD, ECN, and BBR.
+- [DNS](https://computer-science.site/networks/dns): The hierarchical lookup that turns names into records — usually addresses.
+- [DHCP](https://computer-science.site/networks/dhcp): Automatic host configuration: address, mask, gateway, DNS, lease.
+- [HTTP](https://computer-science.site/networks/http): The application protocol of the web: methods, status codes, headers, and now HTTP/2 and /3.
+- [HTTPS](https://computer-science.site/networks/https): HTTP over TLS. Confidentiality, integrity, and (usually) server authentication.
+- [FTP](https://computer-science.site/networks/ftp): A historic file protocol with separate control and data channels. Prefer SFTP/HTTPS.
+- [SMTP](https://computer-science.site/networks/smtp): How mail moves between MTAs. Store-and-forward, MX records, and spam as an adversarial load.
+- [SSH](https://computer-science.site/networks/ssh): Authenticated, encrypted remote shells and tunnels. Keys, not passwords, if you can.
+- [WebSockets](https://computer-science.site/networks/websockets): A TCP-backed, full-duplex channel started with an HTTP upgrade.
+- [Wi-Fi](https://computer-science.site/networks/wifi): 802.11: association, airtime, and a MAC that is nothing like a switched Ethernet.
+- [BGP](https://computer-science.site/networks/bgp): The internet's inter-domain routing protocol: path vectors, policy, and the default-free zone.
+- [OSPF](https://computer-science.site/networks/ospf): A link-state IGP: flood LSAs, run Dijkstra, install routes in the RIB.
+- [Spanning Tree](https://computer-science.site/networks/stp): A loop-free active topology on a switched LAN. Without it, broadcasts amplify until the LAN dies.
+- [Circuit, Packet, and Virtual-Circuit Switching](https://computer-science.site/networks/packet-switching): Reserve a path in advance, or send independent packets that share every link.
+- [Framing and Bit Stuffing](https://computer-science.site/networks/framing): Marking where each frame starts and ends in a continuous stream of bits.
+- [CRC, Checksums, and Hamming Codes](https://computer-science.site/networks/crc): Redundant bits that reveal errors, or locate them so that they can be corrected.
+- [Medium Access: ALOHA, CSMA/CD, and CSMA/CA](https://computer-science.site/networks/medium-access-control): Rules for sharing one channel among many senders.
+- [Stop-and-Wait, Go-Back-N, and Selective Repeat](https://computer-science.site/networks/sliding-window): Keeping the link busy by sending several frames before the first acknowledgement returns.
+- [Distance-Vector Routing](https://computer-science.site/networks/distance-vector-routing): Each router tells its neighbors its distances, and good routes spread hop by hop.
+- [Link-State Routing](https://computer-science.site/networks/link-state-routing): Every router learns the full map and computes its own shortest paths.
+- [IP Fragmentation](https://computer-science.site/networks/ip-fragmentation): Cutting a datagram to fit a smaller link, and putting it back together at the destination.
+- [Leaky Bucket and Token Bucket](https://computer-science.site/networks/traffic-shaping): Smoothing or limiting traffic so that bursts do not overwhelm the network.
+- [Sockets](https://computer-science.site/networks/socket-programming): The programming interface through which an application uses TCP or UDP.
+- [Email: SMTP, POP3, and IMAP](https://computer-science.site/networks/email-protocols): One protocol pushes mail between servers, and two others let users fetch it.
+- [QUIC and HTTP/3](https://computer-science.site/networks/quic-http3): A newer transport over UDP that connects faster and does not let one loss block all.
+- [Broadcast, Multicast, and Anycast](https://computer-science.site/networks/multicast): Sending one packet to everybody, to a group, or to the nearest of several.
+- [Software-Defined Networking](https://computer-science.site/networks/software-defined-networking): Moving the decisions out of each router and into one program.
+- [Packet Delay: Transmission, Propagation, and Queuing](https://computer-science.site/networks/network-delays): The four parts of every packet's delay, and why queues grow suddenly on a busy link.
+- [Throughput and the Bandwidth-Delay Product](https://computer-science.site/networks/network-performance): How fast data really arrives, and how much must be in flight to fill a link.
+- [Address Planning with VLSM](https://computer-science.site/networks/vlsm): Cutting one block of addresses into subnets of different sizes without waste or overlap.
+- [TCP Timeouts and Retransmission](https://computer-science.site/networks/tcp-timeouts): How TCP decides that a segment is lost, and how it sends it again.
+- [Quality of Service and Packet Scheduling](https://computer-science.site/networks/quality-of-service): Deciding which packets go first when a link is too busy for all of them.
+- [The TLS Handshake](https://computer-science.site/networks/tls-handshake): How two strangers agree on secret keys and prove who the server is, in one round trip.
+- [VPNs and IPsec](https://computer-science.site/networks/vpn-ipsec): Building a private, encrypted path through a public network.
+- [Layer 4 and Layer 7 Load Balancers](https://computer-science.site/networks/load-balancer-layers): Balancing by connection or by request, and what each balancer can see.
+- [Network Troubleshooting Tools](https://computer-science.site/networks/network-troubleshooting): Finding a network fault step by step with a handful of standard tools.
+- [Cellular Networks: 4G and 5G](https://computer-science.site/networks/cellular-networks): How phones share the air, stay connected while moving, and reach the internet.
+
+## Theory of Computation
+
+- [Finite Automata](https://computer-science.site/theory/finite-automata): Machines with a fixed number of states and no other memory.
+- [Nondeterministic Finite Automata](https://computer-science.site/theory/nfa): Automata that may follow several paths at once, yet are no more powerful than DFAs.
+- [Regular Expressions](https://computer-science.site/theory/regular-expressions): An algebra of union, concatenation, and star that describes exactly the regular languages.
+- [Closure Properties of Regular Languages](https://computer-science.site/theory/regular-language-properties): Which operations keep a language regular, and which questions about it can always be answered.
+- [Pumping Lemma](https://computer-science.site/theory/pumping-lemma): Long strings in a regular language must contain a repeatable piece, a fact used to prove non-regularity.
+- [Context-Free Grammars](https://computer-science.site/theory/context-free-grammars): Rewriting rules that can describe nesting, such as brackets and programming-language syntax.
+- [Pushdown Automata](https://computer-science.site/theory/pushdown-automata): A finite automaton with a stack, which is exactly what context-free languages need.
+- [Properties of Context-Free Languages](https://computer-science.site/theory/context-free-properties): What context-free languages are closed under, and where the closure fails.
+- [Turing Machines](https://computer-science.site/theory/turing-machines): A finite control with an unlimited tape: the standard definition of what can be computed.
+- [Undecidability](https://computer-science.site/theory/undecidability): Problems no algorithm can solve for every input, beginning with the halting problem.
+- [Chomsky Hierarchy](https://computer-science.site/theory/chomsky-hierarchy): Four nested families of languages, each matched with a grammar type and a machine.
+- [P, NP, and NP-Completeness](https://computer-science.site/theory/np-completeness): Which problems can be solved quickly, and which can only be checked quickly as far as we know.
+- [From Regular Expression to Automaton](https://computer-science.site/theory/regex-to-automaton): Turning a text pattern into a machine that reads each letter once.
+- [DFA Minimization](https://computer-science.site/theory/dfa-minimization): Shrinking a finite machine to the fewest states without changing what it accepts.
+- [Grammar Normal Forms and CYK](https://computer-science.site/theory/cfg-normal-forms): Rewriting a grammar into a simple shape, so that a table can decide whether it produces a string.
+- [Variants of the Turing Machine](https://computer-science.site/theory/turing-machine-variants): More tapes, more heads, or guessing: none of these lets a Turing machine solve more problems.
+- [Reductions Between Problems](https://computer-science.site/theory/reductions): Proving that a problem is hard by showing that it could solve another hard problem.
+- [Rice's Theorem](https://computer-science.site/theory/rices-theorem): No program can decide any interesting question about what programs compute.
+- [A Map of Complexity Classes](https://computer-science.site/theory/complexity-classes-map): How P, NP, co-NP, PSPACE, and EXP fit together, and what nobody knows yet.
+- [Computational Hardness in Cryptography](https://computer-science.site/theory/cryptographic-hardness): How secrecy can rest on problems that are easy one way and very hard the other way.
+- [Quantum Computing Basics](https://computer-science.site/theory/quantum-computing-basics): Computing with amplitudes that can cancel out, which speeds up some special problems.
+
+## Compiler Design
+
+- [Phases of a Compiler](https://computer-science.site/compilers/compiler-phases): The pipeline from source text to machine code, one representation at a time.
+- [Lexical Analysis](https://computer-science.site/compilers/lexical-analysis): Grouping characters into tokens such as identifiers, numbers, and operators.
+- [Parsing Overview](https://computer-science.site/compilers/parsing): Checking that tokens follow the grammar, and recovering the tree that shows how.
+- [LL(1) Parsing](https://computer-science.site/compilers/ll-parsing): Predict the production from one token of lookahead.
+- [LR Parsing](https://computer-science.site/compilers/lr-parsing): Shift tokens onto a stack and reduce when the top matches a production.
+- [Syntax-Directed Translation](https://computer-science.site/compilers/syntax-directed-translation): Attaching rules to grammar productions so that parsing computes something useful.
+- [Intermediate Code Generation](https://computer-science.site/compilers/intermediate-code): A machine-independent form between the syntax tree and the final code.
+- [Runtime Environments](https://computer-science.site/compilers/runtime-environments): How storage is organized while a program runs: static data, stack, and heap.
+- [Code Optimization](https://computer-science.site/compilers/code-optimization): Transformations that make code faster or smaller without changing what it does.
+- [Data-Flow Analysis](https://computer-science.site/compilers/data-flow-analysis): Working out facts about variables at each point of a program, by iterating over its flow graph.
+- [Linking and Loading](https://computer-science.site/compilers/linking-loading): Joining separately compiled pieces into one program and placing it in memory.
+- [Symbol Tables](https://computer-science.site/compilers/symbol-tables): The compiler's notebook of every name, what it is, and where it is valid.
+- [Semantic Analysis and Type Checking](https://computer-science.site/compilers/semantic-analysis): Checking that a grammatically correct program also makes sense.
+- [FIRST and FOLLOW Sets](https://computer-science.site/compilers/first-follow-sets): Working out which token can start a rule, and which can come right after it.
+- [SLR, LALR, and Parser Conflicts](https://computer-science.site/compilers/slr-lalr-conflicts): Why a bottom-up parser may be unsure what to do, and how better lookahead or rules settle it.
+- [Syntax Error Recovery](https://computer-science.site/compilers/parser-error-recovery): How a compiler continues after a mistake, so that one run can show several errors.
+- [Control-Flow Graphs and Loops](https://computer-science.site/compilers/control-flow-graphs): Drawing a program as blocks and arrows, so that the compiler can see its branches and loops.
+- [Static Single Assignment (SSA) Form](https://computer-science.site/compilers/ssa-form): Renaming variables so that each one is assigned at exactly one place.
+- [Instruction Selection](https://computer-science.site/compilers/instruction-selection): Choosing real machine instructions that cover the compiler's tree at the lowest cost.
+- [Register Allocation](https://computer-science.site/compilers/register-allocation): Deciding which values stay in the processor's few fast registers and which go to memory.
+- [Just-in-Time Compilation](https://computer-science.site/compilers/jit-compilation): Compiling the busy parts of a program while it is already running.
+
+## Software Engineering
+
+- [Software Development Life Cycle](https://computer-science.site/software-engineering/software-lifecycle): The stages software goes through, from an idea to a system people depend on, and the ways teams order those stages.
+- [Agile, Scrum, and Kanban](https://computer-science.site/software-engineering/agile-development): Working in short cycles, showing the result, and letting what you learn change the plan.
+- [Requirements Engineering](https://computer-science.site/software-engineering/requirements): Finding out what a system must do and how well, then writing it so that it can be checked.
+- [UML and Modeling](https://computer-science.site/software-engineering/uml): Standard diagrams for showing a system's structure and behavior before, or instead of, reading its code.
+- [Software Architecture Styles](https://computer-science.site/software-engineering/software-architecture): The few structural decisions that are expensive to change later, and the common shapes they take.
+- [Version Control and Git](https://computer-science.site/software-engineering/version-control): A history of every change, with branches so that people can work in parallel and merge the results.
+- [Code Review](https://computer-science.site/software-engineering/code-review): Another person reads a change before it is merged, to catch problems and share knowledge.
+- [Testing Levels and the Test Pyramid](https://computer-science.site/software-engineering/test-levels): Unit, integration, system, and acceptance tests: what each one can and cannot tell you.
+- [Test-Driven Development](https://computer-science.site/software-engineering/test-driven-development): Write a failing test, make it pass with the simplest code, then clean up.
+- [Refactoring and Technical Debt](https://computer-science.site/software-engineering/refactoring): Improving the structure of code without changing what it does, and deciding when that is worth the time.
+- [Estimation and Project Planning](https://computer-science.site/software-engineering/estimation): Forecasting effort honestly, with ranges, and finding the tasks that decide the finish date.
+- [Software Metrics and Quality](https://computer-science.site/software-engineering/software-metrics): Numbers that describe code and delivery, and how they mislead when they become targets.
+- [API Design](https://computer-science.site/software-engineering/api-design): Designing the surface other code depends on, so that it is easy to use and possible to change.
+- [Software Maintenance](https://computer-science.site/software-engineering/software-maintenance): Keeping a released system correct, secure, and useful as the world around it changes.
+- [Privacy Law Basics for Developers](https://computer-science.site/software-engineering/privacy-law): The rules that shape what personal data you may collect, keep, and share.
+- [Formal Methods and Program Proofs](https://computer-science.site/software-engineering/formal-methods): Using mathematics to show that a program meets its specification for every input.
+- [Process Models: Waterfall, V-Model, and Spiral](https://computer-science.site/software-engineering/process-models): Different ways to order the same work of specifying, designing, building, and testing software.
+- [Project Scheduling and the Critical Path](https://computer-science.site/software-engineering/critical-path): Finding which tasks decide the finish date by working through their dependencies forward and backward.
+- [Project Risk Management](https://computer-science.site/software-engineering/risk-management): Listing what could go wrong, ranking it, and acting before it happens.
+- [COCOMO: Estimating Effort from Size](https://computer-science.site/software-engineering/cocomo): A formula that turns the expected size of a program into effort, time, and team size.
+- [Function Point Analysis](https://computer-science.site/software-engineering/function-points): Measuring the size of software by what it does for the user, before any code exists.
+- [White-Box Testing and Cyclomatic Complexity](https://computer-science.site/software-engineering/white-box-testing): Designing tests from the code itself, so that its statements, branches, and paths are really exercised.
+- [Black-Box Testing: Partitions and Boundaries](https://computer-science.site/software-engineering/black-box-testing): Choosing a few strong tests from the specification, without looking at the code.
+- [Software Documentation](https://computer-science.site/software-engineering/software-documentation): Writing down what readers need to use, change, and run a system, and keeping it true.
+- [Open Source and Software Licenses](https://computer-science.site/software-engineering/open-source-licenses): What you may do with other people's code, and what you owe in return.
+- [Ethics in Software Engineering](https://computer-science.site/software-engineering/engineering-ethics): Deciding what should be built, and not only what can be built.
+- [Domain-Driven Design](https://computer-science.site/software-engineering/domain-driven-design): Shaping software around the ideas and words of the business it serves.
+- [Quality Assurance and Software Reliability](https://computer-science.site/software-engineering/software-reliability): Building quality into the process, and measuring how often software fails.
+
+## Web Development
+
+- [How the Web Works](https://computer-science.site/web/how-the-web-works): What happens between typing an address and seeing a page.
+- [HTML and CSS](https://computer-science.site/web/html-css): HTML gives content its meaning, and CSS decides how that content looks and is laid out.
+- [The DOM and Events](https://computer-science.site/web/dom-events): The live tree a browser builds from HTML, and how pages react to clicks, keys, and timers.
+- [How Browsers Render a Page](https://computer-science.site/web/browser-rendering): The path from HTML and CSS text to pixels, and which changes make the browser repeat it.
+- [REST and Web APIs](https://computer-science.site/web/rest-apis): Resources with URLs, acted on with standard HTTP methods, and the alternatives when that does not fit.
+- [Sessions, Tokens, and OAuth](https://computer-science.site/web/web-authentication): How a site remembers who you are after you log in, and how "sign in with" works.
+- [Front-End Frameworks](https://computer-science.site/web/frontend-frameworks): Describe the interface as a function of state, and let the framework update the page.
+- [Web Performance](https://computer-science.site/web/web-performance): Making pages load quickly, respond at once, and stay still.
+- [Web Accessibility](https://computer-science.site/web/web-accessibility): Building pages that people can use with a keyboard, a screen reader, larger text, or low vision.
+- [Same-Origin Policy, CORS, and Security Headers](https://computer-science.site/web/same-origin-cors): Which pages may read which answers, and how a server says yes.
+- [Responsive Layout: Flexbox and Grid](https://computer-science.site/web/responsive-layout): Arranging one page so that it reads well on a phone, a laptop, and a wide screen.
+- [Forms and Validation](https://computer-science.site/web/web-forms): Collecting input from people, checking it kindly in the browser, and checking it strictly on the server.
+- [HTTP Caching](https://computer-science.site/web/http-caching): Reusing a stored response instead of asking for it again, under rules the server sets.
+- [Cookies and Browser Storage](https://computer-science.site/web/browser-storage): The places where a website can keep data in the browser, and which one to use.
+- [GraphQL and gRPC](https://computer-science.site/web/graphql-grpc): Two alternatives to REST: one lets the client pick its fields, the other makes fast typed calls between services.
+- [Server, Static, and Client Rendering](https://computer-science.site/web/rendering-strategies): Choosing whether the HTML is made at build time, on each request, or inside the browser.
+- [Build Tools and Bundling](https://computer-science.site/web/build-tools): Turning many source files into a few small files that browsers can load quickly.
+- [Service Workers and Progressive Web Apps](https://computer-science.site/web/service-workers): A script that sits between a page and the network, so that a website can work offline.
+- [Search Engine Optimization](https://computer-science.site/web/seo-basics): Making pages easy for search engines to find, understand, and recommend.
+- [Internationalization and Localization](https://computer-science.site/web/internationalization): Building software so that it can be adapted to any language and region without changing the code.
+- [WebAssembly](https://computer-science.site/web/webassembly): A compact binary code that lets languages such as C++ and Rust run in the browser at close to native speed.
+- [The Life of a Backend Request](https://computer-science.site/web/backend-request-lifecycle): What a server does between receiving a request and sending the reply.
+
+## Mobile Development
+
+- [Mobile Platforms: Native, Web, and Cross-Platform](https://computer-science.site/mobile/mobile-platforms): The ways to build a phone app, and what each one costs you.
+- [The Mobile App Life Cycle](https://computer-science.site/mobile/app-lifecycle): The system, not your app, decides when a screen is shown, hidden, or destroyed.
+- [Local Data and Offline Sync](https://computer-science.site/mobile/offline-first): Reading and writing on the device first, and matching with the server when it can.
+- [Permissions, Sensors, and Battery](https://computer-science.site/mobile/mobile-power): Asking for sensitive data at the right moment, and using power with care.
+- [Signing, Stores, and Updates](https://computer-science.site/mobile/mobile-release): Getting an app safely from your computer to millions of phones you do not control.
+- [Mobile Layout and Navigation](https://computer-science.site/mobile/mobile-ui-navigation): Building screens that fit many devices, and moving between them the way people expect.
+- [Networking in Mobile Apps](https://computer-science.site/mobile/mobile-networking): Loading data over a connection that is slow, costly, and often gone.
+- [Push Notifications](https://computer-science.site/mobile/push-notifications): How a server reaches a phone when the app is not running.
+- [Inside Cross-Platform Frameworks](https://computer-science.site/mobile/cross-platform-frameworks): How one code base becomes an app on two systems, and what each approach costs.
+- [Mobile Testing and Performance](https://computer-science.site/mobile/mobile-testing): Checking an app on the devices people really own, and keeping it fast, smooth, and stable.
+
+## DevOps & Cloud
+
+- [Continuous Integration and Delivery](https://computer-science.site/devops/ci-cd): Every change is built and tested automatically, and is always ready to release.
+- [Containers and Docker](https://computer-science.site/devops/containers): A program packaged with everything it needs, running as an isolated process on a shared kernel.
+- [Kubernetes](https://computer-science.site/devops/kubernetes): Declare what should be running, and a control loop keeps making it true.
+- [Cloud Computing Models](https://computer-science.site/devops/cloud-computing): Renting computing over the network, and who is responsible for which layer.
+- [Virtualization](https://computer-science.site/devops/virtualization): One physical machine that behaves like many, each with its own operating system.
+- [Infrastructure as Code](https://computer-science.site/devops/infrastructure-as-code): Servers, networks, and permissions described in files that you review, version, and apply.
+- [Deployment Strategies](https://computer-science.site/devops/deployment-strategies): Ways to release a new version so that a bad one hurts few people and is easy to undo.
+- [Monitoring and Observability](https://computer-science.site/devops/monitoring): Metrics, logs, and traces that tell you whether users are fine and help you find out why not.
+- [Incident Response and Postmortems](https://computer-science.site/devops/incident-response): What to do while the system is broken, and how to learn from it afterwards.
+- [Secrets Management](https://computer-science.site/devops/secrets-management): Keeping passwords, keys, and tokens out of code, and giving each program only the ones it needs.
+- [Serverless Computing](https://computer-science.site/devops/serverless): Running code only when an event needs it, while the provider manages the servers.
+- [Cloud Networking](https://computer-science.site/devops/cloud-networking): Building a private network inside a cloud, and choosing exactly what the internet can reach.
+- [Cloud Storage: Block, File, and Object](https://computer-science.site/devops/cloud-storage): Three ways to rent storage, each suited to a different way of reading and writing.
+- [Structured Logs and Distributed Tracing](https://computer-science.site/devops/logs-and-traces): Following one request through many services to find where it slowed down or failed.
+- [Service Level Objectives and Error Budgets](https://computer-science.site/devops/service-level-objectives): Agreeing in numbers how reliable is reliable enough, and using the gap to decide what to do next.
+- [GitOps](https://computer-science.site/devops/gitops): Letting a Git repository describe the running system, and letting a program keep the two equal.
+- [Cloud Cost Control](https://computer-science.site/devops/cloud-cost): Seeing what each part of a system costs, and paying only for what is useful.
+- [Backup and Disaster Recovery](https://computer-science.site/devops/disaster-recovery): Making sure that data and services come back after deletion, attack, or the loss of a whole site.
+
+## Human–Computer Interaction
+
+- [Usability and Interaction Design](https://computer-science.site/hci/usability): Making a product that people can learn quickly, use without mistakes, and not resent.
+- [User Research and Usability Testing](https://computer-science.site/hci/user-research): Watching real people try to do real tasks, because their behavior is more reliable than anyone's opinion.
+- [Interaction Laws and Prototypes](https://computer-science.site/hci/interaction-laws): Predicting how long an action takes, and testing cheap versions before building.
+- [Inclusive and Accessible Design](https://computer-science.site/hci/inclusive-design): Designing for the full range of people, not for an imagined average user.
+- [Visual Perception and Design Principles](https://computer-science.site/hci/visual-design-principles): Using the way eyes group and rank things to make a screen clear at a glance.
+- [Prototyping](https://computer-science.site/hci/prototyping): Making a quick, cheap version of an idea to learn whether it works before building it.
+- [Heuristic Evaluation](https://computer-science.site/hci/heuristic-evaluation): Finding design problems by checking an interface against a short list of proven rules.
+- [Color and Typography in Interfaces](https://computer-science.site/hci/color-typography): Choosing colors and type that people can read, tell apart, and understand.
+- [Design Systems](https://computer-science.site/hci/design-systems): One shared set of design decisions and components that many teams build from.
+- [Information Architecture](https://computer-science.site/hci/information-architecture): Organizing and naming content so that people can find it and know where they are.
+- [Designing for Touch and Voice](https://computer-science.site/hci/mobile-voice-interfaces): How design changes when the pointer is a thumb, or when there is no screen at all.
+- [Evaluating Designs with A/B Tests](https://computer-science.site/hci/ab-testing): Showing two versions to random groups of users and measuring which one really does better.
+
+## Cybersecurity
+
+- [Security Fundamentals](https://computer-science.site/cybersecurity/security-basics): Confidentiality, integrity, and availability, and the principles that protect them.
+- [Threat Modeling](https://computer-science.site/cybersecurity/threat-modeling): Finding what could go wrong in a design before an attacker does.
+- [Symmetric Encryption](https://computer-science.site/cybersecurity/symmetric-encryption): One shared key that both locks and unlocks, and the modes that make it safe to use.
+- [Public-Key Cryptography](https://computer-science.site/cybersecurity/public-key-cryptography): A pair of keys, one public and one private, that lets strangers communicate securely.
+- [Digital Signatures and Certificates](https://computer-science.site/cybersecurity/digital-signatures): Proof of who produced some data and that it has not changed, and how browsers know whose key is whose.
+- [Hash Functions and Password Storage](https://computer-science.site/cybersecurity/password-hashing): One-way fingerprints of data, and why passwords need slow ones.
+- [Authentication and Authorization](https://computer-science.site/cybersecurity/access-control): First prove who you are, then find out what you are allowed to do.
+- [SQL Injection, XSS, and CSRF](https://computer-science.site/cybersecurity/web-attacks): Three classic web attacks, each caused by trusting something that should not be trusted.
+- [Memory Safety and Secure Coding](https://computer-science.site/cybersecurity/secure-coding): Why a write past the end of an array can become a security hole, and the habits that prevent it.
+- [Malware and Social Engineering](https://computer-science.site/cybersecurity/malware): The main kinds of malicious software, and why most attacks begin with a person.
+- [Network Security](https://computer-science.site/cybersecurity/network-security): Protecting traffic and services with segmentation, filtering, encryption, and detection.
+- [Digital Forensics](https://computer-science.site/cybersecurity/digital-forensics): Finding out what happened on a computer without damaging the evidence.
+- [Block Cipher Modes: ECB, CBC, CTR, and GCM](https://computer-science.site/cybersecurity/block-cipher-modes): How a cipher that handles only 16 bytes at a time safely encrypts a message of any length.
+- [Message Authentication Codes and HMAC](https://computer-science.site/cybersecurity/message-authentication-codes): A short tag that proves a message came from someone who knows the key and was not changed.
+- [Diffie-Hellman Key Exchange](https://computer-science.site/cybersecurity/diffie-hellman): Two strangers agree on a secret number while everyone listens to their whole conversation.
+- [Certificates and Public Key Infrastructure](https://computer-science.site/cybersecurity/pki): The system of authorities, checks, and rules that lets you trust a stranger's public key.
+- [Intrusion Detection and Security Monitoring](https://computer-science.site/cybersecurity/intrusion-detection): Noticing an attack in progress from traffic and logs, without drowning in false alarms.
+- [Authentication Protocols: Kerberos, SSO, and Passkeys](https://computer-science.site/cybersecurity/authentication-protocols): Ways to prove who you are to many services without sending a password to each of them.
+- [Privacy and Data Protection](https://computer-science.site/cybersecurity/data-privacy): Collecting less about people, using it only as promised, and being able to delete it.
+- [Security Testing Methods](https://computer-science.site/cybersecurity/security-testing): Looking for weaknesses on purpose, with permission, before someone else finds them.
+- [Software Supply Chain Security](https://computer-science.site/cybersecurity/supply-chain-security): Protecting everything that goes into your software but was not written by you.
+- [Zero Trust Architecture](https://computer-science.site/cybersecurity/zero-trust): Treating the inside of the network as no safer than the outside, and checking every request.
+
+## Distributed Systems
+
+- [Introduction to Distributed Systems](https://computer-science.site/distributed/distributed-systems): Several computers cooperating over a network that can delay, lose, and reorder everything they say.
+- [CAP and Consistency Models](https://computer-science.site/distributed/consistency-models): What readers may see when data lives in several places, and what you give up when the network splits.
+- [Logical Clocks and Ordering](https://computer-science.site/distributed/logical-clocks): Ordering events by cause rather than by unreliable wall clocks.
+- [Consensus and Raft](https://computer-science.site/distributed/consensus): Getting several machines to agree on one sequence of decisions, even when some of them crash.
+- [Distributed Transactions and Sagas](https://computer-science.site/distributed/distributed-transactions): Making a change across several databases happen completely or not at all.
+- [Message Queues and Streams](https://computer-science.site/distributed/message-queues): Letting services hand work to each other without waiting for each other.
+- [MapReduce and Data Processing](https://computer-science.site/distributed/mapreduce): Processing more data than one machine can hold, by moving the work to the data.
+- [Replication Strategies and Quorums](https://computer-science.site/distributed/quorum-replication): Keeping copies in step by making reads and writes overlap on at least one replica.
+- [CAP in Practice and PACELC](https://computer-science.site/distributed/pacelc-tradeoff): During a network split choose availability or consistency; otherwise choose latency or consistency.
+- [Failure Detection and Gossip](https://computer-science.site/distributed/failure-detection-gossip): Guessing which machines are dead from silence, and spreading the news by random chats.
+- [Leader Election](https://computer-science.site/distributed/leader-election): Agreeing on exactly one machine to coordinate the others, and replacing it when it fails.
+- [Raft Step by Step: Replicating the Log](https://computer-science.site/distributed/raft-log-replication): How a Raft leader copies commands to followers and knows when they are safe.
+- [Consistent Hashing](https://computer-science.site/distributed/consistent-hashing): Placing keys and servers on one ring so that adding a server moves only a few keys.
+- [CRDTs: Data That Merges by Itself](https://computer-science.site/distributed/crdts): Data types built so that copies edited apart always merge to the same result.
+- [Distributed File Systems](https://computer-science.site/distributed/distributed-file-systems): One large file space built from the disks of many machines.
+- [Stream Processing: Windows and Watermarks](https://computer-science.site/distributed/stream-processing): Computing results continuously over events that never stop and may arrive late.
+- [Byzantine Faults and Blockchains](https://computer-science.site/distributed/byzantine-faults): Reaching agreement when some machines lie, and how blockchains do it among strangers.
+- [Remote Procedure Calls](https://computer-science.site/distributed/remote-procedure-calls): Calling a function on another machine as if it were local, and why it is not.
+
+## System Design
+
+- [Scalability](https://computer-science.site/system-design/scalability): Growing with demand by using a bigger machine, more machines, or less work.
+- [Load Balancing](https://computer-science.site/system-design/load-balancing): Spreading requests over many servers and avoiding the broken ones.
+- [Caching Strategies](https://computer-science.site/system-design/caching-strategies): Keeping a copy of expensive results near the reader, and deciding when it is out of date.
+- [Content Delivery Networks](https://computer-science.site/system-design/cdn): Copies of your files in many cities, so that each visitor is served from nearby.
+- [Rate Limiting and Resilience](https://computer-science.site/system-design/rate-limiting): Refusing or delaying excess work, so that the system slows down instead of falling over.
+- [Microservices and Monoliths](https://computer-science.site/system-design/microservices): One deployable application or many small ones, and what each choice costs.
+- [Event-Driven Architecture](https://computer-science.site/system-design/event-driven-architecture): Services announce what happened, and others decide what to do about it.
+- [Capacity Estimation and Design Interviews](https://computer-science.site/system-design/capacity-estimation): Rough arithmetic that tells you whether a design needs one server or a thousand.
+- [Availability, Redundancy, and Failover](https://computer-science.site/system-design/availability-redundancy): Calculating uptime, and adding spare parts where they really help.
+- [Database Scaling Patterns](https://computer-science.site/system-design/database-scaling): The usual order of steps when one database can no longer keep up.
+- [API Gateways and Service Discovery](https://computer-science.site/system-design/api-gateway): One front door for many services, and an address book that is always up to date.
+- [Designing a Search System](https://computer-science.site/system-design/search-system): How a site finds the best ten results among millions of items in a fraction of a second.
+- [Designing a URL Shortener](https://computer-science.site/system-design/url-shortener): Turning a long link into a short one, and sending billions of clicks to the right place.
+- [Designing a News Feed](https://computer-science.site/system-design/news-feed): Showing each person recent posts from everyone they follow, quickly and in a good order.
+- [Designing a Chat System](https://computer-science.site/system-design/chat-system): Delivering messages in order, within moments, to people who may be offline.
+- [Designing a File Storage and Sync Service](https://computer-science.site/system-design/file-storage-system): Keeping folders in step on many devices without sending or storing the same bytes twice.
+- [Idempotency and Payment Design](https://computer-science.site/system-design/payment-idempotency): Making sure that a customer who presses pay twice is charged once.
+- [Reliability Patterns: Retries, Breakers, and Bulkheads](https://computer-science.site/system-design/resilience-patterns): Small rules in the calling code that keep one sick service from bringing down the rest.
+
+## Parallel Computing
+
+- [Parallel Computing and Amdahl's Law](https://computer-science.site/parallel/parallel-computing): Using many processors on one problem, and the limit set by the part that cannot be split.
+- [Memory Models and Atomics](https://computer-science.site/parallel/memory-models): What one thread is guaranteed to see of another thread's writes, and in what order.
+- [Lock-Free Programming](https://computer-science.site/parallel/lock-free): Coordinating threads with atomic operations, so that no stalled thread can block the others.
+- [GPU Computing](https://computer-science.site/parallel/gpu-computing): Thousands of simple cores that do the same operation on large amounts of data.
+- [Message Passing and MPI](https://computer-science.site/parallel/message-passing): Parallel processes that share nothing and work together by sending messages.
+- [OpenMP: Sharing Loops Among Threads](https://computer-science.site/parallel/openmp-programming): Compiler directives that split a loop across threads which share one memory.
+- [Message Passing with MPI](https://computer-science.site/parallel/message-passing-mpi): Processes with separate memories that cooperate only by sending and receiving messages.
+- [Strong and Weak Scaling: Amdahl and Gustafson](https://computer-science.site/parallel/gustafson-scaling): Two ways to judge a parallel program: same problem faster, or bigger problem in the same time.
+- [Parallel Patterns: Map, Reduce, and Scan](https://computer-science.site/parallel/parallel-patterns): A few standard shapes of computation that split safely across many workers.
+- [Task Graphs and Work Stealing](https://computer-science.site/parallel/work-stealing): Describing work as dependent tasks and letting idle workers take tasks from busy ones.
+- [Parallel Sorting: Sample Sort and Bitonic Networks](https://computer-science.site/parallel/parallel-sorting): Sorting with many processors by splitting keys into ranges or by a fixed network of comparisons.
+- [SIMD: One Instruction, Many Values](https://computer-science.site/parallel/simd-programming): Processor instructions that do the same operation on several values at once.
+- [Performance Tuning and False Sharing](https://computer-science.site/parallel/false-sharing): Threads that use different variables slow each other down because the variables share a cache line.
+
+## Artificial Intelligence
+
+- [Intelligent Agents](https://computer-science.site/ai/intelligent-agents): Programs that observe their surroundings, choose an action, and are judged by the result.
+- [Search Problems and Uninformed Search](https://computer-science.site/ai/uninformed-search): Turning a problem into states and moves, then exploring without any hint of where the goal is.
+- [A* and Heuristic Search](https://computer-science.site/ai/a-star-search): Finding the cheapest path quickly by adding what you have spent to what you expect to spend.
+- [Minimax and Alpha–Beta Pruning](https://computer-science.site/ai/game-playing): Choosing a move by assuming that your opponent will reply with their best one.
+- [Constraint Satisfaction Problems](https://computer-science.site/ai/constraint-satisfaction): Giving values to variables so that every rule is satisfied, and using the rules to avoid useless guesses.
+- [Knowledge Representation and Reasoning](https://computer-science.site/ai/knowledge-representation): Writing down facts and rules so that a machine can derive new facts from them.
+- [Bayesian Networks](https://computer-science.site/ai/bayesian-networks): A graph of causes and effects that lets you reason with uncertain evidence.
+- [Local Search and Genetic Algorithms](https://computer-science.site/ai/local-search): Improving one complete answer step by step, when only the result matters and not the path.
+- [Inference in Bayesian Networks: Elimination and Sampling](https://computer-science.site/ai/probabilistic-inference): Computing the chance of a hidden cause, exactly if you can and by sampling if you cannot.
+- [Planning and Markov Decision Processes](https://computer-science.site/ai/markov-decision-processes): Choosing actions when their results are uncertain and rewards come later.
+- [Designing Good Heuristics](https://computer-science.site/ai/heuristic-design): Building distance estimates that guide search without breaking its guarantees.
+- [Automated Planning](https://computer-science.site/ai/automated-planning): Finding a sequence of actions that turns the current situation into a wanted one.
+- [Proof by Resolution](https://computer-science.site/ai/resolution-proofs): One simple rule that can prove any true consequence by finding a contradiction.
+- [Expert Systems and Rule Chaining](https://computer-science.site/ai/expert-systems): Programs that store an expert's knowledge as if-then rules and reason with them.
+- [Fuzzy Logic](https://computer-science.site/ai/fuzzy-logic): Logic in which a statement can be partly true, such as fairly warm.
+- [Hidden Markov Models](https://computer-science.site/ai/hidden-markov-models): Working out hidden states from noisy signals that depend on them over time.
+- [Decision Theory: Acting under Uncertainty](https://computer-science.site/ai/decision-theory): Choosing the action with the best average outcome, measured by what you truly value.
+- [Multi-Agent Systems and Game Theory](https://computer-science.site/ai/game-theory-agents): Predicting what happens when several decision makers affect each other.
+- [AI Ethics and Safety](https://computer-science.site/ai/ai-safety-ethics): Making AI systems that do what people intend, treat them fairly, and fail safely.
+
+## Machine Learning
+
+- [What Is Machine Learning?](https://computer-science.site/ml/machine-learning-basics): Letting a program find the rule from examples when nobody can write the rule down.
+- [Linear Regression](https://computer-science.site/ml/linear-regression): Drawing the straight line that best fits the data, and knowing what "best" means.
+- [Logistic Regression](https://computer-science.site/ml/logistic-regression): Turning a weighted sum into a probability, for yes-or-no questions.
+- [Gradient Descent](https://computer-science.site/ml/gradient-descent): Reaching the bottom of a valley in the fog by always stepping downhill.
+- [Overfitting and Regularization](https://computer-science.site/ml/overfitting): When a model memorizes its examples in place of learning from them, and how to prevent it.
+- [Evaluating Models: Precision, Recall, and ROC](https://computer-science.site/ml/model-evaluation): Why 99% accuracy can be useless, and which numbers to use then.
+- [Decision Trees and Random Forests](https://computer-science.site/ml/decision-trees): A flow chart learned from data, and why a crowd of them does better than one.
+- [Naive Bayes](https://computer-science.site/ml/naive-bayes): Classifying with Bayes' theorem and one bold simplification.
+- [k-Nearest Neighbors and Support Vector Machines](https://computer-science.site/ml/support-vector-machines): Two geometric classifiers: ask the nearest examples, or draw the widest possible border.
+- [Clustering and k-Means](https://computer-science.site/ml/clustering): Finding groups in data that nobody has labeled.
+- [Principal Component Analysis](https://computer-science.site/ml/dimensionality-reduction): Describing data with fewer numbers while keeping most of what makes the items differ.
+- [Neural Networks](https://computer-science.site/ml/neural-networks): Layers of simple units that together can represent almost any function.
+- [Backpropagation](https://computer-science.site/ml/backpropagation): Working out how much each weight contributed to the error, in one pass backwards.
+- [Convolutional Networks and Computer Vision](https://computer-science.site/ml/convolutional-networks): Small filters that slide over an image and find the same pattern wherever it appears.
+- [Transformers and Language Models](https://computer-science.site/ml/transformers): Networks in which every word looks at every other word to decide what it means.
+- [Reinforcement Learning](https://computer-science.site/ml/reinforcement-learning): Learning what to do from rewards, with nobody saying which action was right.
+- [Supervised, Unsupervised, and Other Kinds of Learning](https://computer-science.site/ml/learning-paradigms): Choosing a method by asking what kind of feedback your data contains.
+- [Feature Engineering and Scaling](https://computer-science.site/ml/feature-engineering): Turning raw data into inputs that make the pattern easy to learn.
+- [Cross-Validation and Hyperparameter Tuning](https://computer-science.site/ml/cross-validation): Letting every example take a turn as the exam, and tuning without fooling yourself.
+- [The Bias–Variance Trade-off](https://computer-science.site/ml/bias-variance): Why a model can be wrong in two different ways, and why curing one can worsen the other.
+- [Ridge, Lasso, and Elastic Net](https://computer-science.site/ml/ridge-lasso): Charging a price for large weights so that a linear model stays calm.
+- [Multi-Class Classification and Softmax](https://computer-science.site/ml/multiclass-classification): Choosing one of many labels, with probabilities that add up to one.
+- [Linear Discriminant Analysis](https://computer-science.site/ml/linear-discriminant-analysis): Finding the direction along which the classes stand furthest apart for their spread.
+- [Kernels and the Kernel Trick](https://computer-science.site/ml/kernel-methods): Drawing curved boundaries with a straight-line method by changing how similarity is measured.
+- [Ensembles: Bagging, Boosting, and Stacking](https://computer-science.site/ml/boosting): Combining many weak models so that each one repairs what the others missed.
+- [Hierarchical Clustering](https://computer-science.site/ml/hierarchical-clustering): Merging the closest groups step by step, and keeping the whole family tree.
+- [Gaussian Mixtures and the EM Algorithm](https://computer-science.site/ml/gaussian-mixtures): Soft clustering: every point belongs a little to every group.
+- [Anomaly Detection](https://computer-science.site/ml/anomaly-detection): Spotting the rare event when you have hardly any examples of it.
+- [Time Series Forecasting](https://computer-science.site/ml/time-series-forecasting): Predicting the next values of something measured again and again over time.
+- [Fairness in Machine Learning](https://computer-science.site/ml/fairness-in-ml): Checking whether a model's mistakes fall more heavily on some people than on others.
+- [Interpreting Models: Importance and Shapley Values](https://computer-science.site/ml/model-interpretability): Asking a model why it decided this way, and knowing how far to trust the answer.
+- [Putting a Model into Production](https://computer-science.site/ml/ml-in-production): Everything between a good notebook and a model that people can rely on every day.
+- [Data Cleaning and Class Imbalance](https://computer-science.site/ml/data-cleaning-imbalance): Repairing messy data and learning from examples where one class is rare.
+- [Association Rules and Apriori](https://computer-science.site/ml/association-rules): Finding items that appear together more often than chance would explain.
+- [Learning from Few Labels: Semi- and Self-Supervision](https://computer-science.site/ml/semi-supervised-learning): Using plenty of unlabeled data to help a model that has only a few labeled examples.
+- [Multi-Armed Bandits](https://computer-science.site/ml/multi-armed-bandits): Learning which option is best while already using the options.
+- [Q-Learning Worked Step by Step](https://computer-science.site/ml/q-learning): Learning how good each action is in each state from trial and error alone.
+- [Policy Gradients](https://computer-science.site/ml/policy-gradients): Improving behavior directly by making actions that led to good results more likely.
+
+## Deep Learning
+
+- [Optimizers: Momentum, Adam, and Learning Rate Schedules](https://computer-science.site/deep-learning/optimizers): Smarter ways to step downhill when the slope is noisy and uneven.
+- [Dropout and Weight Initialization](https://computer-science.site/deep-learning/dropout): Starting weights at a sensible size, and switching units off at random so none is indispensable.
+- [Batch and Layer Normalization](https://computer-science.site/deep-learning/batch-normalization): Rescaling the numbers inside a network so that each layer receives inputs of a steady size.
+- [Residual Networks and Skip Connections](https://computer-science.site/deep-learning/residual-networks): Letting each block add a small correction to its input, so that very deep networks can learn.
+- [Recurrent Networks, LSTM, and GRU](https://computer-science.site/deep-learning/recurrent-networks): Reading a sequence one step at a time while carrying a memory forward.
+- [Autoencoders and Variational Autoencoders](https://computer-science.site/deep-learning/autoencoders): Squeezing data through a narrow code and rebuilding it, to learn what matters.
+- [Generative Adversarial Networks](https://computer-science.site/deep-learning/generative-adversarial-networks): A forger and a detective train against each other until the forgeries pass.
+- [Diffusion Models](https://computer-science.site/deep-learning/diffusion-models): Learning to remove a little noise, then starting from pure noise and repeating.
+- [Activation Functions](https://computer-science.site/deep-learning/activation-functions): The small nonlinear step after each neuron that lets a network learn curved patterns.
+- [Loss Functions](https://computer-science.site/deep-learning/loss-functions): The single number that tells a model how wrong it is.
+- [Transfer Learning](https://computer-science.site/deep-learning/transfer-learning): Starting from a model that already learned a related task instead of from zero.
+- [Graph Neural Networks](https://computer-science.site/deep-learning/graph-neural-networks): Neural networks that learn from things and the links between them.
+- [Deep Reinforcement Learning: Deep Q-Networks](https://computer-science.site/deep-learning/deep-q-networks): Replacing the table of action values with a neural network that can read raw input.
+- [Model Compression: Pruning, Quantization, Distillation](https://computer-science.site/deep-learning/model-compression): Making a trained network smaller and faster while keeping most of its accuracy.
+
+## Natural Language Processing
+
+- [N-gram Language Models and Smoothing](https://computer-science.site/nlp/ngram-models): Predicting the next word by counting what followed the last few words before.
+- [Word Embeddings](https://computer-science.site/nlp/word-embeddings): Giving each word a list of numbers so that similar words lie close together.
+- [Sequence Labeling: Parts of Speech, Names, and Viterbi](https://computer-science.site/nlp/sequence-labeling): Giving every word a tag, while making sure the tags make sense together.
+- [Syntax and Dependency Parsing](https://computer-science.site/nlp/dependency-parsing): Finding which word depends on which, so a program knows who did what to whom.
+- [Machine Translation and BLEU](https://computer-science.site/nlp/machine-translation): Reading a sentence in one language, writing it in another, and measuring how close you came.
+- [Text Preprocessing](https://computer-science.site/nlp/text-preprocessing): Turning raw, messy text into clean, consistent units that a program can count.
+- [Text Classification and Sentiment](https://computer-science.site/nlp/text-classification): Assigning a label such as spam, sports, or positive to a piece of text.
+- [Question Answering](https://computer-science.site/nlp/question-answering): Giving a direct answer to a question instead of a list of documents.
+- [Speech Recognition](https://computer-science.site/nlp/speech-recognition): Turning recorded speech into written words.
+
+## Large Language Models
+
+- [Tokenization and Byte-Pair Encoding](https://computer-science.site/llm/tokenization): Cutting text into reusable pieces, so that any word can be written with a fixed vocabulary.
+- [Multi-Head Attention and Causal Masks](https://computer-science.site/llm/multi-head-attention): Several attention patterns side by side, with a mask that hides the future.
+- [Pretraining and Scaling Laws](https://computer-science.site/llm/pretraining): Learning language by guessing the next token over a vast amount of text.
+- [Fine-Tuning and LoRA](https://computer-science.site/llm/fine-tuning): Teaching a pretrained model a new habit without paying for a new model.
+- [Learning from Human Preferences: RLHF and DPO](https://computer-science.site/llm/preference-tuning): Turning "I like this answer better" into a training signal.
+- [Text Generation: Greedy, Temperature, and Top-p](https://computer-science.site/llm/decoding-strategies): How a list of probabilities becomes an actual sentence.
+- [Fast Inference: KV Cache, Quantization, and Speculation](https://computer-science.site/llm/kv-cache): Remembering past work so that each new token costs one step and not a full reread.
+- [Tool Use and Language Model Agents](https://computer-science.site/llm/llm-agents): A language model in a loop that can call tools, read the results, and decide what to do next.
+- [Evaluating Language Models and Hallucination](https://computer-science.site/llm/llm-evaluation): Finding out whether fluent answers are also right, and how sure you can be.
+- [Prompting Language Models](https://computer-science.site/llm/prompt-design): Writing instructions and examples so that a language model does the task you mean.
+- [Context Windows and Long Context](https://computer-science.site/llm/long-context): How much text a model can consider at once, and what a longer limit costs.
+- [Mixture of Experts](https://computer-science.site/llm/mixture-of-experts): A large model in which each token uses only a few of many sub-networks.
+- [Serving Language Models: Batching and Memory](https://computer-science.site/llm/llm-serving): Running a language model for many users quickly without wasting the hardware.
+- [Safety and Alignment of Language Models](https://computer-science.site/llm/llm-safety): Keeping a language model helpful, honest, and hard to misuse.
+- [Multimodal Models](https://computer-science.site/llm/multimodal-models): Models that understand text together with images, sound, or video.
+
+## Computer Vision
+
+- [Corners, SIFT, and RANSAC](https://computer-science.site/vision/image-features): Finding points that can be recognized again in another photo, and trusting only matches that agree.
+- [Camera Models and Stereo Depth](https://computer-science.site/vision/camera-geometry): How a 3D point lands on a pixel, and how two views bring back the lost depth.
+- [Object Detection](https://computer-science.site/vision/object-detection): Saying what is in an image and drawing a box around each thing.
+- [Image Segmentation](https://computer-science.site/vision/image-segmentation): Giving every pixel a label, so that shapes have exact outlines.
+- [Vision Transformers](https://computer-science.site/vision/vision-transformers): Cutting an image into patches and reading them like the words of a sentence.
+- [Self-Supervised and Contrastive Learning](https://computer-science.site/vision/contrastive-learning): Learning to see without labels by asking which two pictures belong together.
+- [Edge Detection and Image Filtering](https://computer-science.site/vision/edge-detection): Finding the places in an image where brightness changes sharply.
+- [Optical Flow and Object Tracking](https://computer-science.site/vision/optical-flow): Measuring how things move from one video frame to the next.
+- [3D Reconstruction from Images](https://computer-science.site/vision/structure-from-motion): Building a 3D model of a scene from ordinary photos taken at different places.
+- [Face Recognition and Pose Estimation](https://computer-science.site/vision/pose-estimation): Locating body joints or facial points, and comparing faces as vectors.
+
+## Search & Recommendation
+
+- [Inverted Indexes and Boolean Search](https://computer-science.site/ir/inverted-index): The index at the back of a book, built for billions of pages.
+- [Ranking Text: TF-IDF and BM25](https://computer-science.site/ir/tf-idf-bm25): Ranking pages by words that are frequent here and rare elsewhere.
+- [Evaluating Search: MAP, MRR, and nDCG](https://computer-science.site/ir/ranking-evaluation): Measuring whether the good results are near the top, where people look.
+- [Vector Search and Nearest Neighbors](https://computer-science.site/ir/vector-search): Finding items with a similar meaning among millions, without checking them all.
+- [Recommender Systems and Matrix Factorization](https://computer-science.site/ir/recommender-systems): Predicting what you will like from what similar people liked.
+- [Retrieval-Augmented Generation](https://computer-science.site/ir/retrieval-augmented-generation): Letting a language model look things up before it answers.
+- [PageRank and Link Analysis](https://computer-science.site/ir/pagerank): Measuring how important a page is by who links to it.
+- [Web Crawling](https://computer-science.site/ir/web-crawling): Collecting pages automatically by following links, politely and without repeats.
+- [Query Understanding](https://computer-science.site/ir/query-understanding): Working out what a searcher means before looking anything up.
+- [Learning to Rank](https://computer-science.site/ir/learning-to-rank): Training a model to put the best results in the best order.
+
+## Robotics
+
+- [Forward and Inverse Kinematics](https://computer-science.site/robotics/robot-kinematics): From joint angles to the position of the hand, and back again.
+- [Feedback and PID Control](https://computer-science.site/robotics/pid-control): Steering by the present error, the past error, and where the error is heading.
+- [State Estimation and the Kalman Filter](https://computer-science.site/robotics/kalman-filter): Blending a prediction with a noisy measurement, each trusted by how certain it is.
+- [Mapping and SLAM](https://computer-science.site/robotics/slam): Drawing a map while working out where you are on it.
+- [Motion Planning: Configuration Space, PRM, and RRT](https://computer-science.site/robotics/motion-planning): Finding a path that a whole robot can follow without hitting anything.
+- [Robot Sensors and Perception](https://computer-science.site/robotics/robot-perception): How robots measure the world and turn noisy signals into a usable picture.
+- [Path Following and Mobile Robot Control](https://computer-science.site/robotics/path-following): Steering a robot so that it stays on a planned path.
+- [The Robot Operating System (ROS)](https://computer-science.site/robotics/robot-operating-system): A common framework that lets many small robot programs talk to each other.
+- [Manipulation and Grasping](https://computer-science.site/robotics/robot-grasping): Picking up objects by choosing contact points and forces that hold them firmly.
+
+## Computer Graphics
+
+- [The Graphics Pipeline](https://computer-science.site/graphics/graphics-pipeline): How triangles in a 3D world become colored pixels on your screen, 60 times a second.
+- [Transformations and Homogeneous Coordinates](https://computer-science.site/graphics/transformations-3d): Moving, turning, and resizing objects with matrices, and why 3D graphics uses four numbers per point.
+- [Ray Tracing](https://computer-science.site/graphics/ray-tracing): Following light backwards from the eye, to get shadows, mirrors, and glass that look real.
+- [Image Processing](https://computer-science.site/graphics/image-processing): Treating a picture as a grid of numbers, and changing it with simple arithmetic.
+- [Rasterization, Lines, and Clipping](https://computer-science.site/graphics/rasterization-clipping): Turning exact shapes into pixels, and cutting off what lies outside the view.
+- [Lighting and Shading Models](https://computer-science.site/graphics/shading-models): Simple formulas that turn light direction, surface direction, and view into brightness.
+- [Curves, Meshes, and Animation](https://computer-science.site/graphics/curves-surfaces): Describing smooth shapes with a few points, and moving them over time.
+- [Rasterization: Turning Triangles into Pixels](https://computer-science.site/graphics/rasterization): Deciding which pixels a line or triangle covers, and what value each pixel gets.
+- [2D Transforms and Clipping](https://computer-science.site/graphics/transforms-clipping-2d): Moving, turning, and scaling flat shapes, then cutting off what falls outside the window.
+- [Cameras, Viewing, and Projection](https://computer-science.site/graphics/projection-viewing): Moving a 3D world in front of a virtual camera and flattening it onto the screen.
+- [Textures and Filtering](https://computer-science.site/graphics/texture-mapping): Wrapping images around surfaces and sampling them without blur or shimmer.
+- [Hidden Surfaces and the Depth Buffer](https://computer-science.site/graphics/depth-buffer): Keeping, for every pixel, the distance of the closest thing drawn so far.
+- [Bezier Curves and Splines](https://computer-science.site/graphics/bezier-splines): Smooth curves shaped by a few control points.
+- [Color Science and Color Spaces](https://computer-science.site/graphics/color-spaces): Describing colors with numbers in a way that matches eyes, screens, and light.
+- [Computer Animation: Keyframes and Skeletons](https://computer-science.site/graphics/computer-animation): Creating motion from a few key poses, a skeleton, or the laws of physics.
+- [Shaders: Small Programs on the GPU](https://computer-science.site/graphics/shader-programming): Short programs that run once for every vertex or pixel, thousands at a time.
+- [Physically Based Rendering](https://computer-science.site/graphics/physically-based-rendering): Materials that obey the physics of light, so they look right under any lighting.
+- [Game Loops and Collision Detection](https://computer-science.site/graphics/collision-detection): Updating a game world in steady steps and finding out which objects touch.
+
+## Reasoning & Aptitude
+
+- [Percentages and Ratios](https://computer-science.site/aptitude/percentages-ratios): Comparing quantities by scale, and chaining changes without losing track of the base.
+- [Averages and Mixtures](https://computer-science.site/aptitude/averages-mixtures): Weighted averages, and finding the blend that hits a target.
+- [Time and Work](https://computer-science.site/aptitude/time-and-work): Adding rates of work, for people, pipes, and machines.
+- [Speed, Distance, and Time](https://computer-science.site/aptitude/speed-distance): Relative speed, average speed, trains, and boats.
+- [Number Properties](https://computer-science.site/aptitude/number-properties): Divisors, remainders, last digits, and factorials.
+- [Probability Puzzles](https://computer-science.site/aptitude/probability-puzzles): Counting equally likely cases, and updating them when you learn something.
+- [Data Interpretation](https://computer-science.site/aptitude/data-interpretation): Reading tables and charts accurately, and not concluding more than they show.
+- [Logical Deduction](https://computer-science.site/aptitude/logical-deduction): Finding what must be true from arrangements, conditions, and statements.
+- [Spatial Reasoning](https://computer-science.site/aptitude/spatial-reasoning): Folding, cutting, rotating, and counting shapes without drawing every step.
+- [Reading and Grammar](https://computer-science.site/aptitude/reading-and-grammar): Finding what a passage really says, and spotting errors in a sentence.
+- [Interest, Profit, and Discount](https://computer-science.site/aptitude/interest-profit): Percentages applied to money: what you earn, what you owe, and what you save.
+- [Clocks and Calendars](https://computer-science.site/aptitude/clocks-calendars): Puzzles about the angles of clock hands and the weekday of a date.
+- [Seating Arrangements](https://computer-science.site/aptitude/seating-arrangements): Placing people in a row or circle so that every clue holds, or counting the ways.
+- [Number Series and Coding Puzzles](https://computer-science.site/aptitude/number-series-coding): Finding the hidden rule in a row of numbers or in a coded word.
+- [Family Relation Puzzles](https://computer-science.site/aptitude/blood-relations): Working out how two people are related from a chain of clues.
+- [Syllogisms](https://computer-science.site/aptitude/syllogisms): Deciding what must follow from statements such as all, some, and no.
+- [Sets and Venn Puzzles](https://computer-science.site/aptitude/venn-puzzles): Counting people in overlapping groups by drawing circles.
+- [Vocabulary and Sentence Completion](https://computer-science.site/aptitude/sentence-completion): Choosing the word that fits the meaning, tone, and grammar of a sentence.
+- [Geometry and Mensuration](https://computer-science.site/aptitude/mensuration): Finding lengths, areas, and volumes of common shapes.

@@ -1,0 +1,2194 @@
+{
+ "lessons": [
+  {
+   "slug": "finite-automata",
+   "section": "theory",
+   "title": "Finite Automata",
+   "summary": "Machines with a fixed number of states and no other memory.",
+   "level": "beginner",
+   "prereqs": [
+    "sets-relations"
+   ],
+   "related": [
+    "regular-expressions",
+    "nfa",
+    "lexical-analysis"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A deterministic finite automaton (DFA) has a finite set of states, an alphabet, one start state, a set of accepting states, and exactly one transition per state and symbol. It accepts a string if reading it ends in an accepting state.",
+   "why": "Text search, lexical analysis, and protocol controllers all run on finite automata, using constant memory and one step per symbol.",
+   "mental": "The state is everything the machine remembers. Design a DFA by asking what you must know about the input so far.",
+   "points": [
+    "Exactly one transition for every (state, symbol) pair, including those that lead to a dead state.",
+    "The languages accepted by DFAs are exactly the regular languages.",
+    "To accept the complement, swap accepting and non-accepting states in a complete DFA.",
+    "The product construction runs two DFAs together to recognize an intersection or a union.",
+    "Every regular language has a unique minimal DFA, apart from the names of the states.",
+    "Myhill–Nerode: the minimal DFA has one state per class of strings that no suffix can tell apart."
+   ],
+   "steps": [
+    "Binary numbers divisible by 3: let the state be the remainder so far.",
+    "Reading bit b moves from r to (2r + b) mod 3.",
+    "Start and accept at 0.",
+    "For 110 (6): 0 → 1 → 0 → 0, accepted."
+   ],
+   "usage": [
+    "Lexers and text search",
+    "Hardware and protocol controllers"
+   ],
+   "mistakes": [
+    "Leaving out the dead state and then complementing.",
+    "Trying to count without a limit. A DFA with n states cannot tell apart more than n situations."
+   ],
+   "interview": [
+    {
+     "q": "How many states does the minimal DFA for \"length divisible by 5\" have?",
+     "a": "Five, one for each remainder.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you minimize a DFA?",
+     "a": "Remove unreachable states, then repeatedly split groups of states that behave differently. The remaining groups become the states.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "nfa",
+   "section": "theory",
+   "title": "Nondeterministic Finite Automata",
+   "summary": "Automata that may follow several paths at once, yet are no more powerful than DFAs.",
+   "level": "intermediate",
+   "prereqs": [
+    "finite-automata"
+   ],
+   "related": [
+    "regular-expressions"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A nondeterministic finite automaton can have zero, one, or many moves for a symbol, and may move on ε without reading anything. It accepts if at least one path ends in an accepting state.",
+   "why": "NFAs are far easier to construct from patterns, and any NFA can be converted to a DFA for fast execution.",
+   "mental": "Put a token on every state you could be in. On each symbol move all the tokens. Accept if any token rests on an accepting state.",
+   "points": [
+    "Every NFA has an equivalent DFA, built by the subset construction.",
+    "An n-state NFA may need up to 2ⁿ DFA states, and that bound can be reached.",
+    "ε-closure of a state: everything reachable using only ε moves.",
+    "Swapping accepting states does not complement an NFA. Convert it to a DFA first.",
+    "Simulating an NFA directly takes O(n²) per symbol for n states in the worst case."
+   ],
+   "steps": [
+    "A nondeterministic finite automaton can have zero, one, or many moves for a symbol, and may move on ε without reading anything.",
+    "\"The third symbol from the end is 1\" needs 4 NFA states: guess that this 1 is the one, then read two more symbols.",
+    "The minimal DFA needs 2³ = 8 states, because it must remember the last three symbols."
+   ],
+   "usage": [
+    "Regular-expression engines",
+    "Constructing lexers"
+   ],
+   "mistakes": [
+    "Rejecting because one path fails. Only one path has to succeed.",
+    "Forgetting to take the ε-closure after each move in the subset construction."
+   ],
+   "interview": [
+    {
+     "q": "Are NFAs more powerful than DFAs?",
+     "a": "No. They accept the same class, the regular languages, but can be exponentially smaller.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Which subsets are accepting in the constructed DFA?",
+     "a": "Every subset that contains at least one accepting NFA state.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "regular-expressions",
+   "section": "theory",
+   "title": "Regular Expressions",
+   "summary": "An algebra of union, concatenation, and star that describes exactly the regular languages.",
+   "level": "beginner",
+   "prereqs": [
+    "finite-automata"
+   ],
+   "related": [
+    "nfa",
+    "regular-language-properties",
+    "lexical-analysis"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A regular expression is built from symbols, ε, and ∅ using union (+), concatenation, and Kleene star. By Kleene's theorem, regular expressions, DFAs, and NFAs all describe the same languages.",
+   "why": "They are a compact, readable way to specify tokens, input formats, and search patterns.",
+   "mental": "A recipe for generating strings: choose, append, or repeat any number of times, including zero.",
+   "points": [
+    "Precedence: star first, then concatenation, then union.",
+    "∅* = {ε}, ε + RR* = R*, and (R*)* = R*.",
+    "(P + Q)* = (P*Q*)* = (P* + Q*)*.",
+    "P(QP)* = (PQ)*P.",
+    "Arden's lemma: if P does not contain ε, then R = Q + RP has the unique solution R = QP*.",
+    "Thompson's construction converts an expression into an NFA of linear size."
+   ],
+   "steps": [
+    "A regular expression is built from symbols, ε, and ∅ using union (+), concatenation, and Kleene star.",
+    "By Kleene's theorem, regular expressions, DFAs, and NFAs all describe the same languages.",
+    "Strings over {a, b} with an even number of a's: (b + ab*a)*. Each visit to a must be paired with a later a, with any number of b's in between."
+   ],
+   "usage": [
+    "Input validation and text search",
+    "Token definitions in compilers"
+   ],
+   "mistakes": [
+    "Reading a + b* as (a + b)*.",
+    "Assuming the regular expressions in programming languages are regular. Backreferences go beyond regular languages."
+   ],
+   "interview": [
+    {
+     "q": "Write an expression for binary strings with no two consecutive 1s.",
+     "a": "(0 + 10)*(1 + ε).",
+     "level": "beginner"
+    },
+    {
+     "q": "Is (a + b)* the same as a* + b*?",
+     "a": "No. The first includes ab, and the second does not.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "regular-language-properties",
+   "section": "theory",
+   "title": "Closure Properties of Regular Languages",
+   "summary": "Which operations keep a language regular, and which questions about it can always be answered.",
+   "level": "intermediate",
+   "prereqs": [
+    "regular-expressions"
+   ],
+   "related": [
+    "pumping-lemma",
+    "context-free-properties"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "The class of regular languages is closed under an operation if applying it to regular languages always yields a regular language. Regular languages are closed under all the common operations.",
+   "why": "Closure gives short proofs that a language is regular, or that it is not, without constructing any machine.",
+   "mental": "Regular languages are a sealed room: the usual operations cannot take you out of it.",
+   "points": [
+    "Closed under union, intersection, complement, concatenation, star, reversal, and difference.",
+    "Also closed under homomorphism, inverse homomorphism, and quotient.",
+    "Not closed under infinite union: every {aⁿbⁿ} for a single n is finite, but their union is not regular.",
+    "Every finite language is regular.",
+    "Membership, emptiness, finiteness, and equivalence are all decidable.",
+    "Subsets of regular languages need not be regular: every language is a subset of Σ*."
+   ],
+   "steps": [
+    "Show that L = {w : equal numbers of a's and b's} is not regular.",
+    "If it were, L ∩ a*b* would be regular too.",
+    "But that is {aⁿbⁿ}, which is not regular.",
+    "So L is not regular."
+   ],
+   "usage": [
+    "Comparing and combining patterns",
+    "Model checking"
+   ],
+   "mistakes": [
+    "Concluding that the intersection of a regular and a non-regular language must be non-regular. Intersecting with ∅ gives ∅.",
+    "Assuming a subset or superset inherits regularity."
+   ],
+   "interview": [
+    {
+     "q": "How do you decide whether two DFAs are equivalent?",
+     "a": "Build the DFA for the symmetric difference and check that no accepting state is reachable. Alternatively, minimize both and compare.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you test whether a DFA accepts infinitely many strings?",
+     "a": "Look for a cycle that is reachable from the start and can reach an accepting state.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "pumping-lemma",
+   "section": "theory",
+   "title": "Pumping Lemma",
+   "summary": "Long strings in a regular language must contain a repeatable piece, a fact used to prove non-regularity.",
+   "level": "advanced",
+   "prereqs": [
+    "regular-language-properties"
+   ],
+   "related": [
+    "context-free-properties"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "If L is regular, there is a length p such that every string w in L with |w| ≥ p splits as w = xyz with |xy| ≤ p, |y| ≥ 1, and xyⁱz in L for every i ≥ 0.",
+   "why": "It is the standard tool for proving that no finite automaton can recognize a language.",
+   "mental": "A walk longer than the number of rooms must revisit one. The loop between the two visits can be walked any number of times.",
+   "points": [
+    "The proof uses the pigeonhole principle on states.",
+    "It is a game: the opponent picks p, you pick w, the opponent picks the split, and you pick i.",
+    "Your w must have length at least p and must belong to L.",
+    "The condition |xy| ≤ p lets you control which symbols y contains.",
+    "The lemma is necessary, not sufficient. Some non-regular languages also satisfy it.",
+    "For context-free languages the split is uvxyz, with v and y pumped together."
+   ],
+   "steps": [
+    "If L is regular, there is a length p such that every string w in L with |w| ≥ p splits as w = xyz with |xy| ≤ p, |y| ≥ 1, and xyⁱz in L for every i ≥ 0.",
+    "L = {aⁿbⁿ}. Given p, choose w = aᵖbᵖ. Since |xy| ≤ p, y consists only of a's.",
+    "Pumping with i = 2 gives more a's than b's, which is not in L. So L is not regular."
+   ],
+   "usage": [
+    "Showing that a format needs more than a regular expression",
+    "Knowing when a real parser is required"
+   ],
+   "mistakes": [
+    "Choosing the split yourself. The argument must defeat every permitted split.",
+    "Using the lemma to prove that a language is regular."
+   ],
+   "interview": [
+    {
+     "q": "Which string would you choose for palindromes?",
+     "a": "aᵖbaᵖ: pumping the leading a's breaks the symmetry.",
+     "level": "advanced"
+    },
+    {
+     "q": "How else can you prove a language non-regular?",
+     "a": "With Myhill–Nerode, by exhibiting infinitely many strings that suffixes can tell apart.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "context-free-grammars",
+   "section": "theory",
+   "title": "Context-Free Grammars",
+   "summary": "Rewriting rules that can describe nesting, such as brackets and programming-language syntax.",
+   "level": "intermediate",
+   "prereqs": [
+    "regular-expressions"
+   ],
+   "related": [
+    "pushdown-automata",
+    "parsing"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A context-free grammar has variables, terminals, a start symbol, and productions of the form A → α. A string belongs to the language if it can be derived from the start symbol.",
+   "why": "The syntax of programming languages is specified this way, and parsers are generated from it.",
+   "mental": "Each variable is a box to open. Whatever surrounds the box has no influence on what is inside, hence \"context-free\".",
+   "points": [
+    "A parse tree corresponds to exactly one leftmost and one rightmost derivation.",
+    "A grammar is ambiguous if some string has two different parse trees.",
+    "Some context-free languages are inherently ambiguous: every grammar for them is ambiguous.",
+    "Chomsky normal form allows only A → BC and A → a (and S → ε). A string of length n then takes 2n − 1 steps.",
+    "Greibach normal form allows only A → aα, so each step produces one terminal.",
+    "The CYK algorithm decides membership in O(n³) using Chomsky normal form."
+   ],
+   "steps": [
+    "E → E + E | E * E | id is ambiguous: id + id * id has two trees.",
+    "Layering fixes it: E → E + T | T, T → T * F | F, F → id.",
+    "Now * binds more tightly than +, and both associate to the left."
+   ],
+   "usage": [
+    "Specifying language syntax",
+    "Parser generators"
+   ],
+   "mistakes": [
+    "Confusing an ambiguous grammar with an ambiguous language. Another grammar may be unambiguous.",
+    "Eliminating ε-productions without adding the shortened alternatives."
+   ],
+   "interview": [
+    {
+     "q": "Give a grammar for balanced parentheses.",
+     "a": "S → (S)S | ε, which is also unambiguous.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can you always decide whether a grammar is ambiguous?",
+     "a": "No. Ambiguity of context-free grammars is undecidable.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "pushdown-automata",
+   "section": "theory",
+   "title": "Pushdown Automata",
+   "summary": "A finite automaton with a stack, which is exactly what context-free languages need.",
+   "level": "intermediate",
+   "prereqs": [
+    "context-free-grammars",
+    "stack-ds"
+   ],
+   "related": [
+    "context-free-properties",
+    "parsing"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A pushdown automaton (PDA) reads input, changes state, and pushes or pops a stack symbol on each move. Nondeterministic PDAs accept exactly the context-free languages.",
+   "why": "It is the theoretical model of a parser: the stack remembers which constructs remain open.",
+   "mental": "A stack of plates: push a plate for each opening bracket and remove one for each closing bracket.",
+   "points": [
+    "Acceptance by final state and by empty stack are equivalent for nondeterministic PDAs.",
+    "Deterministic PDAs are strictly weaker: they cannot recognize {wwᴿ}, although {wcwᴿ} is easy.",
+    "Deterministic context-free languages are closed under complement but not under union or intersection.",
+    "Every deterministic context-free language has an unambiguous grammar.",
+    "A second stack raises the power to that of a Turing machine.",
+    "Regular ⊂ deterministic context-free ⊂ context-free."
+   ],
+   "steps": [
+    "Recognize {aⁿbⁿ : n ≥ 1}. Push X for each a.",
+    "On the first b change state, and pop one X for each b.",
+    "Accept if the input ends exactly when all the X's are gone."
+   ],
+   "usage": [
+    "The model behind LL and LR parsers",
+    "Checking nested formats"
+   ],
+   "mistakes": [
+    "Assuming that nondeterminism adds nothing here. It does for PDAs, unlike for finite automata.",
+    "Trying to compare three counts with one stack, as in {aⁿbⁿcⁿ}."
+   ],
+   "interview": [
+    {
+     "q": "Why can't one stack recognize aⁿbⁿcⁿ?",
+     "a": "Matching b's against a's empties the stack, so nothing is left to check the number of c's.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What do two stacks give you?",
+     "a": "A Turing machine: the stacks represent the tape to the left and right of the head.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "context-free-properties",
+   "section": "theory",
+   "title": "Properties of Context-Free Languages",
+   "summary": "What context-free languages are closed under, and where the closure fails.",
+   "level": "advanced",
+   "prereqs": [
+    "pushdown-automata"
+   ],
+   "related": [
+    "regular-language-properties",
+    "chomsky-hierarchy"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "Context-free languages are closed under union, concatenation, and star, but not under intersection or complement. Several questions that are easy for regular languages become undecidable.",
+   "why": "It shows what a grammar cannot express, which is why compilers have a semantic phase after parsing.",
+   "mental": "Two stacks cannot be merged into one. Running two PDAs together needs both stacks, so intersection fails.",
+   "points": [
+    "Closed under union, concatenation, star, reversal, and homomorphism.",
+    "Not closed under intersection, complement, or difference.",
+    "The intersection of a context-free language with a regular one is context-free.",
+    "Decidable: membership, emptiness, and finiteness.",
+    "Undecidable: equality of two grammars, whether a grammar generates Σ*, ambiguity, and empty intersection.",
+    "Over a one-letter alphabet every context-free language is regular."
+   ],
+   "steps": [
+    "{aⁿbⁿcᵐ} and {aᵐbⁿcⁿ} are both context-free.",
+    "Their intersection is {aⁿbⁿcⁿ}, which is not.",
+    "So the class is not closed under intersection.",
+    "By De Morgan, closure under union then rules out closure under complement."
+   ],
+   "usage": [
+    "Deciding what belongs in a grammar",
+    "Separating syntax from semantic checks"
+   ],
+   "mistakes": [
+    "Assuming the complement of a context-free language is never context-free. It can be.",
+    "Declaring {aⁱbʲcᵏ : i = j or j = k} non-context-free. A PDA can guess which condition to check."
+   ],
+   "interview": [
+    {
+     "q": "Is {ww} context-free?",
+     "a": "No. A stack returns the first half reversed. Its complement, however, is context-free.",
+     "level": "advanced"
+    },
+    {
+     "q": "How do you test a grammar for emptiness?",
+     "a": "Mark the variables that can derive a terminal string, and check whether the start symbol is marked.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "turing-machines",
+   "section": "theory",
+   "title": "Turing Machines",
+   "summary": "A finite control with an unlimited tape: the standard definition of what can be computed.",
+   "level": "intermediate",
+   "prereqs": [
+    "pushdown-automata"
+   ],
+   "related": [
+    "undecidability",
+    "chomsky-hierarchy"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A Turing machine reads and writes symbols on an unbounded tape, moving one cell left or right according to its state. It may accept, reject, or run forever.",
+   "why": "The Church–Turing thesis holds that anything computable by an algorithm is computable by a Turing machine, so its limits apply to every computer.",
+   "mental": "A clerk with a rule book, a pencil, an eraser, and an endless roll of paper.",
+   "points": [
+    "Multiple tapes, nondeterminism, and a two-way infinite tape do not add power, only speed.",
+    "Decidable (recursive): some machine halts on every input with the right answer.",
+    "Recognizable (recursively enumerable): some machine accepts every member but may loop on non-members.",
+    "L is decidable exactly when both L and its complement are recognizable.",
+    "Decidable languages are closed under complement. Recognizable languages are not.",
+    "A universal Turing machine takes another machine's description as input and simulates it."
+   ],
+   "steps": [
+    "Decide {aⁿbⁿcⁿ}: cross off one a, one b, and one c on each pass.",
+    "Reject if a pass finds one missing.",
+    "Accept when everything is crossed off.",
+    "Each pass shortens the work, so it always halts."
+   ],
+   "usage": [
+    "Defining computability",
+    "Models for complexity classes"
+   ],
+   "mistakes": [
+    "Treating \"does not accept\" as \"rejects\". The machine may loop.",
+    "Thinking nondeterminism lets a Turing machine recognize more languages."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between recursive and recursively enumerable?",
+     "a": "A recursive language has a machine that always halts. A recursively enumerable one only guarantees halting on members.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Are recognizable languages closed under intersection?",
+     "a": "Yes. Run both machines one after the other and accept if both accept.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "undecidability",
+   "section": "theory",
+   "title": "Undecidability",
+   "summary": "Problems no algorithm can solve for every input, beginning with the halting problem.",
+   "level": "advanced",
+   "prereqs": [
+    "turing-machines"
+   ],
+   "related": [
+    "context-free-properties"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A problem is undecidable if no Turing machine answers it correctly and halts on every input. The halting problem, whether a given program stops on a given input, is the classic example.",
+   "why": "It explains why no tool can find every bug or prove every program correct automatically.",
+   "mental": "Suppose an oracle predicts what every program will do. Write a program that asks the oracle about itself and does the opposite.",
+   "points": [
+    "The halting problem is recognizable but not decidable. Its complement is not even recognizable.",
+    "To show that B is undecidable, reduce a known undecidable problem A to B.",
+    "If A reduces to B and B is decidable, then A is decidable.",
+    "Rice's theorem: every non-trivial property of the language a Turing machine recognizes is undecidable.",
+    "Rice's theorem does not cover properties of the machine itself, such as its number of states.",
+    "There are countably many Turing machines but uncountably many languages, so most languages are not recognizable."
+   ],
+   "steps": [
+    "Suppose H(P, x) decides halting.",
+    "Define D(P): if H(P, P) says \"halts\", loop forever; otherwise halt.",
+    "Now run D on itself.",
+    "If D(D) halts then H said it loops, and the reverse.",
+    "Either way H is wrong, so H cannot exist."
+   ],
+   "usage": [
+    "Knowing the limits of static analysis",
+    "Recognizing when an approximation is needed"
+   ],
+   "mistakes": [
+    "Reducing in the wrong direction. Reducing your problem to the halting problem proves nothing about its hardness.",
+    "Concluding that undecidable means unsolvable for every instance. Many individual cases are easy."
+   ],
+   "interview": [
+    {
+     "q": "Is \"does this program ever print 'hello'?\" decidable?",
+     "a": "No. A program could be altered to print it exactly when some other program halts.",
+     "level": "advanced"
+    },
+    {
+     "q": "Is \"does this machine halt within 1000 steps?\" decidable?",
+     "a": "Yes. Simulate it for 1000 steps and see.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "chomsky-hierarchy",
+   "section": "theory",
+   "title": "Chomsky Hierarchy",
+   "summary": "Four nested families of languages, each matched with a grammar type and a machine.",
+   "level": "beginner",
+   "prereqs": [
+    "finite-automata",
+    "context-free-grammars"
+   ],
+   "related": [
+    "turing-machines"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "The Chomsky hierarchy orders languages by the rules their grammars may use: regular (type 3), context-free (type 2), context-sensitive (type 1), and recursively enumerable (type 0). Each family strictly contains the one before.",
+   "why": "Placing a problem in the hierarchy tells you the simplest machine that can handle it.",
+   "mental": "Memory grows at each level: none beyond states, one stack, a tape as long as the input, and then an unlimited tape.",
+   "points": [
+    "Type 3: A → aB or A → a. Finite automaton.",
+    "Type 2: A → α. Pushdown automaton.",
+    "Type 1: rules that never shorten the string. Linear bounded automaton.",
+    "Type 0: unrestricted rules. Turing machine.",
+    "Recursive languages lie strictly between context-sensitive and recursively enumerable languages.",
+    "Complement: closed for types 3 and 1 and for recursive languages; not closed for types 2 and 0."
+   ],
+   "steps": [
+    "The Chomsky hierarchy orders languages by the rules their grammars may use: regular (type 3), context-free (type 2), context-sensitive (type 1), and recursively enumerable (type 0).",
+    "a*b* is regular. {aⁿbⁿ} is context-free but not regular. {aⁿbⁿcⁿ} is context-sensitive but not context-free.",
+    "The halting problem is recursively enumerable but not recursive."
+   ],
+   "usage": [
+    "Choosing a parsing approach",
+    "Classifying formal languages"
+   ],
+   "mistakes": [
+    "Forgetting that the families are nested. Every regular language is also context-free.",
+    "Mixing left-linear and right-linear rules and still calling the grammar regular."
+   ],
+   "interview": [
+    {
+     "q": "Which machine recognizes context-sensitive languages?",
+     "a": "A linear bounded automaton: a nondeterministic Turing machine restricted to the space occupied by its input.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does each level add?",
+     "a": "Memory: finite, then a stack, then a bounded tape, then an unbounded tape.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "np-completeness",
+   "section": "theory",
+   "title": "P, NP, and NP-Completeness",
+   "summary": "Which problems can be solved quickly, and which can only be checked quickly as far as we know.",
+   "level": "advanced",
+   "prereqs": [
+    "turing-machines",
+    "asymptotic-notation"
+   ],
+   "related": [
+    "undecidability",
+    "approximation-algorithms",
+    "backtracking",
+    "propositional-logic"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "P is the class of yes-or-no problems that can be solved in polynomial time. NP is the class whose yes answers can be checked in polynomial time with a suitable hint. A problem is NP-complete if it is in NP and every problem in NP reduces to it in polynomial time.",
+   "why": "If your problem is NP-complete, you can stop looking for a perfect fast method and choose a practical one with good reason.",
+   "mental": "A finished jigsaw puzzle is easy to check at a glance. Putting it together may take a week.",
+   "points": [
+    "P is contained in NP. Whether they are equal is an open question.",
+    "NP stands for nondeterministic polynomial time, not for not polynomial.",
+    "To prove a problem hard, reduce a known hard problem to it, not the other way round.",
+    "NP-hard means at least as hard as everything in NP. Such a problem need not be in NP.",
+    "If any NP-complete problem has a polynomial algorithm, then P = NP.",
+    "Examples are satisfiability, vertex cover, Hamiltonian cycle, and subset sum. 2-SAT and shortest path are in P."
+   ],
+   "steps": [
+    "You state your problem as a yes-or-no question",
+    "You show that a proposed answer can be checked quickly",
+    "You choose a known NP-complete problem",
+    "You turn each of its inputs into an input of yours in polynomial time",
+    "You prove that the answers always agree",
+    "You conclude that your problem is NP-complete"
+   ],
+   "usage": [
+    "Deciding when to use heuristics",
+    "Understanding the assumptions of cryptography"
+   ],
+   "mistakes": [
+    "Reducing your problem to a hard one. That only shows that yours is no harder.",
+    "Calling the knapsack table algorithm polynomial. O(nW) depends on the value W, not on its number of digits."
+   ],
+   "interview": [
+    {
+     "q": "If A reduces to B in polynomial time and B is in P, what follows?",
+     "a": "A is in P as well. Transform the input and then run the algorithm for B.",
+     "level": "advanced"
+    },
+    {
+     "q": "Is the halting problem NP-complete?",
+     "a": "No. It is NP-hard, but it is undecidable and so cannot be in NP.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A graph on n nodes has an independent set of size k exactly when the other n − k nodes form a vertex cover. In a square with nodes 1 to 4, the set {1, 3} has no edge inside, so {2, 4} covers all four edges. Asking for a cover of size n − k therefore answers the question about a set of size k. This is a reduction."
+    }
+   ]
+  },
+  {
+   "slug": "regex-to-automaton",
+   "section": "theory",
+   "title": "From Regular Expression to Automaton",
+   "summary": "Turning a text pattern into a machine that reads each letter once.",
+   "level": "intermediate",
+   "prereqs": [
+    "regular-expressions",
+    "nfa"
+   ],
+   "related": [
+    "dfa-minimization",
+    "lexical-analysis",
+    "practical-regex"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "Every regular expression can be changed into a nondeterministic finite automaton, or NFA, that accepts the same strings. Thompson's construction builds it piece by piece. The subset construction then turns the NFA into a deterministic automaton, or DFA, which is always in exactly one state.",
+   "why": "This is how a pattern becomes fast code. It also proves that patterns and finite machines describe the same languages.",
+   "mental": "Building a railway from toy tracks. Each piece has one entry and one exit, so any two pieces can be joined.",
+   "points": [
+    "Single letter: a start state, an accepting state, and one arrow with that letter.",
+    "Concatenation joins the end of one part to the start of the next with an ε-move, which reads nothing.",
+    "Union adds a new start and a new end around both parts. Star adds moves to skip or to repeat the part.",
+    "An expression with m letters and operators gives an NFA with at most 2m states.",
+    "Subset construction: one DFA state is the set of all NFA states that are possible at that moment.",
+    "An NFA with n states can need up to 2^n DFA states. Simulating the NFA directly takes O(n × length) time.",
+    "The way back, from a machine to an expression, removes states one by one."
+   ],
+   "steps": [
+    "The expression is split into its smallest parts",
+    "Each letter becomes a tiny machine",
+    "Operators join small machines with empty moves",
+    "The finished NFA has one start and one end",
+    "Sets of its states become single DFA states",
+    "Each input letter now has exactly one next state",
+    "The DFA reads the text in one pass"
+   ],
+   "usage": [
+    "Scanner generators in compilers",
+    "Regex engines with a guaranteed linear time"
+   ],
+   "mistakes": [
+    "Forgetting to add the states reachable by ε-moves after each step.",
+    "Treating backreferences as regular. Patterns that must repeat earlier text go beyond finite automata."
+   ],
+   "interview": [
+    {
+     "q": "Which subsets are accepting?",
+     "a": "Every subset that contains at least one accepting state of the NFA.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why do some engines run the NFA instead of building the full DFA?",
+     "a": "The DFA can be exponentially large. Following a set of NFA states keeps memory small and time linear in the text.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take (a|b)*a, all strings that end in a. A small NFA has state 1, which loops on a and b, and an a-arrow from 1 to 2, which accepts. Subsets: start {1}. On a, {1} goes to {1,2}; on b, to {1}. On a, {1,2} goes to {1,2}; on b, to {1}. So the DFA has 2 states, and {1,2} accepts. For \"aba\" the states are {1}, {1,2}, {1}, {1,2}: accepted."
+    }
+   ]
+  },
+  {
+   "slug": "dfa-minimization",
+   "section": "theory",
+   "title": "DFA Minimization",
+   "summary": "Shrinking a finite machine to the fewest states without changing what it accepts.",
+   "level": "intermediate",
+   "prereqs": [
+    "finite-automata"
+   ],
+   "related": [
+    "regex-to-automaton",
+    "regular-language-properties"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "Two states of a deterministic finite automaton are equivalent if every possible rest of the input leads both to the same verdict. Minimization removes the states that cannot be reached and merges the equivalent ones. The result is unique, apart from the names of the states.",
+   "why": "Smaller machines need less memory. Because the result is unique, two patterns can be compared by comparing their minimal machines.",
+   "mental": "Two offices that give the same answer to every form. You can close one of them, and no visitor will notice.",
+   "points": [
+    "First remove every state that the start cannot reach.",
+    "Start with two groups: accepting and non-accepting states.",
+    "Split a group if, on some letter, two of its states go to different groups. Stop when no group splits.",
+    "States are distinguishable if some string leads one to accept and the other to reject.",
+    "The Myhill-Nerode theorem: the minimal number of states equals the number of classes of prefixes that behave the same for every ending.",
+    "Hopcroft's method takes O(kn log n) for n states and k letters. The simple refinement takes O(kn²)."
+   ],
+   "steps": [
+    "Unreachable states are removed",
+    "The rest are split into accepting and not accepting",
+    "The program checks where each letter leads",
+    "States that go to different groups are separated",
+    "The check repeats with the new groups",
+    "No group splits any more",
+    "Each group becomes one state"
+   ],
+   "usage": [
+    "Smaller tables in scanners",
+    "Comparing and checking patterns"
+   ],
+   "mistakes": [
+    "Merging an accepting state with a non-accepting one. The empty rest of the input already tells them apart.",
+    "Checking only one round. A later split can make an earlier pair of states different."
+   ],
+   "interview": [
+    {
+     "q": "How do you test two regular expressions for equality?",
+     "a": "Build the minimal DFA of each. They describe the same language exactly when the two machines match after renaming states.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does the same method give a unique minimal NFA?",
+     "a": "No. Minimal NFAs need not be unique, and finding one is much harder (PSPACE-complete).",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "States A, B, C, D with start A; only D accepts. On 0: A→C, B→C, C→A, D→A. On 1: A→B, B→D, C→B, D→D. Round 0: {A,B,C}, {D}. On 1, B goes to D, but A and C do not, so split: {A,C}, {B}, {D}. On 0, A and C stay in {A,C}; on 1, both go to B. Nothing splits. The result has 3 states and accepts the strings that end in 11."
+    }
+   ]
+  },
+  {
+   "slug": "cfg-normal-forms",
+   "section": "theory",
+   "title": "Grammar Normal Forms and CYK",
+   "summary": "Rewriting a grammar into a simple shape, so that a table can decide whether it produces a string.",
+   "level": "advanced",
+   "prereqs": [
+    "context-free-grammars",
+    "dynamic-programming"
+   ],
+   "related": [
+    "context-free-properties",
+    "parsing",
+    "pushdown-automata"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A context-free grammar in Chomsky normal form, or CNF, has only rules of the form A → BC or A → a. The CYK algorithm uses this shape. It fills a table that says which symbols can produce each part of the input, starting with single letters.",
+   "why": "The simple shape makes proofs and programs short. CYK shows that membership in any context-free language can be decided in polynomial time.",
+   "mental": "A tournament bracket. Every match joins exactly two teams, so you can work out all results from the bottom up.",
+   "points": [
+    "Steps to CNF: add a new start symbol, remove ε-rules, remove unit rules such as A → B, then split long rules and replace letters in them.",
+    "Only the new start symbol may produce ε in CNF.",
+    "A string of length n ≥ 1 takes exactly 2n - 1 rule steps in CNF: n - 1 splits and n letters.",
+    "CYK: symbol A covers i..j if a rule A → BC exists where B covers i..k and C covers k + 1..j.",
+    "The time is O(n³ × size of the grammar), and the table has n(n + 1)/2 cells.",
+    "Greibach normal form has rules A → aα, so each step reads one letter."
+   ],
+   "steps": [
+    "The grammar is changed into CNF",
+    "Each letter gets the symbols that produce it",
+    "The program looks at all parts of length two",
+    "It tries each way to cut a part in two",
+    "A rule that joins both halves adds its left symbol",
+    "Longer parts reuse the shorter results",
+    "The string is accepted if the start symbol covers it all"
+   ],
+   "complexity": {
+    "time": "O(n³ × grammar size)",
+    "space": "O(n² × symbols)",
+    "tradeoffs": [
+     "Works for every context-free grammar, but slower than LL and LR parsing."
+    ]
+   },
+   "usage": [
+    "Language processing with ambiguous grammars",
+    "Proofs about context-free languages"
+   ],
+   "mistakes": [
+    "Removing unit rules before ε-rules without checking again. Removing ε-rules can create new unit rules.",
+    "Trying only one cut point. All j - i cuts of a part must be tried."
+   ],
+   "interview": [
+    {
+     "q": "Why does CNF help CYK?",
+     "a": "Each rule joins exactly two parts, so one cut point k is enough. Longer rules would need several cuts.",
+     "level": "advanced"
+    },
+    {
+     "q": "Do compilers use CYK?",
+     "a": "Rarely. Its cubic time is too slow for long programs. LL and LR parsers read suitable grammars in linear time.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Grammar for a^n b^n: S → AB, S → AX, X → SB, A → a, B → b. Input aabb. Length 1: A, A, B, B. Length 2: positions 2-3 give AB, so S; the others are empty. Length 3: positions 2-4 give S(2-3) and B(4), so X. Length 4: A(1) and X(2-4) give S. The start symbol covers everything, so aabb is accepted. The derivation has 2 × 4 - 1 = 7 steps."
+    }
+   ]
+  },
+  {
+   "slug": "turing-machine-variants",
+   "section": "theory",
+   "title": "Variants of the Turing Machine",
+   "summary": "More tapes, more heads, or guessing: none of these lets a Turing machine solve more problems.",
+   "level": "intermediate",
+   "prereqs": [
+    "turing-machines"
+   ],
+   "related": [
+    "undecidability",
+    "complexity-classes-map"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A variant of the Turing machine changes its parts, for example by adding tapes or by allowing several possible moves at once. Two models are equally powerful if each can simulate the other. The usual variants are all equally powerful; they differ only in speed or comfort.",
+   "why": "This robustness supports the Church-Turing thesis: whatever we can compute by a clear method, a Turing machine can compute.",
+   "mental": "A bicycle, a car, and a plane reach the same towns if there is a road and an airfield everywhere. Only the travel time differs.",
+   "points": [
+    "Several tapes: one tape can simulate t steps in O(t²) steps by storing all tapes side by side with marked head positions.",
+    "A tape endless in both directions: fold it, so that each cell holds two symbols.",
+    "A nondeterministic machine accepts if at least one choice path accepts. A normal machine tries all paths level by level.",
+    "The known simulation of t nondeterministic steps takes 2^O(t) steps. Whether this can be much better is the heart of P versus NP.",
+    "An enumerator prints a language. A language can be enumerated exactly when a Turing machine recognizes it.",
+    "A finite control with two stacks equals a Turing machine. With one stack it is weaker."
+   ],
+   "steps": [
+    "A two-tape machine is about to make a step",
+    "The one-tape machine scans its whole used tape",
+    "It notes the symbols under the marked heads",
+    "It looks up the move of the two-tape machine",
+    "It scans again and updates symbols and marks",
+    "One step has been simulated",
+    "The next step starts the same way"
+   ],
+   "usage": [
+    "Simpler proofs, by choosing the most convenient model",
+    "Showing that a language or game can compute anything"
+   ],
+   "mistakes": [
+    "Thinking that a nondeterministic machine picks at random. It accepts if any choice works.",
+    "Mixing up \"can be computed\" with \"can be computed fast\". Variants change only the second."
+   ],
+   "interview": [
+    {
+     "q": "Why must the simulation try paths level by level?",
+     "a": "One path may run forever. Going deep into it first could miss a short accepting path elsewhere.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why are two stacks as strong as a tape?",
+     "a": "One stack holds the part left of the head and the other the part right of it. Moving the head pops from one and pushes to the other.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Is a string w#w, with 1000 letters on each side? With two tapes, copy the first part to tape 2 (1000 steps), go back (1000), and compare (1000): about 3000 steps. A simple one-tape machine walks between the halves for every letter: 1000 letters × about 2000 steps = 2,000,000. Both give the same answer."
+    }
+   ]
+  },
+  {
+   "slug": "reductions",
+   "section": "theory",
+   "title": "Reductions Between Problems",
+   "summary": "Proving that a problem is hard by showing that it could solve another hard problem.",
+   "level": "advanced",
+   "prereqs": [
+    "undecidability",
+    "np-completeness"
+   ],
+   "related": [
+    "rices-theorem",
+    "complexity-classes-map"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A reduction from A to B is a computable way to turn each question of A into a question of B with the same yes-or-no answer. If you could solve B, you could then solve A. So if A is hard, B must be hard too.",
+   "why": "Proving hardness from nothing is very difficult. With reductions, one known hard problem gives thousands of others.",
+   "mental": "You cannot read Greek. If a friend translates Greek to English, reading English is enough. The question then depends only on your English.",
+   "points": [
+    "Write A ≤ B: A is no harder than B, up to the cost of the translation.",
+    "To prove that B is hard, reduce a known hard problem TO B. The direction is the usual trap.",
+    "A mapping reduction must keep yes as yes and no as no.",
+    "For NP-hardness, the translation must run in polynomial time. For undecidability, it only has to be computable.",
+    "If A ≤ B and B is easy, A is easy. If A ≤ B and A is hard, B is hard.",
+    "B is NP-complete if it is NP-hard and also lies in NP."
+   ],
+   "steps": [
+    "You want to show that problem B is hard",
+    "You choose a known hard problem A",
+    "You design a translation from A to B",
+    "You prove that yes stays yes and no stays no",
+    "You check the cost of the translation",
+    "A fast solver for B would now solve A",
+    "That cannot be expected, so B is hard"
+   ],
+   "usage": [
+    "Showing that a scheduling problem has no known fast method",
+    "Solving a new problem with an existing solver"
+   ],
+   "mistakes": [
+    "Reducing in the wrong direction. Turning B into the hard problem A proves nothing about the hardness of B.",
+    "Proving only that yes maps to yes. The other direction is needed as well."
+   ],
+   "interview": [
+    {
+     "q": "How do you show that \"does program P ever print Hello?\" is undecidable?",
+     "a": "Take any program M and input w. Build P, which runs M on w silently and then prints Hello. P prints it exactly when M halts, so a solver would decide the halting problem.",
+     "level": "advanced"
+    },
+    {
+     "q": "Does a reduction to SAT show that a problem is hard?",
+     "a": "No. It shows that the problem is at most as hard as SAT, and it lets you use SAT solvers.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An independent set has no two linked nodes. A vertex cover touches every edge. The nodes outside an independent set always form a vertex cover, and the reverse also holds. So a graph with n nodes has an independent set of size k exactly when it has a vertex cover of size n - k. In the path 1-2-3-4-5, the set {1, 3, 5} has size 3, and the cover {2, 4} has size 5 - 3 = 2."
+    }
+   ]
+  },
+  {
+   "slug": "rices-theorem",
+   "section": "theory",
+   "title": "Rice's Theorem",
+   "summary": "No program can decide any interesting question about what programs compute.",
+   "level": "advanced",
+   "prereqs": [
+    "undecidability",
+    "reductions"
+   ],
+   "related": [
+    "turing-machines",
+    "testing-debugging"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "Rice's theorem says that every nontrivial property of the language of a Turing machine is undecidable. A property is nontrivial if some machines have it and others do not. It must concern what the machine accepts, not how the machine is written.",
+   "why": "It explains why perfect bug finders, virus detectors, and equivalence checkers cannot exist for all programs.",
+   "mental": "Judging a book by its cover only. You can count the pages, but no fixed rule can tell what every possible story means.",
+   "points": [
+    "The property must be semantic: two machines with the same language both have it or both lack it.",
+    "Undecidable: \"accepts the empty string\", \"accepts nothing\", \"accepts a regular language\".",
+    "Not covered: \"has 10 states\" or \"moves left within 100 steps\". These are about form or limited time, and are decidable.",
+    "Trivial properties, which are true for all or for none, are decidable: always answer yes, or always no.",
+    "Useful tools escape by being partial. They may answer \"I do not know\", or give some false alarms."
+   ],
+   "steps": [
+    "Suppose a checker decides a property",
+    "Some machine T has it, but the empty language does not",
+    "You take any machine M and input w",
+    "You build a machine that first runs M on w",
+    "If M halts, it goes on and behaves like T",
+    "The checker's answer then tells if M halts",
+    "The halting problem would be solved, so no checker exists"
+   ],
+   "usage": [
+    "Knowing the limits of code analysis tools",
+    "Explaining why compilers cannot find the best possible program"
+   ],
+   "mistakes": [
+    "Applying the theorem to questions about the program text, such as its length or whether it contains a loop.",
+    "Concluding that nothing can be proved about any program. Many single programs can be verified."
+   ],
+   "interview": [
+    {
+     "q": "Is \"the program has at most 50 lines\" undecidable?",
+     "a": "No. It is a property of the text. You count the lines.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does the proof do if the empty language has the property?",
+     "a": "It uses the opposite property instead. Deciding a property and deciding its opposite are equally hard.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Property: \"accepts the string 11\". Build N: on any input x, run M on w; if that ends, accept x only when x = 11. If M halts on w, then N accepts 11. If M runs forever, N accepts nothing. A checker for this property would answer the halting question for M and w, which is impossible."
+    }
+   ]
+  },
+  {
+   "slug": "complexity-classes-map",
+   "section": "theory",
+   "title": "A Map of Complexity Classes",
+   "summary": "How P, NP, co-NP, PSPACE, and EXP fit together, and what nobody knows yet.",
+   "level": "advanced",
+   "prereqs": [
+    "np-completeness",
+    "turing-machine-variants"
+   ],
+   "related": [
+    "reductions",
+    "approximation-algorithms",
+    "game-playing"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A complexity class groups problems by the time or memory they need. P holds problems solved in polynomial time. NP holds problems whose yes answers can be checked in polynomial time. co-NP is the same for no answers. PSPACE allows polynomial memory, and EXP allows exponential time.",
+   "why": "The map tells you what to expect from a new problem: a fast exact method, a good approximation, or only small cases.",
+   "mental": "Nested boxes. We know which box lies inside which, but for most of them we do not know whether the inner box fills the outer one.",
+   "points": [
+    "Known chain: P ⊆ NP ⊆ PSPACE ⊆ EXP. co-NP also lies between P and PSPACE.",
+    "It is proved that P ≠ EXP, so at least one step in the chain is strict. Nobody knows which.",
+    "PSPACE = NPSPACE by Savitch's theorem: guessing does not help much for memory.",
+    "If an NP-complete problem were in P, all of NP would be in P.",
+    "If NP ≠ co-NP, then P ≠ NP, because P is closed under complement.",
+    "BPP allows random choices with a small error. BQP is its counterpart for quantum computers.",
+    "Factoring, as a yes-or-no question, lies in NP and co-NP. It is not known to be in P."
+   ],
+   "steps": [
+    "A new problem arrives",
+    "You look for a polynomial-time method",
+    "If none appears, you ask if yes answers are easy to check",
+    "A short proof places the problem in NP",
+    "A reduction from a hard problem shows NP-completeness",
+    "You then plan for approximation or small inputs"
+   ],
+   "usage": [
+    "Judging whether an exact fast method is realistic",
+    "The basis of modern cryptography"
+   ],
+   "mistakes": [
+    "Reading NP as \"not polynomial\". It means nondeterministic polynomial time, and it includes all of P.",
+    "Saying that NP-hard problems lie in NP. The halting problem is NP-hard but not in NP."
+   ],
+   "interview": [
+    {
+     "q": "Why is NP inside PSPACE?",
+     "a": "Try every possible proof one after another and reuse the same memory. The time is long, but the memory stays polynomial.",
+     "level": "advanced"
+    },
+    {
+     "q": "Which class suits games with a polynomial number of moves?",
+     "a": "PSPACE. The question \"is there a move so that for every reply there is a move...\" has the shape of QBF.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "SAT asks if a formula has a satisfying setting: a setting is a short proof, so SAT is in NP. \"Is this formula always true?\" is in co-NP, because one failing setting proves no. With alternating \"for all\" and \"exists\", the question becomes QBF, which is PSPACE-complete. For 3 variables, SAT needs one good row out of 2^3 = 8, and \"always true\" needs all 8."
+    }
+   ]
+  },
+  {
+   "slug": "cryptographic-hardness",
+   "section": "theory",
+   "title": "Computational Hardness in Cryptography",
+   "summary": "How secrecy can rest on problems that are easy one way and very hard the other way.",
+   "level": "advanced",
+   "prereqs": [
+    "complexity-classes-map",
+    "modular-arithmetic"
+   ],
+   "related": [
+    "public-key-cryptography",
+    "password-hashing",
+    "quantum-computing-basics"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A one-way function is easy to compute, but nobody can reverse it in reasonable time on random outputs. Most cryptography is secure only against attackers with limited computing power. It rests on assumptions, such as \"factoring large numbers is hard\", which are widely tested but not proved.",
+   "why": "Every online payment depends on such assumptions. Knowing them explains key sizes and why old systems must be replaced.",
+   "mental": "Mixing paint. Combining two colors takes a second. Getting the two original colors back from the mix is a very different task.",
+   "points": [
+    "Cryptography needs problems that are hard on average. NP-hardness only speaks about the worst case.",
+    "If P = NP, one-way functions could not exist. The reverse is not known: P ≠ NP alone does not give them.",
+    "A trapdoor is extra information that makes the hard direction easy for its owner. RSA is based on this.",
+    "A security proof is a reduction: breaking the scheme would solve the assumed hard problem.",
+    "n-bit security means that the best known attack needs about 2^n steps.",
+    "Factoring has methods much faster than trying all keys, so RSA needs 2048 bits or more for about 112-bit security."
+   ],
+   "steps": [
+    "A designer picks a problem believed to be hard",
+    "The scheme hides its secret behind that problem",
+    "A proof turns any attack into a solver",
+    "Experts try to solve the problem for years",
+    "Their best result sets the key size",
+    "A better method forces longer keys or a new scheme"
+   ],
+   "usage": [
+    "Choosing key lengths",
+    "Planning the move to quantum-safe methods"
+   ],
+   "mistakes": [
+    "Building your own cipher because you cannot break it. The test is whether many experts have failed for years.",
+    "Keeping the method secret and calling that security. Only the key should have to be secret."
+   ],
+   "interview": [
+    {
+     "q": "Is any cipher secure without assumptions?",
+     "a": "Yes, the one-time pad. It needs a truly random key as long as the message, used only once, which is rarely practical.",
+     "level": "advanced"
+    },
+    {
+     "q": "How many more keys must an attacker try when a key grows by 10 bits?",
+     "a": "2^10 = 1024 times as many.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Try all 128-bit keys at 10^12 keys per second. 2^128 is about 3.4 × 10^38, so this takes 3.4 × 10^26 seconds, or about 10^19 years. For a tiny RSA key, 3233 = 53 × 61 is factored at once. Multiplying two 1024-bit primes takes far less than a millisecond, yet no public method factors the 2048-bit product."
+    }
+   ]
+  },
+  {
+   "slug": "quantum-computing-basics",
+   "section": "theory",
+   "title": "Quantum Computing Basics",
+   "summary": "Computing with amplitudes that can cancel out, which speeds up some special problems.",
+   "level": "advanced",
+   "prereqs": [
+    "complexity-classes-map",
+    "vector-spaces",
+    "conditional-probability"
+   ],
+   "related": [
+    "cryptographic-hardness",
+    "matrices"
+   ],
+   "tags": [
+    "core-concept",
+    "theory"
+   ],
+   "what": "A qubit is the quantum version of a bit. Its state is a combination of 0 and 1, described by two numbers called amplitudes. Measuring gives 0 or 1, with a probability equal to the squared size of the amplitude. Quantum programs shape the amplitudes so that wrong answers cancel.",
+   "why": "A large quantum computer could break much of today's public-key cryptography. It would not make every program faster.",
+   "mental": "Waves in water. Two wave tops add up, and a top and a trough cancel. A quantum algorithm lets the wrong answers cancel out.",
+   "points": [
+    "For a|0> + b|1>, the rule |a|² + |b|² = 1 always holds.",
+    "n qubits need 2^n amplitudes to describe, but one measurement gives only n bits.",
+    "Gates are reversible. The Hadamard gate H turns 0 into an equal mix of 0 and 1.",
+    "Entangled qubits have linked results. This cannot send messages faster than light.",
+    "Grover's search finds one of N items in about 0.785 × √N steps. Shor's method factors in polynomial time.",
+    "Real qubits are noisy. Error correction may need hundreds or thousands of physical qubits for one reliable qubit."
+   ],
+   "steps": [
+    "The qubits start as zeros",
+    "Hadamard gates spread them over all inputs",
+    "Gates mark the wanted answer by flipping its sign",
+    "More gates make the amplitudes interfere",
+    "Wrong answers shrink and the right one grows",
+    "A measurement gives one result",
+    "A normal computer checks it and may repeat"
+   ],
+   "usage": [
+    "Simulating molecules and materials",
+    "Planning quantum-safe cryptography"
+   ],
+   "mistakes": [
+    "Saying that a quantum computer tries all answers at once and picks the right one. A measurement returns a random one unless interference has raised the right one.",
+    "Expecting a speedup for everyday programs. Large gains are known only for certain problems."
+   ],
+   "interview": [
+    {
+     "q": "What does measuring do to a qubit?",
+     "a": "It gives 0 or 1 and leaves the qubit in that state. The earlier amplitudes are lost.",
+     "level": "advanced"
+    },
+    {
+     "q": "Does Grover's search break 128-bit symmetric keys?",
+     "a": "It lowers the count from 2^128 to about 2^64 quantum steps in theory. Using 256-bit keys restores a wide margin.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "H turns |0> into 0.707|0> + 0.707|1>. Measuring gives each result with probability 0.707² ≈ 0.5. Without measuring, apply H again. The amplitude of 1 is 0.707 × 0.707 - 0.707 × 0.707 = 0, and that of 0 is 0.5 + 0.5 = 1. The result is 0 with certainty. For 1,000,000 items, Grover needs about 785 steps, while a normal search needs about 500,000 on average."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "finite-automata",
+   "type": "number",
+   "q": "Let L be the set of binary strings, most significant bit first, whose value is divisible by 6. Leading zeros are allowed and the empty string counts as value 0. How many states does the minimal complete DFA for L have? (Answer with an integer.)",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Tracking the remainder modulo 6 gives a DFA with 6 states, but some can be merged. Reading bit b moves from r to (2r + b) mod 6, so remainders r and r + 3 have the same next states. The pairs 1 and 4, and 2 and 5, are both non-accepting, so each pair merges. Remainders 0 and 3 stay separate because only 0 accepts. This leaves 4 states: {0}, {3}, {1, 4}, and {2, 5}."
+  },
+  {
+   "topic": "finite-automata",
+   "type": "number",
+   "q": "L is the set of strings over {a, b} whose length is even and in which (number of a's − number of b's) is divisible by 4. How many states does the minimal complete DFA for L have? (Answer with an integer.)",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "A product construction would use 2 × 4 = 8 states, one part for the parity of the length and one for the difference modulo 4. But the length and the difference always have the same parity, because they differ by twice the number of b's. If the difference is divisible by 4, the length is automatically even. Only the difference modulo 4 matters, and its 4 values are all distinguishable. The answer is 4."
+  },
+  {
+   "topic": "finite-automata",
+   "type": "many",
+   "q": "Let L be a regular language whose minimal complete DFA has n states. Which statements are always true?",
+   "options": [
+    "If L is infinite, it contains a string whose length is at least n and less than 2n",
+    "The minimal complete DFA for the complement of L also has n states",
+    "If L is not empty, it contains a string shorter than n",
+    "The minimal complete DFA for the reversal of L also has n states"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": "A shortest path to an accepting state repeats no state, so it uses fewer than n symbols. If L is infinite, cutting loops of length at most n out of a long accepted string gives one with length from n to 2n − 1. Swapping accepting and non-accepting states gives the complement with the same states. Reversal can change the size a lot: \"third symbol from the start is a\" needs few states, but \"third symbol from the end is a\" needs 8. So only the statement about reversal is false."
+  },
+  {
+   "topic": "nfa",
+   "type": "number",
+   "q": "L is the set of strings over {0, 1} that have at least one 1 among their last three symbols. For strings shorter than three symbols, at least one 1 anywhere is enough. How many states does the minimal complete DFA for L have? (Answer with an integer.)",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "It looks as if the DFA must remember the last three symbols, which would take 8 states. In fact only the position of the most recent 1 matters. The states are: the last 1 was 0, 1, or 2 symbols ago (all accepting), or there is no 1 in the last three symbols (non-accepting and also the start). Reading 1 always goes to the first state, and reading 0 moves one step along. The answer is 4."
+  },
+  {
+   "topic": "nfa",
+   "type": "number",
+   "q": "An NFA has states q0, q1, q2, q3, start state q0, and accepting state q3. Its transitions are:\nq0 on a: q0\nq0 on ε: q1\nq1 on b: q1, q2\nq2 on a: q0\nq2 on ε: q3\nq3 on a: q3\nAll other moves are missing. The subset construction is applied, creating only the subsets reachable from the start. How many DFA states result, counting the empty set only if it is reached? (Answer with an integer.)",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "The start state is the ε-closure of q0, which is {q0, q1}. On a it goes back to {q0, q1}, and on b it goes to {q1, q2, q3}. From {q1, q2, q3}, a gives {q0, q1, q3} and b gives {q1, q2, q3}. From {q0, q1, q3}, a gives itself and b gives {q1, q2, q3}. No other subset appears, and the empty set is never reached, so there are 3 states."
+  },
+  {
+   "topic": "nfa",
+   "type": "one",
+   "q": "An NFA over {a, b} has two states. State p is the start state and has loops on a and b. State q is the only accepting state, and the only other transition goes from p to q on a. A student swaps accepting and non-accepting states, so that p accepts and q does not. What language does the new NFA accept?",
+   "options": [
+    "All strings over {a, b}",
+    "All strings that do not end in a",
+    "All strings that end in a",
+    "All strings that end in b"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The original NFA accepts strings that end in a. In the new NFA, p is accepting and loops on every symbol, so any string has a run that simply stays in p. An NFA accepts if at least one run accepts, so every string is accepted. The true complement is the set of strings that do not end in a, which shows that swapping states does not complement an NFA. The answer is all strings over {a, b}."
+  },
+  {
+   "topic": "regular-expressions",
+   "type": "many",
+   "q": "Which regular expressions describe the set of all strings over {a, b}?",
+   "options": [
+    "(a*b + ba*)*",
+    "(a + ba*)*",
+    "(b*a*)*",
+    "(a*b)*a*"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "(a*b)*a* splits any string after each b and leaves the final a's for a*. (a + ba*)* contains both a and b as single pieces, so it generates everything, and so does (b*a*)*. In (a*b + ba*)* every nonempty piece contains a b, so the string a cannot be formed. The expressions that work are (a*b)*a*, (a + ba*)*, and (b*a*)*."
+  },
+  {
+   "topic": "regular-expressions",
+   "type": "number",
+   "q": "How many states does the minimal complete DFA for (aa + aaa)*b over {a, b} have, including the dead state? (Answer with an integer.)",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Sums of 2s and 3s give every number except 1, so the language is aⁿb with n ≠ 1. The DFA must tell apart: no a's read yet, exactly one a, and two or more a's. The states for no a's and for two or more a's differ, because reading ab leads to rejection from the first and acceptance from the second. Adding the accepting state after b and the dead state gives 5 states."
+  },
+  {
+   "topic": "regular-expressions",
+   "type": "one",
+   "q": "Which regular expression describes exactly the strings over {0, 1} that do not contain 11?",
+   "options": [
+    "(0 + 10)*",
+    "(0 + 10)*1",
+    "0*(10*)*",
+    "(0 + 10)*(ε + 1)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "In (0 + 10)* every 1 is followed by a 0, so 11 cannot appear, and the optional final 1 covers strings that end in 1. Without that final part, (0 + 10)* misses the string 1. The expression (0 + 10)*1 misses the empty string and every string ending in 0. The expression 0*(10*)* allows 11 by using 10* twice with no zeros. The correct one is (0 + 10)*(ε + 1)."
+  },
+  {
+   "topic": "regular-language-properties",
+   "type": "many",
+   "q": "Which of these languages over {a, b} are regular?",
+   "options": [
+    "{aⁿbᵐ : n + m is even}",
+    "{aⁿbᵐ : n ≠ m}",
+    "{w : the substrings ab and ba occur equally often in w}",
+    "{aⁿbᵐ : n − m is divisible by 3}"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "The parity of n + m and the remainder of n − m modulo 3 can both be tracked with a fixed number of states, so those languages are regular. The substrings ab and ba alternate, so their counts are equal exactly when the string is empty or starts and ends with the same symbol, which is also regular. If {aⁿbᵐ : n ≠ m} were regular, removing it from a*b* would leave {aⁿbⁿ}, which is not regular."
+  },
+  {
+   "topic": "regular-language-properties",
+   "type": "many",
+   "q": "Which statements are true for all languages over a fixed alphabet?",
+   "options": [
+    "If L₁ and L₁ ∪ L₂ are regular, then L₂ is regular",
+    "If L and M are regular, then {x : xy ∈ L for some y ∈ M} is regular",
+    "If L differs from a regular language in only finitely many strings, then L is regular",
+    "If L* is regular, then L is regular"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Adding or removing finitely many strings uses unions and differences with finite languages, which keep a language regular. The set {x : xy ∈ L for some y ∈ M} is the right quotient of L by M, and regular languages are closed under quotient. For L = {a} ∪ {aᵏ : k is prime}, L* = a* is regular although L is not. If L₁ = Σ*, the union is Σ* whatever L₂ is. So only the finite-difference and quotient statements are true."
+  },
+  {
+   "topic": "pumping-lemma",
+   "type": "number",
+   "q": "The minimum pumping length of a language L is the smallest p ≥ 1 such that every string w in L with |w| ≥ p can be written as xyz with |xy| ≤ p, |y| ≥ 1, and xyⁱz in L for all i ≥ 0. What is the minimum pumping length of the set of strings over {0, 1} that contain exactly two 0s? (Answer with an integer.)",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "The string 00 is in L and has length 2, but any y would contain a 0, so it cannot be pumped. So p must be greater than 2. Now take any string in L of length 3 or more. Among its first three symbols at most two are 0s, so at least one is a 1, and that 1 can be used as y with |xy| ≤ 3. The answer is 3, which is smaller than the 4 states of the minimal DFA."
+  },
+  {
+   "topic": "pumping-lemma",
+   "type": "one",
+   "q": "You want to use the pumping lemma to prove that {ww : w is a string over {a, b}} is not regular. The opponent picks the pumping length p. Which string should you choose so that every allowed split fails?",
+   "options": [
+    "aᵖaᵖ",
+    "(ab)ᵖ(ab)ᵖ",
+    "aᵖbaᵖb",
+    "abab"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "For aᵖbaᵖb, the condition |xy| ≤ p forces y to contain only a's from the first block. Pumping changes the first block of a's but not the second, so the result is not of the form ww. For aᵖaᵖ the opponent can choose y = aa, and for (ab)ᵖ(ab)ᵖ the opponent can choose y = abab, and all pumped strings stay in the language. The string abab may be shorter than p. The right choice is aᵖbaᵖb."
+  },
+  {
+   "topic": "pumping-lemma",
+   "type": "many",
+   "q": "Which statements about the pumping lemma for regular languages are correct?",
+   "options": [
+    "A language that satisfies it must be regular",
+    "Failing it for one value of p is enough to prove that a language is not regular",
+    "To show that a language is not regular, you may choose the string w but not the split xyz",
+    "Every finite language satisfies it"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "For a finite language choose p larger than the longest string, and then there is nothing to pump. The lemma is only a necessary condition, so some non-regular languages also satisfy it. In a proof you choose w, but you must defeat every allowed split. You must also defeat every p, because a regular language can fail for a p that is too small. So the correct statements are the ones about finite languages and about choosing w but not the split."
+  },
+  {
+   "topic": "context-free-grammars",
+   "type": "number",
+   "q": "The ambiguous grammar E → E − E | num is used to parse the expression 8 − 4 − 2 − 1, and each parse tree is evaluated in the obvious way. How many different values can result? (Answer with an integer.)",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "There are 5 parse trees, one for each way to add full parentheses. Their values are ((8 − 4) − 2) − 1 = 1, (8 − (4 − 2)) − 1 = 5, (8 − 4) − (2 − 1) = 3, 8 − ((4 − 2) − 1) = 7, and 8 − (4 − (2 − 1)) = 5. The value 5 appears twice. The different values are 1, 3, 5, and 7, so the answer is 4, not 5."
+  },
+  {
+   "topic": "context-free-grammars",
+   "type": "number",
+   "q": "A grammar in Chomsky normal form generates a string of 20 terminals. The height of a parse tree is the number of edges on the longest path from the root to a leaf. What is the smallest height such a parse tree can have? (Answer with an integer.)",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "In Chomsky normal form every internal node has two variable children or one terminal child. The last edge on each path goes from a variable to a terminal. Above that, the tree is binary, and k levels of branching give at most 2ᵏ variables. We need 2ᵏ ≥ 20, so k = 5. Adding the terminal level gives 5 + 1 = 6."
+  },
+  {
+   "topic": "context-free-grammars",
+   "type": "many",
+   "q": "Which grammars generate exactly the language {aⁿbᵐ : n > m ≥ 0}?",
+   "options": [
+    "S → aS | Sb | a",
+    "S → aSb | A,  A → aA | a",
+    "S → aSb | aS | a",
+    "S → aA,  A → aAb | aA | ε"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "In S → aSb | aS | a, every b comes with an a, and the final a makes the number of a's strictly larger; the A-based grammar does the same with the extra a's in the middle. In S → aA the extra a comes first, and A produces at least as many a's as b's. The grammar S → aS | Sb | a can add b's freely, for example a, ab, abb, so it generates strings with too many b's. All except that one are correct."
+  },
+  {
+   "topic": "pushdown-automata",
+   "type": "many",
+   "q": "Which languages can be accepted by a deterministic pushdown automaton that accepts by final state?",
+   "options": [
+    "{w : w has equally many a's and b's}",
+    "{aⁿbⁿ : n ≥ 0} ∪ {aⁿb²ⁿ : n ≥ 0}",
+    "{wwᴿ : w is a string over {a, b}}",
+    "{wcwᴿ : w is a string over {a, b}}"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "For equal counts, the stack stores the surplus of a's or b's, and no guessing is needed. For wcwᴿ, the symbol c shows where the middle is, so the machine knows when to start popping. For wwᴿ the middle must be guessed. For the union, the machine must guess whether to match one or two b's for each a. The deterministic languages are the equal-count language and {wcwᴿ}."
+  },
+  {
+   "topic": "pushdown-automata",
+   "type": "one",
+   "q": "A pushdown automaton starts in state q0 with stack symbol Z at the bottom. Its moves are:\nIn q0, read a: push XX and stay in q0.\nIn q0 or q1, read b with X on top: pop one X and go to q1.\nIn q1 or q2, read c with X on top: pop one X and go to q2.\nIn q1 or q2, with Z on top and no input: go to the accepting state qf, which has no moves.\nAll other moves are undefined. Which language is accepted?",
+   "options": [
+    "{aⁿbᵐcᵏ : m + k = 2n, m ≥ 0, k ≥ 0}",
+    "{aⁿbᵐcᵏ : m + k = 2n, m ≥ 1, k ≥ 0}",
+    "{aⁿbᵐcᵏ : m = k = n, n ≥ 1}",
+    "{aⁿbᵐcᵏ : m + 2k = n, m ≥ 1, k ≥ 0}"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each a pushes two X symbols, and each b or c removes one, so m + k = 2n. The c moves start only from q1 or q2, and q1 is reached only by reading a b, so at least one b is needed. Zero c's are allowed, because q1 can accept directly. The version with m ≥ 0 wrongly includes acc and the empty string. The language is {aⁿbᵐcᵏ : m + k = 2n, m ≥ 1, k ≥ 0}."
+  },
+  {
+   "topic": "context-free-properties",
+   "type": "many",
+   "q": "Which of these languages are context-free?",
+   "options": [
+    "{aⁿbᵐcᵐdⁿ : n, m ≥ 0}",
+    "{aⁿbᵐcⁿdᵐ : n, m ≥ 0}",
+    "{ww : w is a string over {a, b}}",
+    "{xy : x and y are strings over {a, b}, |x| = |y|, x ≠ y}"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "In aⁿbᵐcᵐdⁿ the matching pairs are nested, so one stack is enough. In aⁿbᵐcⁿdᵐ the pairs cross, and the pumping lemma for context-free languages rules it out. The language {ww} also has crossing matches and is not context-free. For {xy} with x ≠ y, a pushdown automaton can guess one position where the halves differ and use the stack only to check the distance. So {aⁿbᵐcᵐdⁿ} and {xy : |x| = |y|, x ≠ y} are context-free."
+  },
+  {
+   "topic": "context-free-properties",
+   "type": "one",
+   "q": "L₁ and L₂ are any context-free languages, and R is any regular language. Which language is guaranteed to be context-free?",
+   "options": [
+    "L₁ − R",
+    "R − L₁",
+    "L₁ ∩ L₂",
+    "The complement of L₁"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "L₁ − R equals L₁ ∩ (complement of R). The complement of R is regular, and intersecting a context-free language with a regular one gives a context-free language. R − L₁ is not safe: with R = Σ* it becomes the complement of L₁, and context-free languages are not closed under complement. They are not closed under intersection either. The answer is L₁ − R."
+  },
+  {
+   "topic": "context-free-properties",
+   "type": "many",
+   "q": "G is a given context-free grammar and D is a given DFA. Which questions are decidable?",
+   "options": [
+    "Is L(G) ∩ L(D) empty?",
+    "Is G ambiguous?",
+    "Is L(G) = Σ*?",
+    "Is L(G) infinite?"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "Finiteness is decided by checking for useful cycles among the variables of a cleaned-up grammar. L(G) ∩ L(D) is context-free, and a grammar for it can be built, so its emptiness is decidable. Whether L(G) = Σ* and whether G is ambiguous are both undecidable. The decidable questions are the ones about L(G) being infinite and about L(G) ∩ L(D) being empty."
+  },
+  {
+   "topic": "turing-machines",
+   "type": "number",
+   "q": "A Turing machine starts in state A on the leftmost symbol of the input 100111, with blanks on both sides. Each move counts as one step, including the move that enters the halting state.\nA, read 0: write 0, go right, stay in A\nA, read 1: write 1, go right, stay in A\nA, read blank: write blank, go left, enter B\nB, read 1: write 0, go left, stay in B\nB, read 0: write 1, go left, halt\nB, read blank: write 1, go left, halt\nHow many steps are taken before the machine has halted? (Answer with an integer.)",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "In state A the machine passes over 6 symbols, taking 6 steps. It then reads the blank and turns around, which is 1 step. In state B it changes the three final 1s to 0s, taking 3 steps. It then reads 0, writes 1, and halts, which is 1 step. The total is 6 + 1 + 3 + 1 = 11, and the tape holds 101000, the input plus 1."
+  },
+  {
+   "topic": "turing-machines",
+   "type": "many",
+   "q": "L₁ is decidable. L₂ is recognizable (recursively enumerable) but not decidable. Which statements are always true?",
+   "options": [
+    "L₁ − L₂ is recognizable",
+    "L₁ ∩ L₂ is recognizable",
+    "The complement of L₂ is not recognizable",
+    "L₂ − L₁ is recognizable"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "Recognizable languages are closed under intersection, and L₂ − L₁ is L₂ intersected with the decidable complement of L₁, so both are recognizable. If the complement of L₂ were recognizable too, L₂ would be decidable, which contradicts what is given. For L₁ − L₂, take L₁ = Σ*: the result is the complement of L₂, which is not recognizable. So the statement about L₁ − L₂ is the only one that fails."
+  },
+  {
+   "topic": "turing-machines",
+   "type": "one",
+   "q": "Which change to the standard one-tape Turing machine makes it strictly less powerful?",
+   "options": [
+    "The tape is infinite in both directions",
+    "The machine is nondeterministic",
+    "The machine has five tapes with independent heads",
+    "The head can move right or stay still, but never left"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "If the head can never move left, it can never read again a cell it has moved past, so the tape is useless as memory. Only the finite control remembers anything, and such a machine accepts only regular languages. A two-way infinite tape, nondeterminism, and extra tapes can all be simulated by the standard machine. The change that weakens it is never being able to move left."
+  },
+  {
+   "topic": "undecidability",
+   "type": "many",
+   "q": "M is a given Turing machine. Which questions are decidable?",
+   "options": [
+    "Is L(M) finite?",
+    "Does M halt on the empty input within 1000 steps?",
+    "Does M have more than 10 states?",
+    "Does M accept at least one string?"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "The number of states can be read directly from the description of M. Running M for 1000 steps always ends, so the second question is decidable too. Whether L(M) is finite and whether it is nonempty are non-trivial properties of the language, so Rice's theorem makes them undecidable. Rice's theorem does not apply to the first two, because they are about the machine and not its language."
+  },
+  {
+   "topic": "undecidability",
+   "type": "one",
+   "q": "Language A is mapping reducible to language B (A ≤ₘ B). Which conclusion is valid?",
+   "options": [
+    "If B is undecidable, then A is undecidable",
+    "If A is decidable, then B is decidable",
+    "If A is not recognizable, then B is not recognizable",
+    "If B is not recognizable, then A is not recognizable"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The reduction turns a solver for B into a solver for A. So good properties pass from B to A, and bad properties pass from A to B. If B were recognizable, A would be recognizable too, so when A is not recognizable, B cannot be. The other choices go the wrong way: an easy A can be reduced to a very hard B. The valid conclusion is that if A is not recognizable, then B is not recognizable."
+  },
+  {
+   "topic": "undecidability",
+   "type": "one",
+   "q": "Let E = {⟨M⟩ : M is a Turing machine and L(M) = ∅}. Which statement is true?",
+   "options": [
+    "E is recognizable but not decidable",
+    "E is not recognizable, but its complement is recognizable",
+    "E is decidable",
+    "Neither E nor its complement is recognizable"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "To recognize the complement, run M on all strings in parallel, giving each more and more steps, and accept as soon as M accepts one. So the complement of E is recognizable. E is undecidable by Rice's theorem. If E were also recognizable, both E and its complement would be, and E would be decidable, which is a contradiction. So E is not recognizable, but its complement is."
+  },
+  {
+   "topic": "chomsky-hierarchy",
+   "type": "one",
+   "q": "Let L = {aⁱbʲcᵏ : i, j, k ≥ 0, and if i = 1 then j = k}. What is the smallest of these classes that contains L?",
+   "options": [
+    "Context-free languages",
+    "Regular languages",
+    "Context-sensitive languages",
+    "Recursive languages"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "L is the union of {abʲcʲ : j ≥ 0}, which is context-free, and the strings aⁱbʲcᵏ with i ≠ 1, which form a regular language. So L is context-free. If L were regular, intersecting it with ab*c* would give the regular language {abʲcʲ}, but that language is not regular. L does satisfy the pumping lemma for regular languages, which makes the regular answer tempting. The smallest class is the context-free languages."
+  },
+  {
+   "topic": "chomsky-hierarchy",
+   "type": "one",
+   "q": "Consider the grammar S → AB, A → aA | a, B → bB | b. Which statement is true?",
+   "options": [
+    "The grammar is regular (type 3), and so is its language",
+    "Neither the grammar nor its language is regular",
+    "The language is context-sensitive but not context-free",
+    "The grammar is not regular (type 3), but its language is regular"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The rule S → AB has two variables on the right, which type 3 does not allow, so the grammar is type 2. A gives one or more a's and B gives one or more b's, independently, so the language is aa*bb*, which is regular. The type of a grammar gives only an upper bound on the difficulty of its language. So the grammar is not regular, but its language is."
+  },
+  {
+   "topic": "chomsky-hierarchy",
+   "type": "many",
+   "q": "Which classes of languages are closed under intersection?",
+   "options": [
+    "Context-free languages",
+    "Recursively enumerable languages",
+    "Regular languages",
+    "Context-sensitive languages"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "For regular languages the product construction works. For context-sensitive and recursively enumerable languages, one machine can run two acceptors one after the other on a saved copy of the input. The context-free languages {aⁿbⁿcᵐ} and {aᵐbⁿcⁿ} intersect in {aⁿbⁿcⁿ}, which is not context-free. So every class listed except the context-free languages is closed."
+  },
+  {
+   "topic": "np-completeness",
+   "type": "one",
+   "q": "Problem X is NP-complete, and X reduces to Y in polynomial time. What follows for certain?",
+   "options": [
+    "Y is in P",
+    "Y is in NP",
+    "Y is NP-hard",
+    "Y is NP-complete"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Every problem in NP reduces to X and so to Y. Nothing shows that Y itself is in NP, so NP-complete does not follow."
+  },
+  {
+   "topic": "np-completeness",
+   "type": "many",
+   "q": "Which statements are known to be true?",
+   "options": [
+    "No problem in NP can be solved in polynomial time",
+    "If one NP-complete problem is in P, then P = NP",
+    "2-SAT can be solved in polynomial time",
+    "Every problem in P is in NP"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "A problem that can be solved quickly can also be checked quickly, so P lies in NP, and the second statement is false. All NP problems reduce to an NP-complete one. 2-SAT has a linear method that uses strongly connected components."
+  },
+  {
+   "topic": "regex-to-automaton",
+   "type": "one",
+   "q": "An NFA has 5 states. How many states can the DFA from the subset construction have at most, counting the empty set?",
+   "options": [
+    "25",
+    "10",
+    "32",
+    "5"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Each DFA state is a subset of the 5 NFA states, and there are 2^5 = 32 subsets."
+  },
+  {
+   "topic": "regex-to-automaton",
+   "type": "one",
+   "q": "An NFA has state 1 with a loop on 0 and 1 and a 1-arrow to state 2. State 2 has a 0-arrow to state 3. In which set of states is the NFA after reading 10, starting in state 1?",
+   "options": [
+    "{1, 3}",
+    "{1, 2}",
+    "{3}",
+    "{1, 2, 3}"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "After 1 the set is {1, 2}. On 0, state 1 stays in 1, and state 2 goes to 3. The result is {1, 3}."
+  },
+  {
+   "topic": "dfa-minimization",
+   "type": "number",
+   "q": "How many states does the minimal DFA have for binary strings whose number of 1s is divisible by 5?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "The machine must remember the count of 1s modulo 5. The five remainders are all distinguishable, so 5 states are needed and enough."
+  },
+  {
+   "topic": "dfa-minimization",
+   "type": "one",
+   "q": "States p and q are both accepting. On 0 both go to p. On 1, p goes to q, and q goes to r, which is not accepting. Are p and q equivalent?",
+   "options": [
+    "Yes, because both accept",
+    "Yes, because they agree on 0",
+    "It depends on the start state",
+    "No, the input 1 tells them apart"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "After reading 1, p leads to the accepting state q, while q leads to the non-accepting state r. One string that differs is enough."
+  },
+  {
+   "topic": "cfg-normal-forms",
+   "type": "number",
+   "q": "How many rule steps does a derivation of a string of length 9 take in Chomsky normal form?",
+   "answer": [
+    17,
+    17
+   ],
+   "solution": "2n - 1 = 2 × 9 - 1 = 17: 8 splits and 9 letters."
+  },
+  {
+   "topic": "cfg-normal-forms",
+   "type": "one",
+   "q": "Which rule is allowed in Chomsky normal form?",
+   "options": [
+    "A → aB",
+    "A → BC",
+    "A → B",
+    "A → BCD"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Only two nonterminals or a single terminal may stand on the right side (and ε for the start symbol)."
+  },
+  {
+   "topic": "turing-machine-variants",
+   "type": "many",
+   "q": "Which machines are exactly as powerful as a standard Turing machine?",
+   "options": [
+    "A finite control with one stack",
+    "A machine with three tapes",
+    "A nondeterministic Turing machine",
+    "A finite control with two stacks"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "The first three can simulate a Turing machine and be simulated by one. One stack gives a pushdown automaton, which is weaker."
+  },
+  {
+   "topic": "turing-machine-variants",
+   "type": "one",
+   "q": "A two-tape machine needs t steps. How many steps does the standard one-tape simulation need?",
+   "options": [
+    "O(t)",
+    "O(2^t)",
+    "O(t²)",
+    "It is not possible"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Each step may need a scan over the used tape, whose length is O(t). So t steps take O(t²)."
+  },
+  {
+   "topic": "reductions",
+   "type": "one",
+   "q": "A polynomial-time reduction from A to B exists, and A is NP-hard. What follows?",
+   "options": [
+    "B is NP-hard",
+    "B is in P",
+    "A is in P",
+    "B is in NP"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A fast method for B would solve A and so every problem in NP. That is what NP-hard means. It says nothing about B being in NP."
+  },
+  {
+   "topic": "reductions",
+   "type": "number",
+   "q": "The largest independent set of a graph with 14 nodes has size 9. What is the size of its smallest vertex cover?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "The nodes outside an independent set form a vertex cover. So the smallest cover has 14 - 9 = 5 nodes."
+  },
+  {
+   "topic": "rices-theorem",
+   "type": "many",
+   "q": "Which questions about a Turing machine M does Rice's theorem show to be undecidable?",
+   "options": [
+    "Does M accept at least one string?",
+    "Does M have more than 20 states?",
+    "Is the language of M finite?",
+    "Does M halt on the empty input within 50 steps?"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "The first two are nontrivial questions about the language. The number of states is read from the description, and 50 steps can simply be run."
+  },
+  {
+   "topic": "rices-theorem",
+   "type": "one",
+   "q": "Which property is trivial in the sense of Rice's theorem?",
+   "options": [
+    "The language of M is empty",
+    "The language of M contains 0",
+    "The language of M is regular",
+    "The language of M is recognized by some Turing machine"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Every machine recognizes its own language, so this holds for all machines. The others hold for some and fail for others."
+  },
+  {
+   "topic": "complexity-classes-map",
+   "type": "one",
+   "q": "Which statement is proved?",
+   "options": [
+    "P ≠ NP",
+    "P ≠ EXP",
+    "NP ≠ PSPACE",
+    "NP ≠ co-NP"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The time hierarchy theorem separates P from EXP. The other three are widely believed, but open."
+  },
+  {
+   "topic": "complexity-classes-map",
+   "type": "one",
+   "q": "Where does the question 'is this formula true for every setting?' naturally belong?",
+   "options": [
+    "P, by a known method",
+    "NP, by a known short proof",
+    "co-NP",
+    "Outside EXP"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "One setting that makes it false is a short proof for the answer no. That is the definition of co-NP."
+  },
+  {
+   "topic": "cryptographic-hardness",
+   "type": "number",
+   "q": "A key grows from 80 to 92 bits. By what factor does the number of keys grow?",
+   "answer": [
+    4096,
+    4096
+   ],
+   "solution": "2^(92 - 80) = 2^12 = 4,096."
+  },
+  {
+   "topic": "cryptographic-hardness",
+   "type": "one",
+   "q": "Why is an NP-hard problem alone not a sufficient basis for a cipher?",
+   "options": [
+    "It may be hard only in the worst case, while random cases are easy",
+    "NP-hard problems are always easy to solve",
+    "NP-hard problems have no solutions",
+    "Ciphers may not use mathematics"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Attackers meet random keys, so typical cases must be hard. NP-hardness only promises that some cases are hard."
+  },
+  {
+   "topic": "quantum-computing-basics",
+   "type": "number",
+   "q": "A qubit has the amplitude 0.6 for 0 and 0.8 for 1. What is the probability of measuring 1?",
+   "answer": [
+    0.639,
+    0.641
+   ],
+   "solution": "The probability is the square of the amplitude: 0.8² = 0.64. Check: 0.36 + 0.64 = 1."
+  },
+  {
+   "topic": "quantum-computing-basics",
+   "type": "number",
+   "q": "How many amplitudes describe a general state of 10 qubits?",
+   "answer": [
+    1024,
+    1024
+   ],
+   "solution": "n qubits need 2^n amplitudes: 2^10 = 1,024."
+  }
+ ],
+ "links": {
+  "finite-automata": [
+   {
+    "title": "Deterministic finite automaton",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Deterministic_finite_automaton"
+   },
+   {
+    "title": "Lecture 1: Introduction, Finite Automata, Regular Expressions",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/"
+   }
+  ],
+  "nfa": [
+   {
+    "title": "Nondeterministic finite automaton",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nondeterministic_finite_automaton"
+   },
+   {
+    "title": "Lecture 2: Nondeterminism, Closure Properties, Regular Expressions → Finite Automata",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/nondeterminism-closure-properties-regular-expressions-2192-finite-automata/"
+   }
+  ],
+  "regular-expressions": [
+   {
+    "title": "Regular expression",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Regular_expression"
+   },
+   {
+    "title": "Lecture 1: Introduction, Finite Automata, Regular Expressions",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/"
+   },
+   {
+    "title": "Regular expression guide",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/howto/regex.html"
+   }
+  ],
+  "regular-language-properties": [
+   {
+    "title": "Regular language",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Regular_language"
+   },
+   {
+    "title": "Lecture 2: Nondeterminism, Closure Properties, Regular Expressions → Finite Automata",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/nondeterminism-closure-properties-regular-expressions-2192-finite-automata/"
+   }
+  ],
+  "pumping-lemma": [
+   {
+    "title": "Pumping lemma for regular languages",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pumping_lemma_for_regular_languages"
+   },
+   {
+    "title": "Lecture 3: Regular Pumping Lemma, Finite Automata → Regular Expressions, CFGs",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/regular-pumping-lemma-finite-automata-2192-regular-expressions-cfgs/"
+   }
+  ],
+  "context-free-grammars": [
+   {
+    "title": "Context-free grammar",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Context-free_grammar"
+   },
+   {
+    "title": "Lecture 3: Regular Pumping Lemma, Finite Automata → Regular Expressions, CFGs",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/regular-pumping-lemma-finite-automata-2192-regular-expressions-cfgs/"
+   },
+   {
+    "title": "Representing Code",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/representing-code.html"
+   }
+  ],
+  "pushdown-automata": [
+   {
+    "title": "Pushdown automaton",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pushdown_automaton"
+   },
+   {
+    "title": "Lecture 4: Pushdown Automata, CFG ↔ PDA",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/pushdown-automata-cfg-2194-pda/"
+   }
+  ],
+  "context-free-properties": [
+   {
+    "title": "Context-free language",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Context-free_language"
+   },
+   {
+    "title": "Lecture 5: CF Pumping Lemma, Turing Machines",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/cf-pumping-lemma-turing-machines/"
+   }
+  ],
+  "turing-machines": [
+   {
+    "title": "Turing machine",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Turing_machine"
+   },
+   {
+    "title": "Lecture 6: TM Variants, Church-Turing Thesis",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/tm-variants-church-turing-thesis/"
+   },
+   {
+    "title": "Lecture 5: CF Pumping Lemma, Turing Machines",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/cf-pumping-lemma-turing-machines/"
+   }
+  ],
+  "undecidability": [
+   {
+    "title": "Undecidable problem",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Undecidable_problem"
+   },
+   {
+    "title": "Lecture 8: Undecidability",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-8-undecidability/"
+   },
+   {
+    "title": "Lecture 9: Reducibility",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-9-reducibility/"
+   }
+  ],
+  "chomsky-hierarchy": [
+   {
+    "title": "Chomsky hierarchy",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chomsky_hierarchy"
+   }
+  ],
+  "np-completeness": [
+   {
+    "title": "NP-completeness",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/NP-completeness"
+   },
+   {
+    "title": "Lecture 15: NP-Completeness",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/"
+   },
+   {
+    "title": "Lecture 16: Complexity: P, NP, NP-completeness, Reductions",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-16-complexity-p-np-np-completeness-reductions/"
+   }
+  ]
+ }
+}

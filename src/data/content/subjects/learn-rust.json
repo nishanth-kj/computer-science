@@ -1,0 +1,1010 @@
+{
+ "lessons": [
+  {
+   "slug": "rust-first-program",
+   "section": "learn-rust",
+   "title": "Rust: Your First Program and Cargo",
+   "summary": "Write a program, print with println!, and let Cargo build and run it.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "rust-variables-types",
+    "compiled-vs-interpreted",
+    "c-first-program"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "A Rust program starts in the function main. The compiler, rustc, turns source code into a native executable ahead of time. Cargo is the official build tool and package manager, and almost every Rust project uses it.",
+   "why": "Cargo builds your code, downloads the libraries it needs, and runs tests with a few short commands. Knowing them on day one saves you from setting up a build by hand.",
+   "mental": "rustc is the oven, and Cargo is the chef. The chef reads the recipe card, Cargo.toml, gathers the ingredients, and uses the oven for you.",
+   "points": [
+    "fn main() { } is the entry point of an executable program.",
+    "println! prints a line. The exclamation mark shows that it is a macro and not a function.",
+    "{} in the text is filled by an argument, and {name} takes a variable by name.",
+    "cargo new hello creates a project with Cargo.toml and src/main.rs.",
+    "cargo run builds and runs. cargo check looks for errors without making an executable, so it is faster.",
+    "cargo build --release turns on optimizations and writes to target/release.",
+    "A dependency is listed in Cargo.toml, and Cargo.lock records the exact versions in use."
+   ],
+   "steps": [
+    "Execution begins at the first line of main.",
+    "name holds the text Ferris, and year holds 2015.",
+    "The first println prints a fixed greeting.",
+    "The second println puts both variables into the text by name.",
+    "The third fills its places in order with 2 plus 3 and a word.",
+    "The last line prints a number with two decimal places."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "Printing with println!",
+    "code": "// src/main.rs\nfn main() {\n    let name = \"Ferris\";\n    let year = 2015;\n\n    println!(\"Hello, world!\");\n    println!(\"{name} met Rust 1.0 in {year}.\");\n    println!(\"2 + 3 = {}, which is {}\", 2 + 3, \"odd\");\n    println!(\"{:.2}\", 3.14159);\n}\n\n// Output:\n// Hello, world!\n// Ferris met Rust 1.0 in 2015.\n// 2 + 3 = 5, which is odd\n// 3.14"
+   },
+   "usage": [
+    "Continuous integration systems for Rust projects usually run cargo build, cargo test, and cargo fmt --check.",
+    "Command-line tools written in Rust ship as one native executable that needs no Rust installation to run."
+   ],
+   "mistakes": [
+    "Leaving out the exclamation mark. println(\"hi\") is a call to a function that does not exist.",
+    "Measuring speed with a debug build. Use --release, because debug builds are not optimized."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between cargo check and cargo build?",
+     "a": "cargo check analyzes the code and reports errors but does not produce an executable, so it finishes sooner. cargo build produces one.",
+     "level": "beginner"
+    },
+    {
+     "q": "What are Cargo.toml and Cargo.lock for?",
+     "a": "Cargo.toml is written by you and states the package details and the dependencies you accept. Cargo.lock is written by Cargo and records the exact versions chosen.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is an edition in Rust?",
+     "a": "An edition, such as 2021 or 2024, is a set of language changes that a package opts into. Packages that use different editions can be used together.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "rust-variables-types",
+   "section": "learn-rust",
+   "title": "Rust: Variables, Types, and Expressions",
+   "summary": "Immutable by default, shadowing, fixed-size integers, and blocks that return values.",
+   "level": "beginner",
+   "prereqs": [
+    "rust-first-program"
+   ],
+   "related": [
+    "rust-ownership",
+    "data-types",
+    "type-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "A variable made with let cannot be reassigned unless you add mut. Every value has a type known at compile time, and the compiler can usually work it out. Most constructs in Rust, including if and blocks, are expressions that produce a value.",
+   "why": "Fixed values are easier to reason about, and mut shows a reader exactly where change happens. Rust also never converts between number types silently, which removes a group of bugs that C has.",
+   "mental": "let writes in ink, and let mut writes in pencil. Shadowing puts a new sticky note over the old one.",
+   "points": [
+    "let x = 5; is immutable. let mut x = 5; may be reassigned with a value of the same type.",
+    "Shadowing declares a new variable with an old name, and the type may change.",
+    "Integer types state their size: i8 to i128, u8 to u128, and isize and usize. The default is i32.",
+    "Convert numbers with as, or with checked methods such as try_from.",
+    "In a debug build integer overflow panics. In a release build it wraps by default.",
+    "checked_add, wrapping_add, and saturating_add state what you want on overflow.",
+    "A block returns its last expression if that line has no semicolon."
+   ],
+   "steps": [
+    "count starts at 1 and is allowed to change, so it becomes 3.",
+    "spaces is first a text and then shadowed by its length, 3.",
+    "The if expression picks the word odd, because 3 is odd.",
+    "The block computes 4 squared plus 1 and returns 17.",
+    "The tuple is split into the parts x and y.",
+    "checked_add finds that 250 plus 10 does not fit in a u8 and gives None.",
+    "wrapping_add gives 4, and saturating_add stops at 255."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "Shadowing, expressions, and overflow",
+    "code": "fn main() {\n    let mut count = 1;\n    count += 2;\n\n    let spaces = \"   \";\n    let spaces = spaces.len();          // new variable, new type\n    println!(\"{count} {spaces}\");\n\n    let kind = if count % 2 == 0 { \"even\" } else { \"odd\" };\n    let value = {\n        let n = 4;\n        n * n + 1                       // no semicolon: this is the result\n    };\n    println!(\"{kind} {value}\");\n\n    let (x, y) = (2.5, 'z');\n    println!(\"{x} {y}\");\n\n    let small: u8 = 250;\n    println!(\"{:?}\", small.checked_add(10));\n    println!(\"{} {}\", small.wrapping_add(10), small.saturating_add(10));\n}\n\n// Output:\n// 3 3\n// odd 17\n// 2.5 z\n// None\n// 4 255"
+   },
+   "usage": [
+    "File formats and network protocols use u8, u16, and u32 to match exact field sizes.",
+    "Financial code uses checked arithmetic so that an overflow becomes an error and not a wrong total."
+   ],
+   "mistakes": [
+    "Adding a semicolon to the last line of a block or function. The block then returns the empty value () instead.",
+    "Mixing number types, as in 1_i32 + 1_i64. Convert one side first.",
+    "Using as for a value that may not fit. It cuts off the high bits of an integer without an error."
+   ],
+   "interview": [
+    {
+     "q": "How does shadowing differ from mut?",
+     "a": "Shadowing creates a new variable, so the type may change and the result can stay immutable. mut changes the same variable, and the type is fixed.",
+     "level": "beginner"
+    },
+    {
+     "q": "What happens on integer overflow in Rust?",
+     "a": "By default a debug build panics and a release build wraps in two's complement. It is never undefined behavior in safe code.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between a statement and an expression?",
+     "a": "An expression produces a value. A statement performs an action and gives no value. let is a statement, while if and blocks are expressions.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "rust-ownership",
+   "section": "learn-rust",
+   "title": "Rust: Ownership and Moves",
+   "summary": "One owner per value, moves on assignment, and automatic cleanup.",
+   "level": "beginner",
+   "prereqs": [
+    "rust-variables-types"
+   ],
+   "related": [
+    "rust-borrowing-lifetimes",
+    "cpp-smart-pointers-move",
+    "stack-and-heap",
+    "garbage-collection"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "Every value in Rust has one owner, which is usually a variable. When the owner goes out of scope, the value is dropped and its memory is released. Assigning a value or passing it to a function moves it to a new owner, unless its type implements Copy.",
+   "why": "Ownership gives memory safety without a garbage collector and without calls to free. The compiler rejects use after free and double free before the program runs.",
+   "mental": "A value is like a book with one owner's name inside. Give it away and you can no longer read it, unless you made a photocopy first.",
+   "points": [
+    "There is exactly one owner at a time. When it goes out of scope, the value is dropped.",
+    "Moving a String copies its pointer, length, and capacity, but not the text on the heap.",
+    "After a move the old variable cannot be used. The compiler reports error E0382.",
+    "Call clone() when you really want a second, independent copy.",
+    "Integers, floats, bool, char, and tuples of only such types are Copy, so assigning them leaves the original usable.",
+    "A function can take ownership of a parameter and can give ownership back by returning a value.",
+    "A type that needs custom cleanup implements Drop, and such a type cannot also be Copy."
+   ],
+   "steps": [
+    "a owns the text red, and b receives a separate clone of it.",
+    "Assigning a to c moves the text, so a can no longer be used.",
+    "n is an integer, so m is a copy and both remain valid.",
+    "add_suffix takes ownership of c and returns a longer string.",
+    "The inner block creates a Noisy value named first.",
+    "The block ends, so first is dropped and prints a message.",
+    "last is dropped when main ends, after the final println."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "Moves, clones, copies, and drops",
+    "code": "struct Noisy(&'static str);\nimpl Drop for Noisy {\n    fn drop(&mut self) {\n        println!(\"drop {}\", self.0);\n    }\n}\n\nfn add_suffix(mut s: String) -> String {\n    s.push_str(\"dish\");\n    s                                   // ownership goes to the caller\n}\n\nfn main() {\n    let a = String::from(\"red\");\n    let b = a.clone();\n    let c = a;                          // a is moved, not copied\n    // println!(\"{a}\");                 // error[E0382]\n    let n = 5;\n    let m = n;                          // i32 is Copy\n    println!(\"{b} {c} {n} {m}\");\n    println!(\"{}\", add_suffix(c));\n\n    let _last = Noisy(\"last\");\n    {\n        let _first = Noisy(\"first\");\n    }\n    println!(\"end of main\");\n}\n\n// Output:\n// red red 5 5\n// reddish\n// drop first\n// end of main\n// drop last"
+   },
+   "usage": [
+    "File handles, sockets, and locks close or unlock when their owner is dropped.",
+    "Passing a buffer to another thread by moving it guarantees that the sender can no longer touch it."
+   ],
+   "mistakes": [
+    "Calling clone() everywhere to silence the compiler. A borrow is often enough and costs nothing.",
+    "Looping with for x in v and then using v again. The loop consumed the vector, so iterate over &v.",
+    "Moving one field out of a struct and then using the whole struct."
+   ],
+   "interview": [
+    {
+     "q": "What are the three ownership rules?",
+     "a": "Each value has an owner, there is one owner at a time, and the value is dropped when its owner goes out of scope.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between Copy and Clone?",
+     "a": "Copy happens implicitly on assignment and is a plain copy of the bits. Clone is an explicit call that may run any code, such as allocating memory.",
+     "level": "intermediate"
+    },
+    {
+     "q": "In what order are local variables dropped?",
+     "a": "In the reverse of the order in which they were declared.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "rust-borrowing-lifetimes",
+   "section": "learn-rust",
+   "title": "Rust: Borrowing and Lifetimes",
+   "summary": "Use a value without owning it, and prove that no reference outlives its data.",
+   "level": "intermediate",
+   "prereqs": [
+    "rust-ownership"
+   ],
+   "related": [
+    "rust-structs-enums-match",
+    "cpp-references-const",
+    "pointers"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "A reference lets code use a value without taking ownership, which is called borrowing. You may have many shared references or one mutable reference at a time, but not both. A lifetime is the stretch of code for which a reference is valid, and the compiler checks it.",
+   "why": "These rules rule out dangling references and data races at compile time. Most errors that new Rust programmers meet come from them, so it pays to learn how to read them.",
+   "mental": "A shared borrow is a museum exhibit that many people may look at. A mutable borrow is a private workshop with one person inside and the door closed.",
+   "points": [
+    "&x borrows for reading, and &mut x borrows for changing.",
+    "Any number of shared references, or exactly one mutable reference, may be in use at one time.",
+    "A borrow lasts until the last use of the reference, not until the end of the block.",
+    "Prefer &str to &String for parameters, because it accepts literals and slices as well.",
+    "Lifetime names such as 'a describe how references relate. They do not make anything live longer.",
+    "When a function takes several references and returns one, you usually have to write lifetimes.",
+    "'static means the data can live for the whole program, as string literals do."
+   ],
+   "steps": [
+    "len_of borrows the text and returns 5, and text stays usable.",
+    "A mutable borrow lets shout add an exclamation mark in place.",
+    "first_word returns a slice that points into the text.",
+    "That borrow ends after its last use, so push_str is allowed.",
+    "longest receives two borrowed texts of different lengths.",
+    "It returns the longer one, and main prints banana."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "Shared borrows, mutable borrows, and a lifetime",
+    "code": "fn len_of(s: &str) -> usize {\n    s.len()\n}\n\nfn shout(s: &mut String) {\n    s.push('!');\n}\n\nfn first_word(s: &str) -> &str {        // lifetime is inferred here\n    s.split(' ').next().unwrap_or(\"\")\n}\n\nfn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() >= b.len() { a } else { b }\n}\n\nfn main() {\n    let mut text = String::from(\"hello\");\n    println!(\"{}\", len_of(&text));\n    shout(&mut text);\n\n    let word = first_word(&text);\n    println!(\"{word}\");                 // last use of word\n    text.push_str(\" again\");            // so changing text is fine\n    println!(\"{text}\");\n\n    let fruit = String::from(\"banana\");\n    println!(\"{}\", longest(&fruit, \"fig\"));\n}\n\n// Output:\n// 5\n// hello!\n// hello! again\n// banana"
+   },
+   "usage": [
+    "Parsers return slices of the input text, so they avoid copying it.",
+    "Functions that only inspect data take shared references, so callers keep their values."
+   ],
+   "mistakes": [
+    "Pushing to a vector while holding a reference to one of its elements. The push may move the elements, so the compiler refuses.",
+    "Trying to return a reference to a local variable. Return the owned value instead.",
+    "Adding 'static to make an error go away. The real cause is usually that the owner ends too soon."
+   ],
+   "interview": [
+    {
+     "q": "Why does Rust forbid a mutable and a shared reference at the same time?",
+     "a": "The reader could see data change or move under it. The rule prevents that, and it also prevents data races between threads.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does a lifetime annotation do?",
+     "a": "It names a relation, for example that the result lives no longer than the inputs. It helps the compiler check code and has no effect at run time.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is lifetime elision?",
+     "a": "A small set of rules that lets you leave out lifetimes in common signatures. For example, with one reference parameter the output takes its lifetime.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "rust-structs-enums-match",
+   "section": "learn-rust",
+   "title": "Rust: Structs, Enums, and match",
+   "summary": "Model data with structs and enums, and handle every case with match.",
+   "level": "intermediate",
+   "prereqs": [
+    "rust-ownership"
+   ],
+   "related": [
+    "rust-result-errors",
+    "rust-borrowing-lifetimes",
+    "c-structs-unions"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "A struct groups named fields into one type. An enum is a type whose value is exactly one of several variants, and each variant can carry its own data. match compares a value with patterns and runs the first arm that fits.",
+   "why": "Enums let you make wrong states impossible to write down. The compiler also checks that a match covers every variant, so adding a variant shows you each place to update.",
+   "mental": "An enum value is a sealed box with one label on it. match reads the label, opens the box, and hands you exactly what that kind of box holds.",
+   "points": [
+    "Put methods in an impl block. &self reads the value, &mut self changes it, and self consumes it.",
+    "A function in impl without self, such as Account::new, is called with two colons.",
+    "match must be exhaustive. The pattern _ covers everything that is left.",
+    "Patterns can take data out of a variant and can carry an extra if condition, called a guard.",
+    "Rust has no null in safe code. Option<T> is either Some(value) or None.",
+    "if let handles one pattern, and let else handles one pattern or exits early.",
+    "#[derive(Debug)] lets you print a value with {:?}."
+   ],
+   "steps": [
+    "The array holds three events: a deposit, a withdrawal, and a close.",
+    "The account starts with a balance of 0.",
+    "The deposit arm adds 50 to the balance.",
+    "The withdrawal of 80 fits the guard, so it is refused.",
+    "The close arm prints the final balance of 50.",
+    "The find call returns None, so the last line prints not found."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "Events for an account",
+    "code": "#[derive(Debug)]\nenum Event {\n    Deposit(i64),\n    Withdraw { amount: i64 },\n    Close,\n}\nstruct Account { balance: i64 }\nimpl Account {\n    fn new() -> Self { Account { balance: 0 } }\n    fn apply(&mut self, e: &Event) {\n        match e {\n            Event::Deposit(n) => self.balance += n,\n            Event::Withdraw { amount } if *amount > self.balance => {\n                println!(\"refused {e:?}\");\n            }\n            Event::Withdraw { amount } => self.balance -= amount,\n            Event::Close => println!(\"closed at {}\", self.balance),\n        }\n    }\n}\n\nfn main() {\n    let events = [Event::Deposit(50), Event::Withdraw { amount: 80 }, Event::Close];\n    let mut acct = Account::new();\n    for e in &events { acct.apply(e); }\n    match [3, 5, 7].iter().find(|&&n| n > 9) {\n        Some(n) => println!(\"found {n}\"),\n        None => println!(\"not found\"),\n    }\n}\n\n// Output:\n// refused Withdraw { amount: 80 }\n// closed at 50\n// not found"
+   },
+   "usage": [
+    "Compilers and interpreters describe syntax trees with enums and walk them with match.",
+    "Network code models a connection as an enum of states, so each state carries only the data it needs."
+   ],
+   "mistakes": [
+    "Adding _ => {} too early. New variants are then ignored without any warning.",
+    "Writing a lowercase name as a pattern and expecting a comparison with a variable. It creates a new variable that matches anything.",
+    "Calling unwrap() on an Option that can be None in normal use. The program panics."
+   ],
+   "interview": [
+    {
+     "q": "How does a Rust enum differ from a C enum?",
+     "a": "A C enum is a set of named integers. A Rust enum variant can also hold data, and the compiler makes you check the variant before you use that data.",
+     "level": "beginner"
+    },
+    {
+     "q": "How does Option replace null?",
+     "a": "The possible absence is part of the type. An Option<T> is not a T, so you must handle None before you can use the value.",
+     "level": "beginner"
+    },
+    {
+     "q": "When is if let better than match?",
+     "a": "When you care about one pattern only. You give up the check that all cases are covered.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "rust-result-errors",
+   "section": "learn-rust",
+   "title": "Rust: Result and Error Handling",
+   "summary": "Return Result for expected failures, pass errors up with ?, and panic only for bugs.",
+   "level": "intermediate",
+   "prereqs": [
+    "rust-structs-enums-match"
+   ],
+   "related": [
+    "rust-traits-generics",
+    "error-handling",
+    "java-exceptions"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "A function that can fail returns Result<T, E>, which is either Ok with a value or Err with an error. The ? operator takes out the value, or returns early with the error. A panic is for problems that the program cannot sensibly continue from.",
+   "why": "Failure is visible in the function signature, so a caller cannot miss it by accident. The ? operator keeps the main path readable without hiding the possible exits.",
+   "mental": "Result is a parcel that holds either the goods or a note that explains what went wrong. The ? operator opens it, and passes the note to your boss if there is one.",
+   "points": [
+    "Result is an enum, so match works on it like on any other enum.",
+    "? on Err returns from the current function and converts the error with the From trait.",
+    "You can use ? only in a function whose return type is compatible, such as Result or Option.",
+    "unwrap and expect panic on Err. expect lets you state why failure should be impossible.",
+    "map, map_err, and unwrap_or change or replace the content without a match.",
+    "Box<dyn Error> can hold any error type and suits small programs.",
+    "The compiler warns when a Result is ignored."
+   ],
+   "steps": [
+    "main tries three inputs, one after another.",
+    "The text 21 parses to a number, and the result is 42.",
+    "The text abc fails to parse, and the ? operator returns early.",
+    "The From implementation wraps the parse error in the Bad variant.",
+    "The text -5 parses, but the check rejects negative numbers.",
+    "Each result reaches the match, which prints the value or the error."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "A custom error and the ? operator",
+    "code": "use std::num::ParseIntError;\n\n#[derive(Debug)]\nenum AppError {\n    Bad(ParseIntError),\n    Negative(i32),\n}\n\nimpl From<ParseIntError> for AppError {\n    fn from(e: ParseIntError) -> Self { AppError::Bad(e) }\n}\n\nfn double(text: &str) -> Result<i32, AppError> {\n    let n: i32 = text.trim().parse()?;  // may return early\n    if n < 0 {\n        return Err(AppError::Negative(n));\n    }\n    Ok(n * 2)\n}\n\nfn main() {\n    for input in [\"21\", \"abc\", \"-5\"] {\n        match double(input) {\n            Ok(v) => println!(\"ok {v}\"),\n            Err(AppError::Bad(e)) => println!(\"bad input: {e}\"),\n            Err(AppError::Negative(n)) => println!(\"negative: {n}\"),\n        }\n    }\n}\n\n// Output:\n// ok 42\n// bad input: invalid digit found in string\n// negative: -5"
+   },
+   "usage": [
+    "File and network functions in std return io::Result, so each call site decides what to do.",
+    "Command-line tools often let main return Result<(), Box<dyn Error>>, so any error ends the program with a failure code."
+   ],
+   "mistakes": [
+    "Using unwrap() on input from users or files. Bad data then crashes the program.",
+    "Using ? in a function that returns (). The compiler rejects it, because there is nowhere to send the error.",
+    "Turning every error into a plain String. Callers can no longer tell the cases apart."
+   ],
+   "interview": [
+    {
+     "q": "When should you panic instead of returning Err?",
+     "a": "When a bug has broken an assumption and continuing would be unsafe or pointless. Expected failures, such as a missing file, should be a Result.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What exactly does ? do?",
+     "a": "On Ok it gives the inner value. On Err it converts the error with From and returns it from the enclosing function.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How is this different from exceptions?",
+     "a": "The error is an ordinary return value that appears in the type. Control does not jump through callers unseen, because each one must handle it or pass it on.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "rust-traits-generics",
+   "section": "learn-rust",
+   "title": "Rust: Traits and Generics",
+   "summary": "Describe shared behavior with traits, and write code for any type that has it.",
+   "level": "intermediate",
+   "prereqs": [
+    "rust-structs-enums-match",
+    "rust-borrowing-lifetimes"
+   ],
+   "related": [
+    "rust-collections-iterators",
+    "cpp-templates",
+    "java-inheritance-interfaces",
+    "polymorphism"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "A trait lists methods that a type can provide. Generics let functions and types work with many types, and a trait bound says what those types must be able to do. A trait object, written dyn Trait, picks the method at run time instead.",
+   "why": "Traits are how Rust shares behavior without class inheritance. Printing, comparing, iterating, and operator syntax all work through traits.",
+   "mental": "A trait is a job description. Any type that signs the contract can be hired, and a trait bound is the line in the advert that states what is required.",
+   "points": [
+    "impl Trait for Type supplies the methods. A trait may also give default bodies.",
+    "T: Display + Clone requires both traits. A where clause keeps long bounds readable.",
+    "Generic code is compiled once per concrete type. This is monomorphization, and it has no run-time cost.",
+    "&dyn Trait and Box<dyn Trait> use dynamic dispatch, so one list can hold different types.",
+    "You may implement a trait for a type only if the trait or the type is local to your crate.",
+    "derive writes common trait implementations, such as Debug, Clone, and PartialEq.",
+    "impl Trait as a return type hides the exact type but still means one single type."
+   ],
+   "steps": [
+    "Dog supplies only name, so it uses the default speak method.",
+    "Robot supplies both name and its own speak method.",
+    "greet is compiled once for Dog and once for Robot.",
+    "The vector of boxes holds a Dog and a Robot together.",
+    "The loop picks the right name method at run time.",
+    "largest works on integers and gives 9.",
+    "The same largest works on characters and gives x."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "Static and dynamic dispatch",
+    "code": "trait Speaker {\n    fn name(&self) -> String;\n    fn speak(&self) -> String {         // default method\n        format!(\"{} says hi\", self.name())\n    }\n}\nstruct Dog;\nstruct Robot { id: u32 }\nimpl Speaker for Dog {\n    fn name(&self) -> String { \"Rex\".to_string() }\n}\nimpl Speaker for Robot {\n    fn name(&self) -> String { format!(\"R{}\", self.id) }\n    fn speak(&self) -> String { \"beep\".to_string() }\n}\n\nfn greet<T: Speaker>(s: &T) { println!(\"{}\", s.speak()); }\nfn largest<T: PartialOrd + Copy>(items: &[T]) -> T {\n    let mut best = items[0];\n    for &x in items { if x > best { best = x; } }\n    best\n}\n\nfn main() {\n    greet(&Dog);\n    greet(&Robot { id: 7 });\n    let all: Vec<Box<dyn Speaker>> = vec![Box::new(Dog), Box::new(Robot { id: 8 })];\n    for s in &all { print!(\"{} \", s.name()); }\n    println!(\"{} {}\", largest(&[4, 9, 2]), largest(&['c', 'x', 'a']));\n}\n\n// Output:\n// Rex says hi\n// beep\n// Rex R8 9 x"
+   },
+   "usage": [
+    "Serialization libraries define traits that your types implement, often with derive.",
+    "Plugin systems store Box<dyn Trait> values, so new kinds can be added without changing the core."
+   ],
+   "mistakes": [
+    "Comparing values of a generic T without a PartialOrd bound. The compiler reports that the operator cannot be applied.",
+    "Trying to implement a foreign trait for a foreign type. Wrap the type in your own struct first.",
+    "Returning two different types from a function declared -> impl Trait. Use Box<dyn Trait> instead."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a generic bound and dyn Trait?",
+     "a": "Generics use static dispatch with a separate copy of the code for each type. dyn Trait uses one copy and looks up the method through a table at run time.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the orphan rule?",
+     "a": "A trait can be implemented for a type only if at least one of the two is defined in your crate. This stops two crates from giving conflicting implementations.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can some traits not be used as dyn Trait?",
+     "a": "The compiler must be able to build a method table. A generic method or a method that returns Self prevents that, unless it is limited with where Self: Sized.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "rust-collections-iterators",
+   "section": "learn-rust",
+   "title": "Rust: Collections and Iterators",
+   "summary": "Vec, HashMap, and String, and lazy iterator chains that process them.",
+   "level": "intermediate",
+   "prereqs": [
+    "rust-traits-generics"
+   ],
+   "related": [
+    "rust-concurrency",
+    "cpp-stl-containers-algorithms",
+    "java-streams-lambdas",
+    "hash-tables"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "The standard library provides growable collections such as Vec, String, HashMap, and HashSet. An iterator produces a series of items one at a time. Adapters such as map and filter build new iterators, and a consumer such as sum or collect does the work.",
+   "why": "Iterator chains state what you want without index arithmetic, so there are no off-by-one mistakes. They also compile to code that is about as fast as a hand-written loop.",
+   "mental": "An iterator chain is a factory line that stands still. Nothing moves until someone at the end asks for a finished item.",
+   "points": [
+    "iter() gives shared references, iter_mut() gives mutable references, and into_iter() on a Vec gives the values themselves.",
+    "Adapters are lazy. Without a consumer nothing happens, and the compiler warns you.",
+    "collect() builds a collection, and you usually have to name its type.",
+    "v[i] panics when i is out of range. v.get(i) returns an Option instead.",
+    "map.entry(key).or_insert(0) inserts a value only if the key is missing and returns a mutable reference.",
+    "A HashMap has no fixed order. Use BTreeMap when you need sorted keys.",
+    "A String is UTF-8 text, so it cannot be indexed by a number. Use chars() or a byte range."
+   ],
+   "steps": [
+    "The vector holds the numbers 1 to 6.",
+    "The chain keeps the even numbers 2, 4, and 6 and squares them.",
+    "collect gathers 4, 16, and 36 into a new vector.",
+    "The sum of the original numbers is 21.",
+    "The loop counts each word with the entry method.",
+    "BTreeMap keeps its keys sorted, so the words print in order.",
+    "get returns None for index 10, and the default 0 is printed."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "Filter, map, collect, and count",
+    "code": "use std::collections::BTreeMap;\n\nfn main() {\n    let v = vec![1, 2, 3, 4, 5, 6];\n\n    let squares: Vec<i32> = v.iter()\n        .filter(|&&n| n % 2 == 0)\n        .map(|n| n * n)\n        .collect();\n    println!(\"{squares:?}\");\n    println!(\"sum {}\", v.iter().sum::<i32>());\n\n    let mut count: BTreeMap<&str, u32> = BTreeMap::new();\n    for w in \"the cat saw the dog\".split_whitespace() {\n        *count.entry(w).or_insert(0) += 1;\n    }\n    for (w, n) in &count {\n        print!(\"{w}={n} \");\n    }\n    println!();\n\n    println!(\"{}\", v.get(10).copied().unwrap_or(0));\n}\n\n// Output:\n// [4, 16, 36]\n// sum 21\n// cat=1 dog=1 saw=1 the=2\n// 0"
+   },
+   "usage": [
+    "Log processing reads lines lazily, so a file larger than memory can be filtered and counted.",
+    "Word counts, caches, and indexes are usually built with HashMap and the entry method."
+   ],
+   "mistakes": [
+    "Calling map only for its side effects. Nothing runs, so use a for loop or for_each.",
+    "Relying on the order of a HashMap. It can differ from one run to the next.",
+    "Slicing a String at a byte that is inside a character. The program panics."
+   ],
+   "interview": [
+    {
+     "q": "What does it mean that iterators are lazy?",
+     "a": "Adapters only describe the work. Items are produced when a consumer asks for them, one at a time.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between iter and into_iter on a Vec?",
+     "a": "iter borrows the vector and yields references. into_iter takes ownership and yields the elements, so the vector cannot be used afterwards.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When would you choose BTreeMap over HashMap?",
+     "a": "When you need keys in sorted order, range queries, or the smallest and largest key. HashMap is the usual choice for plain lookups.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "rust-concurrency",
+   "section": "learn-rust",
+   "title": "Rust: Fearless Concurrency",
+   "summary": "Threads, channels, and Arc<Mutex<T>>, with data races stopped at compile time.",
+   "level": "advanced",
+   "prereqs": [
+    "rust-collections-iterators",
+    "rust-borrowing-lifetimes"
+   ],
+   "related": [
+    "threads",
+    "mutex",
+    "message-queues",
+    "cpp-exceptions-concurrency",
+    "java-threads"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-rust"
+   ],
+   "what": "std::thread::spawn runs a closure on a new operating system thread and returns a handle that you can join. Threads can send values through a channel, or share a value behind a Mutex inside an Arc. The traits Send and Sync tell the compiler which types may cross threads.",
+   "why": "The ownership rules that protect memory also prevent data races in safe code. A program that shares data wrongly does not compile, so you find the bug before it runs.",
+   "mental": "A channel is a pneumatic tube: once you put a letter in, you no longer hold it. A Mutex is a box that contains the data, and you must take the key to open it.",
+   "points": [
+    "When main ends, all other threads stop. Call join to wait for a thread.",
+    "A move closure takes ownership of the variables it uses, which spawn usually needs.",
+    "mpsc::channel gives a sender and a receiver. Clone the sender to get more producers.",
+    "Mutex<T> owns its data. lock returns a guard that unlocks when it is dropped.",
+    "Arc<T> is a shared owner with an atomic count. Rc<T> is not safe to send between threads.",
+    "thread::scope lets threads borrow local variables, because they all end before the scope does.",
+    "Rust prevents data races, but deadlocks and other race conditions are still possible."
+   ],
+   "steps": [
+    "An Arc holds a Mutex, which protects the number 0.",
+    "Four threads start, and each owns its own clone of the Arc.",
+    "Each thread locks the Mutex and adds 1, one hundred times.",
+    "main joins all four threads, so the total is exactly 400.",
+    "Two producer threads send three numbers in total into a channel.",
+    "The original sender is dropped, so the receiver can finish.",
+    "main collects and sorts the numbers, because arrival order can vary."
+   ],
+   "code": {
+    "lang": "rust",
+    "title": "A shared counter and a channel",
+    "code": "use std::sync::{mpsc, Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    let total = Arc::new(Mutex::new(0));\n    let mut handles = Vec::new();\n    for _ in 0..4 {\n        let total = Arc::clone(&total);\n        handles.push(thread::spawn(move || {\n            for _ in 0..100 {\n                *total.lock().unwrap() += 1;\n            }                           // guard dropped on each pass\n        }));\n    }\n    for h in handles { h.join().unwrap(); }\n    println!(\"total {}\", *total.lock().unwrap());\n\n    let (tx, rx) = mpsc::channel();\n    let tx2 = tx.clone();\n    thread::spawn(move || { tx.send(30).unwrap(); });\n    thread::spawn(move || {\n        tx2.send(10).unwrap();\n        tx2.send(20).unwrap();\n    });\n    let mut got: Vec<i32> = rx.iter().collect(); // ends with the senders\n    got.sort();\n    println!(\"{got:?}\");\n}\n\n// Output:\n// total 400\n// [10, 20, 30]"
+   },
+   "usage": [
+    "Web servers handle many requests at once and share a connection pool behind an Arc.",
+    "Data tools split work across processor cores and gather the results through a channel."
+   ],
+   "mistakes": [
+    "Holding a lock guard longer than needed, for example during slow input or output. Other threads wait all that time.",
+    "Keeping an extra sender alive. The receiving loop never ends, because more values could still arrive.",
+    "Locking the same Mutex twice in one thread. The second call may deadlock or panic."
+   ],
+   "interview": [
+    {
+     "q": "What do Send and Sync mean?",
+     "a": "A type is Send if its values may be moved to another thread. It is Sync if shared references to it may be used from several threads.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why use Arc<Mutex<T>> and not only Arc<T>?",
+     "a": "Arc allows shared ownership but gives only shared access. Mutex adds safe mutation by one thread at a time.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does Rust prevent deadlocks?",
+     "a": "No. It prevents data races in safe code. Two threads that take two locks in opposite order can still block each other forever.",
+     "level": "intermediate"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "rust-first-program",
+   "type": "one",
+   "q": "What does this Rust program print?\n\nfn main() {\n    let a = 3;\n    print!(\"{a}{}\", a + 1);\n    println!(\"{0}-{1}-{0}\", \"x\", a);\n    println!(\"{:>4}|\", a);\n}",
+   "options": [
+    "3 4\nx-3-x\n3|",
+    "34x-3-x\n   3|",
+    "34\nx-3-x\n3   |",
+    "34x-3-3\n   3|"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "print! adds no newline, so 34 is followed directly by the next output. {0} and {1} choose arguments by position. {:>4} aligns to the right in a width of 4, so three spaces come first."
+  },
+  {
+   "topic": "rust-first-program",
+   "type": "one",
+   "q": "You want to know quickly whether your changes compile. You do not need to run the program. Which command fits best?",
+   "options": [
+    "cargo run",
+    "cargo build --release",
+    "cargo new",
+    "cargo check"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "cargo check analyzes the code and stops before it produces an executable, so it is the fastest of these. cargo run and cargo build produce one, and a release build takes longer because of optimizations. cargo new creates a project."
+  },
+  {
+   "topic": "rust-variables-types",
+   "type": "number",
+   "q": "What number does this Rust program print?\n\nfn main() {\n    let x = 5;\n    let x = x * 2;\n    {\n        let x = x + 100;\n        let _ = x;\n    }\n    let y = {\n        let x = x + 1;\n        x * 3\n    };\n    println!(\"{}\", x + y);\n}",
+   "answer": [
+    43,
+    43
+   ],
+   "solution": "The second let makes x equal to 10. The x in the first block is a separate variable and ends with that block. In the second block x is 11, so y is 33. The outer x is still 10, and 10 + 33 = 43."
+  },
+  {
+   "topic": "rust-variables-types",
+   "type": "one",
+   "q": "Which marked line fails to compile, and why?\n\nfn main() {\n    let a: i32 = 7;\n    let b: i64 = 9;\n    let c = b + a as i64;   // line A\n    let d = a / 2;          // line B\n    let e = a + b;          // line C\n    let f = -a % 4;         // line D\n    println!(\"{c} {d} {e} {f}\");\n}",
+   "options": [
+    "Line C, because i32 and i64 cannot be added without a conversion",
+    "Line A, because as cannot widen a number",
+    "Line B, because 7 does not divide evenly by 2",
+    "Line D, because % does not accept negative numbers"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Rust never converts between number types by itself, so adding an i64 to an i32 is a type error. Line A converts first. Integer division drops the fraction, and the remainder of a negative number is allowed."
+  },
+  {
+   "topic": "rust-ownership",
+   "type": "one",
+   "q": "Which marked line does the compiler reject, and why?\n\nfn show(s: String) { println!(\"{s}\"); }\n\nfn main() {\n    let a = String::from(\"hi\");\n    let b = a.clone();      // line A\n    let n = 5;\n    let m = n;              // line B\n    show(a);                // line C\n    println!(\"{a} {b} {n} {m}\"); // line D\n}",
+   "options": [
+    "Line A, because clone moves a",
+    "Line B, because n is moved into m",
+    "Line D, because a was moved into show",
+    "Line C, because show must take a reference"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "show takes ownership of its String parameter, so a is moved on line C and cannot be used on line D. clone only borrows a. n is an i32, which is Copy, so it stays valid."
+  },
+  {
+   "topic": "rust-ownership",
+   "type": "one",
+   "q": "What does this Rust program print?\n\nstruct T(char);\n\nimpl Drop for T {\n    fn drop(&mut self) { print!(\"{}\", self.0); }\n}\n\nfn eat(_t: T) { print!(\".\"); }\n\nfn main() {\n    let _a = T('a');\n    let b = T('b');\n    let _c = T('c');\n    eat(b);\n    println!(\"!\");\n}",
+   "options": [
+    ".!\nabc",
+    ".b!\nca",
+    "b.!\nac",
+    ".b!\nac"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "b is moved into eat, so it is dropped when eat returns, after the dot. At the end of main the remaining values are dropped in reverse order of declaration: c and then a."
+  },
+  {
+   "topic": "rust-borrowing-lifetimes",
+   "type": "one",
+   "q": "Why does this Rust program fail to compile?\n\nfn main() {\n    let mut v = vec![1, 2, 3];\n    let first = &v[0];\n    v.push(4);\n    println!(\"{first} {}\", v.len());\n}",
+   "options": [
+    "v.push needs a mutable borrow while the shared borrow first is still used later",
+    "An element of a vector can never be borrowed",
+    "v must be declared with a type",
+    "first would need the type i32 instead of a reference to print"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "first borrows from v and is used in the println, so that borrow is still active at the push. A push may move the elements to new memory, which would leave first dangling. Printing first before the push would solve it."
+  },
+  {
+   "topic": "rust-borrowing-lifetimes",
+   "type": "one",
+   "q": "What does this Rust program print?\n\nfn bump(n: &mut i32) -> i32 {\n    *n += 1;\n    *n * 10\n}\n\nfn main() {\n    let mut a = 1;\n    let r = &mut a;\n    *r += 1;\n    let b = bump(r);\n    let c = bump(&mut a);\n    println!(\"{a} {b} {c}\");\n}",
+   "options": [
+    "2 30 30",
+    "4 20 30",
+    "3 30 40",
+    "4 30 40"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "a becomes 2 through r. The first call makes it 3 and returns 30. The borrow r is not used again, so a new mutable borrow is allowed. The second call makes a 4 and returns 40."
+  },
+  {
+   "topic": "rust-structs-enums-match",
+   "type": "one",
+   "q": "What does this Rust program print?\n\nfn kind(p: (i32, i32)) -> &'static str {\n    match p {\n        (0, 0) => \"zero\",\n        (x, y) if x == y => \"same\",\n        (0, _) | (_, 0) => \"axis\",\n        (1..=5, y) if y < 0 => \"low\",\n        _ => \"other\",\n    }\n}\n\nfn main() {\n    for p in [(0, 3), (4, 4), (5, -1), (6, -1)] {\n        print!(\"{} \", kind(p));\n    }\n    println!();\n}",
+   "options": [
+    "axis same low other",
+    "axis same low low",
+    "zero same low other",
+    "axis same other other"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Arms are tried from top to bottom. (0, 3) is on an axis, and (4, 4) has equal parts. For (5, -1), the range 1..=5 includes 5 and the guard holds. For (6, -1), the first value is outside the range, so the last arm applies."
+  },
+  {
+   "topic": "rust-structs-enums-match",
+   "type": "one",
+   "q": "Why does this Rust program fail to compile?\n\nenum Light { Red, Yellow, Green }\n\nfn seconds(l: Light) -> u32 {\n    match l {\n        Light::Red => 30,\n        Light::Green => 25,\n    }\n}\n\nfn main() {\n    println!(\"{}\", seconds(Light::Yellow) + seconds(Light::Red) + seconds(Light::Green));\n}",
+   "options": [
+    "match cannot return a number",
+    "The variants must be listed in the order of the enum",
+    "The match does not cover Light::Yellow",
+    "An enum must be passed by reference"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "match must handle every possible value of its input. Add an arm for Light::Yellow, or a _ arm for everything else. Each arm is an expression, and the order of the arms does not have to follow the enum."
+  },
+  {
+   "topic": "rust-result-errors",
+   "type": "one",
+   "q": "What does this Rust program print?\n\nfn sum(a: &str, b: &str) -> Result<i32, std::num::ParseIntError> {\n    let x: i32 = a.parse()?;\n    print!(\"x\");\n    let y: i32 = b.parse()?;\n    print!(\"y\");\n    Ok(x + y)\n}\n\nfn main() {\n    let r = [sum(\"1\", \"2\"), sum(\"3\", \"?\"), sum(\"?\", \"4\")];\n    println!();\n    let total: i32 = r.iter().map(|v| v.as_ref().unwrap_or(&100)).sum();\n    println!(\"{total}\");\n}",
+   "options": [
+    "xyxy\n203",
+    "xyx\n203",
+    "xyxx\n203",
+    "xyx\n3"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The first call prints x and y and gives 3. The second prints x and then returns early at the bad text. The third returns before it prints anything. Both errors are replaced by 100, so the total is 3 + 100 + 100 = 203."
+  },
+  {
+   "topic": "rust-result-errors",
+   "type": "one",
+   "q": "Why does this Rust program fail to compile?\n\nfn main() {\n    let n: i32 = \"12\".parse()?;\n    println!(\"{n}\");\n}",
+   "options": [
+    "parse cannot be used on a string literal",
+    "n must be declared with mut",
+    "The ? operator works only on Option",
+    "main returns (), so ? has no way to return the error"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "On an error, ? returns from the enclosing function, so that function must return a suitable type such as Result. Declare main as returning Result<(), Box<dyn std::error::Error>> and end it with Ok(()). The check depends on types only, so it does not matter that the text is valid."
+  },
+  {
+   "topic": "rust-traits-generics",
+   "type": "one",
+   "q": "What does this Rust program print?\n\ntrait Tag {\n    fn id(&self) -> i32 { 1 }\n    fn show(&self) -> i32 { self.id() * 10 }\n}\n\nstruct A;\nstruct B;\n\nimpl Tag for A {}\nimpl Tag for B {\n    fn id(&self) -> i32 { 7 }\n}\n\nfn main() {\n    let items: [&dyn Tag; 2] = [&A, &B];\n    for t in items { print!(\"{} \", t.show()); }\n    println!();\n}",
+   "options": [
+    "10 10",
+    "1 7",
+    "10 70",
+    "70 70"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A uses both default methods, so show gives 1 * 10. B replaces id only. The default show calls self.id(), which runs the version of B, so the result is 70."
+  },
+  {
+   "topic": "rust-traits-generics",
+   "type": "one",
+   "q": "Which change makes this Rust function compile?\n\nfn biggest<T>(items: &[T]) -> &T {\n    let mut best = &items[0];\n    for x in items {\n        if x > best { best = x; }\n    }\n    best\n}\n\nfn main() { println!(\"{}\", biggest(&[2, 8, 5])); }",
+   "options": [
+    "Write fn biggest<T: PartialOrd>",
+    "Write fn biggest<T: Clone>",
+    "Write fn biggest<T: std::fmt::Display>",
+    "Return T instead of &T"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The body uses >, and a plain T supports no operators. The bound PartialOrd provides the comparison. Clone and Display do not help with comparing, and changing the return type leaves the same error."
+  },
+  {
+   "topic": "rust-collections-iterators",
+   "type": "one",
+   "q": "What does this Rust program print?\n\nfn main() {\n    let v = [1, 2, 3, 4];\n    let it = v.iter().map(|n| {\n        print!(\"m{n} \");\n        n * 2\n    });\n    print!(\"start \");\n    let first = it.filter(|n| *n > 3).next();\n    println!(\"{first:?}\");\n}",
+   "options": [
+    "m1 m2 m3 m4 start Some(4)",
+    "start m1 m2 Some(4)",
+    "start m1 m2 m3 m4 Some(4)",
+    "start m1 m2 Some(2)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "map is lazy, so nothing runs before start is printed. next asks for one item. 1 becomes 2 and is filtered out, and 2 becomes 4 and passes. No further items are needed."
+  },
+  {
+   "topic": "rust-collections-iterators",
+   "type": "number",
+   "q": "What number does this Rust program print?\n\nuse std::collections::HashMap;\n\nfn main() {\n    let mut m: HashMap<char, usize> = HashMap::new();\n    for c in \"banana\".chars() {\n        *m.entry(c).or_insert(10) += 1;\n    }\n    let a = m[&'a'];\n    let missing = m.get(&'z').copied().unwrap_or(0);\n    println!(\"{}\", a * 10 + m.len() + missing);\n}",
+   "answer": [
+    133,
+    133
+   ],
+   "solution": "or_insert(10) puts in 10 the first time a letter is seen, and then 1 is added on every pass. The letter a appears 3 times, so it ends at 13. The map has 3 keys: b, a, n. get does not insert, so missing is 0. The result is 130 + 3 = 133."
+  },
+  {
+   "topic": "rust-concurrency",
+   "type": "one",
+   "q": "Why does this Rust program fail to compile?\n\nuse std::thread;\n\nfn main() {\n    let data = vec![1, 2, 3];\n    let h = thread::spawn(|| {\n        println!(\"{}\", data.len());\n    });\n    h.join().unwrap();\n}",
+   "options": [
+    "A vector can never be used in another thread",
+    "The closure borrows data, but the new thread might outlive main's variable, so move is needed",
+    "join must be called before spawn",
+    "data must be declared with mut"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "spawn accepts only closures that do not borrow from local variables, because the thread could run longer than the function. Writing move || makes the closure own data. The compiler does not take the later join into account. thread::scope is another solution."
+  },
+  {
+   "topic": "rust-concurrency",
+   "type": "number",
+   "q": "What number does this Rust program print?\n\nuse std::sync::mpsc;\nuse std::thread;\n\nfn main() {\n    let (tx, rx) = mpsc::channel();\n    let mut hs = Vec::new();\n    for id in 1..=3 {\n        let tx = tx.clone();\n        hs.push(thread::spawn(move || {\n            for i in 0..id { tx.send(id * 10 + i).unwrap(); }\n        }));\n    }\n    drop(tx);\n    let total: i32 = rx.iter().sum();\n    for h in hs { h.join().unwrap(); }\n    println!(\"{total}\");\n}",
+   "answer": [
+    144,
+    144
+   ],
+   "solution": "Thread 1 sends 10, thread 2 sends 20 and 21, and thread 3 sends 30, 31, and 32. The arrival order can vary, but the sum cannot: 10 + 41 + 93 = 144. The iterator ends because every sender is dropped."
+  }
+ ],
+ "links": {
+  "rust-first-program": [
+   {
+    "title": "Hello, World!",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch01-02-hello-world.html"
+   },
+   {
+    "title": "Hello, Cargo!",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html"
+   }
+  ],
+  "rust-variables-types": [
+   {
+    "title": "Variables and Mutability",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+   },
+   {
+    "title": "Data Types",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+   }
+  ],
+  "rust-ownership": [
+   {
+    "title": "What Is Ownership?",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+   },
+   {
+    "title": "Trait Drop",
+    "site": "Rust standard library",
+    "url": "https://doc.rust-lang.org/std/ops/trait.Drop.html"
+   }
+  ],
+  "rust-borrowing-lifetimes": [
+   {
+    "title": "References and Borrowing",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+   },
+   {
+    "title": "Validating References with Lifetimes",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+   }
+  ],
+  "rust-structs-enums-match": [
+   {
+    "title": "Defining an Enum",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+   },
+   {
+    "title": "The match Control Flow Construct",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch06-02-match.html"
+   }
+  ],
+  "rust-result-errors": [
+   {
+    "title": "Recoverable Errors with Result",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+   },
+   {
+    "title": "Module std::result",
+    "site": "Rust standard library",
+    "url": "https://doc.rust-lang.org/std/result/"
+   }
+  ],
+  "rust-traits-generics": [
+   {
+    "title": "Defining Shared Behavior with Traits",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch10-02-traits.html"
+   },
+   {
+    "title": "Generic Data Types",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+   }
+  ],
+  "rust-collections-iterators": [
+   {
+    "title": "Processing a Series of Items with Iterators",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch13-02-iterators.html"
+   },
+   {
+    "title": "Module std::collections",
+    "site": "Rust standard library",
+    "url": "https://doc.rust-lang.org/std/collections/"
+   }
+  ],
+  "rust-concurrency": [
+   {
+    "title": "Using Threads to Run Code Simultaneously",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch16-01-threads.html"
+   },
+   {
+    "title": "Shared-State Concurrency",
+    "site": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch16-03-shared-state.html"
+   }
+  ]
+ }
+}

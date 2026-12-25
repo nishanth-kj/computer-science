@@ -1,0 +1,22 @@
+<div class="road" [style.--lap.s]="lap" [style.--stop.px]="height / stops().length">
+  <svg [attr.width]="width" [attr.height]="height" [attr.viewBox]="'0 0 ' + width + ' ' + height" aria-hidden="true">
+    <path class="road__surface" [attr.d]="path" />
+    <path class="road__line" [attr.d]="path" />
+    <circle class="road__traveler" r="9" [style.offset-path]="'path(\'' + path + '\')'" />
+  </svg>
+  <ol>
+    @for (stop of stops(); track stop.id) {
+      <li>
+        <span class="stop__sign" [style.animation-delay.s]="stop.delay"><cs-icon [name]="stop.icon" /></span>
+        <div class="stop__card">
+          <h3><span>{{ $index + 1 }}</span> <a [routerLink]="stop.href">{{ subject(stop.title) }}</a></h3>
+          <p>{{ subject(stop.blurb) }}</p>
+          <div class="stop__facts">
+            <span>{{ text("lessons.count", { n: stop.lessons }) }} · {{ stop.time }}</span>
+            <a [routerLink]="stop.start" [queryParams]="{ play: 1 }" [attr.aria-label]="text('course.start') + ': ' + subject(stop.title)"><cs-icon name="play" /> {{ text("course.start") }}</a>
+          </div>
+        </div>
+      </li>
+    }
+  </ol>
+</div>

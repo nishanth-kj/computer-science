@@ -1,45 +1,77 @@
 /* First-paint CSS. Linked from index.html so the page is themed before JS. */
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-greek.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+}
+
+/* The logo takes the color of the text around it. */
+.logo-mark {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: currentColor;
+  mask: url("logo.svg") center / contain no-repeat;
+}
+
 :root {
-  --bg: #f4f1ea;
-  --surface: #fffcf7;
-  --surface-2: #ece7dc;
-  --fg: #1c1f24;
-  --muted: #5c6570;
-  --subtle: #8a9199;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0f0f0;
+  --fg: #141414;
+  --muted: #4d4d4d;
+  --subtle: #6b6b6b;
   --border: color-mix(in oklab, var(--fg) 12%, transparent);
   --border-strong: color-mix(in oklab, var(--fg) 22%, transparent);
-  --primary: #2c5270;
-  --primary-fg: #f4f1ea;
-  --link: #2c5270;
-  --code: #eae4d8;
-  --ring: #2c5270;
-  --ok: #2f6f4e;
-  --warn: #8a5a20;
-  --danger: #9b3a32;
-  --shadow-border: 0 0 0 1px rgba(28, 31, 36, 0.08), 0 1px 2px -1px rgba(28, 31, 36, 0.06),
-    0 2px 4px 0 rgba(28, 31, 36, 0.04);
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --primary: #141414;
+  --primary-fg: #ffffff;
+  --link: #141414;
+  --code: #f5f5f5;
+  --ring: #141414;
+  --ok: #4d4d4d;
+  --warn: #333333;
+  --danger: #141414;
+  --shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.06),
+    0 2px 4px 0 rgba(0, 0, 0, 0.04);
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 html.dark {
-  --bg: #0c0e11;
-  --surface: #14181d;
-  --surface-2: #1c2229;
-  --fg: #e8eaee;
-  --muted: #8b939e;
-  --subtle: #6b7380;
+  --bg: #141414;
+  --surface: #1c1c1c;
+  --surface-2: #282828;
+  --fg: #ededed;
+  --muted: #b0b0b0;
+  --subtle: #969696;
   --border: color-mix(in oklab, var(--fg) 12%, transparent);
   --border-strong: color-mix(in oklab, var(--fg) 22%, transparent);
-  --primary: #c5d4e0;
-  --primary-fg: #0c0e11;
-  --link: #b7c9d6;
-  --code: #10141a;
-  --ring: #c5d4e0;
-  --ok: #7dba98;
-  --warn: #d4b07a;
-  --danger: #d98980;
+  --primary: #ededed;
+  --primary-fg: #141414;
+  --link: #ededed;
+  --code: #1c1c1c;
+  --ring: #ededed;
+  --ok: #b0b0b0;
+  --warn: #d0d0d0;
+  --danger: #ffffff;
   --shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -59,21 +91,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Light lenurple splash until the Angular shell is in the DOM. */
+/* Splash until the Angular shell is in the DOM. */
 #cs-boot {
-  --boot-paper: #fbf7fd;
-  --boot-mist: #f3e9fa;
-  --boot-lenurple: #bd93d8;
-  --boot-ink: #4a3260;
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(920px 620px at 50% 42%, #ead4f6 0%, var(--boot-mist) 42%, var(--boot-paper) 100%);
-  color: var(--boot-ink);
+  background: var(--bg);
+  color: var(--fg);
   pointer-events: none;
   transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s linear;
 }
@@ -91,7 +118,7 @@ body {
   width: 11rem;
   height: 11rem;
   border-radius: 999px;
-  background: radial-gradient(circle, color-mix(in oklab, var(--boot-lenurple) 42%, transparent) 0%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in oklab, var(--fg) 10%, transparent) 0%, transparent 70%);
   animation: cs-boot-breathe 2.4s ease-in-out infinite;
 }
 
@@ -100,8 +127,6 @@ body {
   z-index: 1;
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: 0.9rem;
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--boot-lenurple) 35%, transparent), 0 10px 28px color-mix(in oklab, var(--boot-lenurple) 28%, transparent);
   animation: cs-boot-rise 0.7s cubic-bezier(0.05, 0.7, 0.1, 1) both;
 }
 
@@ -113,7 +138,7 @@ body {
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: var(--boot-ink);
+  color: var(--fg);
   animation: cs-boot-rise 0.7s cubic-bezier(0.05, 0.7, 0.1, 1) 0.08s both;
 }
 
@@ -124,7 +149,7 @@ body {
   height: 3px;
   overflow: hidden;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--boot-lenurple) 28%, white);
+  background: color-mix(in oklab, var(--fg) 20%, transparent);
 }
 
 .cs-boot__bar::after {
@@ -133,7 +158,7 @@ body {
   width: 40%;
   height: 100%;
   border-radius: inherit;
-  background: var(--boot-lenurple);
+  background: var(--fg);
   animation: cs-boot-bar 0.9s ease-in-out infinite;
 }
 
@@ -262,85 +287,6 @@ app-root > article ol {
   flex-direction: column;
   overflow: hidden;
   padding-top: 3.5rem;
-}
-
-.lp {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  padding: 0 1rem 4.5rem;
-  overflow: clip;
-}
-
-.kicker {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--subtle);
-}
-
-.hero {
-  display: grid;
-  gap: 2.5rem;
-  min-height: calc(100dvh - 3.5rem);
-  padding: 3.25rem 0 4rem;
-  align-items: center;
-}
-
-.hero__copy h1 {
-  margin: 0.8rem 0 0;
-  max-width: 14ch;
-  font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7.2vw, 6.75rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-}
-
-.lede {
-  margin: 1.5rem 0 0;
-  max-width: 36rem;
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 2rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: 3rem;
-  padding: 0 1.25rem;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-
-.btn--solid {
-  background: var(--fg);
-  color: var(--bg);
-}
-
-.btn--line {
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--fg);
-}
-
-.hero__panel {
-  padding: 1.25rem 1.35rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  background: color-mix(in oklab, var(--surface) 82%, transparent);
 }
 
 .prose {

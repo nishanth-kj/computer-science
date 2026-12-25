@@ -1,0 +1,47 @@
+<div class="player" role="group" [attr.aria-label]="label()" [class.player--playing]="playing()">
+  <ol class="flow">
+    @for (scene of scenes(); track $index) {
+      <li
+        class="box"
+        [class.box--title]="$first"
+        [class.box--now]="$index === at()"
+        [class.box--done]="$index < at()"
+        [style.--wide-row]="scene.wide.row"
+        [style.--wide-column]="scene.wide.column"
+        [style.--narrow-row]="scene.narrow.row"
+        [style.--narrow-column]="scene.narrow.column"
+        [attr.data-wide]="$first ? null : scene.wide.from"
+        [attr.data-narrow]="$first ? null : scene.narrow.from"
+      >
+        <span class="arrow" aria-hidden="true"></span>
+        <button type="button" [attr.aria-label]="text('player.goTo', { n: $index + 1 })" [attr.aria-current]="$index === at() ? 'step' : null" (click)="go($index)">
+          <svg [lucideIcon]="scene.icon" aria-hidden="true"></svg>
+          <span class="box__text">{{ scene.title }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  <div class="captions" aria-live="polite">
+    @for (scene of scenes(); track $index) {
+      <p [class.now]="$index === at()">{{ scene.text }}</p>
+    }
+  </div>
+
+  <div class="bar">
+    <button type="button" class="play" (click)="toggle()">
+      <cs-icon [name]="playing() ? 'pause' : 'play'" />
+      {{ text(playing() ? "player.pause" : at() === last() ? "player.again" : at() ? "player.continue" : "player.play") }}
+    </button>
+    <span class="progress" aria-hidden="true"><span [style.width.%]="((at() + 1) / scenes().length) * 100"></span></span>
+    <span class="count">{{ at() + 1 }}/{{ scenes().length }}</span>
+    <button type="button" class="control control--back" [attr.aria-label]="text('player.back')" [disabled]="at() === 0" (click)="go(at() - 1)"><cs-icon name="chevron" /></button>
+    <button type="button" class="control" [attr.aria-label]="text('player.forward')" [disabled]="at() === last()" (click)="go(at() + 1)"><cs-icon name="chevron" /></button>
+    @if (narrator.available) {
+      <button type="button" class="control" [attr.aria-label]="text(narrator.on() ? 'player.mute' : 'player.unmute')" (click)="narrator.toggle()">
+        <cs-icon [name]="narrator.on() ? 'sound' : 'mute'" />
+      </button>
+    }
+    <button type="button" class="control control--speed" [attr.aria-label]="text('player.speed', { n: speed() })" (click)="changeSpeed()">{{ speed() }}×</button>
+  </div>
+</div>

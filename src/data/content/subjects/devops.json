@@ -1,0 +1,1757 @@
+{
+ "lessons": [
+  {
+   "slug": "ci-cd",
+   "section": "devops",
+   "title": "Continuous Integration and Delivery",
+   "summary": "Every change is built and tested automatically, and is always ready to release.",
+   "level": "beginner",
+   "prereqs": [
+    "version-control",
+    "test-levels"
+   ],
+   "related": [
+    "deployment-strategies",
+    "containers"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Continuous integration means merging small changes often and having a server build and test each one. Continuous delivery keeps every passing build releasable, and continuous deployment releases it without a manual step.",
+   "why": "Small frequent releases are easier to test, easier to understand, and easier to undo than one large one.",
+   "mental": "A factory line with a check at every station. A faulty part stops there, not at the customer.",
+   "points": [
+    "Order the pipeline so that fast checks run first and fail early.",
+    "Build the artifact once, and promote that same artifact through every environment.",
+    "A red main branch is the team's first priority, because it blocks everyone.",
+    "Keep secrets in the pipeline's secret store, never in the repository."
+   ],
+   "steps": [
+    "A developer pushes a small change",
+    "The server builds it from a clean copy",
+    "Fast tests run, then slower ones",
+    "The build is stored as one artifact",
+    "That artifact is deployed"
+   ],
+   "usage": [
+    "GitHub Actions, GitLab CI, and Jenkins pipelines",
+    "Mobile app releases"
+   ],
+   "mistakes": [
+    "Rebuilding separately for production, so that what you tested is not what you ship.",
+    "Living with flaky tests until everyone ignores failures."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between continuous delivery and continuous deployment?",
+     "a": "In delivery, a person decides when to release a build that is ready. In deployment, every passing build is released automatically.",
+     "level": "beginner"
+    },
+    {
+     "q": "A pipeline takes an hour. How do you speed it up?",
+     "a": "Cache dependencies, run tests in parallel, put quick checks first, and move slow suites to a later stage.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "containers",
+   "section": "devops",
+   "title": "Containers and Docker",
+   "summary": "A program packaged with everything it needs, running as an isolated process on a shared kernel.",
+   "level": "intermediate",
+   "prereqs": [
+    "processes",
+    "what-is-os"
+   ],
+   "related": [
+    "kubernetes",
+    "virtualization"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "A container is a group of processes isolated by the operating system, started from an image that holds the application and its dependencies. On Linux, namespaces limit what it can see, and cgroups limit what it can use.",
+   "why": "The same image runs on a laptop, in tests, and in production. \"It works on my machine\" stops being an argument.",
+   "mental": "A shipping container: the crane does not care what is inside, because every box has the same corners.",
+   "points": [
+    "Containers share the host's kernel, so they start in well under a second and use less memory than virtual machines.",
+    "An image is a stack of read-only layers. Copy the dependency list and install before copying the source, so that the slow layer stays cached.",
+    "A container's own files disappear with it. Use a volume for data that must survive.",
+    "Run as a non-root user, and start from a small base image."
+   ],
+   "steps": [
+    "A Dockerfile lists the steps to build an image",
+    "Each step adds a cached layer",
+    "The image is pushed to a registry",
+    "A host pulls the image",
+    "The kernel starts it as an isolated process"
+   ],
+   "usage": [
+    "Deploying services",
+    "Reproducible development and test environments"
+   ],
+   "mistakes": [
+    "Storing database files inside the container's own layer.",
+    "Baking passwords into an image, where anyone who pulls it can read them."
+   ],
+   "interview": [
+    {
+     "q": "How is a container different from a virtual machine?",
+     "a": "A virtual machine runs its own kernel on virtual hardware. A container is a process that shares the host's kernel, so it is lighter but less isolated.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does the order of Dockerfile steps matter?",
+     "a": "A changed step invalidates the cache for every step after it. Put the things that change least first.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "kubernetes",
+   "section": "devops",
+   "title": "Kubernetes",
+   "summary": "Declare what should be running, and a control loop keeps making it true.",
+   "level": "advanced",
+   "prereqs": [
+    "containers",
+    "load-balancing"
+   ],
+   "related": [
+    "deployment-strategies",
+    "infrastructure-as-code"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Kubernetes is a system for running containers across many machines. You store the desired state, and controllers repeatedly compare it with reality and act on the difference.",
+   "why": "At scale, machines fail every day. Restarting, moving, and scaling containers by hand does not keep up.",
+   "mental": "A thermostat. You set the temperature and do not tell the heater when to turn on.",
+   "points": [
+    "A Pod is the smallest unit: one or more containers that share a network address.",
+    "A Deployment keeps a number of identical Pods running and rolls out new versions.",
+    "A Service gives a stable name and address to a changing set of Pods.",
+    "A failed readiness probe removes a Pod from traffic. A failed liveness probe restarts its container."
+   ],
+   "steps": [
+    "You declare three copies of a service",
+    "The scheduler places a Pod on each of three nodes",
+    "One node fails",
+    "The controller sees two copies where there should be three",
+    "A replacement Pod starts on a healthy node"
+   ],
+   "usage": [
+    "Large platforms with many services",
+    "Managed offerings from the main cloud providers"
+   ],
+   "mistakes": [
+    "Using it for one small service that a single server could run.",
+    "Setting no memory limits, so that one Pod starves its neighbors."
+   ],
+   "interview": [
+    {
+     "q": "What happens when you delete a Pod that a Deployment manages?",
+     "a": "The controller notices there are too few copies and creates another one.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why do you need a Service if Pods have IP addresses?",
+     "a": "Pods come and go, and their addresses change. A Service offers one stable name and spreads traffic over the ready Pods.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "cloud-computing",
+   "section": "devops",
+   "title": "Cloud Computing Models",
+   "summary": "Renting computing over the network, and who is responsible for which layer.",
+   "level": "beginner",
+   "prereqs": [
+    "virtualization"
+   ],
+   "related": [
+    "containers",
+    "infrastructure-as-code"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Cloud computing provides servers, storage, databases, and software on demand, paid for by use. The main service models are infrastructure (IaaS), platform (PaaS), and software (SaaS), and each hands more of the work to the provider.",
+   "why": "You can start with no hardware and grow in minutes. In return you accept someone else's prices, limits, and outages.",
+   "mental": "Pizza: make it at home, buy the dough, have it delivered, or eat out. Each step means less work and less control.",
+   "points": [
+    "IaaS rents virtual machines and networks. PaaS runs your code. SaaS is finished software.",
+    "Serverless functions scale to zero and bill per call, but a cold start adds delay to the first one.",
+    "A region is a geographic area. An availability zone is an isolated site inside it, so use several zones to survive one failing.",
+    "Shared responsibility: the provider secures the cloud, and you secure what you put in it."
+   ],
+   "steps": [
+    "Pick a region near your users",
+    "Choose how much you want to manage",
+    "Create resources through an API",
+    "Spread them over several zones",
+    "Watch usage and the bill"
+   ],
+   "usage": [
+    "Start-ups with uncertain demand",
+    "Batch jobs that need many machines for an hour"
+   ],
+   "mistakes": [
+    "Leaving storage public by accident. This is your responsibility, not the provider's.",
+    "Assuming that the cloud is always cheaper. Steady, predictable load can cost more there."
+   ],
+   "interview": [
+    {
+     "q": "What is elasticity?",
+     "a": "Adding and removing capacity automatically as demand changes, so that you pay for what you use.",
+     "level": "beginner"
+    },
+    {
+     "q": "Who patches the operating system in IaaS and in PaaS?",
+     "a": "You do in IaaS. The provider does in PaaS.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "virtualization",
+   "section": "devops",
+   "title": "Virtualization",
+   "summary": "One physical machine that behaves like many, each with its own operating system.",
+   "level": "intermediate",
+   "prereqs": [
+    "kernel-mode",
+    "virtual-memory"
+   ],
+   "related": [
+    "containers",
+    "cloud-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Virtualization uses a hypervisor to share hardware between virtual machines, each running its own kernel. A type 1 hypervisor runs directly on the hardware, and a type 2 hypervisor runs as a program on a normal operating system.",
+   "why": "Most servers would otherwise be mostly idle. Sharing them safely between strangers is what made cloud computing possible.",
+   "mental": "A block of flats: one building with separate locked homes, and a caretaker who controls the shared pipes.",
+   "points": [
+    "Modern CPUs have hardware support (Intel VT-x, AMD-V), so most guest instructions run directly.",
+    "Privileged guest operations trap to the hypervisor, which handles them for the guest.",
+    "Nested page tables let the hardware translate guest addresses to host addresses.",
+    "A snapshot saves a machine's whole state. Live migration moves a running one between hosts."
+   ],
+   "steps": [
+    "The guest runs ordinary instructions directly",
+    "It attempts a privileged operation",
+    "The CPU traps to the hypervisor",
+    "The hypervisor performs it safely for that guest",
+    "The guest continues, unaware"
+   ],
+   "usage": [
+    "Cloud servers",
+    "Running another operating system for testing"
+   ],
+   "mistakes": [
+    "Treating a snapshot as a backup. It usually sits on the same storage.",
+    "Overcommitting memory until the host starts swapping."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between type 1 and type 2 hypervisors?",
+     "a": "Type 1, such as ESXi or Hyper-V, runs on the hardware. Type 2, such as VirtualBox, runs on top of a host operating system.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why are virtual machines considered better isolated than containers?",
+     "a": "Each has its own kernel, so an attacker must break through the hypervisor. Containers share one kernel, which is a larger surface.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "infrastructure-as-code",
+   "section": "devops",
+   "title": "Infrastructure as Code",
+   "summary": "Servers, networks, and permissions described in files that you review, version, and apply.",
+   "level": "intermediate",
+   "prereqs": [
+    "cloud-computing",
+    "version-control"
+   ],
+   "related": [
+    "ci-cd",
+    "kubernetes"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Infrastructure as code defines environments in text files that a tool turns into real resources. Declarative tools such as Terraform compare the described state with the actual one and plan only the changes needed.",
+   "why": "A server configured by hand cannot be reproduced or reviewed. A file can be read, tested, rolled back, and used again.",
+   "mental": "A recipe rather than a memory of how the cake was made.",
+   "points": [
+    "Applying the same configuration twice should change nothing the second time. This is idempotence.",
+    "Drift is when someone changes the real system by hand and it no longer matches the files.",
+    "Terraform's state file maps the configuration to real resources. Store it remotely, lock it, and protect it, since it may hold secrets.",
+    "Immutable infrastructure replaces servers instead of patching them."
+   ],
+   "steps": [
+    "Describe the servers you want in a file",
+    "Review the change like any other code",
+    "The tool plans the differences",
+    "A person approves the plan",
+    "The tool applies it and records the state"
+   ],
+   "usage": [
+    "Creating identical test and production environments",
+    "Rebuilding after a disaster"
+   ],
+   "mistakes": [
+    "Making a quick manual fix in the console and forgetting to update the code.",
+    "Applying a plan without reading what it will destroy."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between declarative and imperative tools?",
+     "a": "Declarative files state the desired result and the tool finds the steps. Imperative scripts list the steps themselves.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does a plan step matter?",
+     "a": "It shows which resources will be created, changed, or destroyed before anything happens.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "deployment-strategies",
+   "section": "devops",
+   "title": "Deployment Strategies",
+   "summary": "Ways to release a new version so that a bad one hurts few people and is easy to undo.",
+   "level": "intermediate",
+   "prereqs": [
+    "ci-cd",
+    "load-balancing"
+   ],
+   "related": [
+    "monitoring",
+    "kubernetes"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "A deployment strategy controls how traffic moves from the old version to the new one. Rolling updates replace servers a few at a time, blue–green switches between two full environments, and a canary sends a small share of traffic to the new version first.",
+   "why": "Most outages follow a change. You cannot avoid all bad changes, but you can limit how many people meet them.",
+   "mental": "Tasting the soup with one spoon before serving the whole table.",
+   "points": [
+    "Blue–green switches and rolls back almost at once, but it needs double the capacity for a while.",
+    "A canary needs good metrics, or nobody will notice that it is failing.",
+    "A feature flag separates deploying code from turning it on.",
+    "Old and new versions run together, so database changes must work with both: expand, migrate, then contract."
+   ],
+   "steps": [
+    "Deploy the new version beside the old one",
+    "Send it one percent of the traffic",
+    "Compare its errors and speed with the old one",
+    "Increase the share in steps",
+    "Roll back at once if the numbers get worse"
+   ],
+   "usage": [
+    "Services that must not go offline",
+    "Mobile apps, where stores support staged rollouts"
+   ],
+   "mistakes": [
+    "Renaming a database column in the same release as the code that uses it.",
+    "Leaving old feature flags in the code for years."
+   ],
+   "interview": [
+    {
+     "q": "How do you rename a column without downtime?",
+     "a": "Add the new column, write to both, copy the old data, switch reads to the new one, and drop the old column in a later release.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Which strategy would you choose for a risky change with real users?",
+     "a": "A canary, because only a small share of traffic is exposed while you compare its metrics.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "monitoring",
+   "section": "devops",
+   "title": "Monitoring and Observability",
+   "summary": "Metrics, logs, and traces that tell you whether users are fine and help you find out why not.",
+   "level": "intermediate",
+   "prereqs": [
+    "how-the-web-works"
+   ],
+   "related": [
+    "incident-response",
+    "deployment-strategies"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Monitoring watches known signals and raises an alert when they go wrong. Observability is being able to explain unfamiliar behavior from the data a system produces, mainly metrics, logs, and traces.",
+   "why": "Without it, your users are your monitoring system. The time to find a fault is often longer than the time to fix it.",
+   "mental": "A car's dashboard, its service book, and a dashcam: the quick numbers, the detailed notes, and the recording of one trip.",
+   "points": [
+    "Metrics are cheap numbers over time, logs are detailed events, and a trace follows one request through every service.",
+    "Four golden signals: latency, traffic, errors, and saturation.",
+    "An SLI is a measurement, an SLO is the target for it, and an SLA is a contract about it.",
+    "A 99.9% monthly objective leaves about 43 minutes of allowed downtime. That is the error budget."
+   ],
+   "steps": [
+    "Users start seeing slow pages",
+    "A latency alert fires",
+    "The dashboard shows when it began",
+    "A trace shows which service is slow",
+    "That service's logs show why"
+   ],
+   "usage": [
+    "On-call teams",
+    "Capacity planning"
+   ],
+   "mistakes": [
+    "Alerting on every high CPU reading. Alert on what users feel.",
+    "Reporting only average latency, which hides the slowest requests."
+   ],
+   "interview": [
+    {
+     "q": "Why look at the 99th percentile?",
+     "a": "One in a hundred requests is slower than that. A page that makes many requests will often hit one, so slow tails affect many visits.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What should you do when the error budget is spent?",
+     "a": "Slow down risky releases and spend the time on reliability until the service is back within its objective.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "incident-response",
+   "section": "devops",
+   "title": "Incident Response and Postmortems",
+   "summary": "What to do while the system is broken, and how to learn from it afterwards.",
+   "level": "intermediate",
+   "prereqs": [
+    "monitoring"
+   ],
+   "related": [
+    "software-maintenance"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Incident response is an organized way to detect, contain, and recover from a failure. A postmortem then explains what happened and what will change, without blaming individuals.",
+   "why": "Under pressure people forget steps and work at cross purposes. A practiced routine shortens outages, and honest reviews stop the same one happening twice.",
+   "mental": "The fire brigade: first put out the fire, later find out how it started.",
+   "points": [
+    "Restore service first, usually by rolling back. Find the root cause afterwards.",
+    "One incident commander coordinates while others investigate and communicate.",
+    "Useful measures are time to detect and time to restore.",
+    "Blameless means asking why the action made sense at the time, and which safeguard was missing."
+   ],
+   "steps": [
+    "An alert pages the person on call",
+    "They declare an incident and assign roles",
+    "The team rolls back the latest change",
+    "Users are told what is happening",
+    "A review turns the lessons into tracked work"
+   ],
+   "usage": [
+    "Online services",
+    "Aviation and medicine, where the practice was developed"
+   ],
+   "mistakes": [
+    "Debugging for an hour when a rollback would have taken two minutes.",
+    "Writing a postmortem whose actions nobody owns."
+   ],
+   "interview": [
+    {
+     "q": "Why is \"human error\" a poor root cause?",
+     "a": "People will always make mistakes. The useful question is why the system let one mistake cause an outage.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What belongs in a postmortem?",
+     "a": "Impact, a timeline, contributing causes, what went well and badly, and follow-up actions with owners.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "secrets-management",
+   "section": "devops",
+   "title": "Secrets Management",
+   "summary": "Keeping passwords, keys, and tokens out of code, and giving each program only the ones it needs.",
+   "level": "intermediate",
+   "prereqs": [
+    "security-basics",
+    "ci-cd"
+   ],
+   "related": [
+    "access-control",
+    "supply-chain-security",
+    "infrastructure-as-code"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "A secret is any value that grants access, such as a database password, an API key, or a private key. Secrets management stores these values encrypted in one place, controls who may read them, records every read, and replaces them regularly.",
+   "why": "Automated scanners search public code for keys all day, and a leaked cloud key can be abused within minutes. Cleaning up is much harder than storing it well.",
+   "mental": "A hotel key desk. Guests get a key card for one room and one stay, and the desk notes every card it hands out.",
+   "points": [
+    "Never commit a secret. Deleting it in a later commit does not help, because it stays in the history.",
+    "A leaked secret must be revoked and replaced. Hiding it is not enough.",
+    "Least privilege: one secret per service, with only the rights that service needs.",
+    "Short-lived credentials made on request beat long-lived ones. With workload identity, the platform proves who the program is, and no stored password is needed.",
+    "Environment variables keep secrets out of code, but they can leak through logs and crash reports. Mounted files or direct reads from a secret store are tighter.",
+    "In envelope encryption, a data key encrypts the secret, and a master key in a key service encrypts the data key."
+   ],
+   "steps": [
+    "A service starts with an identity from its platform",
+    "It asks the secret store for a database login",
+    "The store checks its policy for that identity",
+    "It creates a login that expires in one hour",
+    "The read is written to the audit log",
+    "The service connects and renews before the hour ends",
+    "An expired login is useless to a thief"
+   ],
+   "usage": [
+    "Build pipelines and cloud services",
+    "Database logins and signing keys"
+   ],
+   "mistakes": [
+    "Printing all environment variables in a build log to debug a problem.",
+    "Encoding a secret in Base64 and calling it encrypted. Anyone can decode it."
+   ],
+   "interview": [
+    {
+     "q": "A key was pushed to a public repository two minutes ago. What do you do first?",
+     "a": "Revoke it and issue a new one. Then check the logs for misuse, clean the history, and add a scanner to stop it from happening again.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does the program prove itself to the secret store?",
+     "a": "Through an identity given by its platform, such as a signed token for its service account. This avoids needing one more secret to get secrets.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Ten services share one database password that changes once a year. A leak on day 30 stays useful for 335 days, and nobody can tell which service leaked it. With a separate login for each service that expires after 1 hour, a leak is useful for at most 60 minutes, and the audit log names the service that received it."
+    }
+   ]
+  },
+  {
+   "slug": "serverless",
+   "section": "devops",
+   "title": "Serverless Computing",
+   "summary": "Running code only when an event needs it, while the provider manages the servers.",
+   "level": "intermediate",
+   "prereqs": [
+    "cloud-computing",
+    "containers"
+   ],
+   "related": [
+    "event-driven-architecture",
+    "cloud-cost",
+    "backend-request-lifecycle"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "In serverless computing you upload a function or a container and name the events that start it. The provider creates instances, adds more as events arrive, removes them when idle, and charges for use. Servers still exist, but you do not manage them.",
+   "why": "A small team can run a service that is idle at night and busy at noon without planning capacity or paying for empty machines.",
+   "mental": "A taxi against a car of your own. You pay for each ride, and sometimes you wait a moment for one to arrive.",
+   "points": [
+    "A cold start is the extra delay when no instance is ready: the provider must start one and load your code.",
+    "Functions are stateless. Memory may survive to the next call, but never rely on it. Keep data in a database or storage.",
+    "There are limits on time, memory, and package size, so long jobs need another tool or must be split.",
+    "Compute cost = calls × seconds × memory in GB × price, plus a small fee per call.",
+    "Many events are delivered at least once, so a function must be safe to run twice.",
+    "Thousands of instances can exhaust a database's connections. Use a pooler or limit concurrency."
+   ],
+   "steps": [
+    "An event arrives, such as an uploaded file",
+    "The provider looks for an idle instance",
+    "If none exists, it starts one and loads the code",
+    "The function handles the event and saves the result",
+    "The instance waits for more events for a while",
+    "More events at once cause more instances",
+    "With no events, the instances are removed"
+   ],
+   "usage": [
+    "Image processing, webhooks, and scheduled jobs",
+    "APIs with uneven traffic"
+   ],
+   "mistakes": [
+    "Keeping a user's session in a global variable. The next call may land on another instance.",
+    "Assuming serverless is always cheaper. Steady heavy traffic often costs less on reserved machines."
+   ],
+   "interview": [
+    {
+     "q": "How can you make cold starts shorter?",
+     "a": "Make the package smaller, load rarely used code later, choose a runtime that starts fast, or pay to keep a few instances warm.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why must the function be idempotent?",
+     "a": "The platform may deliver the same event twice. Handling it twice must give the same final result as handling it once.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A function runs 3,000,000 times a month for 0.2 s with 0.5 GB of memory. That is 3,000,000 × 0.2 × 0.5 = 300,000 GB-seconds. At an example price of 0.0000167 dollars per GB-second, compute costs 5.01 dollars. At 0.20 dollars per million calls, the calls cost 0.60. The total is 5.61 dollars. If traffic grew 100 times and stayed steady all day, about 561 dollars, always-on servers might be cheaper."
+    }
+   ]
+  },
+  {
+   "slug": "cloud-networking",
+   "section": "devops",
+   "title": "Cloud Networking",
+   "summary": "Building a private network inside a cloud, and choosing exactly what the internet can reach.",
+   "level": "intermediate",
+   "prereqs": [
+    "cloud-computing",
+    "subnetting",
+    "routing"
+   ],
+   "related": [
+    "firewall",
+    "nat",
+    "zero-trust",
+    "load-balancing"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "A virtual private cloud (VPC) is a private network of your own on the provider's hardware. You divide its address range into subnets, connect them with route tables, and control traffic with rules attached to subnets and machines.",
+   "why": "One open port on a database can expose every customer record. A clear network layout makes such a mistake much harder.",
+   "mental": "An office building. The lobby is open to visitors, the offices need a badge, and the vault has no door to the street.",
+   "points": [
+    "A public subnet has a route to an internet gateway. A private subnet does not.",
+    "A NAT gateway lets private machines start connections outward, for example for updates, but nobody outside can start one inward.",
+    "Security groups are stateful rules on a machine: replies are allowed automatically. Network ACLs are usually stateless rules on a subnet, so both directions need a rule.",
+    "Spread subnets over at least two availability zones, which are separate data centers in one region.",
+    "Peering links two VPCs, and their address ranges must not overlap. Plan ranges early.",
+    "Traffic between zones and out to the internet often costs money, while incoming traffic is usually free."
+   ],
+   "steps": [
+    "A request reaches the public load balancer",
+    "The load balancer's rule allows port 443",
+    "It passes the request to a private server",
+    "The server's rule accepts only the load balancer",
+    "The server queries the database",
+    "The database rule accepts only the servers",
+    "The reply returns along the tracked connection"
+   ],
+   "usage": [
+    "Hosting web applications in a cloud",
+    "Connecting an office to cloud systems"
+   ],
+   "mistakes": [
+    "Opening a port to 0.0.0.0/0 for a quick test and forgetting it.",
+    "Giving two networks the same 10.0.0.0/16 range and finding out later that they cannot be peered."
+   ],
+   "interview": [
+    {
+     "q": "What makes a subnet public?",
+     "a": "Its route table sends internet traffic to an internet gateway, and its machines have public addresses. The name of the subnet does nothing.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How can a private server download updates?",
+     "a": "Its route sends outbound traffic to a NAT gateway in a public subnet, which forwards it and returns the replies.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A VPC uses 10.0.0.0/16, which has 65,536 addresses. It is cut into /24 subnets of 256 addresses each: public 10.0.1.0/24 and 10.0.2.0/24, app 10.0.11.0/24 and 10.0.12.0/24, and data 10.0.21.0/24 and 10.0.22.0/24, one of each per zone. The database rule allows port 5432 only from the app group. A scan from the internet finds port 443 on the load balancer and nothing else."
+    }
+   ]
+  },
+  {
+   "slug": "cloud-storage",
+   "section": "devops",
+   "title": "Cloud Storage: Block, File, and Object",
+   "summary": "Three ways to rent storage, each suited to a different way of reading and writing.",
+   "level": "beginner",
+   "prereqs": [
+    "cloud-computing",
+    "file-systems"
+   ],
+   "related": [
+    "raid",
+    "file-storage-system",
+    "disaster-recovery",
+    "cloud-cost"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Block storage gives one machine a raw virtual disk. File storage gives many machines a shared folder tree. Object storage keeps whole files, called objects, in a flat container under a key, and programs reach them over HTTP.",
+   "why": "Putting videos on a database disk or a database on object storage can cost many times more or simply fail. The access pattern should choose the type.",
+   "mental": "Your own desk drawer, a shared office cabinet, and a huge warehouse where each box has a number.",
+   "points": [
+    "Block storage has the lowest delay, often around a millisecond or less, and suits databases and boot disks.",
+    "File storage is simple to share. It depends on file locks and can slow down with many small files.",
+    "Object storage grows almost without limit and costs least. You normally replace a whole object, not a few bytes in it.",
+    "Durability is the chance that data survives. Availability is the chance that you can reach it now. They are different promises.",
+    "Storage classes trade price for access. Archive classes are cheap to hold, but reading costs money and may take hours.",
+    "Signed URLs let a browser upload or download one object for a limited time without going through your server."
+   ],
+   "steps": [
+    "The browser asks the server for permission to upload",
+    "The server checks the user and the file size",
+    "It returns a signed URL valid for minutes",
+    "The browser sends the file straight to object storage",
+    "The storage keeps several copies or coded pieces",
+    "The server saves only the object's key",
+    "Later pages load the file through a CDN"
+   ],
+   "usage": [
+    "Photos, videos, backups, and data lakes",
+    "Disks for virtual machines and databases"
+   ],
+   "mistakes": [
+    "Treating slashes in object keys as real folders. They are part of the name, so renaming a folder means copying every object.",
+    "Leaving a container of private files open to the public. Block public access by default."
+   ],
+   "interview": [
+    {
+     "q": "Why not run a database directly on object storage?",
+     "a": "A database changes small pieces of files constantly and needs low delay. Object storage replaces whole objects with a much longer delay. Some systems do use it, but with a fast cache and log in front.",
+     "level": "beginner"
+    },
+    {
+     "q": "Does high durability replace backups?",
+     "a": "No. It protects against broken hardware. If you delete or overwrite an object by mistake, that change is stored just as safely.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A site has 2 TB of photos. At example prices of 0.10 dollars per GB-month for block and 0.023 for object storage, 2,000 GB costs 200 dollars on block and 46 dollars on object storage. If 1,500 GB is older than a year and moves to an archive class at 0.004, the bill is 500 × 0.023 + 1,500 × 0.004 = 11.50 + 6.00 = 17.50 dollars a month."
+    }
+   ]
+  },
+  {
+   "slug": "logs-and-traces",
+   "section": "devops",
+   "title": "Structured Logs and Distributed Tracing",
+   "summary": "Following one request through many services to find where it slowed down or failed.",
+   "level": "intermediate",
+   "prereqs": [
+    "monitoring"
+   ],
+   "related": [
+    "microservices",
+    "service-level-objectives",
+    "incident-response"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "A structured log writes each event as named fields and not as free text, so that machines can search it. A distributed trace records one request as a tree of timed steps, called spans, gathered from every service it touched.",
+   "why": "With ten services, an error on one screen may begin in a program that its owner has never seen. Traces show the path in seconds, where searching separate logs could take hours.",
+   "mental": "Tracking a parcel. Each depot stamps the same number and the time, so you can see exactly where it waited.",
+   "points": [
+    "Useful log fields are time, level, service, request ID, user or tenant ID, and duration. Never log passwords or tokens.",
+    "Each span has a trace ID, its own span ID, its parent's ID, a start time, and a duration.",
+    "Context propagation passes the trace ID along, usually in the `traceparent` HTTP header. A service that drops it breaks the tree.",
+    "Head sampling decides at the start of a request. Tail sampling waits for the end, so it can keep every slow or failed trace, but it needs more memory.",
+    "Metrics tell you that something is wrong, traces show where, and logs explain why.",
+    "A metric label with many values, such as a user ID, creates one series per value and can overwhelm the system. This is called high cardinality."
+   ],
+   "steps": [
+    "A request enters and gets a trace ID",
+    "The first service opens a root span",
+    "Each call passes the trace ID onward",
+    "Every service records its own span",
+    "The spans are sent to a collector",
+    "The collector joins them into one tree",
+    "The longest span shows where the time went",
+    "Logs with the same ID explain the cause"
+   ],
+   "usage": [
+    "Debugging microservices",
+    "Finding slow database or partner calls"
+   ],
+   "mistakes": [
+    "Adding up the durations of parallel spans. Spans that overlap share the same clock time.",
+    "Logging every detail at full volume. The bill grows, and important lines get lost."
+   ],
+   "interview": [
+    {
+     "q": "What does a trace ID link together?",
+     "a": "All spans and logs made for one request, across every service and queue that passed the ID along.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why choose tail sampling?",
+     "a": "Errors and slow requests are rare. Head sampling at 1% drops about 99% of them, while tail sampling can keep them all.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A checkout takes 900 ms. The root span has three children in sequence: cart 40 ms, stock 60 ms, and payment 780 ms. The other 20 ms is the root's own work. Inside payment, one span calls the bank and takes 750 ms. Logs with that trace ID show \"timeout after 500 ms, retry 1\". So the first try used 500 ms and the second 250 ms. The slow part is the bank call, not the shop's code."
+    }
+   ]
+  },
+  {
+   "slug": "service-level-objectives",
+   "section": "devops",
+   "title": "Service Level Objectives and Error Budgets",
+   "summary": "Agreeing in numbers how reliable is reliable enough, and using the gap to decide what to do next.",
+   "level": "intermediate",
+   "prereqs": [
+    "monitoring"
+   ],
+   "related": [
+    "incident-response",
+    "software-reliability",
+    "deployment-strategies"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "A service level objective (SLO) is a target for a measured indicator over a window of time, such as 99.9% of requests succeeding in 30 days. The error budget is what the target leaves over: 0.1% of requests may fail.",
+   "why": "Perfect reliability is impossible, and each extra nine costs much more. A budget lets product and operations teams settle the argument with one number.",
+   "mental": "Spending money for the month. While some is left you can take a risk, and when it is gone you stay home.",
+   "points": [
+    "Write an indicator as good events ÷ valid events, measured as close to the user as you can.",
+    "Error budget = 1 − SLO. For 99.9% over 30 days, that is 43.2 minutes of full outage.",
+    "Burn rate = observed error rate ÷ allowed error rate. At burn rate 1 the budget lasts exactly the window.",
+    "Alert on burn rate with a long and a short window together, so that alerts are quick, but stop soon after the problem ends.",
+    "For delay, use percentiles, such as 95% of requests under 300 ms. An average hides the slow ones.",
+    "Set the internal SLO stricter than any contract with customers (the SLA), so that you react before you owe money."
+   ],
+   "steps": [
+    "Choose what users care about, such as successful checkouts",
+    "Measure good events against all valid events",
+    "Set a target and a window",
+    "The difference from 100% becomes the budget",
+    "Failures spend the budget",
+    "A fast burn wakes the person on call",
+    "An empty budget pauses risky releases",
+    "Reliability work refills it over the window"
+   ],
+   "usage": [
+    "Running online services",
+    "Deciding between new features and stability"
+   ],
+   "mistakes": [
+    "Choosing 100% as the target. It leaves no room for any change.",
+    "Setting SLOs on machine numbers such as CPU load. Users do not feel CPU, they feel slow or failed requests."
+   ],
+   "interview": [
+    {
+     "q": "What happens when the error budget is used up?",
+     "a": "The team follows a policy agreed in advance, usually stopping risky releases and working on reliability until the budget recovers.",
+     "level": "intermediate"
+    },
+    {
+     "q": "A service has met 100% for a year against a target of 99.9%. Is that good?",
+     "a": "It may mean the team is too careful and could release faster, or that others now depend on more than was promised.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An API has an SLO of 99.9% over 30 days and gets 10,000,000 requests, so 10,000 may fail. A bad release makes 1.44% fail. The burn rate is 1.44 ÷ 0.1 = 14.4. The whole budget would be gone in 30 ÷ 14.4 = 2.08 days. One hour at this rate uses 14.4 ÷ 720 = 2% of the budget, because 30 days have 720 hours. This is a common level for paging someone."
+    }
+   ]
+  },
+  {
+   "slug": "gitops",
+   "section": "devops",
+   "title": "GitOps",
+   "summary": "Letting a Git repository describe the running system, and letting a program keep the two equal.",
+   "level": "intermediate",
+   "prereqs": [
+    "infrastructure-as-code",
+    "version-control"
+   ],
+   "related": [
+    "kubernetes",
+    "ci-cd",
+    "deployment-strategies",
+    "secrets-management"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "GitOps is a way to operate systems in which the desired state is written in files in a Git repository. An agent running next to the system compares that state with reality again and again and corrects any difference.",
+   "why": "Every change is reviewed, dated, and signed by someone, and going back means undoing one commit. Nobody has to remember what was typed on a server.",
+   "mental": "A thermostat. You set the number you want, and the device keeps measuring the room and correcting it.",
+   "points": [
+    "Four principles: the state is declarative, versioned and immutable, pulled automatically, and continuously reconciled.",
+    "In the pull model the agent inside the cluster fetches changes, so the build system needs no key to production.",
+    "Drift is a difference between Git and the live system, often caused by a manual change. The agent reports it or undoes it.",
+    "Keep application code and deployment settings in separate repositories, or at least separate folders, so that a build does not trigger itself.",
+    "Do not store plain secrets in Git. Store encrypted ones, or references to a secret store.",
+    "Changes to stored data, such as dropping a column, are not undone by reverting a commit."
+   ],
+   "steps": [
+    "A developer opens a change to the desired state",
+    "Automatic checks and a reviewer approve it",
+    "The change is merged into the main branch",
+    "The agent notices the new commit",
+    "It compares the files with the live system",
+    "It applies only the differences",
+    "It keeps checking and corrects later drift"
+   ],
+   "usage": [
+    "Running Kubernetes clusters",
+    "Audited environments that must show who changed what"
+   ],
+   "mistakes": [
+    "Fixing production by hand during an incident and not putting the fix in Git. The agent will remove it.",
+    "Using a moving image tag such as latest. Git does not change when the image does, so nobody can tell what is running."
+   ],
+   "interview": [
+    {
+     "q": "How is GitOps different from a pipeline that runs a deploy command?",
+     "a": "A pipeline pushes once and then forgets. A GitOps agent pulls and keeps comparing, so it also repairs later drift.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you roll back?",
+     "a": "Revert the commit. The agent sees the old state as the desired one and applies it.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The repository says 3 replicas of image shop:1.4. A release changes the line to shop:1.5. After the merge at 10:00, the agent, which checks every 3 minutes, sees the commit by 10:03 and starts a rolling update. At 10:20 errors rise. The team reverts the commit, and by 10:23 the agent brings back shop:1.4. Later someone sets the replicas to 5 by hand, and the next check returns them to 3."
+    }
+   ]
+  },
+  {
+   "slug": "cloud-cost",
+   "section": "devops",
+   "title": "Cloud Cost Control",
+   "summary": "Seeing what each part of a system costs, and paying only for what is useful.",
+   "level": "beginner",
+   "prereqs": [
+    "cloud-computing"
+   ],
+   "related": [
+    "cloud-storage",
+    "serverless",
+    "monitoring",
+    "capacity-estimation"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "Cloud providers charge for use, by the second, the gigabyte, or the request. Cost control means measuring that spending, linking it to teams and products, removing waste, and choosing the right way to pay for what remains.",
+   "why": "Anyone with access can start an expensive machine with one command. Without control, the bill arrives a month after the mistake.",
+   "mental": "An electricity bill for a shared house. Only with a meter in each room do people switch off the lights.",
+   "points": [
+    "Tag every resource with a team, a product, and an environment, so that costs have an owner.",
+    "Rightsizing: choose the smallest machine that holds the peak with some room. Many machines run far below their capacity.",
+    "On-demand is flexible and dear. A commitment of 1 to 3 years is cheaper for steady load. Spot machines are the cheapest but can be taken back at short notice.",
+    "Turn off test systems at night and on weekends.",
+    "Look for forgotten items: unattached disks, old snapshots, idle load balancers, and data sent between regions.",
+    "Track unit cost, such as dollars per 1,000 orders. A growing bill is fine if the unit cost falls."
+   ],
+   "steps": [
+    "Every resource gets an owner tag",
+    "The daily cost report is grouped by tag",
+    "An alert fires when spending jumps",
+    "The owner finds the resource behind it",
+    "Waste is removed or resized",
+    "The steady part is moved to a commitment",
+    "The unit cost is checked again next month"
+   ],
+   "usage": [
+    "Planning cloud budgets",
+    "Comparing two architectures"
+   ],
+   "mistakes": [
+    "Buying a long commitment before rightsizing. You then lock in the waste.",
+    "Setting a budget alert and assuming that it stops spending. Most alerts only send a message."
+   ],
+   "interview": [
+    {
+     "q": "What is a good first step when the bill doubles?",
+     "a": "Compare costs by service and tag for the days before and after. One or two items usually explain most of the rise.",
+     "level": "beginner"
+    },
+    {
+     "q": "When are spot machines suitable?",
+     "a": "For work that can stop and restart, such as batch jobs, tests, and rendering, with progress saved often.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Ten test machines cost 0.20 dollars an hour each. Running all month, 730 hours, they cost 10 × 0.20 × 730 = 1,460 dollars. Used only 10 hours on 22 working days, they run 220 hours and cost 440 dollars, a saving of 1,020 dollars, or 70%. For a steady production server, a commitment with a 40% discount pays off only if it is used more than 60% of the time."
+    }
+   ]
+  },
+  {
+   "slug": "disaster-recovery",
+   "section": "devops",
+   "title": "Backup and Disaster Recovery",
+   "summary": "Making sure that data and services come back after deletion, attack, or the loss of a whole site.",
+   "level": "intermediate",
+   "prereqs": [
+    "cloud-computing",
+    "replication-db"
+   ],
+   "related": [
+    "cloud-storage",
+    "incident-response",
+    "risk-management",
+    "wal"
+   ],
+   "tags": [
+    "core-concept",
+    "devops"
+   ],
+   "what": "A backup is a separate copy of data from an earlier moment. Disaster recovery is the tested plan for bringing the service back. Two targets shape it: how much recent data you may lose (RPO) and how long you may be down (RTO).",
+   "why": "Disks fail, people delete the wrong table, and ransomware encrypts everything it can reach. Many teams find out that a backup is broken on the day they need it.",
+   "mental": "A spare house key. It helps only if it is not locked inside the house, and if you have tried it in the door.",
+   "points": [
+    "RPO, the recovery point objective, is limited by how often data is copied. RTO, the recovery time objective, is limited by how fast you can restore.",
+    "The 3-2-1 rule: keep 3 copies on 2 kinds of storage, with 1 in another place. Make one copy unchangeable to resist ransomware.",
+    "A replica is not a backup. A mistaken delete is copied to it within moments.",
+    "A full backup copies everything. A differential copies changes since the last full one. An incremental copies changes since the last backup of any kind.",
+    "Point-in-time recovery restores a full copy and then replays the database log up to a chosen second.",
+    "From cheap and slow to costly and fast: backup and restore, pilot light, warm standby, and active-active."
+   ],
+   "steps": [
+    "A bad command deletes a table at 14:05",
+    "The team stops writes to protect what remains",
+    "A new server restores last night's full copy",
+    "The log is replayed up to 14:04",
+    "Checks compare row counts and totals",
+    "Users are moved to the restored system",
+    "A review measures the real recovery time"
+   ],
+   "usage": [
+    "Any system with data that matters",
+    "Legal duties to keep records"
+   ],
+   "mistakes": [
+    "Never testing a restore. Practice it on a schedule and measure the time.",
+    "Keeping backups under the same account and password as production. One stolen login can then erase both."
+   ],
+   "interview": [
+    {
+     "q": "Incremental or differential: which restores faster?",
+     "a": "Differential, because it needs the full copy and one more. Incremental needs the full copy and every one after it, but each is smaller to make.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why keep backups for months when RPO is minutes?",
+     "a": "Some damage is noticed late, such as a bug that slowly corrupts records. An older clean copy is then the only way back.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 500 GB database is copied each night at 02:00, and its log is saved every 5 minutes. A failure at 14:05 loses at most 5 minutes of data, not 12 hours. Restoring at 200 MB per second takes 500,000 ÷ 200 = 2,500 s, about 42 minutes. Replaying 12 hours of log takes 30 more, so the real RTO is about 72 minutes. A target of 60 minutes would be missed, so the team adds a warm standby that applies the log all day."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "ci-cd",
+   "type": "number",
+   "q": "A pipeline runs linting (2 minutes), then unit tests (6 minutes), then integration tests (12 minutes), and stops at the first stage that fails. Linting fails for 20% of pushes. Of the pushes that reach unit tests, 25% fail there. A stage always takes its full time. What is the average pipeline time in minutes?",
+   "answer": [
+    14,
+    14
+   ],
+   "solution": "Every push spends 2 minutes on linting. 80% go on to unit tests, which adds 0.8 × 6 = 4.8 minutes on average. Of all pushes, 0.8 × 0.75 = 60% reach integration tests, which adds 0.6 × 12 = 7.2 minutes. The average is 2 + 4.8 + 7.2 = 14 minutes, against 20 if every stage always ran."
+  },
+  {
+   "topic": "ci-cd",
+   "type": "one",
+   "q": "A team builds and tests its app for staging, and then builds it again from the same commit for production. Production fails with a fault that staging never showed. Which explanation points to the weakness in this process?",
+   "options": [
+    "The unit tests ran before the integration tests in staging",
+    "The commit was merged into the main branch before release",
+    "The staging build was approved by a person and not by a tool",
+    "The second build picked up a newer version of a dependency"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The same source does not guarantee the same artifact: dependencies, base images, and tools can change between two builds. What was tested is then not what was shipped. Building one artifact, testing it, and promoting that same artifact removes the gap, and differences are left only in configuration."
+  },
+  {
+   "topic": "containers",
+   "type": "one",
+   "q": "A Dockerfile copies the whole project and then installs its dependencies, so every small source edit triggers a slow install. Which order of steps fixes this?",
+   "options": [
+    "Install, copy the dependency list, and then copy the source",
+    "Copy the dependency list, install, and then copy the source",
+    "Copy the source, copy the dependency list, and then install",
+    "Copy the dependency list, copy the source, and then install"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A changed step invalidates the cache for every step after it. If only the dependency list is copied before the install, a source edit changes only the last step, and the installed layer is reused. Installing before the list is copied cannot work, and the other two orders still put the source ahead of the install."
+  },
+  {
+   "topic": "containers",
+   "type": "one",
+   "q": "A program in a container writes a file to the container's own file system, with no volume attached. The container is stopped and started again. Later it is removed, and a new container is created from the same image. When is the file available?",
+   "options": [
+    "After the restart and also in the new container",
+    "After the restart, but not in the new container",
+    "Neither after the restart nor in the new container",
+    "In the new container, but not after the restart"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The file is in the writable layer that belongs to that one container. Stopping and starting keeps the layer, but removing the container deletes it. The image was never changed, so the new container starts without the file. A volume has its own lifetime and would have kept the data."
+  },
+  {
+   "topic": "kubernetes",
+   "type": "number",
+   "q": "A Deployment has 10 replicas and a rolling update strategy with maxUnavailable set to 25%, which Kubernetes rounds down to a whole number of Pods. What is the smallest number of available Pods that the update should allow at any moment?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "25% of 10 is 2.5, which is rounded down to 2. The rollout may therefore take away at most 2 of the 10 Pods at a time, which leaves at least 8 available. If the remaining 8 cannot carry the full load, set maxUnavailable to 0 and let the rollout add extra Pods first."
+  },
+  {
+   "topic": "kubernetes",
+   "type": "one",
+   "q": "Every Pod of a service has a liveness probe that fails when the shared database cannot be reached. The database goes down for two minutes. What happens, and what is a better design?",
+   "options": [
+    "All the Pods leave the Service, so check the database in liveness",
+    "Only the database restarts, so give it a liveness probe of its own",
+    "All the Pods move to other nodes, so add more nodes to the cluster",
+    "All the Pods restart uselessly, so check the database in readiness"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A failed liveness probe restarts the container, and a restart cannot repair a database elsewhere. It only adds load and delay to the recovery. Liveness should ask whether this process is stuck. A readiness probe is the one that stops traffic to a Pod that cannot serve for the moment."
+  },
+  {
+   "topic": "cloud-computing",
+   "type": "number",
+   "q": "A service runs in two availability zones. Each zone is up 99% of the time, independently, and one working zone is enough. All requests pass through a load balancer that is up 99.9% of the time. What is the overall availability, as a percentage to two decimal places?",
+   "answer": [
+    99.88,
+    99.9
+   ],
+   "solution": "Both zones are down together 0.01 × 0.01 = 0.0001 of the time, so at least one is up 99.99% of the time. The load balancer must work as well: 0.9999 × 0.999 ≈ 0.9989, or 99.89%. Once the zones are duplicated, the single load balancer is what limits the result."
+  },
+  {
+   "topic": "cloud-computing",
+   "type": "many",
+   "q": "A company runs its own web app on a platform as a service (PaaS). Which tasks remain the company's responsibility?",
+   "options": [
+    "Installing security patches on the operating system",
+    "Fixing an injection flaw in the app's own code",
+    "Deciding which staff accounts can read the data",
+    "Replacing failed disks in the provider's data center"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "In PaaS, the provider looks after the hardware, the operating system, and the runtime. The customer is always responsible for its own code, its data, and who is given access. Moving from IaaS to PaaS hands over the operating system patches, but not these."
+  },
+  {
+   "topic": "virtualization",
+   "type": "one",
+   "q": "A guest runs on a modern CPU with hardware virtualization and nested page tables. Which of these guest actions most typically causes an exit to the hypervisor?",
+   "options": [
+    "Writing to a register of an emulated network card",
+    "Adding two numbers in a long loop in a user program",
+    "Making a system call from a program to the guest kernel",
+    "Reading a page already mapped in the nested page tables"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The network card does not really exist, so the hypervisor must step in and imitate it. Ordinary instructions run directly on the CPU. A system call goes to the guest's own kernel without leaving the guest, and the hardware translates mapped addresses itself."
+  },
+  {
+   "topic": "virtualization",
+   "type": "number",
+   "q": "A server has 64 GB of memory, of which 4 GB is kept for the host. An application needs 2 GB for each copy. In a virtual machine, each copy also needs 1 GB for its own guest operating system. In a container, that extra is small enough to ignore. Without overcommitting memory, how many more copies fit with containers than with virtual machines?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "60 GB is available. Each virtual machine takes 2 + 1 = 3 GB, so 60 ÷ 3 = 20 copies fit. Each container takes about 2 GB, so 60 ÷ 2 = 30 fit, which is 10 more. The price is weaker isolation, because all the containers share one kernel."
+  },
+  {
+   "topic": "infrastructure-as-code",
+   "type": "one",
+   "q": "A firewall rule is defined in Terraform. During an outage, an engineer changes that rule by hand in the cloud console and does not update the files. What will the next plan most likely propose?",
+   "options": [
+    "Updating the files to match the rule in the console",
+    "Nothing, because the state file is already up to date",
+    "Changing the rule back to what the files describe",
+    "Deleting every resource that shares the firewall"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The tool compares the files, which state what is wanted, with the real resources. The manual edit is drift, so the plan proposes to undo it. Applying that plan without reading it could bring the outage back, so the fix must also be made in the files."
+  },
+  {
+   "topic": "infrastructure-as-code",
+   "type": "one",
+   "q": "Which of these provisioning steps is idempotent?",
+   "options": [
+    "Start three more servers and tag them as \"web\"",
+    "Append an allow rule to the end of the rule list",
+    "Make sure that three servers tagged \"web\" exist",
+    "Increase the size of the data disk by 10 GB"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "An idempotent step leaves the same result however many times it runs. \"Make sure three exist\" does nothing once there are three. The other steps describe an action and not a final state, so a second run adds more servers, a duplicate rule, or another 10 GB."
+  },
+  {
+   "topic": "deployment-strategies",
+   "type": "number",
+   "q": "A service receives 12,000 requests per minute. A canary release sends 5% of them to a new version for 10 minutes. The old version fails 0.5% of requests, and the new one fails 4%. How many more requests failed than if the old version had served them all?",
+   "answer": [
+    210,
+    210
+   ],
+   "solution": "The canary received 12,000 × 10 × 0.05 = 6,000 requests. The new version failed 4% of them, which is 240, where the old one would have failed 0.5%, which is 30. The difference is 210. Releasing to everyone for the same time would have caused 20 times as many, or 4,200."
+  },
+  {
+   "topic": "deployment-strategies",
+   "type": "one",
+   "q": "A column must be renamed during a rolling update, while old and new versions of the app run side by side for several minutes. Which database change is safe to make first?",
+   "options": [
+    "Add the new column as optional, and keep the old column",
+    "Rename the column just before the first server is updated",
+    "Drop the old column once half of the servers are updated",
+    "Add the new column as required, with no default value"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The old version still reads and writes the old column and knows nothing about the new one. Adding an optional column does not disturb it. Renaming or dropping breaks the old version, and a required column with no default makes its inserts fail. Copying data, switching reads, and dropping the old column come later."
+  },
+  {
+   "topic": "monitoring",
+   "type": "number",
+   "q": "A service has an objective that 99.9% of requests succeed over 30 days, and it expects 40 million requests in that time. After 12 days, 25,000 requests have failed. What percentage of the 30-day error budget is left?",
+   "answer": [
+    37.5,
+    37.5
+   ],
+   "solution": "The budget is 0.1% of 40 million, which is 40,000 failed requests. 25,000 have been used, so 15,000 remain, and 15,000 ÷ 40,000 = 37.5%. Only 40% of the period has passed but 62.5% of the budget is gone, so the team should slow down risky releases."
+  },
+  {
+   "topic": "monitoring",
+   "type": "one",
+   "q": "One page makes 20 independent calls to a service and waits for all of them. Each call has a 1% chance of taking longer than a second. About how often does the page take longer than a second because of these calls?",
+   "options": [
+    "1% of the time",
+    "5% of the time",
+    "40% of the time",
+    "18% of the time"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The page is fast only if all 20 calls are fast, which has probability 0.99^20 ≈ 0.818. So about 18% of page loads meet at least one slow call. A delay that looks rare for one call becomes common for a page, which is why the 99th percentile deserves attention."
+  },
+  {
+   "topic": "incident-response",
+   "type": "one",
+   "q": "A fault begins at 14:05. An alert fires at 14:17, a rollback starts at 14:32, service is normal at 14:41, and the root cause is found at 17:00. Measuring from the start of the fault, what are the time to detect and the time to restore?",
+   "options": [
+    "12 minutes and 27 minutes",
+    "12 minutes and 36 minutes",
+    "27 minutes and 36 minutes",
+    "12 minutes and 175 minutes"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Detection is from 14:05 to 14:17, which is 12 minutes. Restoring service is from 14:05 to 14:41, which is 36 minutes. Finding the root cause at 17:00 does not count, because users were no longer affected. Rolling back first is what kept the restore time short."
+  },
+  {
+   "topic": "incident-response",
+   "type": "one",
+   "q": "A mistyped setting took a site down. Which follow-up action belongs in a good postmortem?",
+   "options": [
+    "The engineer who made the typing mistake retakes the release training",
+    "The platform team adds a check that rejects invalid settings by May 9",
+    "Everyone is reminded to read each setting twice before releasing it",
+    "The team agrees to improve the settings process when time allows"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A useful action changes the system so that the same slip cannot cause the same outage, and it has an owner and a date. Retraining one person treats the slip as the cause. Reminders fade, and \"when time allows\" has neither an owner nor a deadline."
+  },
+  {
+   "topic": "secrets-management",
+   "type": "one",
+   "q": "A database password was committed to a public repository and removed one minute later. What must be done first?",
+   "options": [
+    "Add the file to the ignore list",
+    "Encode the password in Base64",
+    "Revoke the password and issue a new one",
+    "Make the repository smaller"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The old value remains in the history and may already be copied. Only revoking it makes the leaked copy useless."
+  },
+  {
+   "topic": "secrets-management",
+   "type": "one",
+   "q": "In envelope encryption, what does the master key encrypt?",
+   "options": [
+    "The data key",
+    "The user's login page",
+    "The audit log only",
+    "The network traffic"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A data key encrypts the secret, and the master key in the key service encrypts that data key."
+  },
+  {
+   "topic": "serverless",
+   "type": "number",
+   "q": "A function runs 1,000,000 times for 0.4 seconds with 0.25 GB of memory. How many GB-seconds is that?",
+   "answer": [
+    100000,
+    100000
+   ],
+   "solution": "1,000,000 x 0.4 x 0.25 = 100,000 GB-seconds."
+  },
+  {
+   "topic": "serverless",
+   "type": "one",
+   "q": "What is a cold start?",
+   "options": [
+    "A function that fails on its first line",
+    "A database that has no data",
+    "A billing period with no calls",
+    "The delay when a new instance must be started and loaded"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "With no ready instance, the provider must create one and load the code before the event is handled."
+  },
+  {
+   "topic": "cloud-networking",
+   "type": "one",
+   "q": "A server in a private subnet must download updates, but nobody outside may start a connection to it. What does it need?",
+   "options": [
+    "A public IP address",
+    "A route to a NAT gateway",
+    "A security group open to 0.0.0.0/0",
+    "A second private subnet"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A NAT gateway forwards outbound connections and their replies, and it accepts no new connections from outside."
+  },
+  {
+   "topic": "cloud-networking",
+   "type": "number",
+   "q": "How many addresses are in a /24 subnet, counting reserved ones?",
+   "answer": [
+    256,
+    256
+   ],
+   "solution": "A /24 leaves 32 - 24 = 8 bits, and 2^8 = 256 addresses."
+  },
+  {
+   "topic": "cloud-storage",
+   "type": "one",
+   "q": "Which storage suits the data files of a busy relational database?",
+   "options": [
+    "Block storage",
+    "Object storage",
+    "An archive class",
+    "A content delivery network"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A database changes small pieces constantly and needs low delay, which block storage provides."
+  },
+  {
+   "topic": "cloud-storage",
+   "type": "number",
+   "q": "Holding 800 GB costs 0.02 dollars per GB each month. If half moves to a class at 0.005 dollars, what is the new monthly cost in dollars?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "400 x 0.02 = 8 and 400 x 0.005 = 2, so the total is 10 dollars."
+  },
+  {
+   "topic": "logs-and-traces",
+   "type": "number",
+   "q": "A root span lasts 500 ms. Its children run one after another and take 80, 120, and 250 ms. How many ms did the root spend on its own work?",
+   "answer": [
+    50,
+    50
+   ],
+   "solution": "The children take 80 + 120 + 250 = 450 ms in sequence, so 500 - 450 = 50 ms belong to the root."
+  },
+  {
+   "topic": "logs-and-traces",
+   "type": "one",
+   "q": "Only 1 request in 5,000 fails, and you want a trace of every failure. Which sampling fits?",
+   "options": [
+    "Head sampling at 1%",
+    "No context propagation",
+    "Sampling by service name",
+    "Tail sampling"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Tail sampling decides after the request ends, when it is known whether it failed."
+  },
+  {
+   "topic": "service-level-objectives",
+   "type": "number",
+   "q": "An SLO of 99.5% covers 200,000 requests. How many requests may fail?",
+   "answer": [
+    1000,
+    1000
+   ],
+   "solution": "The budget is 0.5%, and 200,000 x 0.005 = 1,000 requests."
+  },
+  {
+   "topic": "service-level-objectives",
+   "type": "number",
+   "q": "An SLO is 99% over 30 days. The error rate is now 5%. In how many days will the whole budget be used?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "The burn rate is 5 / 1 = 5, and 30 / 5 = 6 days."
+  },
+  {
+   "topic": "gitops",
+   "type": "one",
+   "q": "Someone changes the live system by hand. What does a GitOps agent do at its next check?",
+   "options": [
+    "Copies the change into Git as a commit",
+    "Reports the drift or returns the system to the state in Git",
+    "Stops checking the system",
+    "Deletes the repository"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Git holds the desired state, so a manual change is drift and is reported or undone."
+  },
+  {
+   "topic": "gitops",
+   "type": "one",
+   "q": "How is a bad release normally rolled back?",
+   "options": [
+    "By editing the servers directly",
+    "By deleting the agent",
+    "By reverting the commit",
+    "By rebuilding the cluster by hand"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The reverted commit makes the old state the desired one again, and the agent applies it."
+  },
+  {
+   "topic": "cloud-cost",
+   "type": "number",
+   "q": "Five machines cost 0.30 dollars an hour each. How many dollars are saved by running them 300 hours a month and not 700?",
+   "answer": [
+    600,
+    600
+   ],
+   "solution": "5 x 0.30 x (700 - 300) = 1.5 x 400 = 600 dollars."
+  },
+  {
+   "topic": "cloud-cost",
+   "type": "one",
+   "q": "Which workload suits spot machines best?",
+   "options": [
+    "The only copy of a customer database",
+    "A login service that must always answer",
+    "A payment service with no retry",
+    "A batch job that saves its progress"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Spot machines can be taken back at short notice, so the work must be able to stop and continue later."
+  },
+  {
+   "topic": "disaster-recovery",
+   "type": "number",
+   "q": "A database of 360 GB (360,000 MB) is restored at 100 MB per second. How many minutes does copying take?",
+   "answer": [
+    60,
+    60
+   ],
+   "solution": "360,000 / 100 = 3,600 seconds, which is 60 minutes."
+  },
+  {
+   "topic": "disaster-recovery",
+   "type": "one",
+   "q": "Why is a live replica not a backup?",
+   "options": [
+    "It uses too much memory",
+    "A mistaken delete is copied to it at once",
+    "It cannot serve reads",
+    "It is always in the same building"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Replication repeats every change, including harmful ones. A backup keeps an earlier state."
+  }
+ ],
+ "links": {
+  "ci-cd": [
+   {
+    "title": "CI/CD",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/CI/CD"
+   },
+   {
+    "title": "Continuous Integration",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/articles/continuousIntegration.html"
+   },
+   {
+    "title": "Continuous integration",
+    "site": "GitHub Docs",
+    "url": "https://docs.github.com/en/actions/get-started/continuous-integration"
+   }
+  ],
+  "containers": [
+   {
+    "title": "Containerization (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Containerization_(computing)"
+   },
+   {
+    "title": "What is a container?",
+    "site": "Docker docs",
+    "url": "https://docs.docker.com/learn/content/what-is-a-container/"
+   },
+   {
+    "title": "NIST SP 800-190: Application Container Security Guide",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/190/final"
+   }
+  ],
+  "kubernetes": [
+   {
+    "title": "Kubernetes",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kubernetes"
+   },
+   {
+    "title": "Overview",
+    "site": "Kubernetes docs",
+    "url": "https://kubernetes.io/docs/concepts/overview/"
+   }
+  ],
+  "cloud-computing": [
+   {
+    "title": "Cloud computing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cloud_computing"
+   },
+   {
+    "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+   }
+  ],
+  "virtualization": [
+   {
+    "title": "Virtualization",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Virtualization"
+   },
+   {
+    "title": "Virtual Machine Monitors",
+    "site": "OSTEP",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vmm-intro.pdf"
+   },
+   {
+    "title": "NIST SP 800-125: Guide to Security for Full Virtualization Technologies",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/125/final"
+   }
+  ],
+  "infrastructure-as-code": [
+   {
+    "title": "Infrastructure as code",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Infrastructure_as_code"
+   },
+   {
+    "title": "What is Terraform",
+    "site": "HashiCorp docs",
+    "url": "https://developer.hashicorp.com/terraform/intro"
+   },
+   {
+    "title": "Infrastructure As Code",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/InfrastructureAsCode.html"
+   }
+  ],
+  "deployment-strategies": [
+   {
+    "title": "Blue–green deployment",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Blue%E2%80%93green_deployment"
+   },
+   {
+    "title": "Blue Green Deployment",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+   },
+   {
+    "title": "Canarying Releases",
+    "site": "Google SRE",
+    "url": "https://sre.google/workbook/canarying-releases/"
+   }
+  ],
+  "monitoring": [
+   {
+    "title": "Observability (software)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Observability_(software)"
+   },
+   {
+    "title": "Monitoring Distributed Systems",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+   },
+   {
+    "title": "Observability primer",
+    "site": "OpenTelemetry docs",
+    "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+   }
+  ],
+  "incident-response": [
+   {
+    "title": "Postmortem documentation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Postmortem_documentation"
+   },
+   {
+    "title": "Managing Incidents",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/managing-incidents/"
+   },
+   {
+    "title": "Postmortem Culture: Learning from Failure",
+    "site": "Google SRE",
+    "url": "https://sre.google/sre-book/postmortem-culture/"
+   }
+  ]
+ }
+}

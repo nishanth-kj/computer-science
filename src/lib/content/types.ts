@@ -3,8 +3,17 @@ export type Level = "beginner" | "intermediate" | "advanced" | "research";
 export const SECTION_IDS = [
   "fundamentals",
   "languages",
+  "learn-c",
+  "learn-cpp",
+  "learn-rust",
+  "learn-java",
+  "learn-python",
+  "learn-javascript",
+  "learn-typescript",
   "dsa",
   "discrete-math",
+  "engineering-math",
+  "digital-logic",
   "architecture",
   "os",
   "networks",
@@ -20,6 +29,7 @@ export const SECTION_IDS = [
   "linux",
   "cloud",
   "devops",
+  "hci",
   "ai",
   "ml",
   "deep-learning",
@@ -31,8 +41,10 @@ export const SECTION_IDS = [
   "parallel",
   "robotics",
   "mobile",
+  "embedded",
   "research",
   "interview",
+  "aptitude",
 ] as const;
 
 export type SectionId = (typeof SECTION_IDS)[number];
@@ -71,15 +83,13 @@ export type Topic = {
   section: SectionId;
   title: string;
   summary: string;
-  /** Editorial pages have authored depth; summary pages have navigation metadata only. */
-  contentMode?: "editorial" | "summary";
   level: Level;
   prereqs: string[];
   related: string[];
   next?: string;
   tags: string[];
+  /** ID of a simulation, from viz-ids.ts. */
   viz?: string;
-  lab?: string;
   what: string;
   why: string;
   mental: string;
@@ -103,14 +113,34 @@ export type Section = {
   title: string;
   short: string;
   blurb: string;
-  icon: string;
 };
 
-export type Lab = {
+export type SectionGroup = {
   id: string;
   title: string;
+  icon: string;
   blurb: string;
-  section: SectionId;
-  topics: string[];
-  controls: string[];
+  sections: SectionId[];
+};
+
+/** What the app knows about a lesson before its subject is loaded. */
+export type CatalogEntry = Pick<Topic, "slug" | "section" | "title" | "summary" | "level"> & { minutes: number };
+
+/** A practice question with a worked solution. */
+export type Question = {
+  topic: string;
+  q: string;
+  solution: string;
+} & (
+  | { type: "one" | "many"; options: string[]; /** Positions of the correct options. */ answer: number[] }
+  | { type: "number"; options?: undefined; /** Lowest and highest accepted value. */ answer: [number, number] }
+);
+
+export type Reference = { title: string; site: string; url: string };
+
+/** One file in src/data/content/subjects, loaded when a reader opens the subject. */
+export type Subject = {
+  lessons: Topic[];
+  questions: Question[];
+  links: Record<string, Reference[]>;
 };

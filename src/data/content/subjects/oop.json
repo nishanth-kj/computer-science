@@ -1,0 +1,2230 @@
+{
+ "lessons": [
+  {
+   "slug": "classes-objects",
+   "section": "oop",
+   "title": "Classes and Objects",
+   "summary": "A class is a blueprint that bundles data with the operations on it; an object is one instance with its own state.",
+   "level": "beginner",
+   "prereqs": [
+    "functions",
+    "data-types"
+   ],
+   "related": [
+    "python",
+    "java",
+    "pointers"
+   ],
+   "tags": [
+    "oop",
+    "objects"
+   ],
+   "what": "A class defines a type: the fields (state) each instance holds and the methods (behavior) that work on that state. An object is an instance created from the class by a constructor. Methods receive the object they were called on (self in Python, this in Java and JavaScript), which is how one definition works for many instances.",
+   "why": "Objects let you model a problem in its own vocabulary — Account, Order, Packet — and keep each noun's data and rules together. It is how most large programs in Java, C#, Python, and TypeScript are organized.",
+   "mental": "A cookie cutter and cookies. The class is the cutter: it fixes the shape. Each object is a cookie: same shape, but its own dough, its own bite marks. Changing one cookie does not change the others.",
+   "points": [
+    "Fields hold state; methods define behavior; the constructor sets up a valid initial state.",
+    "Each object has its own copy of instance fields. Class-level (static) fields are shared by all instances.",
+    "Objects are usually references to heap memory, so assigning one variable to another shares the same object.",
+    "Value objects (Money, Point) are compared by content; entities (Account, User) have identity that outlives changes to their fields.",
+    "Prefer small classes with one clear job. A class named Manager or Helper is often a sign it has several."
+   ],
+   "steps": [
+    "Define the class",
+    "Call the constructor",
+    "Object is created with its own fields",
+    "Call methods on it",
+    "Object is freed when unreachable"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "State plus behavior in one place",
+    "code": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"amount must be positive\")\n        self.balance += amount\n\nacct = Account(\"Ada\")\nacct.deposit(50)\nprint(acct.owner, acct.balance)   # Ada 50"
+   },
+   "usage": [
+    "Domain models: users, orders, invoices, and packets",
+    "GUI widgets and game entities",
+    "Any framework that expects you to subclass or implement a type"
+   ],
+   "mistakes": [
+    "Creating an object in an invalid state and relying on callers to fix it up.",
+    "Building 'god classes' that know about everything.",
+    "Treating classes as bags of public fields with no behavior."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a class and an object?",
+     "a": "A class is the definition — the fields and methods. An object is a specific instance created from it, with its own field values.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does a constructor do?",
+     "a": "It runs when an object is created and establishes a valid initial state: setting fields, validating arguments, and acquiring resources.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between an instance method and a static method?",
+     "a": "An instance method operates on a particular object and can read its fields. A static method belongs to the class itself and has no instance to work with.",
+     "level": "beginner"
+    }
+   ],
+   "next": "encapsulation"
+  },
+  {
+   "slug": "encapsulation",
+   "section": "oop",
+   "title": "Encapsulation",
+   "summary": "Hide an object's state behind a small interface so it can protect its own invariants.",
+   "level": "beginner",
+   "prereqs": [
+    "classes-objects"
+   ],
+   "related": [
+    "solid-principles",
+    "java",
+    "inheritance"
+   ],
+   "tags": [
+    "oop",
+    "invariants"
+   ],
+   "what": "Encapsulation bundles data with the methods that operate on it and restricts direct access to that data. Fields are private or protected, and callers go through public methods that enforce rules. The goal is to protect invariants — facts that must always be true, like 'balance is never negative' — by giving them one place to be checked.",
+   "why": "If any code can change any field, every line in the program is responsible for the invariant, and a bug can be anywhere. When only the class can change its state, the search for a bug starts and ends there, and you can change internals without breaking callers.",
+   "mental": "A bank teller window. You do not walk into the vault and take cash; you slide a request through the window, and the teller checks it, updates the ledger, and hands back money. The window is the public interface. The vault is private state.",
+   "points": [
+    "Make fields private and expose behavior, not raw data: withdraw(amount) rather than setBalance(x).",
+    "An invariant is a rule about the object's state that every public method must preserve.",
+    "Validate in the constructor and in mutators so an object can never be observed in an invalid state.",
+    "Getters and setters on every field are not encapsulation. They expose the representation under a different name.",
+    "Returning mutable internals (a list) lets callers change state behind your back; return a copy or a read-only view.",
+    "Access modifiers: private, protected, public (Java, C++, C#); underscore convention in Python; # fields in JavaScript."
+   ],
+   "steps": [
+    "Hide the fields",
+    "Expose a small set of methods",
+    "Check the rules on each call",
+    "Keep the invariant true",
+    "Change internals freely later"
+   ],
+   "code": {
+    "lang": "java",
+    "title": "The class guards its own invariant",
+    "code": "public class Account {\n    private long cents;                    // hidden; invariant: cents >= 0\n\n    public void deposit(long amount) {\n        if (amount <= 0) throw new IllegalArgumentException(\"amount must be positive\");\n        cents += amount;\n    }\n\n    public void withdraw(long amount) {\n        if (amount <= 0 || amount > cents) throw new IllegalArgumentException(\"invalid amount\");\n        cents -= amount;\n    }\n\n    public long balance() { return cents; }\n}"
+   },
+   "usage": [
+    "Any type with rules about its state: money, ranges, schedules, state machines",
+    "Library APIs that need to change internals without breaking users",
+    "Thread-safe types that protect their state with a lock"
+   ],
+   "mistakes": [
+    "Exposing a getter that returns the internal mutable list.",
+    "Generating a getter and setter for every field and calling it encapsulation.",
+    "Letting constructors create objects that break the invariant."
+   ],
+   "interview": [
+    {
+     "q": "What is encapsulation and why does it matter?",
+     "a": "Bundling state with the methods that act on it and hiding the state behind a small interface. It lets the class enforce its invariants and lets you change the implementation without breaking callers.",
+     "level": "beginner"
+    },
+    {
+     "q": "Encapsulation versus abstraction?",
+     "a": "Encapsulation hides how state is stored and changed. Abstraction hides complexity by exposing only what callers need to know. Encapsulation is a technique that supports abstraction.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can returning a list from a getter break encapsulation?",
+     "a": "The caller receives a reference to the internal list and can modify it without going through your methods. Return a copy, an unmodifiable view, or an immutable type.",
+     "level": "intermediate"
+    }
+   ],
+   "next": "abstraction"
+  },
+  {
+   "slug": "abstraction",
+   "section": "oop",
+   "title": "Abstraction and Interfaces",
+   "summary": "Depend on what something does, not how it does it. Interfaces name the behavior and hide the implementation.",
+   "level": "intermediate",
+   "prereqs": [
+    "encapsulation"
+   ],
+   "related": [
+    "polymorphism",
+    "solid-principles",
+    "type-systems"
+   ],
+   "tags": [
+    "oop",
+    "interfaces"
+   ],
+   "what": "Abstraction separates what a component does from how it does it. An interface (or abstract class, protocol, or trait) declares a set of operations without implementing them. Callers depend on the interface; any class that fulfills it can be plugged in. The interface is the contract, and it is the part that must stay stable.",
+   "why": "Real systems change: a database becomes a different database, a file becomes a network call. When callers depend on an interface, you swap the implementation without touching them, and you can substitute a fake in tests.",
+   "mental": "A wall socket. Every appliance depends on the socket's shape, not on the power plant behind it. You can change the power plant, or plug in a generator, and nothing plugged in needs to know.",
+   "points": [
+    "An interface is a contract: the operations, their inputs, outputs, and rules — not the code.",
+    "Program to an interface: parameters and fields should have the abstract type, the constructor picks the concrete one.",
+    "Abstract classes can share code among subclasses; interfaces (and protocols) only define the contract and allow many implementations.",
+    "Keep interfaces small and focused on what callers need. Wide interfaces leak implementation and are hard to satisfy.",
+    "Abstractions have a cost: indirection. Introduce them where change or testing actually needs a seam, not everywhere."
+   ],
+   "steps": [
+    "Name the behavior callers need",
+    "Declare it as an interface",
+    "Implement it in classes",
+    "Inject the implementation",
+    "Swap it without touching callers"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Depend on the contract, plug in any implementation",
+    "code": "from abc import ABC, abstractmethod\n\nclass Storage(ABC):\n    @abstractmethod\n    def save(self, key, data): ...\n    @abstractmethod\n    def load(self, key): ...\n\nclass MemoryStorage(Storage):\n    def __init__(self):\n        self._d = {}\n    def save(self, key, data):\n        self._d[key] = data\n    def load(self, key):\n        return self._d[key]\n\ndef backup(store: Storage, key, data):    # knows only the interface\n    store.save(key, data)\n\nstore = MemoryStorage()\nbackup(store, \"note\", \"hello\")\nprint(store.load(\"note\"))                 # hello"
+   },
+   "usage": [
+    "Repository, service, and gateway boundaries around databases, queues, and APIs",
+    "Plug-in architectures and drivers",
+    "Test doubles: swapping a real network call for an in-memory fake"
+   ],
+   "mistakes": [
+    "Creating an interface for every class, with exactly one implementation and no reason to change.",
+    "Interfaces that mirror one implementation's quirks.",
+    "Leaking implementation details, such as SQL rows, through the abstraction."
+   ],
+   "interview": [
+    {
+     "q": "Abstract class versus interface?",
+     "a": "An interface only declares behavior, and a class can implement many. An abstract class can also carry state and shared code but a class usually inherits from only one. Use an interface for a contract, an abstract class to share implementation among related classes.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does 'program to an interface, not an implementation' mean?",
+     "a": "Declare variables and parameters with the abstract type, so the code works with any implementation and the concrete class is chosen in one place.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is a leaky abstraction?",
+     "a": "One whose implementation details escape through the interface — error types, performance behavior, or data formats — so callers must know how it works underneath to use it correctly.",
+     "level": "advanced"
+    }
+   ],
+   "next": "inheritance"
+  },
+  {
+   "slug": "inheritance",
+   "section": "oop",
+   "title": "Inheritance",
+   "summary": "A subclass reuses and extends a superclass. It models 'is-a' relationships — and creates the tightest coupling in OOP.",
+   "level": "intermediate",
+   "prereqs": [
+    "classes-objects"
+   ],
+   "related": [
+    "composition-vs-inheritance",
+    "solid-principles"
+   ],
+   "tags": [
+    "oop",
+    "inheritance"
+   ],
+   "what": "Inheritance lets a class (the subclass) acquire the fields and methods of another (the superclass), and add or override behavior. It models an 'is-a' relationship: a Dog is an Animal. Method lookup walks up the chain until a definition is found, and super lets a subclass call the parent's version.",
+   "why": "It removes duplication among closely related types and enables polymorphism: code written for Animal works for every subclass. It is also the strongest coupling in OOP, so knowing its limits is as important as knowing how to use it.",
+   "mental": "A family recipe passed down with modifications. The child kitchen starts with the parent's recipe, changes the spice, and leaves everything else alone. If the parent changes the recipe, every child's dish changes too.",
+   "points": [
+    "'is-a' test: use inheritance only if every instance of the subclass really is an instance of the superclass, in all contexts.",
+    "Overriding replaces behavior; calling super preserves the parent's part.",
+    "Subclasses depend on superclass internals, so a change to the parent can break every child (the fragile base class problem).",
+    "Single inheritance (Java) is simpler; multiple inheritance (C++, Python) needs rules for resolving conflicts, like Python's MRO.",
+    "Deep hierarchies are hard to read. Keep them shallow, and prefer composition when unsure."
+   ],
+   "steps": [
+    "Define the base class",
+    "Subclass and extend",
+    "Override where behavior differs",
+    "Call through a base-typed reference",
+    "Lookup finds the most specific method"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Subclasses override one method",
+    "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow\"\n\nfor a in (Dog(\"Rex\"), Cat(\"Tom\"), Animal(\"Thing\")):\n    print(a.name, a.speak())     # Rex Woof / Tom Meow / Thing ..."
+   },
+   "usage": [
+    "Framework extension points (subclass a base controller, view, or test case)",
+    "Exception hierarchies",
+    "Closely related types that share most of their behavior"
+   ],
+   "mistakes": [
+    "Inheriting to reuse code when the relationship is not 'is-a'.",
+    "Overriding a method in a way that breaks the base class's contract.",
+    "Building hierarchies five levels deep."
+   ],
+   "interview": [
+    {
+     "q": "What is the 'is-a' test?",
+     "a": "Ask whether every instance of the subclass can stand in for the superclass everywhere. If not (a Square that cannot honor Rectangle's independent width and height), inheritance is the wrong tool.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the fragile base class problem?",
+     "a": "Subclasses depend on the parent's implementation, so an apparently safe change in the parent can break the subclasses. It is a reason to prefer composition or to design classes explicitly for inheritance.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does Python resolve methods with multiple inheritance?",
+     "a": "It uses the method resolution order (MRO), computed by C3 linearization, so each class appears once and a class always precedes its parents. ClassName.__mro__ shows it.",
+     "level": "advanced"
+    }
+   ],
+   "next": "polymorphism"
+  },
+  {
+   "slug": "polymorphism",
+   "section": "oop",
+   "title": "Polymorphism",
+   "summary": "One call, many behaviors: the actual method that runs depends on the object's type at run time.",
+   "level": "intermediate",
+   "prereqs": [
+    "inheritance",
+    "abstraction"
+   ],
+   "related": [
+    "cpp",
+    "typescript",
+    "java",
+    "solid-principles"
+   ],
+   "tags": [
+    "oop",
+    "dispatch"
+   ],
+   "what": "Polymorphism lets code call the same operation on different types and get type-specific behavior. Subtype polymorphism dispatches at run time on the object's actual class through a vtable or method lookup. Parametric polymorphism (generics) writes one definition for many types. Ad hoc polymorphism (overloading) chooses among definitions by argument types.",
+   "why": "It is how you replace long if/elif chains on type with a single call, and how you add a new type without editing the code that uses it. It is the payoff of interfaces and inheritance.",
+   "mental": "A universal remote's 'play' button. You press one button; the DVD player spools a disc, the streaming box opens an app, the radio tunes a station. The remote does not know which device it is talking to — each device knows what 'play' means for it.",
+   "points": [
+    "Dynamic dispatch: the method called is chosen by the run-time type, usually via a per-class vtable.",
+    "Static dispatch: chosen at compile time by declared type. Non-virtual methods and overloads work this way.",
+    "Substitutability: any subtype must work wherever the base type is expected without breaking callers (the Liskov substitution principle).",
+    "Replace 'if type is X ... elif type is Y' branches with a method on each type.",
+    "Generics give type-safe reuse without dispatch: List<T> works for every T."
+   ],
+   "steps": [
+    "Caller holds a base-typed reference",
+    "Calls the method by name",
+    "Runtime finds the object's class",
+    "Runs that class's version",
+    "Caller stays unchanged"
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "One call, different behavior per class",
+    "code": "interface Shape { area(): number }\n\nclass Circle implements Shape {\n  constructor(private r: number) {}\n  area() { return Math.PI * this.r ** 2; }\n}\n\nclass Square implements Shape {\n  constructor(private s: number) {}\n  area() { return this.s * this.s; }\n}\n\nconst total = (shapes: Shape[]) => shapes.reduce((sum, s) => sum + s.area(), 0);\nconsole.log(total([new Circle(1), new Square(2)]).toFixed(2));   // 7.14"
+   },
+   "usage": [
+    "Plug-in systems and strategy objects",
+    "GUI frameworks calling draw() on every widget",
+    "Collections and algorithms that work over any Comparable or Iterable"
+   ],
+   "mistakes": [
+    "Using type checks (instanceof) and switches instead of a method on each type.",
+    "Overriding a method so it violates what callers of the base type expect.",
+    "Forgetting that some languages need an explicit virtual keyword for dynamic dispatch (C++)."
+   ],
+   "interview": [
+    {
+     "q": "Overloading versus overriding?",
+     "a": "Overloading defines several methods with the same name and different parameters, chosen at compile time. Overriding replaces a superclass method in a subclass, chosen at run time by the object's type.",
+     "level": "beginner"
+    },
+    {
+     "q": "How is dynamic dispatch implemented?",
+     "a": "Each class has a table of method pointers (a vtable), and each object holds a pointer to its class's table. A virtual call looks up the method in that table and jumps to it.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is the Liskov substitution principle?",
+     "a": "If S is a subtype of T, then objects of type T can be replaced with objects of type S without breaking the program's correctness. Overriding must honor the base type's contract.",
+     "level": "advanced"
+    }
+   ],
+   "next": "composition-vs-inheritance"
+  },
+  {
+   "slug": "composition-vs-inheritance",
+   "section": "oop",
+   "title": "Composition vs Inheritance",
+   "summary": "Build behavior by combining objects (has-a) rather than extending classes (is-a). It is looser, more flexible, and easier to change.",
+   "level": "intermediate",
+   "prereqs": [
+    "inheritance",
+    "polymorphism"
+   ],
+   "related": [
+    "abstraction",
+    "design-patterns"
+   ],
+   "tags": [
+    "oop",
+    "design"
+   ],
+   "what": "Composition builds a class from other objects it holds and delegates to; it expresses 'has-a'. Inheritance builds a class by extending another; it expresses 'is-a'. The design advice 'favor composition over inheritance' comes from experience: composed objects are swapped at run time and coupled only through their interfaces, while subclasses are locked to their parents.",
+   "why": "Hierarchies harden early and are hard to change; every new variation (electric and gas engines, flying and swimming robots) multiplies subclasses. Composition lets you combine independent parts instead, and change one part without touching the rest.",
+   "mental": "Lego versus a sculpture carved from one block. Inheritance is carving: once you cut a shape, you are stuck with it. Composition is bricks: swap the wheels, keep the chassis, add a different engine.",
+   "points": [
+    "Inherit to model a true is-a relationship with a stable contract; compose to reuse behavior.",
+    "Delegate: the outer object forwards calls to the inner one it holds.",
+    "Inject the collaborator through the constructor so it can be replaced, including with a test fake.",
+    "Composition avoids the diamond problem and fragile base classes because there is no shared internals to depend on.",
+    "The Strategy, Decorator, and Adapter patterns are all composition in different arrangements."
+   ],
+   "steps": [
+    "Identify the varying behavior",
+    "Extract it behind an interface",
+    "Hold it as a field",
+    "Delegate calls to it",
+    "Swap the part to change behavior"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "A Car has an engine and does not extend one",
+    "code": "class Engine:\n    def start(self):\n        return \"vroom\"\n\nclass ElectricMotor:\n    def start(self):\n        return \"hum\"\n\nclass Car:\n    def __init__(self, engine):          # has-a, injected\n        self.engine = engine\n\n    def start(self):\n        return self.engine.start()       # delegate\n\nprint(Car(Engine()).start(), Car(ElectricMotor()).start())   # vroom hum"
+   },
+   "usage": [
+    "Dependency injection in services and frameworks",
+    "Entity-component systems in games",
+    "Wrappers and decorators around streams, handlers, and middleware"
+   ],
+   "mistakes": [
+    "Subclassing a collection just to reuse a couple of methods.",
+    "Deep hierarchies where each level adds one small variation.",
+    "Composing with concrete classes so nothing can be swapped anyway."
+   ],
+   "interview": [
+    {
+     "q": "Why is 'favor composition over inheritance' good advice?",
+     "a": "Inheritance couples a subclass to its parent's implementation and fixes the relationship at compile time. Composition couples objects only through interfaces and lets you change behavior at run time, with fewer ripple effects.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When is inheritance the right choice?",
+     "a": "When there is a genuine is-a relationship, the superclass was designed for extension, and substitutability holds — for example, exception hierarchies or framework base classes.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is delegation?",
+     "a": "An object handles a request by forwarding it to another object it holds, instead of implementing the behavior itself or inheriting it.",
+     "level": "beginner"
+    }
+   ],
+   "next": "solid-principles"
+  },
+  {
+   "slug": "solid-principles",
+   "section": "oop",
+   "title": "SOLID Principles",
+   "summary": "Five heuristics for object-oriented design that keep code easy to change: single responsibility, open/closed, Liskov, interface segregation, dependency inversion.",
+   "level": "advanced",
+   "prereqs": [
+    "polymorphism",
+    "composition-vs-inheritance"
+   ],
+   "related": [
+    "abstraction",
+    "encapsulation"
+   ],
+   "tags": [
+    "oop",
+    "design",
+    "principles"
+   ],
+   "what": "SOLID is a set of five design principles popularized by Robert C. Martin. S: a class should have one reason to change. O: open for extension, closed for modification. L: subtypes must be substitutable for their base types. I: prefer several small interfaces to one wide one. D: depend on abstractions, not on concrete details.",
+   "why": "They are a vocabulary for talking about why a change was painful. Each principle names a kind of coupling — and each can be over-applied, so they are heuristics to weigh, not laws to follow blindly.",
+   "mental": "The five rules a good landlord follows: each room has one purpose (S), you add rooms without rebuilding the house (O), any tenant who fits the lease can swap in (L), the lease lists only what you use (I), and the building depends on the utility contract, not on one provider (D).",
+   "points": [
+    "Single Responsibility: group things that change for the same reason and separate what changes for different reasons.",
+    "Open/Closed: add new behavior by adding new code (a new subclass or strategy), not by editing tested code.",
+    "Liskov Substitution: a subtype must honor the contract of its base type, including preconditions, postconditions, and invariants.",
+    "Interface Segregation: no client should depend on methods it does not use. Many small interfaces beat one big one.",
+    "Dependency Inversion: high-level policy depends on an abstraction, and low-level details implement it. Wiring is done at the edge (dependency injection).",
+    "Apply them where change actually happens. Speculative abstraction is its own cost."
+   ],
+   "steps": [
+    "Notice a change that was painful",
+    "Name the coupling behind it",
+    "Pick the principle that addresses it",
+    "Refactor toward an abstraction",
+    "Stop when the pain is gone"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Open/closed: add a discount without editing checkout",
+    "code": "from abc import ABC, abstractmethod\n\nclass Discount(ABC):\n    @abstractmethod\n    def apply(self, price): ...\n\nclass NoDiscount(Discount):\n    def apply(self, price):\n        return price\n\nclass PercentOff(Discount):\n    def __init__(self, pct):\n        self.pct = pct\n    def apply(self, price):\n        return price * (1 - self.pct / 100)\n\ndef checkout(price, discount: Discount):   # closed for change, open for new Discounts\n    return discount.apply(price)\n\nprint(checkout(200, PercentOff(25)))       # 150.0"
+   },
+   "usage": [
+    "Code reviews: naming the coupling a change exposed",
+    "Designing modules and service boundaries",
+    "Deciding when to split a growing class"
+   ],
+   "mistakes": [
+    "Splitting every class into many tiny ones until no one can follow the flow.",
+    "Adding interfaces and factories 'in case' something changes.",
+    "Treating the principles as a checklist instead of a diagnosis of a real problem."
+   ],
+   "interview": [
+    {
+     "q": "Explain the Single Responsibility Principle.",
+     "a": "A class should have one reason to change — one actor or concern that drives modifications. If a report class changes for formatting and for data access, split them.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the Dependency Inversion Principle?",
+     "a": "High-level modules should not depend on low-level modules; both should depend on abstractions. It lets you swap a database or service by implementing an interface, and it enables testing with fakes.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Give an example of violating Liskov substitution.",
+     "a": "A Square subclass of Rectangle that forces width and height to be equal. Code that sets width and height separately and then checks the area breaks when it receives a Square.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "table",
+     "headers": [
+      "Letter",
+      "Principle",
+      "A quick smell test"
+     ],
+     "rows": [
+      [
+       "S",
+       "Single Responsibility",
+       "Does this class change for more than one reason?"
+      ],
+      [
+       "O",
+       "Open/Closed",
+       "Do I edit old code every time I add a case?"
+      ],
+      [
+       "L",
+       "Liskov Substitution",
+       "Does any subclass throw or ignore what the base promises?"
+      ],
+      [
+       "I",
+       "Interface Segregation",
+       "Do implementers leave methods empty or throw?"
+      ],
+      [
+       "D",
+       "Dependency Inversion",
+       "Does business logic construct database or network classes directly?"
+      ]
+     ]
+    }
+   ],
+   "next": "design-patterns"
+  },
+  {
+   "slug": "design-patterns",
+   "section": "oop",
+   "title": "Design Patterns",
+   "summary": "Named, reusable solutions to recurring design problems: creational, structural, and behavioral.",
+   "level": "advanced",
+   "prereqs": [
+    "solid-principles"
+   ],
+   "related": [
+    "composition-vs-inheritance",
+    "polymorphism",
+    "abstraction"
+   ],
+   "tags": [
+    "oop",
+    "design",
+    "patterns"
+   ],
+   "what": "A design pattern is a named solution to a design problem that shows up repeatedly, described with its trade-offs. The classic catalog (the 'Gang of Four') groups 23 patterns into creational (how objects are made: Factory, Builder, Singleton), structural (how they are assembled: Adapter, Decorator, Facade), and behavioral (how they interact: Observer, Strategy, Command, Iterator).",
+   "why": "Patterns give teams a shared vocabulary — saying 'this is an observer' conveys the structure in one word — and they capture solutions that survived many projects. They are useful only when the problem is real; forcing a pattern onto code adds indirection without benefit.",
+   "mental": "A cookbook of techniques, not recipes. 'Emulsify' is a technique you apply to mayonnaise, to a sauce, or to a dressing. A pattern is that: an idea you adapt to your ingredients, not code you paste.",
+   "points": [
+    "Strategy: swap an algorithm behind an interface (sorting order, pricing rule).",
+    "Observer: subscribers register interest, and the publisher notifies them on change (events, UI updates).",
+    "Factory: hide which concrete class is created behind a function or method.",
+    "Decorator: wrap an object to add behavior while keeping the same interface (logging, caching, compression).",
+    "Adapter: convert one interface into another so incompatible pieces can work together.",
+    "Singleton is the most overused: it is global state in disguise and makes testing hard. Prefer injecting a single shared instance."
+   ],
+   "steps": [
+    "Spot a recurring design problem",
+    "Match it to a named pattern",
+    "Adapt the structure to your types",
+    "Check the trade-offs",
+    "Skip the pattern if a function will do"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Observer: publishers do not know their subscribers",
+    "code": "class EventBus:\n    def __init__(self):\n        self._subs = {}\n\n    def subscribe(self, topic, fn):\n        self._subs.setdefault(topic, []).append(fn)\n\n    def publish(self, topic, payload):\n        for fn in self._subs.get(topic, []):\n            fn(payload)\n\nbus = EventBus()\nbus.subscribe(\"order\", lambda o: print(\"email\", o))\nbus.subscribe(\"order\", lambda o: print(\"stock\", o))\nbus.publish(\"order\", 7)      # email 7, then stock 7"
+   },
+   "usage": [
+    "Event systems, UI frameworks, and message buses (Observer)",
+    "Middleware chains and I/O wrappers (Decorator)",
+    "Plug-in points and configurable algorithms (Strategy, Factory)"
+   ],
+   "mistakes": [
+    "Reaching for a pattern before there is a problem it solves.",
+    "Using Singleton for convenience and inheriting hidden global state.",
+    "Implementing the textbook structure literally when a function or a lambda would do."
+   ],
+   "interview": [
+    {
+     "q": "Strategy versus State pattern?",
+     "a": "Both delegate to an interchangeable object. Strategy lets the caller choose an algorithm from outside. State lets an object change its own behavior as its internal state changes, with the state objects usually managing the transitions.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why is Singleton controversial?",
+     "a": "It is global mutable state with a nicer name: it hides dependencies, makes tests interfere with each other, and complicates concurrency. Injecting one shared instance gets the benefit without those costs.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What problem does the Observer pattern solve?",
+     "a": "It decouples a source of events from the parties interested in them: subscribers register with the subject and are notified on change, without the subject knowing who they are.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "table",
+     "headers": [
+      "Category",
+      "Question it answers",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Creational",
+       "How is the object made?",
+       "Factory, Builder, Singleton"
+      ],
+      [
+       "Structural",
+       "How do the parts fit together?",
+       "Adapter, Decorator, Facade"
+      ],
+      [
+       "Behavioral",
+       "How do they talk to each other?",
+       "Observer, Strategy, Command"
+      ]
+     ]
+    }
+   ],
+   "next": "big-o"
+  },
+  {
+   "slug": "coupling-cohesion",
+   "section": "oop",
+   "title": "Coupling, Cohesion, and Dependency Injection",
+   "summary": "Keeping related things together, and unrelated things apart.",
+   "level": "intermediate",
+   "prereqs": [
+    "encapsulation",
+    "solid-principles"
+   ],
+   "related": [
+    "refactoring",
+    "design-patterns",
+    "test-levels"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "Cohesion measures how well the parts of one module belong together, and coupling measures how much modules depend on each other. Good design has high cohesion and low coupling. Dependency injection helps by handing an object the things it needs.",
+   "why": "In tightly coupled code, one small change breaks five distant places. Most of the cost of software is in later changes.",
+   "mental": "A kitchen drawer with only cutlery, and appliances with plugs. You can change the toaster without rewiring the wall.",
+   "points": [
+    "The strongest cohesion is functional: every part serves one task. The weakest is coincidental, like a file named misc.",
+    "From worse to better, coupling can be by content, common data, control, structure, or simple data.",
+    "Depend on an interface, not on one concrete class, where a change is likely.",
+    "Constructor injection makes needs visible and lets a test pass in a fake.",
+    "Law of Demeter: talk to your direct partners, not to their partners' parts."
+   ],
+   "steps": [
+    "A class creates its own database connection",
+    "A test of that class now needs a real database",
+    "The developer names the few operations the class uses",
+    "The developer moves them into an interface",
+    "The constructor now receives an object of that interface",
+    "The program passes in the database version",
+    "The test passes in a simple fake"
+   ],
+   "usage": [
+    "Code that is easy to test",
+    "Splitting a large program into parts"
+   ],
+   "mistakes": [
+    "Adding an interface for everything, even where one version will ever exist.",
+    "Splitting one task over ten tiny classes that must always change together."
+   ],
+   "interview": [
+    {
+     "q": "What is control coupling?",
+     "a": "One module passes a flag that tells another what to do inside. Two clear functions are usually better.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does dependency injection need a framework?",
+     "a": "No. Passing an object to a constructor is already dependency injection. A framework only automates the wiring.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "OrderService creates new SmtpMailer() inside itself. Testing an order then sends a real email. After the change, the constructor takes a Notifier. The program passes SmtpMailer, the test passes a fake that stores messages in a list, and adding text messages needs one new class and no change to OrderService."
+    }
+   ]
+  },
+  {
+   "slug": "interfaces-abstract-classes",
+   "section": "oop",
+   "title": "Interfaces vs Abstract Classes",
+   "summary": "Two ways to promise behavior: a pure contract, or a half-built class.",
+   "level": "intermediate",
+   "prereqs": [
+    "abstraction",
+    "inheritance",
+    "polymorphism"
+   ],
+   "related": [
+    "solid-principles",
+    "dynamic-dispatch",
+    "generics"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "An interface lists methods that a class promises to provide. An abstract class is a class that cannot be created directly. It can hold shared fields and finished methods, and it leaves some methods for its subclasses to fill in.",
+   "why": "Code that depends on a contract can accept any future class. Choosing the wrong form locks classes into a family they do not belong to.",
+   "mental": "An interface is a driving license: it says what you can do, not who you are. An abstract class is a half-built house: each buyer finishes the rooms.",
+   "points": [
+    "Interface: \"can do\", such as Printable. Abstract class: \"is a kind of\", such as Vehicle.",
+    "In Java and C#, a class extends one class but may implement many interfaces.",
+    "An abstract class can have fields and constructors. A Java interface has no instance fields, though it may have default methods.",
+    "Nominal typing needs a declared \"implements\". Structural typing, as in Go and TypeScript, needs only the matching methods.",
+    "Adding a required method to a published interface breaks every class that implements it, unless a default exists.",
+    "Keep interfaces small, so that no class must implement methods it cannot support."
+   ],
+   "steps": [
+    "A caller needs one ability, not one exact class",
+    "You describe that ability as an interface",
+    "Several classes implement its methods",
+    "The caller accepts any object of the interface type",
+    "The call runs the method of the actual class",
+    "A new class can join without changing the caller"
+   ],
+   "usage": [
+    "Plugins and exchangeable storage back ends",
+    "Replacing real services with fakes in tests"
+   ],
+   "mistakes": [
+    "Making an abstract class only to share two helper methods. Put the helpers in another object and use it.",
+    "Creating an interface for every class by habit. One implementation and no second in sight needs no interface."
+   ],
+   "interview": [
+    {
+     "q": "Can you create an object of an abstract class?",
+     "a": "No. Some of its methods may have no body. You create an object of a concrete subclass instead.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When do you use both together?",
+     "a": "The interface is what callers see. The abstract class is an optional helper that gives implementers the common parts.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Exporter has one method, write(report). PdfExporter and CsvExporter both share steps: open, write the rows, close. An abstract class BaseExporter implements export() as those three steps and leaves writeRows abstract. Each subclass writes only that one method. Callers still use the Exporter interface, so a test can pass in a fake with no file at all."
+    }
+   ]
+  },
+  {
+   "slug": "object-lifetime",
+   "section": "oop",
+   "title": "Constructors and Object Lifetime",
+   "summary": "How an object is born valid, lives, and is cleaned up.",
+   "level": "intermediate",
+   "prereqs": [
+    "classes-objects",
+    "stack-and-heap"
+   ],
+   "related": [
+    "memory-management-styles",
+    "garbage-collection",
+    "value-objects"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "A constructor is the special code that runs when an object is created. Its job is to put the object into a valid state. The lifetime is the time from the end of construction until the object is destroyed or is no longer reachable. A destructor or close method releases what the object holds.",
+   "why": "If an object can exist half-built, every method must check for that. A strict constructor removes the whole class of bugs.",
+   "mental": "A hotel stay. At check-in you get a ready room. At checkout the key goes back. Nobody should get a room without a bed.",
+   "points": [
+    "The constructor should check its inputs and refuse to create an invalid object.",
+    "The base class part is constructed before the subclass part. Destructors in C++ run in the reverse order.",
+    "Do not call overridable methods from a constructor. In Java and C#, the subclass fields may not be set yet.",
+    "With a garbage collector, the time of freeing is unknown. Close files explicitly, with try-with-resources, using, or with.",
+    "A shallow copy shares the inner objects. A deep copy duplicates them as well.",
+    "A named factory method, such as fromCelsius(20), can explain more than a constructor can."
+   ],
+   "steps": [
+    "The program asks for a new object",
+    "Memory is reserved for its fields",
+    "The base class constructor runs first",
+    "The class constructor checks and sets the fields",
+    "The object is now valid and can be used",
+    "The last use ends or the scope closes",
+    "Cleanup releases files, locks, and memory"
+   ],
+   "usage": [
+    "Objects that wrap files, sockets, and locks",
+    "Classes with rules that must always hold"
+   ],
+   "mistakes": [
+    "Needing a separate init() call after creation. Someone will forget it.",
+    "Opening network connections in a constructor. Creation becomes slow, may fail, and is hard to test."
+   ],
+   "interview": [
+    {
+     "q": "Why does a C++ base class with virtual methods need a virtual destructor?",
+     "a": "Deleting a derived object through a base pointer is otherwise undefined behavior, and the derived part may not be cleaned up.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the danger of a shallow copy?",
+     "a": "Both copies share the same inner list or buffer. A change through one shows up in the other.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Class Temp needs a value of at least -273.15 degrees Celsius. Temp(-300) throws an error, so no invalid object can exist. In C++, creating a Dog that extends Animal prints \"Animal made\" and then \"Dog made\". At the end of the scope it prints \"Dog gone\" and then \"Animal gone\"."
+    }
+   ]
+  },
+  {
+   "slug": "dynamic-dispatch",
+   "section": "oop",
+   "title": "Method Overriding and Dynamic Dispatch",
+   "summary": "Choosing at run time which version of a method to run, based on the real object.",
+   "level": "intermediate",
+   "prereqs": [
+    "inheritance",
+    "polymorphism",
+    "pointers"
+   ],
+   "related": [
+    "interfaces-abstract-classes",
+    "behavioral-patterns",
+    "instruction-pipelining"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "Overriding means that a subclass gives its own version of a method that its base class already has. Dynamic dispatch is the mechanism that picks the version: it uses the class of the actual object, not the type of the variable that refers to it.",
+   "why": "One line of code can serve classes that did not exist when it was written. That is the heart of object-oriented design.",
+   "mental": "You press \"play\" on any device. The button has the same name, but the device in your hand decides what happens.",
+   "points": [
+    "Overriding: same name and same parameters in a subclass, chosen at run time. Overloading: same name with different parameters, chosen at compile time.",
+    "Many compilers build a vtable for each class: an array of method addresses. Each object stores a hidden pointer to its class's table.",
+    "A virtual call loads the table pointer, loads the address at a fixed slot, and jumps there.",
+    "Java methods are virtual unless static, private, or final. In C++ and C# you must write virtual.",
+    "The extra cost is small. The larger loss is that the compiler often cannot inline the call.",
+    "Fields and static methods are not dispatched dynamically in Java."
+   ],
+   "steps": [
+    "A variable of base type refers to a derived object",
+    "The program calls a method through that variable",
+    "It follows the hidden pointer to the class table",
+    "The slot number selects one entry in the table",
+    "The entry holds the address of the real method",
+    "The program jumps to that address",
+    "The derived version runs on the object"
+   ],
+   "usage": [
+    "Frameworks that call your code",
+    "Drawing, saving, or updating lists of mixed objects"
+   ],
+   "mistakes": [
+    "Changing the parameter types in a subclass and thinking that it overrides. It overloads instead. Use the override keyword so the compiler checks.",
+    "Assigning a derived object to a base variable by value in C++. The derived part is cut off, which is called slicing."
+   ],
+   "interview": [
+    {
+     "q": "A class has 5 virtual methods and 1000 objects. How many vtables exist?",
+     "a": "One per class, so 1 table with 5 entries. Each of the 1000 objects holds only a pointer to it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is double dispatch?",
+     "a": "Choosing a method from the classes of two objects. The visitor pattern gets it with two dynamic calls in a row.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Animal has speak at slot 0 and eat at slot 1. Dog overrides only speak. The Dog table is [Dog.speak, Animal.eat]. For Animal a = new Dog(), the call a.speak() reads slot 0 and runs Dog.speak. The call a.eat() reads slot 1 and runs Animal.eat. Both calls used the same steps."
+    }
+   ]
+  },
+  {
+   "slug": "creational-patterns",
+   "section": "oop",
+   "title": "Creational Patterns: Factory, Builder, Singleton",
+   "summary": "Known ways to create objects without tying callers to exact classes.",
+   "level": "intermediate",
+   "prereqs": [
+    "design-patterns",
+    "object-lifetime"
+   ],
+   "related": [
+    "dependency-injection-code",
+    "structural-patterns",
+    "clean-code"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "Creational patterns are proven designs for the moment an object is made. A factory decides which class to create. A builder assembles a complex object step by step. A prototype copies an existing object. A singleton allows only one instance.",
+   "why": "The word \"new\" names one exact class. Spread through the code, it makes each later change of class expensive.",
+   "mental": "A pizza shop. You name the pizza, and the kitchen (factory) decides how to make it. An order form (builder) collects your choices before baking.",
+   "points": [
+    "Factory method: subclasses or a function choose the class, and callers see only an interface.",
+    "Abstract factory: creates a matching family, such as a button and a menu in the same style.",
+    "Builder: useful when there are many optional parts. build() checks the rules and returns a finished object.",
+    "Prototype: copies a prepared object when setup is costly. Decide between a deep and a shallow copy.",
+    "Singleton: one shared instance. It acts like a global variable, hides dependencies, and makes tests hard.",
+    "Languages with named and default arguments often need no builder."
+   ],
+   "steps": [
+    "A caller asks the factory for a kind of object",
+    "The factory reads the request or the settings",
+    "It picks the fitting class",
+    "It builds and prepares the object",
+    "It returns the object as an interface type",
+    "The caller uses it without knowing the class",
+    "A new class changes only the factory"
+   ],
+   "usage": [
+    "Choosing a database driver from a setting",
+    "Building requests, queries, and test data"
+   ],
+   "mistakes": [
+    "Using a singleton to avoid passing a parameter. The dependency still exists, but now it is hidden.",
+    "Writing a factory that only wraps one constructor and will never do more."
+   ],
+   "interview": [
+    {
+     "q": "Why are singletons hard to test?",
+     "a": "State stays from one test to the next, and the code under test reaches for the instance itself, so a fake cannot be supplied easily.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Factory or builder?",
+     "a": "A factory answers \"which class?\" in one call. A builder answers \"with which parts?\" over several calls.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A constructor takes 6 optional settings, and each may be present or absent: 2 to the power 6 is 64 combinations, too many constructors. A builder needs only 6 small methods. Request.to(url).timeout(5).retries(3).build() reads like a sentence, and build() can refuse retries without a timeout."
+    }
+   ]
+  },
+  {
+   "slug": "structural-patterns",
+   "section": "oop",
+   "title": "Structural Patterns: Adapter, Decorator, Facade",
+   "summary": "Known ways to fit objects together into larger, flexible structures.",
+   "level": "intermediate",
+   "prereqs": [
+    "design-patterns",
+    "composition-vs-inheritance"
+   ],
+   "related": [
+    "creational-patterns",
+    "behavioral-patterns",
+    "interfaces-abstract-classes"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "Structural patterns describe how objects wrap or contain other objects. An adapter changes an interface, a decorator adds behavior, a facade offers a simple front, a proxy controls access, and a composite treats a group like a single item.",
+   "why": "You often cannot change the code you must use. Wrapping it lets you join parts that were never planned to meet.",
+   "mental": "Travel plugs and gift wrap. An adapter makes the plug fit. A decorator adds a layer around the gift, and it is still a gift.",
+   "points": [
+    "Adapter: same work, different interface. It translates the calls.",
+    "Decorator: same interface, more behavior. Layers can be stacked in any order, but the order may change the result.",
+    "Facade: one simple entry to a complicated subsystem. The parts stay available to experts.",
+    "Proxy: same interface, controlled access. It can load late, cache, check rights, or call a remote machine.",
+    "Composite: leaf and group share an interface, so a tree is handled with one recursive call.",
+    "Bridge: splits two dimensions of change, so m shapes and n styles need m + n classes, not m × n."
+   ],
+   "steps": [
+    "A client calls a method on the outer object",
+    "The outer object looks just like the inner one",
+    "It does its own extra work first",
+    "It passes the call to the wrapped object",
+    "The wrapped object does the main work",
+    "The outer object may adjust the result",
+    "The client gets the result and sees no difference"
+   ],
+   "usage": [
+    "Using a third-party library behind your own interface",
+    "Adding logging, caching, or compression in layers"
+   ],
+   "mistakes": [
+    "Letting a facade grow until it holds all the logic. It should pass work on, not do it all.",
+    "Stacking so many decorators that nobody can tell which layer changed the data."
+   ],
+   "interview": [
+    {
+     "q": "How do decorator and proxy differ if both wrap the same interface?",
+     "a": "In purpose. A decorator adds behavior chosen by the caller. A proxy controls access, often without the caller knowing.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When is a composite a good fit?",
+     "a": "When the data is a tree and callers should not care whether they hold one item or a group, such as files and folders.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A data stream is wrapped as Compress(Encrypt(File)). Writing goes through compression, then encryption, then the file. Encrypt(Compress(File)) encrypts first, and encrypted data barely shrinks. For a bridge: 4 shapes in 3 drawing styles need 12 classes with plain inheritance, but only 4 + 3 = 7 with a bridge."
+    }
+   ]
+  },
+  {
+   "slug": "behavioral-patterns",
+   "section": "oop",
+   "title": "Behavioral Patterns: Strategy, Observer, State",
+   "summary": "Known ways to divide work and messages between objects while a program runs.",
+   "level": "intermediate",
+   "prereqs": [
+    "design-patterns",
+    "polymorphism"
+   ],
+   "related": [
+    "structural-patterns",
+    "closures-scope",
+    "finite-automata"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "Behavioral patterns describe who does what and who tells whom. A strategy is an exchangeable algorithm. An observer is told when something changes. A state object holds the behavior for one mode. A command turns a request into an object.",
+   "why": "Long chains of IF tests and tangled calls are where change hurts most. These patterns give each reason to change its own place.",
+   "mental": "A newspaper. Readers subscribe (observer), the editor picks a layout for the day (strategy), and each order form can be filed and canceled (command).",
+   "points": [
+    "Strategy: the caller supplies the algorithm. In many languages, a plain function is enough.",
+    "Observer: the subject keeps a list of listeners. Remove listeners that are done, or they stay in memory.",
+    "State: the object hands calls to its current state object, which may switch to another state.",
+    "Command: stores an action with its data, which allows queues, logs, and undo.",
+    "Template method: a base class fixes the order of steps, and subclasses fill in some of them.",
+    "Visitor adds new operations to a fixed set of classes. Chain of responsibility passes a request along until one handler takes it."
+   ],
+   "steps": [
+    "A button press creates a command object",
+    "The command stores the action and its data",
+    "The program runs it and puts it on a stack",
+    "The model changes and tells its observers",
+    "Each observer updates its own view",
+    "The user presses undo",
+    "The top command is popped and reversed"
+   ],
+   "usage": [
+    "User interfaces and event systems",
+    "Undo, job queues, and workflow engines"
+   ],
+   "mistakes": [
+    "Letting observers change the subject during an update. This can start an endless loop of notices.",
+    "Using the state pattern for two simple modes. One boolean and one IF are easier to read."
+   ],
+   "interview": [
+    {
+     "q": "How do strategy and state differ?",
+     "a": "The structure is similar. A strategy is chosen from outside and usually stays. States know about each other and switch as the program runs.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does a command need for undo?",
+     "a": "Enough data to reverse itself, such as the deleted text and its position.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A text editor runs three commands: insert \"cat\", insert \"s\", and delete the first letter \"c\". The text goes \"cat\", \"cats\", \"ats\". Undo pops the delete and puts \"c\" back: \"cats\". Undo again pops the insert of \"s\": \"cat\". The stack now holds 1 command, and a redo stack holds 2."
+    }
+   ]
+  },
+  {
+   "slug": "dependency-injection-code",
+   "section": "oop",
+   "title": "Dependency Injection in Practice",
+   "summary": "Giving an object the helpers it needs, instead of letting it fetch them.",
+   "level": "intermediate",
+   "prereqs": [
+    "coupling-cohesion",
+    "interfaces-abstract-classes"
+   ],
+   "related": [
+    "creational-patterns",
+    "test-driven-development",
+    "solid-principles"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "A dependency is another object that a class needs for its work. With dependency injection, the class receives it from outside, usually through the constructor. One place near the start of the program, called the composition root, creates everything and connects the parts.",
+   "why": "A class that builds its own database client cannot be tested without a database. An injected one can be given a fake.",
+   "mental": "A chef does not grow vegetables. The kitchen delivers the ingredients, and a different supplier changes nothing about the recipe.",
+   "points": [
+    "Constructor injection is the best default. The object is complete at birth, and its needs are visible.",
+    "Setter injection suits optional helpers. The object can exist without them.",
+    "A container is a library that builds the object graph from registered types. Small programs do not need one.",
+    "Lifetimes: singleton is one per program, scoped is one per request, and transient is a new one each time.",
+    "A captive dependency is a singleton that holds a scoped object. The object then lives far too long.",
+    "A service locator, which classes ask for helpers, hides the needs again."
+   ],
+   "steps": [
+    "The program starts at the composition root",
+    "It creates the lowest helpers first",
+    "It passes them into the constructors above",
+    "The finished top object starts its work",
+    "Each class calls its helpers through interfaces",
+    "In a test, fakes are passed in instead",
+    "The class under test runs without real services"
+   ],
+   "usage": [
+    "Testing services without real networks",
+    "Swapping payment or storage providers"
+   ],
+   "mistakes": [
+    "Injecting the container itself. Every class can then ask for anything, and its real needs are hidden.",
+    "Accepting ten constructor parameters. That usually shows a class with too many jobs."
+   ],
+   "interview": [
+    {
+     "q": "Does dependency injection need a framework?",
+     "a": "No. Passing arguments to constructors is enough. A framework only automates the wiring.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Which things are worth injecting?",
+     "a": "Things that vary or touch the outside world: time, randomness, network, files, and databases. Plain values and simple helpers can be created directly.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "InvoiceService(clock, mailer) sends a reminder when an invoice is more than 30 days old. The test passes a fake clock fixed at March 10 and a fake mailer that counts. An invoice from February 1 of a normal year is 27 + 10 = 37 days old, so 1 mail is counted. One from February 20 is 8 + 10 = 18 days old, so 0. No mail server and no waiting are needed."
+    }
+   ]
+  },
+  {
+   "slug": "uml-relations-code",
+   "section": "oop",
+   "title": "Class Relations: From UML to Code",
+   "summary": "What each line in a class diagram means when you write the class.",
+   "level": "intermediate",
+   "prereqs": [
+    "classes-objects",
+    "uml",
+    "inheritance"
+   ],
+   "related": [
+    "composition-vs-inheritance",
+    "domain-modeling",
+    "er-model"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "A class diagram shows classes as boxes and their relations as lines. The line style tells how strongly two classes are bound: a passing use, a lasting link, a whole with parts, or a kind-of relation. Each style has a typical shape in code.",
+   "why": "A team can discuss a design in minutes with a diagram. That works only if everyone reads the lines the same way.",
+   "mental": "People and things: you greet a clerk (dependency), have a friend (association), belong to a club (aggregation), and own a heart (composition).",
+   "points": [
+    "Dependency (dashed arrow): a class is used briefly, for example as a method parameter.",
+    "Association (solid line): one object keeps a reference to another in a field.",
+    "Aggregation (hollow diamond at the whole): the parts can exist without the whole, such as a team and its players.",
+    "Composition (filled diamond at the whole): the parts live and die with the whole, such as an order and its lines.",
+    "Generalization (hollow triangle at the parent) is extends. The same triangle on a dashed line is implements.",
+    "Multiplicity shows how many: 1, 0..1, or * for any number. A * usually becomes a list or a set."
+   ],
+   "steps": [
+    "You find the nouns in the problem as classes",
+    "You ask how long each pair stays connected",
+    "A brief use becomes a method parameter",
+    "A lasting link becomes a field",
+    "The number at the end picks a field or a list",
+    "An owned part is created inside its whole",
+    "The code and the diagram now say the same"
+   ],
+   "usage": [
+    "Discussing a design before coding",
+    "Documenting the core of an existing system"
+   ],
+   "mistakes": [
+    "Drawing every class with every field. A diagram should show the few relations that matter for one question.",
+    "Handing out the inner list of a composition. Outsiders can then add lines without any check."
+   ],
+   "interview": [
+    {
+     "q": "How do you choose between aggregation and composition?",
+     "a": "Ask what happens to the part when the whole is deleted. If it disappears too and belongs to only one whole, it is composition.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Where does the triangle point?",
+     "a": "From the subclass to the parent, because the subclass knows the parent and not the reverse.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An Order has 1..* OrderLine by composition, and each line has an association to 1 Product. In code, Order has a private list and a method addLine(product, quantity) that creates the line. Deleting an order with 3 lines removes 1 + 3 = 4 objects, while the products stay. Exactly one Customer per order becomes a single required field."
+    }
+   ]
+  },
+  {
+   "slug": "value-objects",
+   "section": "oop",
+   "title": "Immutability and Value Objects",
+   "summary": "Small objects that never change and are equal when their contents are equal.",
+   "level": "intermediate",
+   "prereqs": [
+    "classes-objects",
+    "encapsulation"
+   ],
+   "related": [
+    "object-lifetime",
+    "domain-modeling",
+    "functional-programming",
+    "hash-tables"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "An immutable object cannot change after it is created. A value object is an immutable object defined only by its contents, such as an amount of money or a date. An entity, in contrast, has an identity that stays the same while its data changes, such as a customer.",
+   "why": "Data that cannot change cannot be changed by surprise. It is safe to share between threads and to use as a key in a map.",
+   "mental": "The number 5. You never change 5 into 6: you take another number. A person is different: you can move house and still be you.",
+   "points": [
+    "All fields are set in the constructor and never again. A \"change\" returns a new object.",
+    "Equality compares contents. If two objects are equal, their hash codes must be equal too.",
+    "Immutability is shallow by default. A fixed field may still point to a list that changes, so copy the list.",
+    "Give a value object its rules: Money refuses to add two different currencies.",
+    "The cost is more short-lived objects. Collectors handle these well, and compilers can remove some.",
+    "Persistent data structures share the unchanged parts, so a new version copies only a little."
+   ],
+   "steps": [
+    "The constructor receives the contents",
+    "It checks them and makes safe copies",
+    "The object is sealed and shared freely",
+    "A caller asks for a changed version",
+    "The method creates a new object",
+    "The old object stays exactly as it was",
+    "Every other holder still sees the old value"
+   ],
+   "usage": [
+    "Money, dates, coordinates, and email addresses",
+    "Keys in maps and messages between threads"
+   ],
+   "mistakes": [
+    "Changing a field that is part of a hash key. The map looks in the wrong bucket and cannot find the entry.",
+    "Returning the internal list from a getter. The caller can change your \"immutable\" object."
+   ],
+   "interview": [
+    {
+     "q": "Is a customer a value object?",
+     "a": "Usually not. Two customers with the same name are still two people. An identity such as an ID makes it an entity.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why are immutable objects safe to share between threads?",
+     "a": "No thread can change them, so no thread can see a half-finished change. No lock is needed.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "a = Money(10, \"USD\") and b = Money(10, \"USD\") are equal, although they are two objects. a.add(Money(5, \"USD\")) returns Money(15, \"USD\"), and a is still 10. In a balanced tree map with 1,000,000 entries, a persistent update copies only the path from the root, about 20 nodes, because 2 to the power 20 is 1,048,576."
+    }
+   ]
+  },
+  {
+   "slug": "domain-modeling",
+   "section": "oop",
+   "title": "Domain Modeling",
+   "summary": "Turning the rules of a real business into classes that enforce them.",
+   "level": "advanced",
+   "prereqs": [
+    "value-objects",
+    "uml-relations-code",
+    "encapsulation"
+   ],
+   "related": [
+    "requirements",
+    "software-architecture",
+    "er-model"
+   ],
+   "tags": [
+    "core-concept",
+    "oop"
+   ],
+   "what": "The domain is the subject that the software serves, such as shipping or banking. A domain model is a set of classes named and shaped after that subject. It uses entities, value objects, and aggregates. An aggregate is a small cluster of objects that must stay consistent and is changed only through its root.",
+   "why": "When rules live in scattered scripts, two screens soon disagree. A model keeps each rule in one place, in words the experts use.",
+   "mental": "A model railway. It is not the whole railway, only the parts that matter for running trains, and the signals really stop them.",
+   "points": [
+    "Use one shared vocabulary with the experts. If they say \"shipment\", the class is Shipment and not DataItem.",
+    "An invariant is a rule that must always hold, such as \"an order total is never negative\". Its aggregate protects it.",
+    "Outside code holds a reference only to the root and never changes the inner parts directly.",
+    "Keep aggregates small. Change one per transaction, and let others follow through events.",
+    "The same word can mean different things in two departments. Give each its own bounded context.",
+    "A class with only getters and setters, whose rules live elsewhere, is called an anemic model."
+   ],
+   "steps": [
+    "You listen to an expert describe a real case",
+    "You note the nouns, the verbs, and the rules",
+    "Nouns become entities or value objects",
+    "Rules pick which objects must change together",
+    "Those objects form an aggregate with one root",
+    "The verbs become methods on the root",
+    "Each method checks its rules before any change"
+   ],
+   "usage": [
+    "Banking, booking, and logistics systems",
+    "Splitting a large system into services"
+   ],
+   "mistakes": [
+    "Copying the database tables one to one into classes. Tables serve storage, and a model serves the rules.",
+    "Building a rich model for a simple form that only saves and loads data."
+   ],
+   "interview": [
+    {
+     "q": "How do you find the border of an aggregate?",
+     "a": "Ask which data must be correct together at every moment. Only that belongs inside. Data that may lag a little can be separate.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why refer to other aggregates by ID?",
+     "a": "It keeps each one small to load, and it stops code from changing two aggregates through one reference.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A Booking root holds seats, with a limit of 3 per booking. book.addSeat(\"4A\") and two more seats succeed. The fourth call is refused inside Booking, and no screen needs to repeat the check. If screens changed the seat list directly, every one of 5 screens would need the check, and one forgotten check would break the rule."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "classes-objects",
+   "type": "one",
+   "q": "A Python class Cart has the line items = [] directly in the class body and not in the constructor. Its method add(self, x) runs self.items.append(x). A program creates carts a and b, calls a.add(\"pen\") once, and calls b.add(...) for two books. What is len(a.items)?",
+   "options": [
+    "0, because the class body is not run",
+    "3, because both carts use the same list",
+    "2, because b replaced the list of a",
+    "1, because each cart has its own list"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A list created in the class body belongs to the class, so all instances share it. append changes that one list and does not create a new one, so it holds 3 items for both carts. To give each cart its own list, write self.items = [] in the constructor."
+  },
+  {
+   "topic": "classes-objects",
+   "type": "one",
+   "q": "In Java, Point is a class with an ordinary public field x. A program runs: Point a = new Point(1); Point b = a; Point c = new Point(1); b.x = 9; What are a.x and c.x now?",
+   "options": [
+    "a.x is 9 and c.x is 9",
+    "a.x is 1 and c.x is 9",
+    "a.x is 1 and c.x is 1",
+    "a.x is 9 and c.x is 1"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The assignment b = a copies the reference and not the object, so a and b name the same object, and a change through b is visible through a. The second call of new creates a separate object. It started with the same content, but it has its own identity and state."
+  },
+  {
+   "topic": "encapsulation",
+   "type": "one",
+   "q": "A class Range keeps the rule low ≤ high. It has two setters, setLow and setHigh, and each rejects a value that breaks the rule. A caller wants to change the range from 1–5 to 10–20, and setLow(10) is rejected. What is the best change to the class?",
+   "options": [
+    "Add a method that sets both ends together and checks the rule once",
+    "Remove the checks, and ask callers to set correct values themselves",
+    "Make both fields public, so that callers can set them in any order",
+    "Let setLow raise high silently, so that the rule is never broken"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The rule concerns both fields, so an operation that changes both should check it once, on the final values. Then no caller can see or create an invalid range. Removing the checks or opening the fields spreads the duty over all callers. A setter that quietly changes the other end surprises callers with a range they did not ask for."
+  },
+  {
+   "topic": "encapsulation",
+   "type": "many",
+   "q": "An Order keeps a private list called items, which holds immutable strings. In which cases can outside code change the content of that list without calling a method of Order?",
+   "options": [
+    "A getter returns a read-only view of items",
+    "A getter returns the field items itself",
+    "The constructor stores the list it was given, without copying it",
+    "A getter returns a new list with the same strings"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "If a getter hands out the list itself, the caller can add or remove items directly. If the constructor stores a list that it was given, whoever passed it in still has a reference to it. A new list is a separate object, so changing it does not affect the order. A read-only view rejects changes. The word private protects the field, not the object it refers to."
+  },
+  {
+   "topic": "abstraction",
+   "type": "one",
+   "q": "An interface OrderStore is meant to hide where orders are kept, so that a database could later be replaced by a remote service. Which method breaks this abstraction?",
+   "options": [
+    "List<Order> findByCustomer(CustomerId id)",
+    "void save(Order order)",
+    "SqlResult query(String whereClause)",
+    "Optional<Order> findById(OrderId id)"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The query method accepts a piece of SQL and returns a database result, so every caller must know that a SQL database is behind the interface, and no other kind of store could offer it easily. The other methods use only terms of the problem: orders, customers, and IDs."
+  },
+  {
+   "topic": "abstraction",
+   "type": "one",
+   "q": "The function sendReport() creates a new SmtpMailer inside its body and uses it to send mail. You want to test it without sending real mail. Which change follows the idea of programming to an interface?",
+   "options": [
+    "Pass in an SmtpMailer, and give the test a real mail server",
+    "Pass in a Mailer interface, and give the test a fake Mailer",
+    "Make SmtpMailer global, and let the test change its address",
+    "Add a parameter isTest that makes the function skip sending"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "If the function depends only on a Mailer interface, the caller chooses the concrete class: SmtpMailer in production and a fake that records messages in the test. A parameter of the concrete type still ties the function to SMTP. A test flag puts test logic into the product and leaves the sending code untested."
+  },
+  {
+   "topic": "inheritance",
+   "type": "one",
+   "q": "In Python, class A has the methods name(self), which returns \"A\", and hi(self), which returns \"hi \" + self.name(). Class B extends A and overrides name to return \"B\" and hi to return super().hi() + \"!\". What does B().hi() return?",
+   "options": [
+    "hi B!",
+    "hi A!",
+    "hi A",
+    "hi B"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "B.hi runs first and calls the version of A through super(). Inside A.hi, self is still the B object, so self.name() finds the override and returns \"B\". This gives \"hi B\", and B.hi adds the exclamation mark. super() chooses where to look for one method; it does not turn the object into an A."
+  },
+  {
+   "topic": "inheritance",
+   "type": "number",
+   "q": "A library class List has the methods add(x) and addAll(xs), and addAll works by calling this.add for each element. A subclass CountingList overrides both: add increases count by 1 and calls the parent version, and addAll increases count by the number of elements and calls the parent version. After addAll is called once with 3 elements on an empty CountingList, what is count?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "The overridden addAll adds 3 to count. The parent version then calls this.add three times, and each call reaches the overridden add, which adds 1 more. So count is 6, although the list holds 3 elements. The subclass depends on how the parent works inside, which is the fragile base class problem. Holding a list as a field avoids it."
+  },
+  {
+   "topic": "polymorphism",
+   "type": "one",
+   "q": "In Java, Circle extends Shape and overrides name() to return \"circle\", while Shape returns \"shape\". There are two overloads, show(Shape s) and show(Circle c), which print \"S: \" + s.name() and \"C: \" + c.name(). What does Shape x = new Circle(); show(x); print?",
+   "options": [
+    "C: circle",
+    "S: shape",
+    "C: shape",
+    "S: circle"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The compiler chooses the overload from the declared type of x, which is Shape, so show(Shape s) runs and prints \"S: \". The overridden method is chosen at run time from the actual object, which is a Circle, so name() returns \"circle\". Overloading is resolved statically and overriding dynamically."
+  },
+  {
+   "topic": "polymorphism",
+   "type": "one",
+   "q": "The contract of Account.withdraw(amount) says: any positive amount up to the balance succeeds and lowers the balance by that amount. Which subclass cannot safely stand in for Account?",
+   "options": [
+    "One that keeps the balance in cents and converts it when asked",
+    "One that sends the customer a message after each withdrawal",
+    "One that rejects amounts over 100 even if the balance allows them",
+    "One that writes each successful withdrawal to an extra audit log"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Code written for Account may withdraw 500 from a balance of 800 and expects it to work. A subclass that rejects this demands more than the contract does, so it breaks its callers. Extra logging, a message to the customer, and another internal format keep every promise of the contract."
+  },
+  {
+   "topic": "composition-vs-inheritance",
+   "type": "number",
+   "q": "A robot has one of 3 ways to move, one of 4 power sources, and one of 2 sensors. Design 1 has a separate concrete class for every combination. Design 2 has one Robot class that holds three parts, with one class for each kind of part. Interfaces are not counted. How many fewer classes does design 2 need?",
+   "answer": [
+    14,
+    14
+   ],
+   "solution": "Design 1 needs 3 × 4 × 2 = 24 classes. Design 2 needs 3 + 4 + 2 = 9 part classes and 1 Robot, which makes 10. The difference is 14. A fifth power source would add 6 classes to design 1 and only 1 class to design 2."
+  },
+  {
+   "topic": "composition-vs-inheritance",
+   "type": "one",
+   "q": "A Stack class extends a general List class so that it can reuse its storage. What is the main problem, and how is it best solved?",
+   "options": [
+    "Callers can insert in the middle; hold a private List and offer only push and pop",
+    "Each push goes through two classes; copy the code of List into the Stack class",
+    "The Stack cannot add its own methods; make List extend the Stack class instead",
+    "Callers cannot reach the List methods; make every inherited method public again"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "By inheriting, Stack gets every public method of List, including those that insert or remove at any position, so callers can break the last-in, first-out rule. A stack is not a list in every context. With composition, Stack uses a List inside and passes on only the operations it wants."
+  },
+  {
+   "topic": "solid-principles",
+   "type": "one",
+   "q": "The interface Machine has the methods print, scan, and fax. BasicPrinter can only print, so its scan and fax methods throw an exception. Which change removes the cause of this problem?",
+   "options": [
+    "Add a method canScan to Machine that callers must check before they scan",
+    "Let scan and fax in BasicPrinter do nothing instead of throwing an exception",
+    "Let BasicPrinter extend a full office machine and inherit its scan method",
+    "Split Machine into separate interfaces for printing, scanning, and faxing"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A class should not have to implement methods it cannot support. With small interfaces, BasicPrinter implements only the printing one, and code that needs a scanner asks for the scanning one, so the compiler catches a wrong use. This is interface segregation. Doing nothing hides the failure, and a check moves the burden to every caller."
+  },
+  {
+   "topic": "solid-principles",
+   "type": "one",
+   "q": "OrderService contains business rules and creates a MySqlOrders object in its constructor to store data. Which design follows the dependency inversion principle?",
+   "options": [
+    "OrderService receives a MySqlOrders object as a constructor parameter and does not create it",
+    "OrderService extends MySqlOrders, so that it can save orders without creating another object",
+    "OrderService and MySqlOrders both depend on an OrderStore interface, and the store is passed in",
+    "OrderService gets its MySqlOrders object from a factory class that hides the use of new"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "High-level rules and low-level details should both depend on an abstraction. With an OrderStore interface, the rules do not know that MySQL exists, and a test can pass in a fake. Passing in or fetching a concrete MySqlOrders still ties the service to that class, even though it no longer writes new itself. Injection alone is not inversion."
+  },
+  {
+   "topic": "design-patterns",
+   "type": "one",
+   "q": "Three classes share the interface Fetcher. A program builds new Logging(new Caching(new Http())), where Logging and Caching are decorators, and fetches the same address twice. Caching keeps results and never expires them. What happens on the second fetch?",
+   "options": [
+    "Only Caching runs, because it already has the result",
+    "Logging and Caching run, and Http is not called",
+    "Logging and Http run, because Caching is inside",
+    "Logging, Caching, and Http all run once more"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The outermost object receives the call first, so Logging records it and passes it on. Caching finds the stored result and returns it without calling Http. If the order were Caching around Logging, repeated fetches would not be logged at all. The order of decorators is part of the design."
+  },
+  {
+   "topic": "design-patterns",
+   "type": "one",
+   "q": "Your code works with an interface that has the method pay(Order order). A payment library that you cannot change offers charge(long cents, String token) instead. Which pattern lets your code use the library without changing its callers?",
+   "options": [
+    "Observer",
+    "Decorator",
+    "Strategy",
+    "Adapter"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "An adapter implements the interface that your code expects and translates each call into the one the library offers. A decorator keeps the same interface and adds behavior. An observer notifies subscribers of events. A strategy makes algorithms interchangeable, but they must already share an interface."
+  },
+  {
+   "topic": "coupling-cohesion",
+   "type": "one",
+   "q": "A function print(report, asPdf) runs two unrelated blocks of code, chosen by the flag asPdf. Which kind of coupling does the flag create?",
+   "options": [
+    "Content coupling",
+    "Common coupling",
+    "Data coupling",
+    "Control coupling"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The caller tells the function which internal path to take. Two separate functions would remove the flag."
+  },
+  {
+   "topic": "coupling-cohesion",
+   "type": "one",
+   "q": "Which change makes a class that sends emails easiest to test?",
+   "options": [
+    "Receive the mail client through the constructor",
+    "Create the mail client inside each method",
+    "Store the mail client in a global variable",
+    "Make every method static"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A test can then pass in a fake client. The other options tie the class to the real one or hide the dependency."
+  },
+  {
+   "topic": "interfaces-abstract-classes",
+   "type": "one",
+   "q": "In Java, class A needs the shared code of one half-finished class and must also promise three separate abilities. What fits?",
+   "options": [
+    "Extend four classes",
+    "Implement one abstract class and extend three interfaces",
+    "Extend one abstract class and implement three interfaces",
+    "Create objects of the abstract class"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A Java class may extend one class only, but it can implement many interfaces."
+  },
+  {
+   "topic": "interfaces-abstract-classes",
+   "type": "one",
+   "q": "An interface used by 12 classes gets a new required method without a default. How many of those classes stop compiling until they are changed, if none has such a method?",
+   "options": [
+    "12",
+    "0",
+    "1",
+    "11"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Each class promised to provide all methods. None has the new one, so all 12 must be changed."
+  },
+  {
+   "topic": "object-lifetime",
+   "type": "one",
+   "q": "In C++, C extends B, and B extends A. An object of class C is destroyed. In which order do the destructors run?",
+   "options": [
+    "A, B, C",
+    "C, A, B",
+    "B, C, A",
+    "C, B, A"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Construction runs from the base down: A, B, C. Destruction runs in the reverse order."
+  },
+  {
+   "topic": "object-lifetime",
+   "type": "one",
+   "q": "A shallow copy q is made of p, which holds a list [1, 2]. Then 3 is added to q's list. What does p's list hold?",
+   "options": [
+    "[1, 2]",
+    "[1, 2, 3]",
+    "[3]",
+    "[]"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A shallow copy shares the inner list. The change through q is also visible through p."
+  },
+  {
+   "topic": "dynamic-dispatch",
+   "type": "one",
+   "q": "Shape s = new Circle(). Both classes define draw(), an ordinary instance method, in Java. Which version does s.draw() run?",
+   "options": [
+    "Shape's version",
+    "Both, Shape first",
+    "Circle's version",
+    "None, because the types differ"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The class of the real object decides. The object is a Circle, so its overriding version runs."
+  },
+  {
+   "topic": "dynamic-dispatch",
+   "type": "number",
+   "q": "Class Base has 3 virtual methods. Derived overrides 1 of them and adds 2 new virtual methods. How many slots does the vtable of Derived have in a simple single-inheritance layout?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "An override reuses the slot of the base method. The table has 3 inherited slots plus 2 new ones, which is 5."
+  },
+  {
+   "topic": "creational-patterns",
+   "type": "one",
+   "q": "An object has 8 optional settings and some rules about which may be combined. Which pattern fits best?",
+   "options": [
+    "Builder",
+    "Singleton",
+    "Adapter",
+    "Observer"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A builder collects the settings in small steps, and build() checks the rules. The others solve different problems."
+  },
+  {
+   "topic": "creational-patterns",
+   "type": "number",
+   "q": "A class has 5 independent optional settings, each present or absent. How many combinations are there?",
+   "answer": [
+    32,
+    32
+   ],
+   "solution": "Each setting doubles the number: 2^5 = 32. This is why one constructor per combination does not work."
+  },
+  {
+   "topic": "structural-patterns",
+   "type": "one",
+   "q": "Your code needs save(data). A library offers store(bytes, name). You write a small class that translates one call into the other. Which pattern is this?",
+   "options": [
+    "Decorator",
+    "Composite",
+    "Singleton",
+    "Adapter"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "An adapter keeps the work and changes the interface. A decorator would keep the interface and add behavior."
+  },
+  {
+   "topic": "structural-patterns",
+   "type": "number",
+   "q": "There are 6 kinds of messages and 5 ways to send them. How many classes does a bridge need, counting one per kind and one per way?",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "A bridge keeps the two dimensions apart: 6 + 5 = 11. One class per combination would need 30."
+  },
+  {
+   "topic": "behavioral-patterns",
+   "type": "one",
+   "q": "A shop must be able to change its shipping price rule from outside, and the rest of the order code should not change. Which pattern fits?",
+   "options": [
+    "Observer",
+    "Strategy",
+    "Singleton",
+    "Facade"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A strategy is an exchangeable algorithm supplied from outside. An observer is about being told of changes."
+  },
+  {
+   "topic": "behavioral-patterns",
+   "type": "number",
+   "q": "An editor runs 7 commands. The user presses undo 4 times and then runs 2 new commands. How many commands are on the undo stack?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "After 4 undos, 3 commands remain. Two new ones make 5. The redo stack is usually cleared by a new command."
+  },
+  {
+   "topic": "dependency-injection-code",
+   "type": "one",
+   "q": "A class uses the current time inside a method and is hard to test. What is the best change?",
+   "options": [
+    "Make the test wait until the right time",
+    "Read the time from a global variable",
+    "Pass a clock object into the constructor",
+    "Copy the class for the test"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "With an injected clock, the test supplies a fake one that shows any fixed time. No waiting is needed."
+  },
+  {
+   "topic": "dependency-injection-code",
+   "type": "one",
+   "q": "A singleton service receives a scoped object that should live for one request. What goes wrong?",
+   "options": [
+    "The object of the first request is kept and used for all later ones",
+    "The singleton is created again for each request",
+    "The program cannot start",
+    "Nothing, because containers copy it"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The singleton lives as long as the program and holds on to what it got. This is a captive dependency."
+  },
+  {
+   "topic": "uml-relations-code",
+   "type": "one",
+   "q": "A house has rooms, and the rooms cannot exist without the house. Which UML relation is this?",
+   "options": [
+    "Aggregation",
+    "Dependency",
+    "Generalization",
+    "Composition"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The parts live and die with the whole, so it is composition, shown by a filled diamond at the house."
+  },
+  {
+   "topic": "uml-relations-code",
+   "type": "one",
+   "q": "A class Report has a method print(Printer p) and stores no printer. How is Report related to Printer?",
+   "options": [
+    "Composition",
+    "Dependency",
+    "Aggregation",
+    "Generalization"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The printer is used only during the call. No field keeps it, so it is only a dependency, a dashed arrow."
+  },
+  {
+   "topic": "value-objects",
+   "type": "number",
+   "q": "A persistent balanced binary tree holds 65,536 entries. About how many nodes lie on the path from root to leaf that an update copies?",
+   "answer": [
+    16,
+    17
+   ],
+   "solution": "2^16 = 65,536, so the height is about 16. An update copies one path of about 16 or 17 nodes."
+  },
+  {
+   "topic": "value-objects",
+   "type": "many",
+   "q": "Which are normally value objects?",
+   "options": [
+    "A customer with an account",
+    "A particular parcel being tracked",
+    "An amount of money with its currency",
+    "A pair of map coordinates"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "Money and coordinates are defined fully by their contents. A customer and a tracked parcel keep their identity while their data changes."
+  },
+  {
+   "topic": "domain-modeling",
+   "type": "one",
+   "q": "A rule says that a shopping cart may cost at most 500. Where should the check live?",
+   "options": [
+    "In each screen that shows the cart",
+    "In the database backup",
+    "In the cart, which is the aggregate root",
+    "In the class for one cart item"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Every change passes through the root, so one check there protects the rule. One item does not know the total."
+  },
+  {
+   "topic": "domain-modeling",
+   "type": "one",
+   "q": "What is an anemic domain model?",
+   "options": [
+    "Classes with only data, while their rules live elsewhere",
+    "Classes with too many rules",
+    "A model with too few tables",
+    "A model without any value types in a database"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Such classes have getters and setters only. The rules are scattered over services and screens."
+  }
+ ],
+ "links": {
+  "classes-objects": [
+   {
+    "title": "Class (programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Class_(programming)"
+   },
+   {
+    "title": "Classes",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/tutorial/classes.html"
+   },
+   {
+    "title": "Lecture 8: Object Oriented Programming",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-8-object-oriented-programming/"
+   }
+  ],
+  "encapsulation": [
+   {
+    "title": "Encapsulation (computer programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)"
+   },
+   {
+    "title": "Object-oriented programming",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+   }
+  ],
+  "abstraction": [
+   {
+    "title": "Abstraction (computer science)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)"
+   },
+   {
+    "title": "abc — Abstract Base Classes",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/library/abc.html"
+   },
+   {
+    "title": "Interfaces",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html"
+   }
+  ],
+  "inheritance": [
+   {
+    "title": "Inheritance (object-oriented programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)"
+   },
+   {
+    "title": "Lecture 9: Python Classes and Inheritance",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-9-python-classes-and-inheritance/"
+   },
+   {
+    "title": "Inheritance",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html"
+   }
+  ],
+  "polymorphism": [
+   {
+    "title": "Polymorphism (computer science)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Polymorphism_(computer_science)"
+   },
+   {
+    "title": "Polymorphism",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html"
+   }
+  ],
+  "composition-vs-inheritance": [
+   {
+    "title": "Composition over inheritance",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Composition_over_inheritance"
+   },
+   {
+    "title": "The Composition Over Inheritance Principle",
+    "site": "Python Patterns Guide",
+    "url": "https://python-patterns.guide/gang-of-four/composition-over-inheritance/"
+   }
+  ],
+  "solid-principles": [
+   {
+    "title": "SOLID",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/SOLID"
+   }
+  ],
+  "design-patterns": [
+   {
+    "title": "Software design pattern",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Software_design_pattern"
+   },
+   {
+    "title": "Design Patterns Revisited",
+    "site": "Game Programming Patterns",
+    "url": "https://gameprogrammingpatterns.com/design-patterns-revisited.html"
+   },
+   {
+    "title": "What's a design pattern?",
+    "site": "Refactoring.Guru",
+    "url": "https://refactoring.guru/design-patterns/what-is-pattern"
+   }
+  ],
+  "coupling-cohesion": [
+   {
+    "title": "Coupling (computer programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)"
+   },
+   {
+    "title": "Inversion of Control Containers and the Dependency Injection pattern",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/articles/injection.html"
+   }
+  ],
+  "interfaces-abstract-classes": [
+   {
+    "title": "Interface (object-oriented programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Interface_(object-oriented_programming)"
+   },
+   {
+    "title": "Abstract Methods and Classes",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+   },
+   {
+    "title": "abc — Abstract Base Classes",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/library/abc.html"
+   }
+  ],
+  "object-lifetime": [
+   {
+    "title": "Object lifetime",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Object_lifetime"
+   },
+   {
+    "title": "Lifetime",
+    "site": "cppreference",
+    "url": "https://en.cppreference.com/cpp/language/lifetime"
+   },
+   {
+    "title": "Creating Objects",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html"
+   }
+  ],
+  "dynamic-dispatch": [
+   {
+    "title": "Dynamic dispatch",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dynamic_dispatch"
+   },
+   {
+    "title": "The virtual table",
+    "site": "Learn C++",
+    "url": "https://www.learncpp.com/cpp-tutorial/the-virtual-table/"
+   },
+   {
+    "title": "Overriding and Hiding Methods",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/override.html"
+   }
+  ],
+  "creational-patterns": [
+   {
+    "title": "Creational pattern",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Creational_pattern"
+   },
+   {
+    "title": "Creational Design Patterns",
+    "site": "Refactoring.Guru",
+    "url": "https://refactoring.guru/design-patterns/creational-patterns"
+   },
+   {
+    "title": "Singleton",
+    "site": "Game Programming Patterns",
+    "url": "https://gameprogrammingpatterns.com/singleton.html"
+   }
+  ],
+  "structural-patterns": [
+   {
+    "title": "Structural pattern",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Structural_pattern"
+   },
+   {
+    "title": "Structural Design Patterns",
+    "site": "Refactoring.Guru",
+    "url": "https://refactoring.guru/design-patterns/structural-patterns"
+   },
+   {
+    "title": "The Decorator Pattern",
+    "site": "Python Patterns Guide",
+    "url": "https://python-patterns.guide/gang-of-four/decorator-pattern/"
+   }
+  ],
+  "behavioral-patterns": [
+   {
+    "title": "Behavioral pattern",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Behavioral_pattern"
+   },
+   {
+    "title": "Behavioral Design Patterns",
+    "site": "Refactoring.Guru",
+    "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
+   },
+   {
+    "title": "Observer",
+    "site": "Game Programming Patterns",
+    "url": "https://gameprogrammingpatterns.com/observer.html"
+   }
+  ],
+  "dependency-injection-code": [
+   {
+    "title": "Dependency injection",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dependency_injection"
+   },
+   {
+    "title": "Inversion of Control Containers and the Dependency Injection pattern",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/articles/injection.html"
+   },
+   {
+    "title": "Dependency injection",
+    "site": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview"
+   }
+  ],
+  "uml-relations-code": [
+   {
+    "title": "Class diagram",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Class_diagram"
+   },
+   {
+    "title": "UML Class and Object Diagrams Overview",
+    "site": "uml-diagrams.org",
+    "url": "https://www.uml-diagrams.org/class-diagrams-overview.html"
+   }
+  ],
+  "value-objects": [
+   {
+    "title": "Value object",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Value_object"
+   },
+   {
+    "title": "Value Object",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/bliki/ValueObject.html"
+   }
+  ],
+  "domain-modeling": [
+   {
+    "title": "Domain model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Domain_model"
+   },
+   {
+    "title": "Domain Model",
+    "site": "martinfowler.com",
+    "url": "https://martinfowler.com/eaaCatalog/domainModel.html"
+   }
+  ]
+ }
+}

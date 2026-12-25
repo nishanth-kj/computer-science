@@ -1,0 +1,2309 @@
+{
+ "lessons": [
+  {
+   "slug": "compiled-vs-interpreted",
+   "section": "languages",
+   "title": "Compiled vs Interpreted",
+   "summary": "How source text becomes behavior: translated ahead of time, executed by a program, or both. A property of implementations, not languages.",
+   "level": "beginner",
+   "prereqs": [
+    "what-is-programming"
+   ],
+   "related": [
+    "python",
+    "c-language",
+    "java",
+    "javascript"
+   ],
+   "tags": [
+    "languages",
+    "execution"
+   ],
+   "what": "A compiled language is translated ahead of time into machine code (C, C++, Rust, Go) that the CPU runs directly. An interpreted language is executed by another program, the interpreter, which reads source or bytecode at run time (classic Python and Ruby). Most modern systems mix the two: Java and C# compile to bytecode that a virtual machine interprets and just-in-time compiles, and JavaScript engines do the same. 'Compiled' and 'interpreted' describe an implementation, not the language.",
+   "why": "The execution model explains start-up time, peak speed, how you ship software, what an error message can tell you, and why a language can or cannot be embedded, sandboxed, or run in a browser. It is also the first step toward understanding what a compiler actually does.",
+   "mental": "Translating a book. A compiler translates the whole book once, and every reader gets the finished translation. An interpreter is a live translator who speaks each sentence as it is read: no wait at the start, but the translator is present every time.",
+   "points": [
+    "Ahead-of-time compilation produces a native executable: fast start, fast run, but built per platform.",
+    "An interpreter runs on any machine that has it, and supports a fast edit-run loop, at the cost of speed.",
+    "Bytecode plus a VM is the middle path: portable bytecode, with a JIT compiling hot code to machine code as the program runs.",
+    "Compilers catch a class of errors (syntax, types) before the program runs. Interpreters find them when the line executes.",
+    "The same language can have several implementations: CPython and PyPy for Python, GCC and Clang for C."
+   ],
+   "steps": [
+    "Source text",
+    "Lex and parse",
+    "Type-check and optimize",
+    "Emit machine code or bytecode",
+    "CPU or virtual machine runs it"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "CPython compiles to bytecode, then interprets it",
+    "code": "import dis\n\ndef add(a, b):\n    return a + b\n\ndis.dis(add)   # prints the bytecode instructions the interpreter will run"
+   },
+   "usage": [
+    "Picking a language for a system service versus a script",
+    "Understanding why a Docker image for Go is tiny and one for Python needs an interpreter",
+    "Reading compiler and interpreter error messages"
+   ],
+   "mistakes": [
+    "Saying 'Python is slow because it is interpreted' — the interpreter loop and dynamic dispatch are the cost, and other implementations differ.",
+    "Assuming compiled means the program cannot be changed at run time.",
+    "Benchmarking a JIT language without warming it up."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between compiled and interpreted languages?",
+     "a": "Compiled code is translated to machine code before it runs; interpreted code is executed by another program at run time. Many real systems combine them, such as bytecode with a JIT.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does a JIT compiler do?",
+     "a": "It watches a running program, finds hot code, and compiles it to machine code at run time using observed types and branches, often generating faster code than a static compile could assume.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can a compiled language still be slow to start or run poorly?",
+     "a": "Start-up can include dynamic linking or runtime initialization, and generated code can be limited by memory layout, cache behavior, or algorithms. Compilation removes interpreter overhead, not bad design.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "table",
+     "headers": [
+      "Approach",
+      "Examples",
+      "Start-up",
+      "Peak speed",
+      "You ship"
+     ],
+     "rows": [
+      [
+       "Ahead-of-time compiled",
+       "C, C++, Go, Rust",
+       "Fast",
+       "High",
+       "A native binary per platform"
+      ],
+      [
+       "Bytecode + VM with JIT",
+       "Java, C#, JavaScript (V8)",
+       "Slower warm-up",
+       "High once warm",
+       "Bytecode plus a runtime"
+      ],
+      [
+       "Interpreted",
+       "CPython, Ruby, shell",
+       "Fast",
+       "Lower",
+       "Source plus an interpreter"
+      ]
+     ]
+    }
+   ],
+   "next": "type-systems"
+  },
+  {
+   "slug": "type-systems",
+   "section": "languages",
+   "title": "Type Systems",
+   "summary": "The rules a language uses to classify values and reject nonsense: static or dynamic, nominal or structural, with or without inference.",
+   "level": "intermediate",
+   "prereqs": [
+    "data-types"
+   ],
+   "related": [
+    "typescript",
+    "python",
+    "java",
+    "c-language"
+   ],
+   "tags": [
+    "languages",
+    "types"
+   ],
+   "what": "A type system classifies values and decides which operations are legal on them. Static typing checks before the program runs (Java, C, TypeScript); dynamic typing checks as operations execute (Python, JavaScript). Nominal typing compares by declared name; structural typing compares by shape. Inference lets the compiler work out types you did not write, and generics let one definition work over many types.",
+   "why": "The type system decides which bugs you find at compile time and which in production, how much your editor can help, and how safely you can refactor. It also shapes how a language feels: strictness and ceremony against flexibility and speed of sketching.",
+   "mental": "Airport security for values. A static checker inspects the bag before the flight (compile time). A dynamic checker inspects at the gate, when you are already about to board (run time). Either way, the goal is to stop the wrong thing getting on the plane.",
+   "points": [
+    "Static: types checked before running; errors show up early and tools get smarter. Dynamic: types checked at run time; less ceremony, later errors.",
+    "Strong versus weak describes how freely values convert: Python refuses '1' + 1, while JavaScript quietly returns '11'.",
+    "Nominal: two types are compatible only if declared so (Java interfaces). Structural: compatible if they have the right members (TypeScript, Go interfaces).",
+    "Inference: 'let n = 3' is an int without writing it, though the type is still fixed.",
+    "Generics (List<T>) let one implementation be type-safe for any element type.",
+    "Optional and gradual typing (Python hints, TypeScript) adds static checks to a dynamic ecosystem. Types can be erased before running, so they guard the code, not the data that arrives at run time."
+   ],
+   "steps": [
+    "Declare or infer a type",
+    "Check each operation",
+    "Reject a mismatch",
+    "Erase or keep types at run time"
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Structural typing catches a bad call before it runs",
+    "code": "type Point = { x: number; y: number };\n\nfunction norm(p: Point): number {\n  return Math.sqrt(p.x * p.x + p.y * p.y);\n}\n\nconst a = { x: 3, y: 4, label: \"A\" };   // extra fields are fine: the shape matches\nconsole.log(norm(a));                    // 5\n// norm({ x: \"3\", y: 4 });               // compile error: string is not number"
+   },
+   "usage": [
+    "Choosing a language for a large team codebase versus a quick script",
+    "Modeling data so invalid states cannot be represented",
+    "Refactoring with the compiler pointing at every call site"
+   ],
+   "mistakes": [
+    "Believing static types validate data that arrives from a network or file; they do not.",
+    "Turning types off (any, casts) whenever they are inconvenient.",
+    "Equating 'dynamic' with 'untyped' — values still have types; the checks just happen later."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between static and dynamic typing?",
+     "a": "Static typing checks types before the program runs, so many errors surface at compile time. Dynamic typing checks as operations execute, so the same mistakes appear only when that line runs.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is duck typing?",
+     "a": "An object is acceptable if it has the methods or fields the code uses, regardless of its declared class. 'If it walks like a duck and quacks like a duck…' It is a dynamic form of structural typing.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does TypeScript not protect you from bad JSON at run time?",
+     "a": "Its types are erased when compiled to JavaScript, so nothing checks the actual data. Validate untrusted input at the boundary, for example with a schema library, and then trust the types.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "table",
+     "headers": [
+      "Language",
+      "Checking",
+      "Conversions",
+      "Compatibility"
+     ],
+     "rows": [
+      [
+       "Python",
+       "Dynamic (optional hints)",
+       "Strict: no implicit str/int mix",
+       "Duck typing"
+      ],
+      [
+       "JavaScript",
+       "Dynamic",
+       "Loose: heavy coercion",
+       "By shape at run time"
+      ],
+      [
+       "Java",
+       "Static",
+       "Strict",
+       "Nominal"
+      ],
+      [
+       "TypeScript",
+       "Static, erased at run time",
+       "Strict to the checker",
+       "Structural"
+      ],
+      [
+       "C",
+       "Static",
+       "Loose: casts and void*",
+       "By declared type"
+      ]
+     ]
+    }
+   ],
+   "next": "garbage-collection"
+  },
+  {
+   "slug": "garbage-collection",
+   "section": "languages",
+   "title": "Garbage Collection",
+   "summary": "Automatic memory management: the runtime finds objects nothing can reach any more and reclaims them.",
+   "level": "intermediate",
+   "prereqs": [
+    "stack-and-heap"
+   ],
+   "related": [
+    "java",
+    "cpp",
+    "virtual-memory"
+   ],
+   "tags": [
+    "languages",
+    "memory",
+    "runtime"
+   ],
+   "what": "Garbage collection (GC) frees heap objects the program can no longer reach. Reference counting keeps a count of pointers to each object and frees it at zero (CPython, Swift). Tracing collectors start from roots — stack variables and globals — mark everything reachable, and sweep the rest (Java, Go, JavaScript). Generational collectors exploit the fact that most objects die young.",
+   "why": "GC removes whole classes of bugs — use after free, double free — and lets you write code without tracking ownership. It also introduces costs: pauses, extra memory, and leaks that come from references you forgot to drop. Knowing how it works lets you reason about all three.",
+   "mental": "A cleaning crew that only throws out what nobody can still walk to. Start at the front door (the roots), follow every hallway you can reach, and tag what you see. Anything untagged is behind a locked door with no key — it is safe to clear.",
+   "points": [
+    "An object is garbage when it is unreachable from any root, not when you 'stop using' it. A forgotten reference in a cache or listener list keeps it alive.",
+    "Reference counting frees immediately and predictably but cannot reclaim cycles without an extra cycle detector.",
+    "Mark-and-sweep handles cycles. Compacting and copying collectors also reduce fragmentation.",
+    "Generational GC: young objects are collected often and cheaply; survivors are promoted to an older generation collected rarely.",
+    "Stop-the-world pauses suspend the program. Concurrent and incremental collectors shorten them.",
+    "Without a GC there are alternatives: manual free (C), RAII and smart pointers (C++), or ownership rules checked at compile time (Rust)."
+   ],
+   "steps": [
+    "Start from the roots",
+    "Mark reachable objects",
+    "Sweep the unmarked ones",
+    "Reuse or compact the space",
+    "Resume the program"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "A reference cycle needs the cycle collector",
+    "code": "import gc, weakref\n\nclass Node:\n    pass\n\na, b = Node(), Node()\na.other, b.other = b, a          # a reference cycle\nprobe = weakref.ref(a)\ndel a, b                         # the counts never reach zero\nprint(probe() is not None)       # True: the cycle keeps both alive\ngc.collect()                     # the cycle collector reclaims them\nprint(probe() is None)           # True"
+   },
+   "complexity": {
+    "time": "Tracing cost is proportional to live objects; allocation is usually a pointer bump",
+    "space": "Often 1.5–2× the live data to keep collections infrequent",
+    "tradeoffs": [
+     "Safety and convenience against pauses and memory overhead",
+     "Reference counting: immediate, predictable frees; but cycles and per-assignment cost",
+     "Tracing: handles cycles and is throughput-friendly; but pauses and non-deterministic timing"
+    ]
+   },
+   "usage": [
+    "Managed runtimes: JVM, .NET, Go, JavaScript engines, CPython",
+    "Tuning heap size and collector choice for latency-sensitive services",
+    "Finding leaks with heap dumps and retained-size analysis"
+   ],
+   "mistakes": [
+    "Assuming a GC language cannot leak: static caches, listeners, and closures keep objects alive.",
+    "Relying on finalizers to release files or sockets; use explicit close or with blocks.",
+    "Allocating millions of short-lived objects in a hot loop without measuring."
+   ],
+   "interview": [
+    {
+     "q": "How does a tracing garbage collector decide what to free?",
+     "a": "It starts from roots (stack variables, globals), marks everything reachable by following references, and reclaims everything unmarked.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a memory leak in a garbage-collected language?",
+     "a": "Objects that are still reachable — from a cache, a static field, or a listener list — but no longer needed. The GC cannot free what the program can still reach.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is generational collection effective?",
+     "a": "Empirically most objects die young, so collecting a small young generation frequently reclaims much garbage cheaply, and only the survivors pay for full collections.",
+     "level": "advanced"
+    }
+   ],
+   "next": "python"
+  },
+  {
+   "slug": "python",
+   "section": "languages",
+   "title": "Python",
+   "summary": "A readable, dynamically typed, batteries-included language. Fast to write, slower to run, dominant for scripting, data, and glue.",
+   "level": "beginner",
+   "prereqs": [
+    "what-is-programming"
+   ],
+   "related": [
+    "compiled-vs-interpreted",
+    "type-systems",
+    "garbage-collection",
+    "functions"
+   ],
+   "tags": [
+    "languages",
+    "python"
+   ],
+   "what": "Python is a dynamically typed, garbage-collected, general-purpose language designed for readability. The reference implementation, CPython, compiles source to bytecode and interprets it. Everything is an object, indentation delimits blocks, and the standard library covers files, networking, JSON, testing, and much more.",
+   "why": "Python has the shortest path from an idea to a working program, and a huge ecosystem for data analysis, machine learning, automation, and web back ends. It is also a good language for learning: you can express algorithms without ceremony.",
+   "mental": "A very capable Swiss Army knife with the blade guard on. It is quick and friendly for almost everything, and when you need the raw speed of a specialized tool, you call out to one — C, NumPy, or a database — from Python.",
+   "points": [
+    "Dynamic typing with optional hints. Duck typing: what matters is the methods an object has.",
+    "Built-in containers: list, tuple, dict, set — with comprehensions like [x * x for x in nums if x > 0].",
+    "CPython's global interpreter lock (GIL) lets only one thread run Python bytecode at a time, so CPU-bound work uses processes or native extensions, while I/O-bound work can use threads or asyncio.",
+    "Virtual environments (venv) and pip isolate dependencies per project.",
+    "Generators and iterators let you process data lazily instead of building whole lists.",
+    "Slower per operation than compiled languages, so move hot loops to libraries or algorithms with better complexity."
+   ],
+   "steps": [
+    "Write source",
+    "CPython compiles to bytecode",
+    "The interpreter loop runs it",
+    "Objects live on the heap",
+    "Reference counts and GC reclaim them"
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Batteries included: count words in a few lines",
+    "code": "from collections import Counter\n\ntext = \"the quick brown fox jumps over the lazy dog the end\"\ncounts = Counter(text.split())\nprint(counts.most_common(1))   # [('the', 3)]"
+   },
+   "usage": [
+    "Scripting, automation, and glue code",
+    "Data analysis and machine learning",
+    "Web back ends (Django, FastAPI, Flask) and command-line tools"
+   ],
+   "mistakes": [
+    "Using threads for CPU-bound parallelism and expecting speed-ups under the GIL.",
+    "Mutable default arguments and modifying a list while iterating over it.",
+    "Building huge lists when a generator would stream the data."
+   ],
+   "interview": [
+    {
+     "q": "What is the GIL and what does it mean for concurrency?",
+     "a": "The global interpreter lock lets one thread execute Python bytecode at a time in CPython. Threads still help with I/O waits, but CPU-bound Python code needs multiprocessing, native extensions, or a different implementation.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between a list and a tuple?",
+     "a": "Lists are mutable and tuples are immutable. Tuples can be dictionary keys and signal a fixed record; lists are for collections that change.",
+     "level": "beginner"
+    },
+    {
+     "q": "How does Python manage memory?",
+     "a": "Objects live on the heap and are reference counted, so most are freed the moment the count reaches zero. A cycle collector reclaims reference cycles.",
+     "level": "intermediate"
+    }
+   ],
+   "next": "c-language"
+  },
+  {
+   "slug": "c-language",
+   "section": "languages",
+   "title": "C",
+   "summary": "A small, compiled language close to the hardware. Manual memory, pointers, and no safety net — the language operating systems are written in.",
+   "level": "intermediate",
+   "prereqs": [
+    "pointers"
+   ],
+   "related": [
+    "system-calls",
+    "virtual-memory",
+    "kernel"
+   ],
+   "tags": [
+    "languages",
+    "c",
+    "systems"
+   ],
+   "what": "C is a compact, statically typed, compiled language that maps closely onto machine instructions and memory. You manage memory yourself with malloc and free, work directly with pointers and arrays, and get no bounds checking. Unix and Linux, most databases, and many language runtimes are written in C, and its calling conventions are the lingua franca of foreign function interfaces.",
+   "why": "Reading C shows how the systems in this curriculum actually work: a system call is a C function, a kernel data structure is a struct, and a segmentation fault is a pointer bug you can now explain. It is also where the cost of every operation is visible.",
+   "mental": "A manual-transmission sports car. Nothing is hidden and you can go exactly as fast as you like, but there is no lane-keeping assistant: if you drift, you crash.",
+   "points": [
+    "Statically typed, compiled to native code through a preprocessor, compiler, assembler, and linker.",
+    "Memory is yours: malloc/free on the heap, automatic storage on the stack, and no garbage collector.",
+    "Arrays are contiguous blocks with no length attached; strings are char arrays ending in a null byte.",
+    "Undefined behavior — out-of-bounds access, signed overflow, use after free — lets the compiler assume it never happens, so bugs can be silent and strange.",
+    "Header files declare interfaces; the linker joins compiled object files into an executable.",
+    "The standard library is small; POSIX adds files, processes, threads, and sockets."
+   ],
+   "steps": [
+    "Preprocess includes and macros",
+    "Compile to assembly",
+    "Assemble to object code",
+    "Link with libraries",
+    "Load and run as a process"
+   ],
+   "code": {
+    "lang": "c",
+    "title": "Strings are bytes you must terminate",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char name[16];\n    strncpy(name, \"kernel\", sizeof name - 1);\n    name[sizeof name - 1] = '\\0';          /* always terminate */\n    printf(\"%s has %zu chars\\n\", name, strlen(name));\n    return 0;\n}"
+   },
+   "usage": [
+    "Operating system kernels, drivers, and embedded firmware",
+    "Language runtimes and databases",
+    "Performance-critical libraries exposed to other languages"
+   ],
+   "mistakes": [
+    "Writing past the end of a buffer (the classic security hole).",
+    "Forgetting to free memory, or freeing it twice.",
+    "Trusting sizeof on a pointer parameter as if it were the array's size."
+   ],
+   "interview": [
+    {
+     "q": "What happens between gcc main.c and running ./a.out?",
+     "a": "The preprocessor expands includes and macros, the compiler translates C to assembly, the assembler produces object code, the linker combines it with libraries into an executable, and the OS loader maps it into a new process and starts it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is undefined behavior?",
+     "a": "Code the standard places no requirements on, such as out-of-bounds access or signed overflow. The compiler may assume it never occurs, so the program can crash, corrupt data, or appear to work, differently between builds.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is the difference between malloc and a local array?",
+     "a": "A local array lives in the stack frame and disappears on return. malloc reserves heap memory that lasts until free is called, and it can be returned from a function.",
+     "level": "beginner"
+    }
+   ],
+   "next": "cpp"
+  },
+  {
+   "slug": "cpp",
+   "section": "languages",
+   "title": "C++",
+   "summary": "C plus abstractions with no run-time tax: classes, templates, and RAII. Powerful and large.",
+   "level": "intermediate",
+   "prereqs": [
+    "c-language"
+   ],
+   "related": [
+    "classes-objects",
+    "garbage-collection",
+    "polymorphism"
+   ],
+   "tags": [
+    "languages",
+    "cpp",
+    "systems"
+   ],
+   "what": "C++ extends C with classes, templates, exceptions, and a rich standard library (vector, string, map, algorithms). Its defining idea is RAII: a resource is acquired in a constructor and released in the destructor, so cleanup is tied to scope and runs even when an exception unwinds the stack. Modern C++ (C++11 and later) favors smart pointers, move semantics, and range-based loops over raw new and delete.",
+   "why": "C++ lets you write high-level, generic code that compiles down to what a hand-written C version would do — the 'zero-overhead' principle. It powers game engines, browsers, databases, trading systems, and much of the infrastructure other languages run on.",
+   "mental": "A professional kitchen with every tool hung on the wall. You can cook anything, exactly the way you want, and nothing is done for you — so you need to know which tool you are reaching for and how to put it back.",
+   "points": [
+    "RAII: objects own resources and release them in destructors. Prefer std::vector, std::string, and smart pointers over manual new/delete.",
+    "std::unique_ptr expresses sole ownership; std::shared_ptr shares ownership through a reference count.",
+    "Templates generate type-specific code at compile time, giving generic containers and algorithms with no run-time overhead.",
+    "Move semantics transfer resources from temporaries instead of copying them.",
+    "Virtual functions provide run-time polymorphism through a vtable; non-virtual calls are resolved at compile time.",
+    "Undefined behavior from C is still present. Compilers and sanitizers help, but the burden remains on you."
+   ],
+   "steps": [
+    "Write classes and templates",
+    "Compile with type checking",
+    "Instantiate templates",
+    "Link and run",
+    "Destructors release resources at scope end"
+   ],
+   "code": {
+    "lang": "cpp",
+    "title": "RAII: cleanup is tied to scope",
+    "code": "#include <iostream>\n#include <memory>\n#include <vector>\n\nint main() {\n    std::vector<int> v{3, 1, 2};\n    auto p = std::make_unique<int>(42);      // freed automatically\n    for (int x : v) std::cout << x << ' ';\n    std::cout << *p << '\\n';                 // 3 1 2 42\n}   // v and p release their memory here"
+   },
+   "usage": [
+    "Game engines and graphics",
+    "Browsers, databases, and compilers",
+    "Low-latency finance and embedded systems"
+   ],
+   "mistakes": [
+    "Mixing new/delete with smart pointers and freeing something twice.",
+    "Returning a reference to a local object.",
+    "Slicing a derived object when copying it into a base-class value."
+   ],
+   "interview": [
+    {
+     "q": "What is RAII?",
+     "a": "Resource Acquisition Is Initialization: an object acquires a resource in its constructor and releases it in its destructor. Because destructors run when scope ends, even during exception unwinding, resources are not leaked.",
+     "level": "intermediate"
+    },
+    {
+     "q": "unique_ptr versus shared_ptr?",
+     "a": "unique_ptr has exactly one owner and no overhead over a raw pointer; it can be moved but not copied. shared_ptr allows several owners with a reference count and frees the object when the last owner goes away.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a virtual function?",
+     "a": "A member function resolved at run time through the object's dynamic type, usually via a vtable pointer. It enables polymorphism through base-class pointers or references.",
+     "level": "beginner"
+    }
+   ],
+   "next": "java"
+  },
+  {
+   "slug": "java",
+   "section": "languages",
+   "title": "Java",
+   "summary": "A statically typed, class-based language that compiles to bytecode for the JVM. Portable, safe, and everywhere in back ends.",
+   "level": "intermediate",
+   "prereqs": [
+    "compiled-vs-interpreted"
+   ],
+   "related": [
+    "classes-objects",
+    "garbage-collection",
+    "threads",
+    "type-systems"
+   ],
+   "tags": [
+    "languages",
+    "java",
+    "jvm"
+   ],
+   "what": "Java is a statically typed, object-oriented, garbage-collected language. The javac compiler emits bytecode, and the Java Virtual Machine interprets it and JIT-compiles hot paths, so the same bytecode runs on any platform with a JVM. It ships with a large standard library, built-in threads and concurrency utilities, and a mature ecosystem of build tools and frameworks.",
+   "why": "Java is the workhorse of large back-end systems and Android, and the JVM hosts Kotlin, Scala, and Clojure too. It is a clear, widely used example of a managed runtime: GC, JIT, class loading, and a strict type system.",
+   "mental": "A shipping container. You pack your program once into bytecode, and any port with a JVM can unload and run it. The container standard, not the cargo, is what makes it portable.",
+   "points": [
+    "Everything lives in a class; single inheritance for classes, multiple interfaces.",
+    "Strong static typing with generics (which are erased at run time), and type inference with var.",
+    "The JVM provides garbage collection, the JIT, security checks, and a memory model for threads.",
+    "Checked exceptions force callers to handle or declare certain failures.",
+    "Records, sealed types, and pattern matching in modern Java reduce boilerplate.",
+    "Threads, executors, and concurrent collections are part of the platform; locks and volatile follow the Java memory model."
+   ],
+   "steps": [
+    "Write .java source",
+    "javac compiles to bytecode",
+    "Class loader loads .class files",
+    "JVM interprets and JIT-compiles",
+    "GC manages the heap"
+   ],
+   "code": {
+    "lang": "java",
+    "title": "A record and a sorted stream",
+    "code": "import java.util.*;\n\npublic class Main {\n    record Point(int x, int y) {}\n\n    public static void main(String[] args) {\n        List<Point> pts = List.of(new Point(2, 1), new Point(1, 5));\n        pts.stream()\n           .sorted(Comparator.comparingInt(Point::x))\n           .forEach(System.out::println);   // Point[x=1, y=5] then Point[x=2, y=1]\n    }\n}"
+   },
+   "usage": [
+    "Enterprise and cloud back ends",
+    "Android applications",
+    "Big-data and streaming infrastructure"
+   ],
+   "mistakes": [
+    "Comparing strings or boxed values with == instead of equals().",
+    "Ignoring the memory cost of many small objects.",
+    "Sharing mutable state between threads without synchronization."
+   ],
+   "interview": [
+    {
+     "q": "What is the JVM and why does it matter?",
+     "a": "The Java Virtual Machine runs bytecode. It provides portability across operating systems, garbage collection, a JIT compiler, and a defined memory model, so the same compiled code runs anywhere a JVM exists.",
+     "level": "beginner"
+    },
+    {
+     "q": "== versus equals() in Java?",
+     "a": "== compares references for objects (whether they are the same object), while equals() compares logical equality as defined by the class. Use equals() for strings and value objects.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does type erasure mean for generics?",
+     "a": "Generic type parameters are checked at compile time and erased in the bytecode, so List<String> and List<Integer> are the same class at run time. That is why you cannot do new T[] or instanceof List<String>.",
+     "level": "advanced"
+    }
+   ],
+   "next": "javascript"
+  },
+  {
+   "slug": "javascript",
+   "section": "languages",
+   "title": "JavaScript",
+   "summary": "The language of the browser and, through Node.js, of servers. Dynamic, function-first, and single-threaded on an event loop.",
+   "level": "intermediate",
+   "prereqs": [
+    "functions"
+   ],
+   "related": [
+    "http",
+    "websockets",
+    "compiled-vs-interpreted"
+   ],
+   "tags": [
+    "languages",
+    "javascript",
+    "web"
+   ],
+   "what": "JavaScript is a dynamically typed, prototype-based language with first-class functions. It runs in every browser and, through Node.js, Deno, and Bun, on servers. It executes on a single-threaded event loop: long-running work blocks the loop, so I/O is asynchronous through callbacks, promises, and async/await.",
+   "why": "It is the only language browsers run natively, so it sits at the center of web development. Understanding the event loop, closures, and asynchronous flow is what separates writing JavaScript from fighting it.",
+   "mental": "A single waiter in a restaurant. He takes an order, hands it to the kitchen, and moves on to the next table instead of standing there. When the kitchen rings the bell (a promise resolves), he returns with the dish. He is fast because he never waits — but if he stops to cook one dish himself, every table waits.",
+   "points": [
+    "Values are numbers (IEEE doubles), strings, booleans, null, undefined, symbols, bigints, and objects. There is no separate integer type.",
+    "Functions are values, and closures capture the variables around them.",
+    "The event loop runs one task at a time; promises and async/await schedule continuations without blocking it.",
+    "Use === and !== to avoid surprising coercions from == (0 == '' is true).",
+    "Modules (import/export) organize code; npm is the ecosystem's package manager.",
+    "Modern engines (V8, SpiderMonkey, JavaScriptCore) JIT-compile hot code, so JavaScript can be fast."
+   ],
+   "steps": [
+    "Call an async function",
+    "Start I/O and return control",
+    "Event loop runs other work",
+    "I/O completes and queues a callback",
+    "Promise resolves and code continues"
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "async/await over a promise",
+    "code": "async function getJson(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(\"HTTP \" + res.status);\n  return res.json();\n}\n\ngetJson(\"https://example.com/api/items\")\n  .then((items) => console.log(items.length))\n  .catch((err) => console.error(err.message));"
+   },
+   "usage": [
+    "Interactive web pages and single-page apps",
+    "Node.js servers and tooling",
+    "Scripting in editors, games, and automation"
+   ],
+   "mistakes": [
+    "Blocking the event loop with a long synchronous computation.",
+    "Forgetting to await a promise or to handle its rejection.",
+    "Depending on == coercion, or on 'this' without understanding how it is bound."
+   ],
+   "interview": [
+    {
+     "q": "How does the JavaScript event loop work?",
+     "a": "JavaScript runs one call stack. Async operations hand work to the environment; when they finish, callbacks are queued. Microtasks (promise continuations) run before the next macrotask, and the loop picks the next task only when the stack is empty.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a closure?",
+     "a": "A function together with the variables from the scope where it was defined. It keeps access to those variables after the outer function returns.",
+     "level": "intermediate"
+    },
+    {
+     "q": "== versus ===?",
+     "a": "== converts types before comparing; === requires equal type and value. Prefer ===.",
+     "level": "beginner"
+    }
+   ],
+   "next": "typescript"
+  },
+  {
+   "slug": "typescript",
+   "section": "languages",
+   "title": "TypeScript",
+   "summary": "JavaScript with a static type system on top. The checker runs at build time and the types are erased before the code runs.",
+   "level": "intermediate",
+   "prereqs": [
+    "javascript",
+    "type-systems"
+   ],
+   "related": [
+    "polymorphism",
+    "java",
+    "compiled-vs-interpreted"
+   ],
+   "tags": [
+    "languages",
+    "typescript",
+    "web"
+   ],
+   "what": "TypeScript adds static types to JavaScript. The compiler checks types and then erases them, emitting plain JavaScript, so there is no runtime cost and no runtime type checking. It provides interfaces, generics, union and intersection types, and strong inference, and any valid JavaScript is valid TypeScript.",
+   "why": "Types catch a whole class of mistakes before the code runs and make large codebases navigable: autocomplete, safe renames, and precise contracts between modules. Most large JavaScript projects now use it.",
+   "mental": "A spell-checker and a set of blueprints for a language that otherwise lets you write anything. The blueprints are removed before the building opens; what remains is ordinary JavaScript that has already been checked against them.",
+   "points": [
+    "Structural typing: compatibility is by shape, not by declared name.",
+    "Union types and narrowing model 'one of several' precisely: type Shape = Circle | Rect, then switch on a discriminant.",
+    "Generics write reusable, type-safe code: function first<T>(xs: T[]): T | undefined.",
+    "strict mode enables null checks and other rules; turn it on for new projects.",
+    "Types exist only at compile time. Data from the network or storage still needs run-time validation.",
+    "any opts out of checking; unknown is the safe alternative that forces you to narrow first."
+   ],
+   "steps": [
+    "Write .ts source",
+    "Type-check",
+    "Erase types",
+    "Emit JavaScript",
+    "Run it anywhere JavaScript runs"
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "A discriminated union and an exhaustive switch",
+    "code": "type Shape =\n  | { kind: \"circle\"; r: number }\n  | { kind: \"rect\"; w: number; h: number };\n\nfunction area(s: Shape): number {\n  switch (s.kind) {\n    case \"circle\": return Math.PI * s.r ** 2;\n    case \"rect\": return s.w * s.h;\n  }\n}\n\nconsole.log(area({ kind: \"rect\", w: 3, h: 4 }));   // 12"
+   },
+   "usage": [
+    "Large front-end and Node.js codebases",
+    "Typed API clients and shared contracts",
+    "Libraries that need a safe public interface"
+   ],
+   "mistakes": [
+    "Sprinkling any and casts until the checker is silent and useless.",
+    "Trusting types on parsed JSON without validating it.",
+    "Fighting inference by annotating everything instead of the boundaries."
+   ],
+   "interview": [
+    {
+     "q": "What does TypeScript compile to, and are types available at run time?",
+     "a": "It compiles to plain JavaScript and erases the types, so they are not available at run time. Any run-time check must be written as ordinary JavaScript.",
+     "level": "beginner"
+    },
+    {
+     "q": "any versus unknown?",
+     "a": "any disables checking for a value. unknown accepts any value but forces you to narrow it with a check before use, so it stays type-safe.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a discriminated union?",
+     "a": "A union of object types that share a literal-typed field such as kind. Checking that field lets the compiler narrow to one member, and lets it warn when a case is missed.",
+     "level": "intermediate"
+    }
+   ],
+   "next": "classes-objects"
+  },
+  {
+   "slug": "functional-programming",
+   "section": "languages",
+   "title": "Functional Programming",
+   "summary": "Building programs from functions that only compute and never change things behind your back.",
+   "level": "intermediate",
+   "prereqs": [
+    "functions",
+    "recursion"
+   ],
+   "related": [
+    "type-systems",
+    "javascript",
+    "python",
+    "mapreduce"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "Functional programming builds a program from functions that return new values and do not change existing data. A pure function always gives the same result for the same input and has no side effects. Functions are values, so they can be passed around.",
+   "why": "Code with hidden changes is hard to test and unsafe to run in parallel. A pure function can be understood on its own.",
+   "mental": "A row of machines on a belt. Each machine takes a part, makes a new part, and never reaches into another machine.",
+   "points": [
+    "Map changes each item, filter keeps some of them, and reduce combines all of them into one value.",
+    "A closure is a function that remembers variables from the place where it was made.",
+    "Immutable data can be shared freely between threads.",
+    "Currying turns a function of two inputs into a chain of functions with one input each.",
+    "Lazy evaluation computes a value only when it is needed.",
+    "Real programs need input and output. Keep them at the edge and the center pure."
+   ],
+   "steps": [
+    "The program receives a list of orders",
+    "Filter keeps the paid orders and makes a new list",
+    "Map turns each order into its amount",
+    "Reduce adds the amounts, starting from zero",
+    "The program prints the total at the very end",
+    "The original list has not changed"
+   ],
+   "usage": [
+    "Data processing pipelines",
+    "User interfaces built from state"
+   ],
+   "mistakes": [
+    "Changing an outside variable inside a map, which brings back the hidden effects.",
+    "Building long recursion in a language that does not reuse the stack frame for tail calls."
+   ],
+   "interview": [
+    {
+     "q": "What is referential transparency?",
+     "a": "You can replace a call by its result without changing the program. That is true only for pure functions.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does purity help with parallel work?",
+     "a": "Pure functions share no changing data, so there are no race conditions and items can be processed in any order.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Orders are 20 paid, 35 unpaid, and 15 paid. Filter gives [20, 15]. A map that adds 10% tax gives [22, 16.5]. Reduce with addition from 0 gives 38.5. Running it again gives the same result, because nothing was changed."
+    }
+   ]
+  },
+  {
+   "slug": "logic-programming",
+   "section": "languages",
+   "title": "Logic Programming",
+   "summary": "Stating facts and rules, and letting the computer search for the answers.",
+   "level": "advanced",
+   "prereqs": [
+    "first-order-logic",
+    "recursion"
+   ],
+   "related": [
+    "knowledge-representation",
+    "relational-algebra",
+    "backtracking"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "In logic programming, a program is a set of facts and rules, and running it means asking a question. The system searches for values that make the question true. Prolog is the best-known language, and Datalog is a simpler relative used with databases.",
+   "why": "Family trees, type rules, and access policies are easy to state as rules and awkward to write as loops.",
+   "mental": "A detective with a notebook of facts and a few rules of reasoning, who tries each suspect in turn.",
+   "points": [
+    "A rule reads backward: the head is true if every part of the body is true.",
+    "Unification makes two terms equal by finding values for their variables.",
+    "Prolog tries rules from top to bottom and goals from left to right, and backtracks on failure.",
+    "One definition can often answer several questions, such as who are the parents, or who are the children.",
+    "Negation as failure: what cannot be proved is treated as false."
+   ],
+   "steps": [
+    "The user asks who is a grandparent of Eva",
+    "The system finds the grandparent rule",
+    "The system matches the variables in the rule with the question",
+    "The system looks for a parent of Eva in the facts",
+    "The system looks for a parent of that person",
+    "A failed branch sends the search back to the last choice",
+    "The system reports the values it found"
+   ],
+   "usage": [
+    "Rule engines and program analysis",
+    "Recursive questions about graphs"
+   ],
+   "mistakes": [
+    "Writing a left-recursive rule in Prolog, which can call itself forever.",
+    "Reading negation as failure as real proof that something is false."
+   ],
+   "interview": [
+    {
+     "q": "How does unification differ from assignment?",
+     "a": "It works in both directions and can fill variables on either side. It fails if the terms cannot be made equal.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why does Datalog always finish?",
+     "a": "Pure Datalog has no function symbols, so only finitely many facts can be formed from the values in the program.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Facts: parent(ana, ben), parent(ben, eva), parent(cal, ben). Rule: grandparent(X, Z) if parent(X, Y) and parent(Y, Z). The question grandparent(W, eva) first sets X = W and Z = eva. Taking parent(ana, ben) gives Y = ben, and parent(ben, eva) is a fact, so W = ana. Going back, parent(cal, ben) gives W = cal."
+    }
+   ]
+  },
+  {
+   "slug": "async-programming",
+   "section": "languages",
+   "title": "Asynchronous and Event-Driven Programming",
+   "summary": "Doing other work while you wait, using one loop and many small tasks.",
+   "level": "intermediate",
+   "prereqs": [
+    "functions",
+    "threads"
+   ],
+   "related": [
+    "javascript",
+    "dom-events",
+    "threading-models",
+    "event-driven-architecture"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "Asynchronous code starts a slow operation and continues without blocking the thread. An event loop takes finished events from a queue and runs the code that was waiting for them. Promises and async functions let you write this in a readable order.",
+   "why": "Most programs wait for networks and disks far longer than they compute. One thread can serve thousands of connections if it never stands still.",
+   "mental": "A waiter who takes an order, passes it to the kitchen, and serves other tables until the bell rings.",
+   "points": [
+    "A promise stands for a result that will arrive later. It ends as fulfilled or rejected.",
+    "await pauses only the current function. The thread is free for other tasks.",
+    "Start independent operations together and then wait for all of them.",
+    "Tasks on one loop share a thread, but data can still change between two awaits.",
+    "A long calculation blocks the loop. Move it to a worker thread or process."
+   ],
+   "steps": [
+    "A task asks the network for a page",
+    "The task pauses and gives the thread back",
+    "The event loop runs another task",
+    "The network data arrives and an event joins the queue",
+    "The loop finishes the current task",
+    "The loop takes the event and wakes the first task",
+    "The first task continues with the data"
+   ],
+   "usage": [
+    "Web servers and browsers",
+    "Apps that load data without freezing"
+   ],
+   "mistakes": [
+    "Forgetting await, so the code continues with a promise and not with its result.",
+    "Running a heavy calculation in a handler, which freezes every other task."
+   ],
+   "interview": [
+    {
+     "q": "How do concurrency and parallelism differ here?",
+     "a": "One event loop interleaves many tasks, which is concurrency. Parallelism needs several tasks running at the same instant on different cores.",
+     "level": "intermediate"
+    },
+    {
+     "q": "In JavaScript, which runs first after the current code: a promise callback or a zero timeout?",
+     "a": "The promise callback. Microtasks run before the loop takes the next timer task.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Three requests take 200, 300, and 100 ms. Waiting for each before starting the next takes 200 + 300 + 100 = 600 ms. Starting all three and then waiting for all takes about 300 ms, the time of the slowest one. No extra thread is needed."
+    }
+   ]
+  },
+  {
+   "slug": "closures-scope",
+   "section": "languages",
+   "title": "Scope Rules and Closures",
+   "summary": "How an inner function finds outer variables, and how it keeps them alive.",
+   "level": "intermediate",
+   "prereqs": [
+    "modules-and-scope",
+    "functions"
+   ],
+   "related": [
+    "functional-programming",
+    "stack-and-heap",
+    "iterators-generators"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "With lexical scope, a name refers to the variable visible at the place where the code is written. A closure is a function together with the outer variables it uses. It keeps access to them even after the outer function has returned.",
+   "why": "Event handlers, callbacks, and private state all rest on closures. Without the rule, their values look like magic or like bugs.",
+   "mental": "A worker who leaves an office with a backpack. The office closes, but the worker still has the papers packed there.",
+   "points": [
+    "Lexical (static) scope follows the text of the program. Dynamic scope follows the chain of callers. Most modern languages are lexical.",
+    "A closure usually captures the variable itself, not a frozen copy, so later changes are visible.",
+    "Captured variables must outlive the stack frame, so the language usually moves them to the heap.",
+    "Each call of the outer function creates fresh variables, so two closures do not share state by accident.",
+    "Capture by copy exists too. Java requires captured local variables to be effectively final, and C++ makes you choose."
+   ],
+   "steps": [
+    "The outer function starts and creates a variable",
+    "It creates an inner function that uses the variable",
+    "The language links the inner function to that variable",
+    "The outer function returns the inner function",
+    "The variable stays alive because the closure needs it",
+    "Each later call reads and updates the same variable"
+   ],
+   "usage": [
+    "Callbacks and event handlers",
+    "Private state and configured functions"
+   ],
+   "mistakes": [
+    "Creating functions in a loop that all capture one loop variable. If they run after the loop, all see its final value.",
+    "Capturing a large object in a long-lived callback. The object cannot be freed while the callback exists."
+   ],
+   "interview": [
+    {
+     "q": "With x = 1 globally, f prints x, and g sets a local x = 2 and calls f. What is printed?",
+     "a": "With lexical scope, 1, because f sees the global x. With dynamic scope, 2, because the caller's x is found first.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do closures and objects compare?",
+     "a": "Both join data with behavior. A closure is like an object with one method and private fields.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "makeCounter sets n = 0 and returns a function that adds 1 to n and returns n. Let a and b come from two calls of makeCounter. Calling a gives 1, a again gives 2, and b gives 1. The two closures have separate variables, because each call of makeCounter made its own n."
+    }
+   ]
+  },
+  {
+   "slug": "evaluation-strategies",
+   "section": "languages",
+   "title": "Evaluation Strategies and Laziness",
+   "summary": "Whether a language computes an argument before the call, or only when the value is needed.",
+   "level": "advanced",
+   "prereqs": [
+    "parameter-passing",
+    "functions"
+   ],
+   "related": [
+    "functional-programming",
+    "closures-scope",
+    "iterators-generators"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "An evaluation strategy is the rule for when an expression is computed. Strict or eager evaluation computes arguments before the function starts. Lazy evaluation waits until a value is needed and then remembers it, so it is computed at most once.",
+   "why": "The strategy decides cost, the order of side effects, and even whether a program ends. It also explains why infinite lists can be useful.",
+   "mental": "Ordering food. Eager is a buffet cooked before you arrive. Lazy is a kitchen that cooks a dish only when you order it, and only once.",
+   "points": [
+    "Call by value evaluates the argument exactly once, before the call. It is the rule in most languages.",
+    "Call by name re-evaluates the argument at each use. It may run zero, one, or many times.",
+    "Call by need is call by name with memory: the first result is stored. Haskell implementations work this way.",
+    "The delayed expression is stored in a small object called a thunk.",
+    "If any order gives a result, call by name does too. Call by value may run forever on an argument that is never used.",
+    "Laziness makes memory use hard to predict, because many unevaluated thunks can pile up."
+   ],
+   "steps": [
+    "A call receives an unevaluated argument",
+    "The language wraps the expression in a thunk",
+    "The function body starts without the value",
+    "The body needs the value for the first time",
+    "The thunk is computed and its result is stored",
+    "Later uses read the stored result",
+    "An argument that is never needed costs nothing"
+   ],
+   "usage": [
+    "Streams and queries that stop early",
+    "Default values that are costly to compute"
+   ],
+   "mistakes": [
+    "Relying on side effects, such as printing, inside a lazy expression. You cannot easily tell when they run.",
+    "Thinking that short-circuit AND and OR are full laziness. They delay only their right operand."
+   ],
+   "interview": [
+    {
+     "q": "How can a program use an infinite list?",
+     "a": "With lazy evaluation, only the items that are asked for are computed. Taking the first 5 stops after 5.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why do most languages choose strict evaluation?",
+     "a": "Its cost and the order of effects are easy to predict, and it needs no thunks.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Define twice(x) = x + x and call it with slow(), which takes 3 seconds and returns 7. Call by value: 3 seconds, result 14. Call by name: slow runs twice, so 6 seconds. Call by need: 3 seconds. For first(a, b) = a called with 1 and slow(), call by value wastes 3 seconds, and the other two waste none."
+    }
+   ]
+  },
+  {
+   "slug": "exceptions-vs-results",
+   "section": "languages",
+   "title": "Exceptions vs Result Types",
+   "summary": "Two ways for a function to say \"I failed\": jump out, or return a value that says so.",
+   "level": "intermediate",
+   "prereqs": [
+    "error-handling",
+    "type-systems"
+   ],
+   "related": [
+    "generics",
+    "clean-code",
+    "secure-coding"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "An exception leaves the normal path and travels up through the callers until a handler catches it. A result type is an ordinary return value that holds either a success or an error, and the caller must look inside. Rust's Result and Haskell's Either are examples.",
+   "why": "Hidden failures become outages. The chosen style decides how easily a caller can overlook an error.",
+   "mental": "An exception is a fire alarm that everyone hears until someone responds. A result is a sealed envelope: you must open it to use what is inside.",
+   "points": [
+    "Exceptions keep the main path short, but a signature often does not show what can be thrown.",
+    "Results make failure visible in the type. The cost is some extra code at every call.",
+    "Compilers can warn about, or refuse, a result that is ignored. An uncaught exception ends the thread or the program.",
+    "Throwing is usually much slower than returning, because the runtime must walk up the stack. The no-error path is usually very cheap.",
+    "Use results for expected failures, such as bad input. Use exceptions or panics for broken assumptions.",
+    "Either way, cleanup must run: use finally, a with block, or destructors."
+   ],
+   "steps": [
+    "A function finds that it cannot finish",
+    "It creates an error with the needed details",
+    "With a result, it returns the error to its caller",
+    "The caller checks which case it received",
+    "It handles the error or passes it up with context",
+    "One outer layer decides what the user sees",
+    "Files and locks are released on every path"
+   ],
+   "usage": [
+    "Reading input, files, and network replies",
+    "Designing the error behavior of a library"
+   ],
+   "mistakes": [
+    "Catching every exception and doing nothing. The failure disappears, and wrong data moves on.",
+    "Returning a special number such as -1 for failure. Callers can use it in arithmetic without noticing."
+   ],
+   "interview": [
+    {
+     "q": "What is a checked exception?",
+     "a": "One that the compiler makes you handle or declare, as in Java. It makes failures visible, much like a result type.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When is a panic acceptable?",
+     "a": "When an assumption inside the program is broken, so that continuing could cause harm. A typo by a user is not such a case.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "parseAge(\"abc\") cannot give a number. In exception style it throws, and a handler three calls up shows a message. In result style it returns Err(\"not a number\"). The caller matches on the two cases: Ok(age) continues, and Err(message) shows the message. If 2 of 100 rows are bad, a result style can easily gather 98 values and 2 errors in one pass."
+    }
+   ]
+  },
+  {
+   "slug": "memory-management-styles",
+   "section": "languages",
+   "title": "Memory Management: Manual, RAII, Ownership",
+   "summary": "Who gives memory back when it is no longer needed: you, the scope, the compiler, or a collector.",
+   "level": "intermediate",
+   "prereqs": [
+    "stack-and-heap",
+    "pointers",
+    "garbage-collection"
+   ],
+   "related": [
+    "secure-coding",
+    "object-lifetime",
+    "runtime-environments"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "A program asks for heap memory while it runs and must return it later. In manual management you write both steps. With RAII, an object frees its resource when it goes out of scope. With ownership, the compiler checks that each value has exactly one owner that frees it. A garbage collector finds unused memory by itself.",
+   "why": "Memory mistakes cause crashes, slow leaks, and serious security holes. The style of a language decides which of them can happen.",
+   "mental": "Borrowed tools. Manual: you must remember to return each one. RAII: the toolbox returns them as you leave the room. Ownership: one name is on each tool. Collector: a cleaner comes around.",
+   "points": [
+    "Manual errors are leaks (never freed), double frees, and use after free, which reads memory that now belongs to something else.",
+    "RAII ties a resource to an object's lifetime. It works for files and locks too, and also when an error is thrown.",
+    "Reference counting frees an object when its count reaches 0. Two objects that point to each other never reach 0.",
+    "Ownership in Rust allows many readers or one writer at a time. The checks happen at compile time.",
+    "Tracing collectors handle cycles, but they need spare memory and can add pauses.",
+    "An arena gives out memory from one block and frees everything together. It suits work with a clear end."
+   ],
+   "steps": [
+    "A function creates an object that owns memory",
+    "The object is used through its owner",
+    "Ownership may move to another variable",
+    "The last owner reaches the end of its scope",
+    "The language runs the cleanup code there",
+    "The memory returns to the allocator",
+    "Later requests can reuse it"
+   ],
+   "usage": [
+    "Systems software and games",
+    "Releasing files, locks, and connections safely"
+   ],
+   "mistakes": [
+    "Freeing memory while another pointer still uses it. The program may seem to work until the memory is reused.",
+    "Believing that a garbage collector prevents every leak. Objects still held in a forgotten list are never freed."
+   ],
+   "interview": [
+    {
+     "q": "What does RAII stand for, and what does it mean?",
+     "a": "Resource Acquisition Is Initialization. Getting the resource happens in the constructor, and releasing it in the destructor, so scope controls both.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does ownership prevent a double free?",
+     "a": "Only one owner exists. After a move, the old variable may not be used, so only the new owner frees the memory.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two objects A and B each hold a counted reference to the other, and one variable points to A. The counts are A = 2 and B = 1. When the variable goes away, A drops to 1 and B stays at 1. Neither reaches 0, so both leak. Making B's link to A a weak reference gives A = 1 and B = 1. Now A drops to 0 and is freed, then B drops to 0 and is freed."
+    }
+   ]
+  },
+  {
+   "slug": "generics",
+   "section": "languages",
+   "title": "Generics and Parametric Types",
+   "summary": "Writing code once for many types, while the compiler still checks each use.",
+   "level": "intermediate",
+   "prereqs": [
+    "type-systems",
+    "functions"
+   ],
+   "related": [
+    "polymorphism",
+    "interfaces-abstract-classes",
+    "metaprogramming"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "A generic function or class has type parameters, which are placeholders for types. List<T> describes a list of some type T. When you write List<String>, the placeholder is filled in, and the compiler allows only strings in that list.",
+   "why": "Without generics you copy code for each type or give up type checks. Generics give reuse and safety together.",
+   "mental": "A cookie cutter. The shape is fixed, and you choose the dough. One cutter makes chocolate or ginger cookies.",
+   "points": [
+    "A bound limits the placeholder: T extends Comparable means that T must support comparison, so the code may compare.",
+    "Monomorphization makes one copy of the code per type, as in C++ and Rust. It is fast, but it makes larger programs.",
+    "Type erasure keeps one copy and removes the type at run time, as in Java. It is compact, but you cannot ask for T later.",
+    "Invariance: a List<Dog> is not a List<Animal>, even if a Dog is an Animal. Otherwise you could add a Cat to it.",
+    "Producers can be covariant (only read from), and consumers contravariant (only write to).",
+    "Type inference often fills in the type for you from the arguments."
+   ],
+   "steps": [
+    "You write code with a type placeholder T",
+    "You state which operations T must support",
+    "A caller uses the code with a real type",
+    "The compiler replaces T with that type",
+    "It checks every use against the bound",
+    "A wrong type is rejected before the program runs",
+    "The accepted code is copied or shared"
+   ],
+   "usage": [
+    "Collections such as lists, maps, and sets",
+    "Sorting and searching code for any comparable type"
+   ],
+   "mistakes": [
+    "Using a raw or untyped list to silence the compiler. The error returns later, at run time, in another place.",
+    "Adding type parameters to code that is only ever used with one type. It costs clarity and gains nothing."
+   ],
+   "interview": [
+    {
+     "q": "Why is List<Dog> not a List<Animal>?",
+     "a": "If it were, code could add a Cat through the Animal view. The owner of the Dog list would then find a Cat in it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do generics differ from method overriding?",
+     "a": "Generics choose the type at compile time and use the same code for each type. Overriding picks different code at run time from the object's class.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "max(a, b) with a bound of Comparable works for 3 and 8, giving 8, and for \"fig\" and \"kiwi\", giving \"kiwi\". The call max(3, \"kiwi\") does not compile, because no comparable type fits both. With monomorphization, using max for int, double, and string makes 3 copies. With erasure there is 1."
+    }
+   ]
+  },
+  {
+   "slug": "iterators-generators",
+   "section": "languages",
+   "title": "Iterators and Generators",
+   "summary": "Producing the items of a sequence one at a time, only when someone asks.",
+   "level": "intermediate",
+   "prereqs": [
+    "loops",
+    "functions"
+   ],
+   "related": [
+    "closures-scope",
+    "evaluation-strategies",
+    "async-programming"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "An iterator is an object that remembers a position and gives the next item on request, until it reports the end. A generator is a function that can pause: it hands out one value with yield, and later continues from the same place. It is an easy way to write an iterator.",
+   "why": "A program can walk through data larger than memory, or through an endless stream, with the same simple loop.",
+   "mental": "A ticket machine. It does not print all the tickets in the morning. It prints the next one when someone presses the button.",
+   "points": [
+    "An iterable can create an iterator. The iterator holds the position. Many iterators can walk one list independently.",
+    "A for-each loop is shorthand: get an iterator, ask for the next item, and stop at the end signal.",
+    "A paused generator keeps its local variables, so it needs memory for one state and not for all items.",
+    "Generators can be chained. Each item flows through the whole chain before the next one is made.",
+    "A generator is usually used up after one pass. Create a new one to go again.",
+    "Changing a collection while you iterate over it can skip items or raise an error."
+   ],
+   "steps": [
+    "The loop asks the generator for a value",
+    "The generator runs until it reaches yield",
+    "It hands over the value and pauses",
+    "The loop body uses the value",
+    "The loop asks again",
+    "The generator continues after the yield",
+    "It reaches its end and signals that it is done"
+   ],
+   "usage": [
+    "Reading huge files line by line",
+    "Data pipelines and paged web results"
+   ],
+   "mistakes": [
+    "Looping twice over the same generator and wondering why the second loop does nothing.",
+    "Closing a file before a lazy generator that reads from it has been used."
+   ],
+   "interview": [
+    {
+     "q": "How does yield differ from return?",
+     "a": "Return ends the call and drops its local state. Yield hands out a value and keeps the state, so the function can continue.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How much memory does summing 1 to 1,000,000 with a generator take?",
+     "a": "A small fixed amount: the current number and the running sum. A list would hold a million items.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A generator yields the squares 1, 4, 9, 16, and so on without end. A filter keeps even squares, and a third stage takes the first 2. The results are 4 and 16. Only 4 squares are ever computed. An eager version could not even build the first list, because it has no end."
+    }
+   ]
+  },
+  {
+   "slug": "algebraic-data-types",
+   "section": "languages",
+   "title": "Algebraic Data Types and Pattern Matching",
+   "summary": "Modeling data as \"this and that\" or \"one of these\", and letting the compiler check every case.",
+   "level": "intermediate",
+   "prereqs": [
+    "type-systems",
+    "data-types"
+   ],
+   "related": [
+    "generics",
+    "functional-programming",
+    "exceptions-vs-results"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "A product type groups several values together, like a record with a name and an age. A sum type holds exactly one of several named variants, each with its own data. Pattern matching looks at which variant you have and unpacks its parts.",
+   "why": "Good types make impossible states impossible to write. The compiler then finds the cases that you forgot.",
+   "mental": "A product is a lunch box with a sandwich and a drink. A sum is a menu where you choose the soup or the salad, never both.",
+   "points": [
+    "Counting explains the names: a product of types with a and b values has a × b values. A sum has a + b.",
+    "An option type is a sum of None and Some(value). It replaces null and must be checked before use.",
+    "A match is exhaustive when every variant has a branch. Many compilers report a missing one.",
+    "Sum types may refer to themselves. A tree is either a Leaf or a Node with two trees.",
+    "Adding a new variant breaks each match that lacks it, which is a helpful list of places to update.",
+    "Sum types make new functions easy to add. Classes with overriding make new variants easy to add."
+   ],
+   "steps": [
+    "You list the possible shapes of the data",
+    "Each shape becomes a variant with its own fields",
+    "A function receives a value of the sum type",
+    "The match compares it with each pattern in order",
+    "The first fitting pattern unpacks the fields",
+    "Its branch computes the result",
+    "The compiler warns if any variant has no branch"
+   ],
+   "usage": [
+    "Error results, messages, and screen states",
+    "Syntax trees in compilers"
+   ],
+   "mistakes": [
+    "Using three optional fields when exactly one is allowed. Most of the 8 combinations are then nonsense.",
+    "Adding a catch-all branch too early. It hides the warning when a new variant appears."
+   ],
+   "interview": [
+    {
+     "q": "Why is an option type safer than null?",
+     "a": "The type shows that the value may be absent, and the compiler makes you handle that case before using it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does exhaustive mean?",
+     "a": "The branches together cover every possible value, so the match can never fall through.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Shape is Circle(r) or Rect(w, h). Area is a match: Circle(r) gives 3.14 * r * r, and Rect(w, h) gives w * h. For Rect(4, 5) the result is 20. Counting: a record of a true-or-false value and a traffic light with 3 colors has 2 × 3 = 6 values. A sum of the two has 2 + 3 = 5."
+    }
+   ]
+  },
+  {
+   "slug": "metaprogramming",
+   "section": "languages",
+   "title": "Reflection and Metaprogramming",
+   "summary": "Code that inspects, changes, or creates other code.",
+   "level": "advanced",
+   "prereqs": [
+    "type-systems",
+    "functions",
+    "classes-objects"
+   ],
+   "related": [
+    "generics",
+    "compiler-phases",
+    "lexical-analysis"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "Metaprogramming means writing programs that treat programs as data. Reflection is the run-time form: a program looks at its own classes, fields, and methods and can use them by name. Macros and templates are compile-time forms that generate code before the program runs.",
+   "why": "Frameworks use it to remove repeated code, such as turning objects into JSON. Knowing the trick makes such tools less mysterious.",
+   "mental": "A machine that builds machines. Reflection is a machine that can open its own cover and read the labels inside.",
+   "points": [
+    "Reflection is flexible but slower than a direct call, and a wrong name fails only at run time.",
+    "Macros expand at compile time, so they cost no run time. Text macros, as in C, know nothing about types.",
+    "A hygienic macro keeps its own names apart from the names around it, so they cannot clash.",
+    "A decorator or annotation attaches extra behavior or information to a function or class.",
+    "Tools that remove unused code can delete what only reflection uses, because no direct call is visible.",
+    "Never run code built from user input. That is an injection hole."
+   ],
+   "steps": [
+    "A framework receives an object of unknown class",
+    "It asks the runtime for the class description",
+    "The description lists each field with name and type",
+    "The framework reads each field by its name",
+    "It converts each value into text",
+    "It joins names and values into one document",
+    "One routine now serves every class"
+   ],
+   "usage": [
+    "Converting objects to and from JSON or database rows",
+    "Test frameworks that find tests by name or annotation"
+   ],
+   "mistakes": [
+    "Using reflection where a plain interface would do. You lose compile-time checks and easy searching.",
+    "Writing a macro without parentheses around its parameters and its whole result."
+   ],
+   "interview": [
+    {
+     "q": "What is the main difference between reflection and macros?",
+     "a": "Time. Reflection works while the program runs. Macros work while it is being compiled and leave only ordinary code behind.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why does a renamed field sometimes break a program without a compile error?",
+     "a": "Some code looks the field up by a string name. The compiler does not check the text.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A C macro says SQUARE(x) x * x. The call SQUARE(2 + 3) expands to 2 + 3 * 2 + 3, which is 2 + 6 + 3 = 11, not 25. With parentheses, ((x) * (x)) gives 5 * 5 = 25. But SQUARE(i++) still changes i twice. A normal function has neither problem."
+    }
+   ]
+  },
+  {
+   "slug": "choosing-a-language",
+   "section": "languages",
+   "title": "How to Choose a Programming Language",
+   "summary": "Matching a language to the job, the team, and the years ahead.",
+   "level": "beginner",
+   "prereqs": [
+    "compiled-vs-interpreted",
+    "type-systems"
+   ],
+   "related": [
+    "garbage-collection",
+    "software-architecture",
+    "estimation"
+   ],
+   "tags": [
+    "core-concept",
+    "languages"
+   ],
+   "what": "Choosing a language means weighing the needs of a project against what each language, its libraries, and its community offer. There is no best language, only a good fit for a given platform, speed need, team, and lifetime.",
+   "why": "The choice is costly to undo. It affects speed of work, hiring, safety, and running costs for years.",
+   "mental": "Choosing a vehicle. A race car, a truck, and a bicycle are all good. The question is what you carry and over which road.",
+   "points": [
+    "Hard limits come first. Browsers run JavaScript and WebAssembly, and a tiny chip may leave room only for C or a similar language.",
+    "The library ecosystem often matters more than syntax. A mature library can save months.",
+    "Garbage-collected languages are quicker to work in. Languages without one suit strict memory or timing limits.",
+    "Static types help large teams and long-lived code. Dynamic types speed up short scripts and experiments.",
+    "Team knowledge counts. Learning the syntax takes days, but learning the pitfalls takes months.",
+    "One system can mix languages across clear borders, such as a service interface. Each extra language adds upkeep."
+   ],
+   "steps": [
+    "You write down the job and its hard limits",
+    "The limits remove languages that cannot work",
+    "You score the rest on libraries, team, and speed",
+    "You build one risky part in the top two",
+    "You measure speed, effort, and tooling",
+    "The results show the better fit",
+    "You record the reasons for later readers"
+   ],
+   "usage": [
+    "Starting a new product or service",
+    "Deciding what to learn next"
+   ],
+   "mistakes": [
+    "Picking a language because it won a benchmark. Most programs wait for networks and databases, not for the processor.",
+    "Rewriting a working system only because a newer language is popular."
+   ],
+   "interview": [
+    {
+     "q": "Is a compiled language always faster than an interpreted one?",
+     "a": "Not always. Just-in-time compilation and fast libraries narrow the gap, and the choice of algorithm often matters more.",
+     "level": "beginner"
+    },
+    {
+     "q": "Which language should a beginner learn first?",
+     "a": "One with quick feedback and good learning material that fits a project the learner cares about. The core ideas carry over to the next language.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Weights are libraries 0.4, team knowledge 0.4, and speed 0.2. Language A scores 9, 8, and 4: 3.6 + 3.2 + 0.8 = 7.6. Language B scores 5, 3, and 10: 2.0 + 1.2 + 2.0 = 5.2. A wins. If the job is an audio driver with hard timing limits, speed is not a score but a filter, and A may be removed at the start."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "c-language",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\n#define SQ(x) x * x\n#define DBL(x) ((x) + (x))\n\nint main(void) {\n    printf(\"%d\", 100 / SQ(5) + DBL(1 + 2) * SQ(1 + 1));\n    return 0;\n}",
+   "answer": [
+    108,
+    108
+   ],
+   "solution": "Macros are replaced as text. 100 / SQ(5) becomes 100 / 5 * 5 = 100, not 4. DBL(1 + 2) is safely wrapped and equals 6. SQ(1 + 1) becomes 1 + 1 * 1 + 1, so the second part is 6 * 1 + 1 * 1 + 1 = 8. The output is 100 + 8 = 108."
+  },
+  {
+   "topic": "c-language",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"ab\\0cd\";\n    int n = (int)sizeof s;\n    int k = (int)strlen(s);\n    s[2] = '-';\n    printf(\"%d %d %d\", n, k, (int)strlen(s));\n    return 0;\n}",
+   "options": [
+    "5 2 5",
+    "6 5 5",
+    "3 2 3",
+    "6 2 5"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The array holds a, b, \\0, c, d and the final \\0 added by the compiler, so its size is 6. strlen stops at the first \\0, so it gives 2. After that zero byte is replaced by -, strlen runs on to the final one and gives 5. The output is 6 2 5."
+  },
+  {
+   "topic": "c-language",
+   "type": "number",
+   "q": "Assume char takes 1 byte, int takes 4 bytes with 4-byte alignment, and double takes 8 bytes with 8-byte alignment. The compiler adds only the padding that alignment needs.\n\nstruct A { char a; double b; char c; int d; char e; };\n\nHow many bytes does each object save if the members are reordered to give the smallest possible struct?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "In the given order a is at 0, b at 8, c at 16, d at 20 and e at 24. The end is 25, and the size must be a multiple of 8, so the size is 32. With the order double, int, char, char, char the data takes 8 + 4 + 3 = 15 bytes, padded to 16. The saving is 32 − 16 = 16 bytes."
+  },
+  {
+   "topic": "compiled-vs-interpreted",
+   "type": "number",
+   "q": "An interpreter runs one loop iteration in 90 ns. A virtual machine with a just-in-time compiler interprets the first 1000 iterations at the same speed, then stops for 2 ms to compile the loop. After that, each iteration takes 10 ns. What is the smallest total number of iterations for which the virtual machine finishes strictly earlier than the plain interpreter?",
+   "answer": [
+    26001,
+    26001
+   ],
+   "solution": "The first 1000 iterations cost the same on both. After that, each iteration saves 90 − 10 = 80 ns. The compile pause costs 2,000,000 ns, which is repaid exactly after 2,000,000 / 80 = 25,000 compiled iterations. At 26,000 the two are equal, so one more is needed. The answer is 26001."
+  },
+  {
+   "topic": "compiled-vs-interpreted",
+   "type": "many",
+   "q": "A C program is compiled and linked in the usual way. Which faults will always stop the build before the program can run?",
+   "options": [
+    "An array index typed in by the user is too large",
+    "A function is declared and called, but no object file or library defines it",
+    "A pointer becomes null for some inputs and is then dereferenced",
+    "A struct value is assigned to an int variable"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The compiler rejects a struct assigned to an int, because the types do not fit. A missing function definition passes the compiler, but the linker cannot resolve the name and fails. A bad index and a null pointer depend on values that exist only at run time. So the build stops for the undefined function and for the struct assigned to an int."
+  },
+  {
+   "topic": "type-systems",
+   "type": "one",
+   "q": "In a type system, Kitten is a subtype of Cat, Cat is a subtype of Animal, and all three are different. Function types are contravariant in the parameter and covariant in the result. Which type is a subtype of Cat → Animal?",
+   "options": [
+    "Kitten → Cat",
+    "Kitten → Animal",
+    "Animal → Kitten",
+    "Kitten → Kitten"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A value used as Cat → Animal must accept every Cat, so its parameter type must be Cat or a supertype. Its result must be Animal or a subtype. Animal → Kitten accepts any Animal and returns a Kitten, so it meets both rules. A function on Kitten could be handed a Cat that is not a Kitten, so all three Kitten parameter types fail. The answer is Animal → Kitten."
+  },
+  {
+   "topic": "type-systems",
+   "type": "one",
+   "q": "What is the most general type that Hindley–Milner inference gives to this function?\n\nfun g -> fun h -> fun x -> g (h x) x",
+   "options": [
+    "(b → a → c) → (a → b) → a → c",
+    "(a → b → c) → (a → b) → a → c",
+    "(b → c) → (a → b) → a → c",
+    "(a → a → c) → (a → a) → a → c"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Let x have type a. h is applied to x, so h has type a → b for a new b. g takes h x first and x second, so g has type b → a → c. The whole function has type (b → a → c) → (a → b) → a → c. The version with (a → a → c) is a valid type but not the most general one. The answer is (b → a → c) → (a → b) → a → c."
+  },
+  {
+   "topic": "functional-programming",
+   "type": "number",
+   "q": "The list is 1 to 6. A program keeps the even numbers, squares each one, and adds the results starting from 0. What is the final value?",
+   "answer": [
+    56,
+    56
+   ],
+   "solution": "Filter gives 2, 4, 6. Map gives 4, 16, 36. Reduce gives 56."
+  },
+  {
+   "topic": "functional-programming",
+   "type": "one",
+   "q": "Which function is pure?",
+   "options": [
+    "One that adds its input to a global total",
+    "One that returns the current time",
+    "One that returns a new sorted copy of its input list",
+    "One that prints its input and returns it"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A pure function depends only on its input and changes nothing else. The others change outside state, read the clock, or write to the screen."
+  },
+  {
+   "topic": "logic-programming",
+   "type": "one",
+   "q": "Facts: likes(ana, tea), likes(ben, tea), likes(ben, jam). Rule: friend(X, Y) if likes(X, Z) and likes(Y, Z). Which answer can be proved?",
+   "options": [
+    "friend(ana, jam)",
+    "friend(tea, ben)",
+    "friend(ben, cal)",
+    "friend(ana, ben)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Both ana and ben like tea, so Z = tea satisfies the rule. The other answers need facts that are missing."
+  },
+  {
+   "topic": "logic-programming",
+   "type": "one",
+   "q": "What values make the terms point(X, 3) and point(5, Y) equal?",
+   "options": [
+    "X = 5 and Y = 3",
+    "X = 3 and Y = 5",
+    "X = 5 and Y = 5",
+    "No values can do this"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Unification matches position by position. X meets 5 and 3 meets Y."
+  },
+  {
+   "topic": "async-programming",
+   "type": "number",
+   "q": "Four independent requests take 120, 80, 200, and 150 ms. How many milliseconds are saved by starting them all together and waiting for all, compared with one after another?",
+   "answer": [
+    350,
+    350
+   ],
+   "solution": "One after another takes 550 ms. Together they take as long as the slowest, 200 ms. The saving is 350 ms."
+  },
+  {
+   "topic": "async-programming",
+   "type": "one",
+   "q": "In JavaScript, a script runs: setTimeout(print A, 0), then Promise.resolve().then(print B), then print C. In which order do the letters appear?",
+   "options": [
+    "A, B, C",
+    "C, B, A",
+    "C, A, B",
+    "B, C, A"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The current code finishes first and prints C. Promise callbacks run before the next timer task, so B comes before A."
+  },
+  {
+   "topic": "closures-scope",
+   "type": "one",
+   "q": "make(n) returns a function that takes x and returns x * n. Let d = make(2) and t = make(3). What is d(5) + t(4)?",
+   "options": [
+    "22",
+    "27",
+    "18",
+    "23"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "d keeps n = 2, so d(5) = 10. t keeps its own n = 3, so t(4) = 12. The sum is 22."
+  },
+  {
+   "topic": "closures-scope",
+   "type": "one",
+   "q": "x is 1 globally. h() returns x. k() sets a local x = 7 and returns h(). What does k() return?",
+   "options": [
+    "7 with lexical scope, 1 with dynamic scope",
+    "7 with both",
+    "1 with both",
+    "1 with lexical scope, 7 with dynamic scope"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Lexical scope looks where h is written and finds the global 1. Dynamic scope looks at the caller k and finds 7."
+  },
+  {
+   "topic": "evaluation-strategies",
+   "type": "number",
+   "q": "f(x) = x + x + x. The argument prints one line each time it is computed. How many lines are printed under call by name?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "Call by name computes the argument at each use. The body uses x three times, so 3 lines are printed. By value or by need it would be 1."
+  },
+  {
+   "topic": "evaluation-strategies",
+   "type": "one",
+   "q": "g(a, b) returns a. The call is g(3, loop()), and loop() never ends. Which statement is true?",
+   "options": [
+    "Both return 3",
+    "Lazy evaluation returns 3, and strict evaluation never returns",
+    "Neither returns",
+    "Strict evaluation returns 3, and lazy evaluation never returns"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The body never needs b, so lazy evaluation never starts loop(). Strict evaluation computes both arguments first and gets stuck."
+  },
+  {
+   "topic": "exceptions-vs-results",
+   "type": "one",
+   "q": "A file import should report all bad rows in one pass and still load the good ones. Which design fits best?",
+   "options": [
+    "The first bad row throws and ends the import",
+    "Bad rows return 0",
+    "Each row returns a result: a value or an error, and both kinds are collected",
+    "Every error is caught and ignored"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "With one result per row, the errors are ordinary values that can be gathered. Throwing stops at the first error, and the other two hide the failures."
+  },
+  {
+   "topic": "exceptions-vs-results",
+   "type": "many",
+   "q": "Which are true for a function that returns a result type?",
+   "options": [
+    "It can never fail",
+    "The possible failure is visible in its signature",
+    "The caller must look at the case before using the value",
+    "The error jumps past callers by itself"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "The type shows both cases, and the value must be unpacked. A result does not prevent failures, and it moves up only when callers return it."
+  },
+  {
+   "topic": "memory-management-styles",
+   "type": "one",
+   "q": "X and Y hold counted references to each other. The last outside reference to X is removed. What happens with plain reference counting?",
+   "options": [
+    "Neither is freed",
+    "Only X is freed",
+    "Both are freed",
+    "Only Y is freed"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Each still has a count of 1 from the other object. No count reaches 0, so both leak."
+  },
+  {
+   "topic": "memory-management-styles",
+   "type": "one",
+   "q": "A program frees a block and later reads it through an old pointer. What is this error called?",
+   "options": [
+    "Memory leak",
+    "Stack overflow",
+    "Null reference",
+    "Use after free"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The block was returned and may already hold other data. Reading through the old pointer is a use after free. A leak is the opposite: memory that is never freed."
+  },
+  {
+   "topic": "generics",
+   "type": "number",
+   "q": "A generic function is used with int, float, and two different record types. How many machine-code copies does full monomorphization make?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "It makes one copy per type: int, float, record 1, and record 2. That is 4."
+  },
+  {
+   "topic": "generics",
+   "type": "one",
+   "q": "Why does a type-safe language reject using a List<Cat> as a List<Animal> that can be changed?",
+   "options": [
+    "A Cat is not an Animal",
+    "Someone could add a Dog to the list of cats",
+    "Lists cannot hold objects",
+    "The list would be sorted wrongly"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Through the Animal view, adding a Dog would be allowed. The owner of the cat list would then find a Dog in it."
+  },
+  {
+   "topic": "iterators-generators",
+   "type": "number",
+   "q": "A generator yields 1, 2, 3, and so on. A filter keeps multiples of 3, and the program takes the first 4 results. How many numbers does the generator produce?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "The first 4 multiples of 3 are 3, 6, 9, and 12. The generator must run up to 12 and then stops."
+  },
+  {
+   "topic": "iterators-generators",
+   "type": "one",
+   "q": "A generator with 5 values is looped over completely, and then looped over again. How many values does the second loop see?",
+   "options": [
+    "5",
+    "1",
+    "0",
+    "10"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A generator is used up after one pass. To go again, you must create a new one."
+  },
+  {
+   "topic": "algebraic-data-types",
+   "type": "number",
+   "q": "A type is either Off, or On with a level from 1 to 5 and a color out of 3. How many different values does it have?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "Off adds 1 value. On is a product: 5 × 3 = 15. The sum is 16."
+  },
+  {
+   "topic": "algebraic-data-types",
+   "type": "one",
+   "q": "A new variant is added to a sum type. Which code gets a helpful compiler message?",
+   "options": [
+    "A match without a catch-all branch",
+    "A match with a catch-all branch",
+    "Code that never uses the type",
+    "A comment that lists the variants"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Without a catch-all, the match is no longer exhaustive, and the compiler can report the missing case. A catch-all hides it."
+  },
+  {
+   "topic": "metaprogramming",
+   "type": "number",
+   "q": "The C macro is DOUBLE(x) x + x. What is the value of DOUBLE(3) * 4?",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "The text becomes 3 + 3 * 4. Multiplication goes first: 3 + 12 = 15, not 24."
+  },
+  {
+   "topic": "metaprogramming",
+   "type": "one",
+   "q": "A tool that removes unused code deletes a method, and the program then fails at run time. What is the likely cause?",
+   "options": [
+    "The method was too long",
+    "The method was called twice",
+    "The method had a type error",
+    "The method was called only through reflection"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Reflection finds methods by a text name. The tool sees no direct call and takes the method for unused."
+  },
+  {
+   "topic": "choosing-a-language",
+   "type": "number",
+   "q": "Weights are libraries 0.5, team 0.3, speed 0.2. A language scores 8, 6, and 5. What is its weighted score?",
+   "answer": [
+    6.79,
+    6.81
+   ],
+   "solution": "0.5 × 8 + 0.3 × 6 + 0.2 × 5 = 4 + 1.8 + 1 = 6.8."
+  },
+  {
+   "topic": "choosing-a-language",
+   "type": "one",
+   "q": "A program must run on a chip with 32 KB of memory and strict timing. What should you do first?",
+   "options": [
+    "Pick the most popular language",
+    "Remove the languages that cannot meet these limits",
+    "Pick the language with the shortest syntax",
+    "Score all languages by library count"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Hard limits act as a filter. A language that cannot run there is out, however good its other scores are."
+  }
+ ],
+ "links": {
+  "compiled-vs-interpreted": [
+   {
+    "title": "Interpreter (computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Interpreter_(computing)"
+   },
+   {
+    "title": "A Map of the Territory",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/a-map-of-the-territory.html"
+   },
+   {
+    "title": "Intepretation and Compilation",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/intepretation-and-compilation-9-36-/"
+   }
+  ],
+  "type-systems": [
+   {
+    "title": "Type system",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Type_system"
+   },
+   {
+    "title": "The Basics",
+    "site": "TypeScript docs",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+   }
+  ],
+  "garbage-collection": [
+   {
+    "title": "Garbage collection (computer science)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)"
+   },
+   {
+    "title": "Garbage Collection",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/garbage-collection.html"
+   },
+   {
+    "title": "Memory management",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+   }
+  ],
+  "python": [
+   {
+    "title": "Python (programming language)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+   },
+   {
+    "title": "The Python Tutorial",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/tutorial/index.html"
+   }
+  ],
+  "c-language": [
+   {
+    "title": "C (programming language)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+   },
+   {
+    "title": "C language",
+    "site": "cppreference",
+    "url": "https://en.cppreference.com/c/language"
+   }
+  ],
+  "cpp": [
+   {
+    "title": "C++",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/C++"
+   },
+   {
+    "title": "Get Started with C++",
+    "site": "Standard C++",
+    "url": "https://isocpp.org/get-started"
+   },
+   {
+    "title": "C++ language",
+    "site": "cppreference",
+    "url": "https://en.cppreference.com/cpp/language"
+   }
+  ],
+  "java": [
+   {
+    "title": "Java (programming language)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Java_(programming_language)"
+   },
+   {
+    "title": "Getting Started with Java",
+    "site": "dev.java",
+    "url": "https://dev.java/learn/getting-started/"
+   },
+   {
+    "title": "Java Language Specification: Introduction",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-1.html"
+   }
+  ],
+  "javascript": [
+   {
+    "title": "JavaScript",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/JavaScript"
+   },
+   {
+    "title": "JavaScript Guide",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+   },
+   {
+    "title": "ECMAScript® 2027 Language Specification",
+    "site": "TC39",
+    "url": "https://tc39.es/ecma262/"
+   }
+  ],
+  "typescript": [
+   {
+    "title": "TypeScript",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/TypeScript"
+   },
+   {
+    "title": "The TypeScript Handbook",
+    "site": "TypeScript docs",
+    "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+   }
+  ],
+  "functional-programming": [
+   {
+    "title": "Functional programming",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Functional_programming"
+   },
+   {
+    "title": "Functional programming guide",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/howto/functional.html"
+   }
+  ],
+  "logic-programming": [
+   {
+    "title": "Logic programming",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Logic_programming"
+   },
+   {
+    "title": "Getting started quickly",
+    "site": "SWI-Prolog docs",
+    "url": "https://www.swi-prolog.org/pldoc/man?section=quickstart"
+   }
+  ],
+  "async-programming": [
+   {
+    "title": "Asynchrony (computer programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)"
+   },
+   {
+    "title": "Introducing asynchronous JavaScript",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing"
+   },
+   {
+    "title": "Coroutines and tasks",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/library/asyncio-task.html"
+   }
+  ],
+  "closures-scope": [
+   {
+    "title": "Closure (computer programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Closure_(computer_programming)"
+   },
+   {
+    "title": "Closures",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+   },
+   {
+    "title": "Closures",
+    "site": "Crafting Interpreters",
+    "url": "https://craftinginterpreters.com/closures.html"
+   }
+  ],
+  "evaluation-strategies": [
+   {
+    "title": "Lazy evaluation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lazy_evaluation"
+   },
+   {
+    "title": "Functional programming guide",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/howto/functional.html"
+   }
+  ],
+  "exceptions-vs-results": [
+   {
+    "title": "Result type",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Result_type"
+   },
+   {
+    "title": "Recoverable Errors with Result",
+    "site": "The Rust Book",
+    "url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+   },
+   {
+    "title": "Errors are values",
+    "site": "Go docs",
+    "url": "https://go.dev/blog/errors-are-values"
+   }
+  ],
+  "memory-management-styles": [
+   {
+    "title": "Resource acquisition is initialization",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization"
+   },
+   {
+    "title": "What is Ownership?",
+    "site": "The Rust Book",
+    "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+   },
+   {
+    "title": "RAII",
+    "site": "cppreference",
+    "url": "https://en.cppreference.com/cpp/language/raii"
+   }
+  ],
+  "generics": [
+   {
+    "title": "Generic programming",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Generic_programming"
+   },
+   {
+    "title": "Generic Data Types",
+    "site": "The Rust Book",
+    "url": "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+   },
+   {
+    "title": "Generics",
+    "site": "TypeScript docs",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+   }
+  ],
+  "iterators-generators": [
+   {
+    "title": "Generator (computer programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Generator_(computer_programming)"
+   },
+   {
+    "title": "Iterators and generators",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+   },
+   {
+    "title": "Functional programming guide",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/howto/functional.html"
+   }
+  ],
+  "algebraic-data-types": [
+   {
+    "title": "Algebraic data type",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Algebraic_data_type"
+   },
+   {
+    "title": "Enums and Pattern Matching",
+    "site": "The Rust Book",
+    "url": "https://doc.rust-lang.org/book/ch06-00-enums.html"
+   },
+   {
+    "title": "PEP 636 – Structural Pattern Matching: Tutorial",
+    "site": "Python PEPs",
+    "url": "https://peps.python.org/pep-0636/"
+   }
+  ],
+  "metaprogramming": [
+   {
+    "title": "Metaprogramming",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Metaprogramming"
+   },
+   {
+    "title": "Macros",
+    "site": "The Rust Book",
+    "url": "https://doc.rust-lang.org/book/ch20-05-macros.html"
+   },
+   {
+    "title": "Meta programming",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Meta_programming"
+   }
+  ],
+  "choosing-a-language": [
+   {
+    "title": "Comparison of programming languages",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Comparison_of_programming_languages"
+   }
+  ]
+ }
+}

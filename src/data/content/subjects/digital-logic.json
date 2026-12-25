@@ -1,0 +1,2138 @@
+{
+ "lessons": [
+  {
+   "slug": "number-systems",
+   "section": "digital-logic",
+   "title": "Number Representation",
+   "summary": "Binary, octal, and hexadecimal, and how two's complement stores negative integers.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "floating-point",
+    "combinational-circuits"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "Digital systems store integers in base 2. Unsigned n-bit values run from 0 to 2ⁿ − 1. Two's complement stores signed values from −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1, with the top bit carrying a negative weight.",
+   "why": "Overflow bugs, bit masks, and mixed signed and unsigned comparisons only make sense once you know the representation.",
+   "mental": "An odometer. Winding back one step from 0000 shows 1111, so 1111 is −1.",
+   "points": [
+    "To negate in two's complement, invert every bit and add 1.",
+    "Two's complement has a single zero. Sign-magnitude and one's complement have two.",
+    "The same adder works for signed and unsigned addition.",
+    "Signed overflow occurs when the carry into the sign bit differs from the carry out of it.",
+    "Adding numbers of opposite sign can never overflow.",
+    "Sign extension copies the sign bit when widening a value."
+   ],
+   "steps": [
+    "Digital systems store integers in base 2.",
+    "In 8 bits, −37: 37 = 00100101, inverted 11011010, plus 1 = 11011011.",
+    "In 4 bits, 0110 + 0011 = 1001, so 6 + 3 appears as −7: signed overflow, although as unsigned the answer 9 is correct."
+   ],
+   "usage": [
+    "Integer arithmetic in every processor",
+    "Debugging overflow and bit manipulation"
+   ],
+   "mistakes": [
+    "Treating a carry out as signed overflow. They are different conditions.",
+    "Forgetting that the most negative value has no positive counterpart."
+   ],
+   "interview": [
+    {
+     "q": "What is the range of 16-bit two's complement?",
+     "a": "−32768 to 32767.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is 11110110 in 8-bit two's complement?",
+     "a": "−10: invert to 00001001, add 1 to get 00001010 = 10.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "floating-point",
+   "section": "digital-logic",
+   "title": "Floating-Point Representation",
+   "summary": "Scientific notation in binary: a sign, an exponent, and a fraction, as set out in IEEE 754.",
+   "level": "intermediate",
+   "prereqs": [
+    "number-systems"
+   ],
+   "related": [
+    "data-types",
+    "alu-datapath"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "IEEE 754 single precision uses 1 sign bit, 8 exponent bits with bias 127, and 23 fraction bits. A normal number has the value (−1)ˢ × 1.fraction × 2^(exponent − 127). Double precision uses 1, 11, and 52 bits with bias 1023.",
+   "why": "It explains why 0.1 + 0.2 is not exactly 0.3 and why adding a tiny number to a huge one may do nothing.",
+   "mental": "A ruler whose marks get further apart as you move from zero. The number of significant digits stays constant, not the spacing.",
+   "points": [
+    "Normal numbers have an implicit leading 1, giving 24 significant bits in single precision.",
+    "Exponent all zeros: zero, or denormals with an implicit leading 0 and exponent −126.",
+    "Exponent all ones: infinity if the fraction is 0, otherwise NaN.",
+    "The biased exponent lets positive floats be compared as if they were integers.",
+    "Floating-point addition is commutative but not associative.",
+    "NaN compares unequal to everything, including itself."
+   ],
+   "steps": [
+    "Encode −6.5 in single precision.",
+    "6.5 = 110.1₂ = 1.101 × 2².",
+    "Sign 1, exponent 2 + 127 = 129 = 10000001, fraction 101000…0.",
+    "In hex that is C0D00000."
+   ],
+   "usage": [
+    "Scientific computing and graphics",
+    "Choosing decimal types for money"
+   ],
+   "mistakes": [
+    "Comparing floats with == after arithmetic.",
+    "Forgetting the implicit leading 1 when decoding."
+   ],
+   "interview": [
+    {
+     "q": "What is the largest finite single-precision value?",
+     "a": "(2 − 2⁻²³) × 2¹²⁷, about 3.4 × 10³⁸.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use a biased exponent rather than two's complement?",
+     "a": "Larger exponents then have larger bit patterns, so magnitude comparison is simple.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "boolean-algebra",
+   "section": "digital-logic",
+   "title": "Boolean Algebra",
+   "summary": "Algebra on two values, used to simplify logic before it becomes hardware.",
+   "level": "beginner",
+   "prereqs": [
+    "propositional-logic"
+   ],
+   "related": [
+    "logic-gates",
+    "k-maps"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "Boolean algebra works with the values 0 and 1 and the operations AND, OR, and NOT. Its laws rewrite an expression into a simpler one that computes the same function.",
+   "why": "Fewer terms and literals mean fewer gates, less delay, and less power.",
+   "mental": "OR behaves like a maximum and AND like a minimum on {0, 1}. Many laws can be seen directly from that.",
+   "points": [
+    "Absorption: A + AB = A, and A(A + B) = A.",
+    "A + A′B = A + B.",
+    "De Morgan: (AB)′ = A′ + B′, and (A + B)′ = A′B′.",
+    "Consensus: AB + A′C + BC = AB + A′C.",
+    "Duality: swapping AND with OR and 0 with 1 turns a valid identity into another valid identity.",
+    "Canonical forms: a sum of minterms (rows equal to 1) or a product of maxterms (rows equal to 0)."
+   ],
+   "steps": [
+    "Boolean algebra works with the values 0 and 1 and the operations AND, OR, and NOT. Its laws rewrite an expression into a simpler one that computes the same function.",
+    "Simplify AB + AB′ + A′B. Group the first two terms: A(B + B′) + A′B = A + A′B = A + B.",
+    "Absorption: A + AB = A, and A(A + B) = A."
+   ],
+   "usage": [
+    "Logic synthesis tools",
+    "Simplifying conditions in code"
+   ],
+   "mistakes": [
+    "Carrying over ordinary algebra: A + A is A, not 2A.",
+    "Applying De Morgan without swapping the operator."
+   ],
+   "interview": [
+    {
+     "q": "How many Boolean functions of 3 variables are there?",
+     "a": "2^(2³) = 256.",
+     "level": "beginner"
+    },
+    {
+     "q": "If F has minterms 1, 3, 5, 7 over three variables, what is F?",
+     "a": "The least significant variable, because exactly the odd rows are 1.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "logic-gates",
+   "section": "digital-logic",
+   "title": "Logic Gates",
+   "summary": "The physical building blocks AND, OR, NOT, NAND, NOR, XOR, and XNOR.",
+   "level": "beginner",
+   "prereqs": [
+    "boolean-algebra"
+   ],
+   "related": [
+    "combinational-circuits",
+    "k-maps"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A logic gate is a circuit that computes a simple Boolean function of its inputs. A set of gates is functionally complete if every Boolean function can be built from it.",
+   "why": "Everything a processor does is a composition of these few parts.",
+   "mental": "Each gate is a tiny question about its inputs: are they all 1, is any 1, are they different?",
+   "points": [
+    "NAND alone is functionally complete, and so is NOR alone.",
+    "{AND, NOT} and {OR, NOT} are complete. {AND, OR} is not, because it cannot invert.",
+    "XOR outputs 1 when an odd number of inputs are 1, which makes it a parity generator.",
+    "A ⊕ 0 = A, A ⊕ 1 = A′, and A ⊕ A = 0.",
+    "With NAND gates: NOT takes 1, AND takes 2, OR takes 3, and XOR takes 4.",
+    "The longest path through the gates sets the propagation delay."
+   ],
+   "steps": [
+    "A logic gate is a circuit that computes a simple Boolean function of its inputs.",
+    "Build OR from NAND: A + B = (A′B′)′.",
+    "Invert A with NAND(A, A), invert B with NAND(B, B), and feed both into a third NAND."
+   ],
+   "usage": [
+    "Every digital circuit",
+    "Parity checks and simple encryption"
+   ],
+   "mistakes": [
+    "Assuming NAND and NOR are associative. They are not.",
+    "Forgetting that XNOR of three inputs is not \"all inputs equal\"."
+   ],
+   "interview": [
+    {
+     "q": "Why are NAND gates so common in CMOS?",
+     "a": "A NAND needs only four transistors for two inputs, is faster than NOR for the same size, and is functionally complete.",
+     "level": "beginner"
+    },
+    {
+     "q": "How does XOR help to detect errors?",
+     "a": "The XOR of all the bits is the parity, which changes whenever an odd number of bits flip.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "k-maps",
+   "section": "digital-logic",
+   "title": "Karnaugh Maps and Minimization",
+   "summary": "A picture of the truth table in which adjacent 1s merge into simpler terms.",
+   "level": "intermediate",
+   "prereqs": [
+    "boolean-algebra"
+   ],
+   "related": [
+    "logic-gates",
+    "combinational-circuits"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A Karnaugh map arranges a truth table in Gray-code order, so that neighboring cells differ in one variable. Grouping 1s in blocks of 1, 2, 4, or 8 yields a minimal sum of products.",
+   "why": "It finds a minimal two-level expression by eye for up to about four variables.",
+   "mental": "The map wraps around like a doughnut: the left edge touches the right, and the top touches the bottom.",
+   "points": [
+    "Group sizes are powers of two. A group of 2ᵏ cells eliminates k variables.",
+    "A prime implicant is a group that cannot be made larger.",
+    "An essential prime implicant covers some 1 that no other prime implicant covers, so it must be used.",
+    "Don't-care cells may be included if they help and ignored if they do not.",
+    "Grouping the 0s gives the complement, which leads to a product of sums.",
+    "For more variables, Quine–McCluskey performs the same procedure as an algorithm."
+   ],
+   "steps": [
+    "F(A, B, C) with minterms 0, 2, 4, 5, 6.",
+    "The cells 0, 2, 4, and 6 all have C = 0 and form a group of four: C′.",
+    "Cell 5 pairs with cell 4 to give AB′.",
+    "So F = AB′ + C′."
+   ],
+   "usage": [
+    "Small logic designs by hand",
+    "Understanding what synthesis tools do"
+   ],
+   "mistakes": [
+    "Missing the wrap-around groups, especially the four corners.",
+    "Covering don't-cares that no 1 needs."
+   ],
+   "interview": [
+    {
+     "q": "Is the minimal expression always unique?",
+     "a": "No. When several prime implicants can cover the remaining 1s, there may be several minimal forms.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is the map in Gray-code order?",
+     "a": "So that physically adjacent cells differ in one variable, which can then be eliminated by X + X′ = 1.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "combinational-circuits",
+   "section": "digital-logic",
+   "title": "Combinational Circuits",
+   "summary": "Adders, multiplexers, and decoders: circuits whose output depends only on the present input.",
+   "level": "intermediate",
+   "prereqs": [
+    "logic-gates"
+   ],
+   "related": [
+    "sequential-circuits",
+    "alu-datapath"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A combinational circuit has no memory. Standard blocks include half and full adders, multiplexers, decoders, encoders, and comparators.",
+   "why": "These blocks form the arithmetic unit, the memory address logic, and the data routing of a processor.",
+   "mental": "A multiplexer is a railway switch, choosing one of many inputs. A decoder is the reverse: one code lights exactly one of many lamps.",
+   "points": [
+    "Half adder: sum = A ⊕ B, carry = AB.",
+    "Full adder: sum = A ⊕ B ⊕ C, carry = AB + C(A ⊕ B).",
+    "A ripple-carry adder has delay proportional to n. Carry look-ahead computes carries from generate G = AB and propagate P = A ⊕ B.",
+    "A 2ⁿ-to-1 multiplexer has n select lines and can implement any function of n variables.",
+    "With one extra variable on its data inputs, a 2ⁿ-to-1 multiplexer implements any function of n + 1 variables.",
+    "An n-to-2ⁿ decoder generates every minterm, so a decoder plus OR gates implements any function."
+   ],
+   "steps": [
+    "A combinational circuit has no memory.",
+    "Implement F(A, B, C) = Σ(1, 2, 6, 7) with a 4-to-1 multiplexer selected by A and B. For AB = 00 the output is C, for 01 it is C′, for 10 it is 0, and for 11 it is 1.",
+    "Those four values are the data inputs."
+   ],
+   "usage": [
+    "Arithmetic units",
+    "Memory address decoding"
+   ],
+   "mistakes": [
+    "Swapping the order of the select lines.",
+    "Ignoring glitches caused by unequal path delays."
+   ],
+   "interview": [
+    {
+     "q": "How many 2-to-1 multiplexers make an 8-to-1?",
+     "a": "Seven: 4 + 2 + 1.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is carry look-ahead faster?",
+     "a": "Every carry is computed directly from the inputs rather than waiting for the previous stage, at the price of more gates.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "flip-flops",
+   "section": "digital-logic",
+   "title": "Latches and Flip-Flops",
+   "summary": "Circuits with feedback that remember a single bit.",
+   "level": "intermediate",
+   "prereqs": [
+    "logic-gates"
+   ],
+   "related": [
+    "sequential-circuits",
+    "counters-registers"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A latch follows its input while enabled (level-triggered). A flip-flop captures its input only at a clock edge. The main types are SR, D, JK, and T.",
+   "why": "Registers, counters, and all processor state are made of flip-flops.",
+   "mental": "A latch is an open door while the clock is high. A flip-flop is a camera that takes one picture at the edge.",
+   "points": [
+    "SR: Q⁺ = S + R′Q, with S = R = 1 forbidden.",
+    "D: Q⁺ = D.",
+    "JK: Q⁺ = JQ′ + K′Q. With J = K = 1 it toggles.",
+    "T: Q⁺ = T ⊕ Q.",
+    "Setup time is how long the input must be stable before the edge. Hold time is how long it must stay stable after.",
+    "Minimum clock period = clock-to-Q delay + longest logic delay + setup time."
+   ],
+   "steps": [
+    "A latch follows its input while enabled (level-triggered).",
+    "Clock-to-Q is 2 ns, the logic takes 6 ns, and setup is 2 ns.",
+    "The shortest period is 10 ns, so the maximum frequency is 100 MHz."
+   ],
+   "usage": [
+    "Processor registers",
+    "Synchronizing external signals"
+   ],
+   "mistakes": [
+    "Using latch and flip-flop as synonyms.",
+    "Including hold time in the clock-period formula. Hold is a separate constraint on the shortest path."
+   ],
+   "interview": [
+    {
+     "q": "How do you make a T flip-flop from a D flip-flop?",
+     "a": "Connect D = T ⊕ Q.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the race-around problem?",
+     "a": "A level-triggered JK latch with J = K = 1 toggles repeatedly while the clock is high. Edge triggering or a master–slave design prevents it.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "sequential-circuits",
+   "section": "digital-logic",
+   "title": "Sequential Circuits and State Machines",
+   "summary": "Logic plus memory: the output depends on the input and on what happened before.",
+   "level": "intermediate",
+   "prereqs": [
+    "flip-flops",
+    "combinational-circuits"
+   ],
+   "related": [
+    "counters-registers",
+    "finite-automata"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A synchronous sequential circuit has a state register and combinational logic that computes the next state and the output. In a Moore machine the output depends only on the state. In a Mealy machine it depends on the state and the input.",
+   "why": "Controllers, protocol handlers, and the control unit of a processor are state machines.",
+   "mental": "A board game: the square you are on is the state, the dice roll is the input, and the rules say where to go next.",
+   "points": [
+    "Design steps: state diagram, state table, state assignment, excitation equations, circuit.",
+    "n flip-flops can represent up to 2ⁿ states. N states need at least ⌈log₂ N⌉ flip-flops.",
+    "Mealy machines often need fewer states and respond in the same cycle.",
+    "Moore outputs are free of input glitches but may arrive one cycle later.",
+    "Equivalent states can be merged to minimize the machine.",
+    "Unused states should lead back to a valid one."
+   ],
+   "steps": [
+    "Detect the sequence 101 with overlaps allowed.",
+    "A Mealy machine needs 3 states: nothing seen, seen 1, and seen 10.",
+    "From \"seen 10\", input 1 outputs 1 and moves to \"seen 1\", because that 1 may begin the next match.",
+    "A Moore machine needs a fourth state to signal detection."
+   ],
+   "usage": [
+    "Protocol and device controllers",
+    "Traffic-light and vending-machine control"
+   ],
+   "mistakes": [
+    "Returning to the start state after a match when overlaps are allowed.",
+    "Leaving unused states undefined, so that the circuit can become stuck."
+   ],
+   "interview": [
+    {
+     "q": "Which generally has more states, Moore or Mealy?",
+     "a": "Moore, since outputs attach to states and different outputs need different states.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What makes a circuit synchronous?",
+     "a": "All its flip-flops change state on the same clock edge.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "counters-registers",
+   "section": "digital-logic",
+   "title": "Counters and Registers",
+   "summary": "Flip-flops grouped to hold a word, shift it, or step through a sequence.",
+   "level": "intermediate",
+   "prereqs": [
+    "flip-flops"
+   ],
+   "related": [
+    "sequential-circuits"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A register stores several bits. A shift register moves them one position per clock. A counter cycles through a fixed sequence of states, and the number of states is its modulus.",
+   "why": "They provide timing, addressing, serial communication, and the program counter.",
+   "mental": "A ripple counter is a line of dominoes, each stage triggering the next. A synchronous counter is a choir that moves on one beat.",
+   "points": [
+    "A ripple counter of n stages has a worst-case delay of n flip-flop delays. A synchronous one has a single flip-flop delay plus gate delay.",
+    "A mod-N counter needs ⌈log₂ N⌉ flip-flops and divides the clock frequency by N.",
+    "A ring counter with n flip-flops has n states. A Johnson counter has 2n.",
+    "Cascading a mod-M and a mod-N counter gives mod M·N.",
+    "Serial-in, serial-out shifting delays a bit by n clocks."
+   ],
+   "steps": [
+    "A register stores several bits.",
+    "Four flip-flops give 16 states as a binary counter, 4 as a ring counter, and 8 as a Johnson counter.",
+    "A 1 MHz clock passed through a mod-10 counter and then a mod-5 counter comes out at 1 MHz/50 = 20 kHz."
+   ],
+   "usage": [
+    "Clock dividers and timers",
+    "Serial-to-parallel conversion"
+   ],
+   "mistakes": [
+    "Adding rather than multiplying the moduli of cascaded counters.",
+    "Forgetting that a self-correcting design must handle unused states."
+   ],
+   "interview": [
+    {
+     "q": "What limits the speed of a ripple counter?",
+     "a": "The change must propagate through every stage, so the clock period must exceed n flip-flop delays.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many flip-flops does a mod-12 counter need?",
+     "a": "Four, leaving 4 unused states.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "binary-multiplication",
+   "section": "digital-logic",
+   "title": "Binary Multiplication and Booth's Algorithm",
+   "summary": "How hardware multiplies with shifts and adds, and how Booth's method handles signs.",
+   "level": "intermediate",
+   "prereqs": [
+    "number-systems",
+    "combinational-circuits"
+   ],
+   "related": [
+    "alu-datapath",
+    "bit-manipulation",
+    "counters-registers"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "Binary multiplication adds shifted copies of one number, one copy for each 1 bit in the other. Booth's algorithm looks at pairs of neighboring bits, so that a run of ones becomes one subtraction and one addition. It works directly with two's complement numbers.",
+   "why": "Multiplication is everywhere, from array addresses to graphics. Knowing its cost explains why it is slower than addition.",
+   "mental": "To pay 99 coins you can count out 99, or give 100 and take 1 back. Booth's method gives and takes back.",
+   "points": [
+    "Multiplying two n-bit numbers needs up to 2n bits for the result.",
+    "Booth's rule reads the current bit and the bit to its right: 10 subtracts, 01 adds, and 00 and 11 do nothing.",
+    "After each step the register pair shifts right and keeps its sign bit.",
+    "Alternating bits such as 010101 are the worst case for simple Booth coding.",
+    "An array multiplier has an adder for every bit pair. A Wallace tree adds the partial products with less delay."
+   ],
+   "steps": [
+    "The unit clears the result register and an extra bit",
+    "The unit reads the lowest bit and the extra bit",
+    "The pair 10 makes the unit subtract the multiplicand",
+    "The pair 01 makes the unit add it",
+    "The unit shifts everything right and keeps the sign",
+    "The unit repeats once for each bit of the multiplier",
+    "The two registers together hold the product"
+   ],
+   "usage": [
+    "Multiplier circuits in processors",
+    "Digital signal processing"
+   ],
+   "mistakes": [
+    "Shifting in a zero at the left. The sign bit must be copied.",
+    "Forgetting that the lowest pair uses an imaginary 0 to the right of the last bit."
+   ],
+   "interview": [
+    {
+     "q": "How many add or subtract steps does Booth need for 01111110?",
+     "a": "Two: one subtraction where the run of ones starts, and one addition just after it ends.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does Booth's method work for negative numbers?",
+     "a": "The top bit of a two's complement number has a negative weight, and the recoding of pairs sums to exactly that value.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Multiply 5 by 6 on 4 bits. The multiplier 6 is 0110, with an extra 0 on its right. Reading from the right, the pairs are 00, 10, 11, 01. They mean nothing, −5 × 2, nothing, and +5 × 8. The result is −10 + 40 = 30, which is 6 = 8 − 2 at work."
+    }
+   ]
+  },
+  {
+   "slug": "logic-timing",
+   "section": "digital-logic",
+   "title": "Setup, Hold, and Clock Speed",
+   "summary": "Why a circuit has a top speed, and what goes wrong beyond it.",
+   "level": "advanced",
+   "prereqs": [
+    "flip-flops",
+    "combinational-circuits"
+   ],
+   "related": [
+    "sequential-circuits",
+    "instruction-pipelining",
+    "logic-gates"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A flip-flop needs its input stable for a short setup time before the clock edge and a hold time after it. Signals also need time to pass through gates. Together these delays set the shortest clock period at which the circuit still works.",
+   "why": "A design can be logically perfect and still fail at speed. Timing decides the clock rate of every chip.",
+   "mental": "A bus that leaves on time. Be at the stop a little before it leaves, and do not step off until it has closed its doors.",
+   "points": [
+    "Minimum period = clock-to-output delay + longest logic delay + setup time.",
+    "Hold rule: clock-to-output delay + shortest logic delay must be at least the hold time.",
+    "Slowing the clock fixes a setup problem, but never a hold problem.",
+    "A hazard is a short false pulse caused by paths of different length.",
+    "A signal from outside the clock can leave a flip-flop undecided for a while, called metastability. Two flip-flops in a row make this very unlikely to spread."
+   ],
+   "steps": [
+    "The clock edge arrives at the first flip-flop",
+    "The first flip-flop shows its new output after a short delay",
+    "The signal passes through the slowest chain of gates",
+    "The signal reaches the second flip-flop and settles",
+    "The setup time passes with a stable input",
+    "The next clock edge stores the correct value"
+   ],
+   "usage": [
+    "Chip design and overclocking",
+    "Connecting parts with different clocks"
+   ],
+   "mistakes": [
+    "Using the average gate delay and not the slowest path.",
+    "Feeding an outside button straight into several flip-flops, which may each see a different value."
+   ],
+   "interview": [
+    {
+     "q": "How do you fix a hold violation?",
+     "a": "Add delay to the short path, for example with buffers. The clock period does not appear in the hold rule.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does an extra register raise the clock rate?",
+     "a": "It cuts the longest path. The result appears one cycle later, but a new input can enter every shorter cycle.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Clock-to-output delay is 1 ns, the longest logic path is 6 ns, and setup time is 1 ns. The minimum period is 1 + 6 + 1 = 8 ns, so the top frequency is 1 ÷ 8 ns = 125 MHz. Splitting the logic with a register into two 3 ns parts gives 1 + 3 + 1 = 5 ns and 200 MHz."
+    }
+   ]
+  },
+  {
+   "slug": "signed-arithmetic",
+   "section": "digital-logic",
+   "title": "Complements and Signed Arithmetic",
+   "summary": "How two's complement lets one adder handle both addition and subtraction, and how to spot overflow.",
+   "level": "beginner",
+   "prereqs": [
+    "number-systems"
+   ],
+   "related": [
+    "adders-subtractors",
+    "floating-point",
+    "bit-manipulation"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A complement is a rewritten form of a number that stands for its negative. In two's complement, you flip every bit and add 1. The computer can then subtract by adding, and the same bit pattern rules work for positive and negative values.",
+   "why": "Every modern processor stores signed integers this way. If you do not know the limits, sums silently wrap around and a large positive result turns negative.",
+   "mental": "A car's odometer. Roll it back one step from 0000 and it shows 9999, so 9999 can play the part of minus one.",
+   "points": [
+    "One's complement flips the bits and has two zeros. Two's complement adds 1 after the flip and has only one zero.",
+    "With n bits, two's complement covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For 8 bits that is −128 to 127.",
+    "The leftmost bit has weight −2ⁿ⁻¹. All the other bits keep their normal positive weights.",
+    "To compute A − B, add A to the two's complement of B and ignore the final carry out.",
+    "Signed overflow happens only when two numbers of the same sign give a result of the other sign. In hardware, it is carry into the sign bit XOR carry out of it.",
+    "To widen a signed number, copy the sign bit to the left. This is called sign extension."
+   ],
+   "steps": [
+    "The processor receives A and B and must compute A minus B",
+    "It flips every bit of B",
+    "It feeds 1 into the adder's lowest carry input",
+    "The adder adds A, the flipped B, and that 1",
+    "The carry out of the top bit is dropped",
+    "The two top carries are compared",
+    "If they differ, the overflow flag is set"
+   ],
+   "usage": [
+    "Integer arithmetic in every processor",
+    "Checksums and sequence number comparison"
+   ],
+   "mistakes": [
+    "Treating a carry out as signed overflow. A carry out signals unsigned overflow; the signed test is different.",
+    "Filling with zeros when widening a negative number, which turns it into a large positive one."
+   ],
+   "interview": [
+    {
+     "q": "Why does 8-bit two's complement have one more negative value than positive?",
+     "a": "There are 256 patterns. One is zero, which leaves 255 for the rest. The patterns starting with 1 number 128 and are all negative, so only 127 are positive.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can adding a positive and a negative number overflow?",
+     "a": "No. The result always lies between the two inputs, so it fits in the same number of bits.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compute 50 − 37 in 8 bits. 37 is 00100101. Flipping gives 11011010, and adding 1 gives 11011011, which is −37. Now 00110010 + 11011011 = 1 00001101. Drop the carry, and 00001101 is 13. For overflow, try 100 + 50: 01100100 + 00110010 = 10010110. The sign bit is now 1, so the pattern reads as −106 instead of 150."
+    }
+   ]
+  },
+  {
+   "slug": "adders-subtractors",
+   "section": "digital-logic",
+   "title": "Adders and Subtractors",
+   "summary": "Building a circuit that adds whole words, turning it into a subtractor, and making its carries fast.",
+   "level": "intermediate",
+   "prereqs": [
+    "combinational-circuits",
+    "signed-arithmetic"
+   ],
+   "related": [
+    "alu-datapath",
+    "binary-multiplication"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "An adder is a circuit that adds two binary words. It chains full adders, which each add two bits and an incoming carry. A row of XOR gates in front of one input lets the same circuit subtract as well.",
+   "why": "Addition sits inside loops, address calculations, and comparisons. Its slowest path is the carry, and that path can limit the clock speed of the whole processor.",
+   "mental": "A line of people passing a message. In a ripple adder each person waits for the one before. In a look-ahead adder a leader works out the message for everyone at once.",
+   "points": [
+    "A ripple-carry adder is small, but the carry may travel through all n stages, so its delay grows in proportion to n.",
+    "A bit position generates a carry when AB = 1. It propagates an incoming carry when A ⊕ B = 1.",
+    "Look-ahead uses cᵢ₊₁ = gᵢ + pᵢcᵢ, expanded so that each carry depends only on the inputs and the first carry.",
+    "With tree-shaped look-ahead, delay grows with log n, at the cost of more gates and wires.",
+    "A mode bit M subtracts: it is XORed with every bit of B and also fed in as the first carry.",
+    "A carry-select adder computes both answers, for carry 0 and carry 1, and a multiplexer picks one later."
+   ],
+   "steps": [
+    "The mode bit arrives with the two input words",
+    "XOR gates flip B when the mode is subtract",
+    "Each bit pair works out its generate and propagate signals",
+    "The carry logic combines them into every carry",
+    "Each position XORs its propagate bit with its carry",
+    "The sum bits appear together",
+    "The last two carries set the overflow flag"
+   ],
+   "usage": [
+    "Arithmetic units in processors",
+    "Address calculation and loop counters"
+   ],
+   "mistakes": [
+    "Flipping B for subtraction but forgetting the first carry of 1, which gives A − B − 1.",
+    "Assuming look-ahead is free. Expanded directly, it needs very wide gates, so real designs work in small groups."
+   ],
+   "interview": [
+    {
+     "q": "Why is the carry the slowest part of an adder?",
+     "a": "The top bit may depend on a carry that starts at the lowest bit. In a ripple adder that signal crosses every stage in turn.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does one circuit both add and subtract?",
+     "a": "When the mode bit is 1, the XOR gates flip B and the first carry is 1. That adds the two's complement of B, which is subtraction.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Add 0110 (6) and 0111 (7). Bit 0: 0 + 1 = 1, carry 0. Bit 1: 1 + 1 = 0, carry 1. Bit 2: 1 + 1 + 1 = 1, carry 1. Bit 3: 0 + 0 + 1 = 1, carry 0. The sum is 1101, or 13 unsigned. As 4-bit signed numbers, the carry into bit 3 is 1 and the carry out is 0. They differ, so there is overflow: 13 does not fit in −8 to 7. For speed, a 32-bit ripple adder with two 100 ps gate delays per stage needs 32 × 2 × 100 ps = 6.4 ns."
+    }
+   ]
+  },
+  {
+   "slug": "multiplexers-decoders",
+   "section": "digital-logic",
+   "title": "Multiplexers, Decoders, and Encoders",
+   "summary": "The circuits that choose one signal from many, or switch on one line out of many.",
+   "level": "intermediate",
+   "prereqs": [
+    "combinational-circuits"
+   ],
+   "related": [
+    "memory-devices",
+    "programmable-logic",
+    "alu-datapath"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A multiplexer has several data inputs and copies one of them to its output; select lines say which one. A decoder reads a binary code and turns on the single output with that number. An encoder does the reverse and reports the number of the active input.",
+   "why": "Computers constantly choose: which register to read, which memory chip to wake, which device to serve. These three blocks do nearly all of that choosing.",
+   "mental": "A multiplexer is a railway junction that lets one track through. A decoder is a hotel desk that lights up one room number.",
+   "points": [
+    "A multiplexer with n select lines chooses among 2ⁿ inputs. A demultiplexer sends one input to one of 2ⁿ outputs.",
+    "An n-to-2ⁿ decoder with an enable input is the same circuit as a demultiplexer: the enable is the data.",
+    "Larger blocks are built as trees. A 16-to-1 multiplexer needs five 4-to-1 multiplexers.",
+    "A plain encoder is wrong when two inputs are on. A priority encoder reports only the highest one, plus a valid bit.",
+    "In memory systems, the high address bits feed a decoder that selects a chip, and the low bits go to every chip."
+   ],
+   "steps": [
+    "The processor puts an address on the wires",
+    "The top address bits enter the decoder",
+    "The decoder turns on exactly one output",
+    "That output enables one memory chip",
+    "The low address bits pick a byte inside that chip",
+    "The chip drives its data onto the shared wires"
+   ],
+   "usage": [
+    "Memory chip selection and register files",
+    "Interrupt priority circuits"
+   ],
+   "mistakes": [
+    "Mixing up a decoder and a multiplexer. A decoder has many outputs, while a multiplexer has one.",
+    "Leaving out the valid bit of a priority encoder, so \"input 0 is on\" and \"nothing is on\" look the same."
+   ],
+   "interview": [
+    {
+     "q": "How many 2-to-1 multiplexers build an 8-to-1 multiplexer?",
+     "a": "Seven: four in the first layer, two in the second, and one at the end.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does a decoder have an enable input?",
+     "a": "It lets you switch off every output. It also lets you join small decoders into a larger one, using a high address bit to enable the right one.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 16-bit address space is filled by eight chips of 8 KB each. One chip needs 13 address bits, since 2¹³ = 8192, so the top 3 bits go to a 3-to-8 decoder. The address B234 in hexadecimal starts with the bits 101, which is 5. Chip 5 covers A000 to BFFF, and the position inside it is B234 − A000 = 1234 in hexadecimal."
+    }
+   ]
+  },
+  {
+   "slug": "synchronous-counter-design",
+   "section": "digital-logic",
+   "title": "Designing a Synchronous Counter",
+   "summary": "A step-by-step method for building a counter that follows any sequence you choose.",
+   "level": "intermediate",
+   "prereqs": [
+    "counters-registers",
+    "k-maps"
+   ],
+   "related": [
+    "finite-state-machine-design",
+    "setup-hold-timing"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "In a synchronous counter, all the flip-flops share one clock and change together. Small logic circuits look at the current count and decide which flip-flops should change next. Designing the counter means finding that logic.",
+   "why": "The method works for any small sequence, not only 0, 1, 2, 3. It is also the simplest full example of designing a circuit with memory.",
+   "mental": "Dancers who all move on the same drumbeat. Before each beat, every dancer checks everyone's pose to decide whether to turn.",
+   "points": [
+    "Use ⌈log₂ N⌉ flip-flops for N states. Spare patterns are unused states.",
+    "An excitation table lists the input a flip-flop needs for each change. A T flip-flop needs T = 1 exactly when its bit must flip.",
+    "For a D flip-flop, D is simply the next value of the bit.",
+    "For a JK flip-flop: 0 to 0 needs J = 0, 0 to 1 needs J = 1, 1 to 0 needs K = 1, 1 to 1 needs K = 0. The other input does not matter.",
+    "Mark unused states as \"don't care\" to simplify the logic, then check where they lead.",
+    "A counter is self-correcting if every unused state eventually returns to the main sequence."
+   ],
+   "steps": [
+    "List the states in the order you want",
+    "Write the next state beside each current state",
+    "Work out the flip-flop inputs that cause each change",
+    "Simplify each input into a small logic equation",
+    "Draw the gates and connect one shared clock",
+    "Follow every unused state to see where it goes",
+    "If one is stuck, add logic or a reset"
+   ],
+   "usage": [
+    "Clock dividers and digital clocks",
+    "Address sequencing and timing control"
+   ],
+   "mistakes": [
+    "Ignoring the unused states. Electrical noise at power-up can put the counter in one, and it may never leave.",
+    "Using the next state as the T input. T is 1 only where the old and new bits differ."
+   ],
+   "interview": [
+    {
+     "q": "Why is a synchronous counter faster than a ripple counter?",
+     "a": "All its flip-flops are clocked at the same moment, so the delay is one flip-flop plus the logic. In a ripple counter each stage waits for the one before.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many flip-flops does a mod-12 counter need, and how many states are unused?",
+     "a": "Four flip-flops give 16 states, so 4 states are unused.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Design a counter for 0 to 5 with T flip-flops Q₂Q₁Q₀. Bit 0 flips every time, so T₀ = 1. Bit 1 flips after 1 and 3, so T₁ = Q₂′Q₀. Bit 2 flips after 3 and 5, so T₂ = Q₁Q₀ + Q₂Q₀. Check state 5 (101): T₂ = 1, T₁ = 0, T₀ = 1, so the next state is 000, as wanted. Unused state 6 (110) goes to 7, and 7 (111) goes to 010, which is in the sequence. The counter corrects itself."
+    }
+   ]
+  },
+  {
+   "slug": "finite-state-machine-design",
+   "section": "digital-logic",
+   "title": "Designing Finite State Machines: Mealy and Moore",
+   "summary": "Turning a behavior described in words into states, tables, and a working circuit.",
+   "level": "intermediate",
+   "prereqs": [
+    "sequential-circuits",
+    "synchronous-counter-design"
+   ],
+   "related": [
+    "finite-automata",
+    "hardware-description-languages",
+    "control-unit"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A finite state machine is a circuit that remembers which of a few situations it is in. On each clock tick it reads its inputs, moves to a new state, and sets its outputs. Moore outputs depend only on the state. Mealy outputs depend on the state and the present input.",
+   "why": "Any controller, from an elevator to a network card, can be described this way. A clear state diagram finds missing cases before any hardware is built.",
+   "mental": "A board game. Your square is the state, the dice roll is the input, and the arrows on the board are the transitions.",
+   "points": [
+    "Give each state one clear meaning, such as \"10 cents received\". If you cannot name it, you probably do not need it.",
+    "Every state needs a next state for every input combination, even the unlikely ones.",
+    "A Moore output appears after the clock edge and stays steady. A Mealy output can react in the same cycle, but input glitches pass through.",
+    "Binary encoding uses the fewest flip-flops. One-hot encoding uses one flip-flop per state but needs simpler logic, which suits FPGAs.",
+    "Two states can be merged when they give the same outputs and, for every input, go to the same or equivalent states."
+   ],
+   "steps": [
+    "Describe the behavior in plain words",
+    "List the situations the circuit must remember",
+    "Draw an arrow from each state for each input",
+    "Give each state a binary code",
+    "Derive the next-state and output equations",
+    "Build the logic and add a reset",
+    "Test every arrow, including unlikely inputs"
+   ],
+   "usage": [
+    "Traffic light and elevator controllers",
+    "Protocol handling in network and storage chips"
+   ],
+   "mistakes": [
+    "Leaving some input combinations out of the diagram, so the real circuit does something unplanned.",
+    "Forgetting a reset, so the machine wakes up in a random state."
+   ],
+   "interview": [
+    {
+     "q": "When would you choose Moore over Mealy?",
+     "a": "When the output drives something that must not see glitches, or when signals should be easy to reason about. The price is often one more state and one cycle of delay.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many flip-flops do 9 states need in binary and in one-hot encoding?",
+     "a": "Binary needs 4, because 2³ = 8 is too few. One-hot needs 9, one for each state.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A machine sells an item for 15 cents and accepts nickels (5) and dimes (10), one coin per clock. The Moore version has four states: 0, 5, 10, and paid. From state 5, a dime leads to paid, and the output opens the door. Four states need 2 flip-flops. The coins nickel, nickel, nickel give 0, 5, 10, paid. A Mealy version needs only three states, because the door signal sits on the arrows: in state 10, any coin gives output 1 and returns to 0."
+    }
+   ]
+  },
+  {
+   "slug": "setup-hold-timing",
+   "section": "digital-logic",
+   "title": "Clock Timing: Setup, Hold, and Metastability",
+   "summary": "The timing rules that decide how fast a circuit can be clocked and when it fails.",
+   "level": "advanced",
+   "prereqs": [
+    "flip-flops",
+    "sequential-circuits"
+   ],
+   "related": [
+    "circuit-hazards",
+    "synchronous-counter-design",
+    "cpu-performance"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A flip-flop copies its input at the clock edge, but only if the input is steady for a short time around that edge. The setup time is how long it must be steady before the edge. The hold time is how long it must stay steady after the edge.",
+   "why": "These two small numbers set the top clock speed of every digital chip. Breaking them causes rare, random errors that are very hard to track down.",
+   "mental": "A group photo. You must stop moving before the shutter clicks and stay still until it closes, or the picture is blurred.",
+   "points": [
+    "Setup rule: clock period ≥ clock-to-output delay + longest logic delay + setup time + clock skew.",
+    "Hold rule: shortest clock-to-output delay + shortest logic delay ≥ hold time + clock skew.",
+    "Skew is the difference in arrival time of one clock edge at two flip-flops.",
+    "Slowing the clock repairs a setup failure. It never repairs a hold failure, which needs extra delay in the short path.",
+    "A flip-flop that samples a changing input can become metastable: its output hovers between 0 and 1 for an unpredictable time.",
+    "Signals from another clock pass through two flip-flops in a row, which gives a metastable value time to settle."
+   ],
+   "steps": [
+    "A clock edge reaches the first flip-flop",
+    "After a short delay its output changes",
+    "The change travels through the logic gates",
+    "The new value reaches the second flip-flop",
+    "It must sit still for the setup time",
+    "The next clock edge captures it",
+    "It must stay still for the hold time"
+   ],
+   "usage": [
+    "Choosing the clock speed of a chip",
+    "Moving data safely between clock domains"
+   ],
+   "mistakes": [
+    "Trying to repair a hold failure by lowering the clock speed. The hold rule does not contain the clock period.",
+    "Connecting a button or another clock's signal straight into the logic without a synchronizer."
+   ],
+   "interview": [
+    {
+     "q": "Why is a two-flip-flop synchronizer not perfect?",
+     "a": "It gives a metastable value one whole cycle to settle. The chance that it is still undecided becomes extremely small, but never exactly zero.",
+     "level": "advanced"
+    },
+    {
+     "q": "What limits the clock speed: the longest path or the average path?",
+     "a": "The longest one, called the critical path. Every path must finish in time, so the slowest sets the limit.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A path has clock-to-output delay 50 ps, logic delay 400 ps, setup time 30 ps, and skew 20 ps. The period must be at least 50 + 400 + 30 + 20 = 500 ps, so the top speed is 1 ÷ 500 ps = 2 GHz. A short path has a minimum clock-to-output delay of 30 ps and 25 ps of logic, with a 40 ps hold time. It arrives after 55 ps but needs 40 + 20 = 60 ps. This is a hold failure, repaired by adding at least 5 ps of delay."
+    }
+   ]
+  },
+  {
+   "slug": "circuit-hazards",
+   "section": "digital-logic",
+   "title": "Hazards and Glitches in Logic Circuits",
+   "summary": "Why a correct circuit can flash a wrong value for a moment, and how to prevent it.",
+   "level": "intermediate",
+   "prereqs": [
+    "k-maps",
+    "combinational-circuits"
+   ],
+   "related": [
+    "setup-hold-timing",
+    "finite-state-machine-design"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A hazard is the chance of a brief wrong output, called a glitch, when an input changes. It appears because signals travel along paths of different length, so some gates see the new input before others do.",
+   "why": "Inside a clocked design most glitches die out before the next edge. On a clock, reset, or write line, a single glitch can store wrong data.",
+   "mental": "Two people hand over a heavy box. If the first lets go just before the second takes hold, the box drops for a moment.",
+   "points": [
+    "A static-1 hazard: the output should stay 1 but dips to 0. A static-0 hazard is the opposite.",
+    "A dynamic hazard: the output should change once but flickers several times.",
+    "On a Karnaugh map, a static-1 hazard exists where two neighboring 1s are covered by different groups and by no common group.",
+    "Adding the extra group that covers both, called the consensus term, removes the hazard for single input changes.",
+    "The consensus of AB and A′C is BC. It adds nothing to the logic, only to the timing.",
+    "Extra terms do not protect against several inputs changing at once. Registering the output on a clock does."
+   ],
+   "steps": [
+    "Input A changes from 1 to 0",
+    "The gate for AB switches off at once",
+    "The inverter is still producing A′",
+    "For a moment both product terms are 0",
+    "The output dips to 0",
+    "A′ arrives and the second gate turns on",
+    "The output returns to 1"
+   ],
+   "usage": [
+    "Designing reset, enable, and write signals",
+    "Asynchronous interfaces without a shared clock"
+   ],
+   "mistakes": [
+    "Simplifying a circuit to the fewest gates and then using its output as a clock.",
+    "Believing a glitch means the logic equation is wrong. The settled value is correct; only the timing is not."
+   ],
+   "interview": [
+    {
+     "q": "Why do synchronous designs usually tolerate glitches?",
+     "a": "Flip-flops look only at the clock edge. If the period is long enough, all glitches have ended by then.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does the consensus term help if it never changes the truth table?",
+     "a": "It stays 1 while the other two terms swap, so the output has something to hold it up during the change.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take F = AB + A′C with B = C = 1. By logic, F = A + A′ = 1 always. Suppose every gate takes 1 ns and A falls at time 0. AB falls at 1 ns. A′ rises at 1 ns, so A′C rises at 2 ns. Between 1 and 2 ns both terms are 0, and the OR gate shows this as a dip from 2 to 3 ns. Adding the term BC keeps F at 1 the whole time."
+    }
+   ]
+  },
+  {
+   "slug": "programmable-logic",
+   "section": "digital-logic",
+   "title": "Programmable Logic: PLA, PAL, and FPGA",
+   "summary": "Chips whose logic you configure after they are made.",
+   "level": "intermediate",
+   "prereqs": [
+    "combinational-circuits",
+    "flip-flops"
+   ],
+   "related": [
+    "hardware-description-languages",
+    "memory-devices",
+    "multiplexers-decoders"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A programmable logic device is a chip full of unassigned gates and switches. You load a pattern that decides how they connect, and the chip then behaves as the circuit you designed. The largest kind is the field-programmable gate array, or FPGA.",
+   "why": "Making a custom chip costs a great deal and takes months. A programmable chip can hold your design in minutes and can be changed when you find a mistake.",
+   "mental": "A pegboard. The holes and pegs are standard, but the shape you build from them is yours.",
+   "points": [
+    "A PLA has a programmable AND layer and a programmable OR layer. A PAL has a fixed OR layer, so it is faster but less flexible.",
+    "A ROM can also act as logic: it stores the full truth table, one word per input combination.",
+    "An FPGA is a grid of logic cells. Each has a small lookup table, a flip-flop, and links to programmable wiring.",
+    "A lookup table with k inputs stores 2ᵏ bits and can produce any function of those k inputs.",
+    "Most FPGAs keep their configuration in SRAM, so it is lost at power-off and loaded again at start.",
+    "Compared with a custom chip (an ASIC), an FPGA is slower and uses more power, but it avoids the large one-time cost."
+   ],
+   "steps": [
+    "You describe the circuit in a hardware language",
+    "A tool breaks it into small functions",
+    "Each function is assigned to a lookup table",
+    "The tool chooses a place for every cell",
+    "It routes wires through the switches",
+    "It checks the timing of every path",
+    "The final bit file is loaded into the chip"
+   ],
+   "usage": [
+    "Trying out chip designs before manufacture",
+    "Low-delay network and signal processing equipment"
+   ],
+   "mistakes": [
+    "Thinking an FPGA runs your design as a program, one line after another. It becomes the circuit, and all parts work at once.",
+    "Expecting the FPGA to keep its design without power. Most need an outside memory chip that reloads it."
+   ],
+   "interview": [
+    {
+     "q": "When is a custom chip better than an FPGA?",
+     "a": "When you need very large numbers of chips, the highest speed, or the lowest power. The one-time cost is then shared among many units.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does a PLA differ from a ROM?",
+     "a": "A ROM builds every input combination. A PLA builds only the product terms you need, so it is smaller when the function is simple.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 4-input lookup table stores 2⁴ = 16 bits. Each bit can be 0 or 1, so one table can be any of 2¹⁶ = 65,536 functions. To make \"three or more of the four inputs are 1\", store 1 at the addresses 0111, 1011, 1101, 1110, and 1111, and 0 at the other eleven. No gates are chosen at all; the inputs simply act as an address."
+    }
+   ]
+  },
+  {
+   "slug": "hardware-description-languages",
+   "section": "digital-logic",
+   "title": "Hardware Description Languages",
+   "summary": "Describing circuits in text, so that tools can simulate them and build them.",
+   "level": "intermediate",
+   "prereqs": [
+    "programmable-logic",
+    "finite-state-machine-design"
+   ],
+   "related": [
+    "setup-hold-timing",
+    "alu-datapath",
+    "test-levels"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A hardware description language, or HDL, is a text language for circuits. Verilog and VHDL are the two main ones. You describe registers and the logic between them, and a synthesis tool turns that text into real gates and wires.",
+   "why": "Nobody can draw a billion transistors by hand. Text can be reviewed, tested, and reused, which is what makes modern chips possible.",
+   "mental": "Sheet music. It does not make a sound itself, but it states exactly what every instrument plays at the same moment.",
+   "points": [
+    "All blocks in an HDL run at the same time. The order of blocks in the file does not matter.",
+    "Combinational logic is written with always_comb or assign. Clocked logic uses a block that runs at the clock edge.",
+    "In clocked blocks use the non-blocking assignment <=. All right-hand sides are read first, then all registers update together.",
+    "In combinational blocks use = and give every output a value on every path. A missing case creates an unwanted latch.",
+    "Only part of the language can become hardware. Delays such as #10 and print commands are for simulation.",
+    "A testbench is code that feeds inputs to the design and checks its outputs. It is never built into the chip."
+   ],
+   "steps": [
+    "You write the design as modules with inputs and outputs",
+    "A testbench feeds in test values",
+    "The simulator shows how each signal changes",
+    "You repair the mistakes it reveals",
+    "Synthesis turns the text into gates",
+    "Tools place the gates and check the timing",
+    "The result goes to an FPGA or a chip factory"
+   ],
+   "usage": [
+    "Designing processors and other chips",
+    "Programming FPGAs"
+   ],
+   "mistakes": [
+    "Writing an HDL as if it were ordinary software, with long loops that create huge circuits.",
+    "Leaving out the else or default branch in combinational code, which makes the tool add a latch."
+   ],
+   "interview": [
+    {
+     "q": "What does synthesis do?",
+     "a": "It translates the text into a list of gates and flip-flops with the same behavior, chosen to meet your speed and size goals.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does a missing case create a latch?",
+     "a": "The output must keep its old value when no branch sets it. Keeping a value needs memory, so the tool adds a latch.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Registers a = 3 and b = 8 should swap at the clock edge. Written as a <= b; b <= a; both right sides are read first, 8 and 3, and then both registers update: a = 8, b = 3. Written with = instead, a becomes 8 first, and b then copies the new a. Both end up as 8, and the value 3 is lost."
+    }
+   ]
+  },
+  {
+   "slug": "memory-devices",
+   "section": "digital-logic",
+   "title": "Memory Devices: ROM, SRAM, and DRAM",
+   "summary": "How the main kinds of memory chip store a bit, and why their speed, size, and cost differ.",
+   "level": "intermediate",
+   "prereqs": [
+    "flip-flops",
+    "multiplexers-decoders"
+   ],
+   "related": [
+    "memory-hierarchy",
+    "flash-storage",
+    "programmable-logic"
+   ],
+   "tags": [
+    "core-concept",
+    "digital-logic"
+   ],
+   "what": "A memory chip is a grid of cells, each holding one bit. An address picks a row and some columns. ROM keeps its data without power. SRAM and DRAM are fast to rewrite but lose their data when the power goes off.",
+   "why": "No single type is fast, large, cheap, and permanent. Knowing the trade-offs explains why a computer mixes caches, main memory, and flash storage.",
+   "mental": "SRAM is a light switch that stays where you put it. DRAM is a leaky bucket that must be topped up again and again.",
+   "points": [
+    "An SRAM cell usually has 6 transistors. It is fast and needs no refresh, so it is used for caches.",
+    "A DRAM cell has 1 transistor and 1 capacitor. It is small and cheap, so it is used for main memory.",
+    "DRAM charge leaks away, so each row must be refreshed, commonly within 64 ms. Reading also drains the cell, so the row is written back.",
+    "A chip labeled 16K × 4 has 16,384 addresses with 4 bits each. That needs 14 address lines and 4 data lines.",
+    "To widen the word, place chips side by side. To add addresses, add more rows of chips and a decoder.",
+    "Flash is a rewritable kind of ROM. You can write small pages, but you must erase a whole block first."
+   ],
+   "steps": [
+    "The memory controller sends the row address",
+    "The chip opens that row",
+    "Weak charges flow onto the bit lines",
+    "Sense amplifiers turn them into clear 0s and 1s",
+    "The column address picks the wanted bits",
+    "The data goes back to the processor",
+    "The row is restored and closed"
+   ],
+   "usage": [
+    "Main memory and processor caches",
+    "Firmware storage in small devices"
+   ],
+   "mistakes": [
+    "Reading 16K × 4 as 16K bytes. It is 65,536 bits, which is 8 KB.",
+    "Thinking SRAM keeps data without power because it is called static. Static only means that it needs no refresh."
+   ],
+   "interview": [
+    {
+     "q": "Why is DRAM slower than SRAM?",
+     "a": "Its tiny capacitor gives a weak signal that must be sensed and then written back. An SRAM cell actively drives its lines.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does DRAM send the address in two halves?",
+     "a": "Sharing the same pins for the row and the column halves the number of address pins, which makes the chip cheaper.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Build a 64K × 8 memory from 16K × 4 chips. Two chips side by side give 8 bits. 64K ÷ 16K = 4 rows are needed, so the total is 2 × 4 = 8 chips. The full address has 16 bits: 14 go to every chip and 2 go to a 2-to-4 decoder. For refresh, a DRAM with 8192 rows refreshed every 64 ms must refresh one row every 64 ms ÷ 8192 ≈ 7.8 µs."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "number-systems",
+   "type": "one",
+   "q": "The 8-bit two’s complement numbers B4 and 9C (hexadecimal) are added in an 8-bit adder. What are the 8-bit result, the carry out C and the signed overflow flag V?",
+   "options": [
+    "50, C = 1, V = 1",
+    "50, C = 1, V = 0",
+    "50, C = 0, V = 1",
+    "D0, C = 1, V = 0"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "B4 + 9C = 150 in hexadecimal, so the 8-bit result is 50 and the carry out is 1. As signed values, B4 is −76 and 9C is −100, and their sum −176 is below −128. Two negative numbers gave a positive result, so V = 1. The answer is 50, C = 1, V = 1."
+  },
+  {
+   "topic": "number-systems",
+   "type": "number",
+   "q": "In base b, the number 121 has the same value as the base-8 number 144. What is b?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "(144)₈ = 64 + 32 + 4 = 100. In base b, 121 means b² + 2b + 1 = (b + 1)². So (b + 1)² = 100 and b = 9."
+  },
+  {
+   "topic": "number-systems",
+   "type": "many",
+   "q": "Which statements are true?",
+   "options": [
+    "Negating the 8-bit two’s complement number 1000 0000 gives 1000 0000 again",
+    "Adding a positive and a negative two’s complement number can cause signed overflow",
+    "Extending the 4-bit two’s complement number 1010 to 8 bits gives 1111 1010",
+    "The 8-bit pattern 1000 0000 represents −0 in one’s complement"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "1000 0000 is −128, and inverting it and adding 1 returns the same pattern because +128 does not fit in 8 bits. Sign extension copies the sign bit, so 1010 (−6) becomes 1111 1010 (−6). A sum of opposite signs always lies between the two operands’ limits, so it cannot overflow. In one’s complement, −0 is 1111 1111, while 1000 0000 is −127. The true statements are the one about negating 1000 0000 and the one about extending 1010."
+  },
+  {
+   "topic": "floating-point",
+   "type": "one",
+   "q": "What number does the IEEE 754 single-precision pattern C1480000 (hexadecimal) represent?",
+   "options": [
+    "−12.5",
+    "−6.25",
+    "−4.5",
+    "−25"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "C1480000 starts with 1 10000010 1001000…, so the sign is negative and the stored exponent is 130. The true exponent is 130 − 127 = 3. The significand is 1.1001 in binary, which is 1.5625. The value is −1.5625 · 8 = −12.5. Forgetting the hidden 1 would give −4.5."
+  },
+  {
+   "topic": "floating-point",
+   "type": "number",
+   "q": "What is the smallest positive integer that IEEE 754 single precision cannot represent exactly?",
+   "answer": [
+    16777217,
+    16777217
+   ],
+   "solution": "Single precision has 24 significant bits: 23 stored and 1 hidden. Every integer up to 2²⁴ fits exactly. 2²⁴ + 1 needs 25 significant bits, so it cannot be stored. The answer is 2²⁴ + 1 = 16777217."
+  },
+  {
+   "topic": "floating-point",
+   "type": "number",
+   "q": "An 8-bit floating-point format follows IEEE 754 rules with 1 sign bit, 3 exponent bits (bias 3) and 4 fraction bits. What is its largest finite value? Give the exact decimal value.",
+   "answer": [
+    15.5,
+    15.5
+   ],
+   "solution": "The stored exponent 111 is reserved for infinity and NaN, so the largest usable one is 110 = 6. The true exponent is 6 − 3 = 3. The largest significand is 1.1111 in binary, which is 1.9375. The value is 1.9375 · 8 = 15.5. Using the reserved exponent would wrongly give 31."
+  },
+  {
+   "topic": "boolean-algebra",
+   "type": "one",
+   "q": "Which expression equals (A + B)(A′ + C)(B + C)?",
+   "options": [
+    "AB + A′C",
+    "A + BC",
+    "BC",
+    "AC + A′B"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "By the dual of the consensus theorem, the factor (B + C) is redundant. Expanding (A + B)(A′ + C) gives AC + A′B + BC, since AA′ = 0. The term BC is the consensus of AC and A′B, so it can be dropped. The answer is AC + A′B. The similar-looking AB + A′C pairs the variables the wrong way."
+  },
+  {
+   "topic": "boolean-algebra",
+   "type": "number",
+   "q": "A Boolean function f is self-dual if f(A′, B′, C′) = f(A, B, C)′ for all inputs. How many functions of 3 variables are self-dual?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "The 8 input rows split into 4 pairs, each made of a row and its bitwise complement. In a self-dual function, the value on one row of a pair fixes the value on the other. So there are 4 free choices, giving 2⁴ = 16 functions."
+  },
+  {
+   "topic": "boolean-algebra",
+   "type": "many",
+   "q": "Which of these identities are valid?",
+   "options": [
+    "A ⊕ AB = AB′",
+    "(A ⊕ B) + AB = A + B",
+    "A + (B ⊕ C) = (A + B) ⊕ (A + C)",
+    "A(B ⊕ C) = AB ⊕ AC"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "A ⊕ AB is 1 only when A = 1 and B = 0, which is AB′. A ⊕ B covers the rows with exactly one 1 and AB adds the row with two, giving A + B. AND distributes over XOR, so A(B ⊕ C) = AB ⊕ AC. OR does not: with A = 1 the left side of A + (B ⊕ C) is 1, while (A + B) ⊕ (A + C) = 1 ⊕ 1 = 0."
+  },
+  {
+   "topic": "logic-gates",
+   "type": "many",
+   "q": "Which of these sets of operations are functionally complete, using only the listed operations and constants?",
+   "options": [
+    "{→, NOT}",
+    "{XOR, AND}",
+    "{→, constant 0}",
+    "{XOR, NOT}"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "{→, NOT} gives A + B as A′ → B, and OR with NOT is complete. A → 0 equals A′, so {→, constant 0} also contains NOT and is complete. With XOR and AND, all-zero inputs always give 0, so NOT cannot be built unless the constant 1 is supplied. XOR and NOT only build parity-type functions, so AND is out of reach. The complete sets are {→, NOT} and {→, constant 0}."
+  },
+  {
+   "topic": "logic-gates",
+   "type": "number",
+   "q": "What is the minimum number of 2-input NOR gates needed to build A ⊕ B, if only the uncomplemented inputs A and B are available?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Four NOR gates arranged like the usual four-NAND XOR circuit give the complement, XNOR. One more NOR gate used as an inverter gives XOR. No circuit of four NOR gates produces XOR. The answer is 5; the tempting answer 4 is right for NAND gates."
+  },
+  {
+   "topic": "k-maps",
+   "type": "one",
+   "q": "For F(A, B, C) = Σm(1, 2, 3, 4, 5, 6), which statement is true?",
+   "options": [
+    "There are 3 prime implicants and all are essential",
+    "There are 6 prime implicants, 2 are essential, and a minimal SOP has 4 terms",
+    "There are 6 prime implicants, none is essential, and a minimal SOP has 3 terms",
+    "There are 6 prime implicants, all are essential, and a minimal SOP has 6 terms"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The 1s form a ring: 1–3–2–6–4–5–1, where neighbors differ in one bit. Each neighboring pair is a prime implicant, so there are 6. Every 1 is covered by two of them, so none is essential. Taking every other pair covers all six 1s with 3 terms. The correct statement is 6 prime implicants, none essential, with a 3-term minimal SOP."
+  },
+  {
+   "topic": "k-maps",
+   "type": "number",
+   "q": "F(A, B, C, D) = Σm(1, 3, 5, 7, 8, 12) with don’t-care conditions d(10, 14). How many literals does the minimal sum-of-products expression contain in total?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Minterms 1, 3, 5, 7 form a group of four, which gives A′D. Minterms 8 and 12 combine with the don’t-cares 10 and 14 into a group of four, which gives AD′. So F = A′D + AD′, with 4 literals. Ignoring the don’t-cares would leave AC′D′ and 5 literals."
+  },
+  {
+   "topic": "k-maps",
+   "type": "one",
+   "q": "What is the minimal product-of-sums form of F(A, B, C) = Σm(0, 1, 5, 7), with A as the most significant bit?",
+   "options": [
+    "(A′ + B)(A + C′)",
+    "(A + B′)(A′ + C)",
+    "(A + B)(A′ + C′)",
+    "(A′ + B)(A + C)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The 0s are at 2, 3, 4 and 6. Cells 2 and 3 group into A′B, and cells 4 and 6 group into AC′, so F′ = A′B + AC′. Complementing with De Morgan gives F = (A + B′)(A′ + C). Copying the variables of F′ without complementing them gives (A′ + B)(A + C′), which is wrong."
+  },
+  {
+   "topic": "combinational-circuits",
+   "type": "one",
+   "q": "A 4-to-1 multiplexer has select lines S₁ = A and S₀ = B, and data inputs I₀ = C, I₁ = C′, I₂ = C′, I₃ = C. What does it compute?",
+   "options": [
+    "AB + BC + CA",
+    "A ⊕ B ⊕ C",
+    "(A ⊕ B ⊕ C)′",
+    "(A ⊕ B)C"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "When A = B, the output is C. When A ≠ B, the output is C′. So the output is C inverted exactly when A ⊕ B = 1, which is A ⊕ B ⊕ C. This is the sum output of a full adder."
+  },
+  {
+   "topic": "combinational-circuits",
+   "type": "number",
+   "q": "How many 2-to-4 decoders with enable are needed to build a 5-to-32 decoder, if no other gates are allowed?",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "The 32 outputs need 32/4 = 8 decoders. Their 8 enable inputs need 8/4 = 2 more decoders. Those 2 enables come from the last address bit through 1 more decoder, since no inverter is available. The total is 8 + 2 + 1 = 11."
+  },
+  {
+   "topic": "combinational-circuits",
+   "type": "number",
+   "q": "In each full adder of a 16-bit ripple-carry adder, the carry output is ready 2 ns and the sum output 3 ns after the last input arrives. All operand bits and the first carry-in arrive at time 0. After how many nanoseconds are all sum bits and the final carry guaranteed to be ready?",
+   "answer": [
+    33,
+    33
+   ],
+   "solution": "The carry into the last stage must pass through 15 full adders, so it arrives at 15 · 2 = 30 ns. The last sum bit is ready 3 ns later, at 33 ns. The final carry is ready at 32 ns, so the sum bit decides. The answer is 33 ns."
+  },
+  {
+   "topic": "flip-flops",
+   "type": "number",
+   "q": "In a synchronous circuit, every flip-flop has a clock-to-Q delay of 2 ns, a setup time of 1 ns and a hold time of 1.5 ns. The logic between flip-flops has a longest delay of 5 ns and a shortest delay of 1 ns. There is no clock skew. What is the maximum clock frequency in MHz?",
+   "answer": [
+    125,
+    125
+   ],
+   "solution": "The clock period must cover clock-to-Q, the longest logic path and setup: 2 + 5 + 1 = 8 ns. The frequency is 1/8 ns = 125 MHz. Hold time is not part of the period; it only requires 2 + 1 ≥ 1.5, which holds. Adding it would wrongly give about 105 MHz."
+  },
+  {
+   "topic": "flip-flops",
+   "type": "one",
+   "q": "An XY flip-flop has the characteristic equation Q⁺ = X′Q′ + YQ. How should X and Y be connected to make it behave as a T flip-flop with input T?",
+   "options": [
+    "X = T, Y = T",
+    "X = T, Y = T′",
+    "X = T′, Y = T′",
+    "X = T′, Y = T"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A T flip-flop has Q⁺ = TQ′ + T′Q. When Q = 0, the XY flip-flop gives X′, which must equal T, so X = T′. When Q = 1, it gives Y, which must equal T′. The answer is X = T′, Y = T′. Setting both to T gives the opposite behavior."
+  },
+  {
+   "topic": "flip-flops",
+   "type": "many",
+   "q": "Which statements about latches and flip-flops are true?",
+   "options": [
+    "Lowering the clock frequency can fix a setup time violation",
+    "Lowering the clock frequency can fix a hold time violation",
+    "A level-triggered JK latch with J = K = 1 can toggle more than once while the clock is high",
+    "For a cross-coupled NAND latch with active-low inputs, setting both inputs to 0 holds the stored value"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "A longer period gives slow paths more time, so setup violations go away. Hold violations depend on short paths right after the same clock edge, so the period does not matter. A level-triggered JK latch with J = K = 1 keeps toggling while the clock is high if the pulse is longer than its delay, which is the race-around condition. A NAND latch holds its value when both active-low inputs are 1; with both at 0, both outputs are forced to 1. So the setup-time and JK statements are true."
+  },
+  {
+   "topic": "sequential-circuits",
+   "type": "number",
+   "q": "A Moore machine outputs 1 whenever the last four input bits are 1101, with overlapping matches allowed. What is the minimum number of states?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "One state is needed for each useful prefix matched so far: nothing, 1, 11, 110 and 1101. In a Moore machine the output belongs to the state, so the full match needs its own state and cannot be merged with the state for prefix 1. That gives 5 states. A Mealy machine puts the output on the transition and needs only 4."
+  },
+  {
+   "topic": "sequential-circuits",
+   "type": "one",
+   "q": "Two D flip-flops share a clock, with D₁ = Q₀ and D₀ = (Q₁ + Q₀)′. How does the state Q₁Q₀ behave?",
+   "options": [
+    "It cycles 00, 01, 11, 10 through all four states",
+    "It cycles 00, 01, 10 but stays stuck in 11",
+    "It cycles 00, 10, 01 and goes from 11 to 00",
+    "It cycles 00, 01, 10 and goes from 11 to 10"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "From 00: D₁ = 0 and D₀ = 1, so the next state is 01. From 01: D₁ = 1 and D₀ = 0, giving 10. From 10: D₁ = 0 and D₀ = 0, giving 00. From 11: D₁ = 1 and D₀ = 0, giving 10. So it cycles 00, 01, 10 and goes from 11 to 10, which makes it self-correcting."
+  },
+  {
+   "topic": "sequential-circuits",
+   "type": "number",
+   "q": "A Moore machine reads one bit per clock. Its output is 1 exactly when the number of 1s read so far is divisible by 3 and the number of 0s read so far is even. What is the minimum number of flip-flops needed?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "The machine must remember the count of 1s modulo 3 and the count of 0s modulo 2. These are independent, so there are 3 · 2 = 6 states, and no two of them are equivalent. It needs ⌈log₂ 6⌉ = 3 flip-flops."
+  },
+  {
+   "topic": "counters-registers",
+   "type": "number",
+   "q": "A 5-bit Johnson (twisted ring) counter starts at 00000. How many of the possible 5-bit states does it never visit?",
+   "answer": [
+    22,
+    22
+   ],
+   "solution": "A Johnson counter feeds the inverted last bit back to the first, so with n flip-flops it cycles through 2n states. Here that is 10 states. There are 2⁵ = 32 possible states, so 32 − 10 = 22 are never visited. A plain ring counter would use only 5 states."
+  },
+  {
+   "topic": "counters-registers",
+   "type": "number",
+   "q": "A 5-stage ripple counter is built from flip-flops that each have a delay of 12 ns. What is the highest clock frequency, in MHz, at which every count settles before the next active clock edge? Ignore setup time and round to two decimal places.",
+   "answer": [
+    16.66,
+    16.67
+   ],
+   "solution": "In a ripple counter each stage is clocked by the one before it. In the worst case, such as 11111 to 00000, the change passes through all 5 stages, taking 5 · 12 = 60 ns. The frequency is at most 1/60 ns ≈ 16.67 MHz. Using a single delay of 12 ns would only be right for a synchronous counter."
+  },
+  {
+   "topic": "counters-registers",
+   "type": "number",
+   "q": "A 4.8 MHz clock drives a mod-6 counter. Its output drives a mod-10 counter, whose output drives a 4-bit ring counter. Each counter’s output pulses once per full cycle of that counter. What is the final output frequency in kHz?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "Cascaded counters multiply their moduli. A 4-bit ring counter has 4 states, not 16. The total division is 6 · 10 · 4 = 240. So the output is 4800 kHz / 240 = 20 kHz."
+  },
+  {
+   "topic": "binary-multiplication",
+   "type": "number",
+   "q": "How many additions and subtractions together does Booth's algorithm perform for the 8-bit multiplier 01110011?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Add an imaginary 0 on the right and look at the changes between neighbors. Reading from the right, the bits are 1 1 0 0 1 1 1 0, which change at positions 0, 2, 4, and 7. That gives 4 operations."
+  },
+  {
+   "topic": "binary-multiplication",
+   "type": "one",
+   "q": "Which multiplier pattern makes simple Booth coding do the most work?",
+   "options": [
+    "00000000",
+    "00111100",
+    "01010101",
+    "11111111"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Every neighboring pair differs in 01010101, so each step adds or subtracts. A run of equal bits needs work only at its ends."
+  },
+  {
+   "topic": "logic-timing",
+   "type": "number",
+   "q": "Clock-to-output delay is 0.5 ns, setup time is 0.3 ns, and the logic paths between registers take 1.8, 4.2, and 3.0 ns. What is the highest clock frequency in MHz?",
+   "answer": [
+    200,
+    200
+   ],
+   "solution": "The slowest path decides. The period is 0.5 + 4.2 + 0.3 = 5.0 ns, and 1 ÷ 5 ns = 200 MHz."
+  },
+  {
+   "topic": "logic-timing",
+   "type": "one",
+   "q": "A circuit breaks the hold rule on one path. Which change can fix it?",
+   "options": [
+    "Adding delay to that path",
+    "Using a slower clock",
+    "Using a faster clock",
+    "Removing gates from that path"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The new value arrives too soon after the clock edge. The clock period does not appear in the hold rule, so only more path delay helps."
+  },
+  {
+   "topic": "signed-arithmetic",
+   "type": "number",
+   "q": "The 8-bit pattern 11101100 is a two's complement number. What is its decimal value?",
+   "answer": [
+    -20,
+    -20
+   ],
+   "solution": "The sign bit is 1, so the number is negative. Flip the bits to get 00010011, add 1 to get 00010100, which is 20. The value is -20."
+  },
+  {
+   "topic": "signed-arithmetic",
+   "type": "one",
+   "q": "Two 8-bit signed numbers are added. Which sum causes signed overflow?",
+   "options": [
+    "90 + 60",
+    "-100 + 90",
+    "127 + (-128)",
+    "-60 + (-60)"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The range is -128 to 127. 90 + 60 = 150 is too large. The others give -10, -1, and -120, which all fit."
+  },
+  {
+   "topic": "adders-subtractors",
+   "type": "number",
+   "q": "In a ripple-carry adder, each stage delays the carry by 150 ps. How many nanoseconds does a carry need to cross all 16 stages?",
+   "answer": [
+    2.399,
+    2.401
+   ],
+   "solution": "The carry crosses the stages one after another: 16 * 150 ps = 2400 ps = 2.4 ns."
+  },
+  {
+   "topic": "adders-subtractors",
+   "type": "one",
+   "q": "An adder-subtractor XORs each bit of B with a mode bit. What else must happen for a correct subtraction?",
+   "options": [
+    "The final carry out is added to the sum",
+    "The mode bit is also used as the first carry in",
+    "A and B are swapped before the adder",
+    "The sign bit of A is flipped"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Flipping B gives its one's complement. Adding 1 through the first carry completes the two's complement, so the adder computes A - B."
+  },
+  {
+   "topic": "multiplexers-decoders",
+   "type": "number",
+   "q": "How many 2-to-1 multiplexers are needed to build one 16-to-1 multiplexer as a tree?",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "The layers use 8, 4, 2, and 1 multiplexers. The total is 15. Each one removes one input, and 16 inputs must be reduced to 1."
+  },
+  {
+   "topic": "multiplexers-decoders",
+   "type": "one",
+   "q": "Inputs 2 and 5 of an 8-input priority encoder are both on, and higher numbers have priority. What does it output?",
+   "options": [
+    "111 with the valid bit on",
+    "010 with the valid bit on",
+    "101 with the valid bit on",
+    "101 with the valid bit off"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The highest active input is 5, which is 101 in binary. At least one input is on, so the valid bit is on."
+  },
+  {
+   "topic": "synchronous-counter-design",
+   "type": "one",
+   "q": "A counter built from T flip-flops must go from state 011 to state 100. Which inputs T2 T1 T0 are needed?",
+   "options": [
+    "100",
+    "011",
+    "000",
+    "111"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A T flip-flop needs T = 1 when its bit changes. All three bits change from 011 to 100, so all inputs are 1."
+  },
+  {
+   "topic": "synchronous-counter-design",
+   "type": "number",
+   "q": "A synchronous counter must cycle through 20 states. With the fewest flip-flops, how many bit patterns are left unused?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "Four flip-flops give only 16 patterns, so 5 are needed. They give 32 patterns, and 32 - 20 = 12 are unused."
+  },
+  {
+   "topic": "finite-state-machine-design",
+   "type": "number",
+   "q": "A controller has 12 states. How many more flip-flops does one-hot encoding use than the smallest binary encoding?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "One-hot uses one flip-flop per state, which is 12. Binary needs 4, because 2^4 = 16 is at least 12. The difference is 8."
+  },
+  {
+   "topic": "finite-state-machine-design",
+   "type": "one",
+   "q": "An output must change in the same clock cycle as the input that causes it. Which design allows this?",
+   "options": [
+    "A Mealy machine, because its output depends on the present input",
+    "A Moore machine, because its output depends only on the state",
+    "A Moore machine with one-hot encoding",
+    "Any machine with a synchronous reset"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A Moore output can change only after the state changes at a clock edge. A Mealy output uses the input directly."
+  },
+  {
+   "topic": "setup-hold-timing",
+   "type": "number",
+   "q": "A path has a clock-to-output delay of 60 ps, a longest logic delay of 280 ps, a setup time of 40 ps, and clock skew of 20 ps. What is the highest clock rate in GHz?",
+   "answer": [
+    2.49,
+    2.51
+   ],
+   "solution": "The period must be at least 60 + 280 + 40 + 20 = 400 ps. The rate is 1 / 400 ps = 2.5 GHz."
+  },
+  {
+   "topic": "setup-hold-timing",
+   "type": "one",
+   "q": "A chip fails because of a hold violation on a short path. What repairs it?",
+   "options": [
+    "Lowering the clock frequency",
+    "Adding delay to the short path",
+    "Shortening the longest logic path",
+    "Raising the clock frequency"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The hold rule compares the shortest delay with the hold time and skew. The clock period does not appear in it, so only extra delay in the short path helps."
+  },
+  {
+   "topic": "circuit-hazards",
+   "type": "one",
+   "q": "Which extra term removes the static-1 hazard from F = XY + X'Z?",
+   "options": [
+    "XZ",
+    "X'Y",
+    "YZ",
+    "XYZ"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The hazard occurs when Y = Z = 1 and X changes. The consensus term YZ stays 1 during that change and does not alter the function."
+  },
+  {
+   "topic": "circuit-hazards",
+   "type": "one",
+   "q": "Why do short glitches in the logic between two flip-flops usually cause no error?",
+   "options": [
+    "The flip-flop averages its input over the whole period",
+    "Glitches occur only in circuits without a clock",
+    "A glitch never reaches the last gate",
+    "The flip-flop samples only at the clock edge, after the glitch has ended"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "If the period meets the setup rule, the logic has settled before the edge. Values between edges are not stored."
+  },
+  {
+   "topic": "programmable-logic",
+   "type": "number",
+   "q": "How many configuration bits does one 6-input lookup table store?",
+   "answer": [
+    64,
+    64
+   ],
+   "solution": "It stores one output bit for each input combination: 2^6 = 64."
+  },
+  {
+   "topic": "programmable-logic",
+   "type": "many",
+   "q": "Which statements about a typical SRAM-based FPGA are true?",
+   "options": [
+    "It must load its configuration again after a power loss",
+    "It runs the design file one line after another",
+    "Different parts of the design work at the same time",
+    "Its logic is fixed when the chip is made"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "SRAM loses its contents without power, so the configuration is reloaded. The configured cells form a real circuit, so all parts work in parallel."
+  },
+  {
+   "topic": "hardware-description-languages",
+   "type": "one",
+   "q": "In a clocked Verilog block, x = 1 and y = 2 before the edge. The block contains x <= y; y <= x; What are x and y afterward?",
+   "options": [
+    "x = 2, y = 1",
+    "x = 2, y = 2",
+    "x = 1, y = 1",
+    "x = 1, y = 2"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Non-blocking assignments read all right-hand sides first. Then both registers update, so the values swap."
+  },
+  {
+   "topic": "hardware-description-languages",
+   "type": "one",
+   "q": "A combinational block sets an output in the if branch but not in any else branch. What does synthesis usually create?",
+   "options": [
+    "An extra clock signal",
+    "A latch that keeps the old value",
+    "A testbench",
+    "A second copy of the if branch"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "When no branch assigns the output, it must keep its previous value. Keeping a value requires memory, so a latch appears."
+  },
+  {
+   "topic": "memory-devices",
+   "type": "number",
+   "q": "How many 32K x 8 chips are needed to build a 128K x 16 memory?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "Two chips side by side give 16 bits. 128K / 32K = 4 such rows are needed, so 2 * 4 = 8 chips."
+  },
+  {
+   "topic": "memory-devices",
+   "type": "one",
+   "q": "Why must DRAM be refreshed while SRAM need not be?",
+   "options": [
+    "DRAM uses more transistors for each cell",
+    "SRAM keeps its data without power",
+    "DRAM stores a bit as charge that leaks away",
+    "SRAM is read less often"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A DRAM bit is charge on a tiny capacitor, and it slowly leaks. An SRAM cell holds its state actively for as long as it has power."
+  }
+ ],
+ "links": {
+  "number-systems": [
+   {
+    "title": "Two's complement",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Two%27s_complement"
+   },
+   {
+    "title": "Signed Integers: 2's complement",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/signed-integers-2-s-complement-4-34-/"
+   }
+  ],
+  "floating-point": [
+   {
+    "title": "Floating-point arithmetic",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Floating-point_arithmetic"
+   },
+   {
+    "title": "Floating-Point Arithmetic: Issues and Limitations",
+    "site": "Python docs",
+    "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+   },
+   {
+    "title": "What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+    "site": "Oracle docs",
+    "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+   }
+  ],
+  "boolean-algebra": [
+   {
+    "title": "Boolean algebra",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Boolean_algebra"
+   },
+   {
+    "title": "Gates and Boolean Logic",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/gates-and-boolean-logic/"
+   }
+  ],
+  "logic-gates": [
+   {
+    "title": "Logic gate",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Logic_gate"
+   },
+   {
+    "title": "Gates and Boolean Logic",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/gates-and-boolean-logic/"
+   },
+   {
+    "title": "CMOS Gates",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/cmos-gates-3-40-/"
+   }
+  ],
+  "k-maps": [
+   {
+    "title": "Karnaugh map",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Karnaugh_map"
+   },
+   {
+    "title": "Karnaugh Maps",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/karnaugh-maps-10-57-/"
+   }
+  ],
+  "combinational-circuits": [
+   {
+    "title": "Combinational logic",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Combinational_logic"
+   },
+   {
+    "title": "Combinational Devices",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/combinational-devices-6-06-/"
+   },
+   {
+    "title": "Multiplexers",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/multiplexers-3-14-/"
+   }
+  ],
+  "flip-flops": [
+   {
+    "title": "Flip-flop (electronics)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+   },
+   {
+    "title": "D Latch",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/d-latch-6-12-/"
+   },
+   {
+    "title": "D Register",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/d-register-5-06-/"
+   }
+  ],
+  "sequential-circuits": [
+   {
+    "title": "Sequential logic",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sequential_logic"
+   },
+   {
+    "title": "Finite State Machines",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/finite-state-machines-5-56-/"
+   },
+   {
+    "title": "Digital State",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/digital-state-10-05-/"
+   }
+  ],
+  "counters-registers": [
+   {
+    "title": "Counter (digital)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Counter_(digital)"
+   },
+   {
+    "title": "D Register",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/d-register-5-06-/"
+   }
+  ],
+  "binary-multiplication": [
+   {
+    "title": "Binary multiplier",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Binary_multiplier"
+   },
+   {
+    "title": "Binary Multiplication",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/binary-multiplication-6-03-/"
+   },
+   {
+    "title": "Multiplier Tradeoffs",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/multiplier-tradeoffs-5-13-/"
+   }
+  ],
+  "logic-timing": [
+   {
+    "title": "Static timing analysis",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Static_timing_analysis"
+   },
+   {
+    "title": "Combinational Logic Timing",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/combinational-logic-timing/"
+   },
+   {
+    "title": "Sequential Circuit Timing",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/sequential-circuit-timing-6-52-/"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1226 @@
+{
+ "lessons": [
+  {
+   "slug": "js-first-program",
+   "section": "learn-javascript",
+   "title": "JavaScript: First Program and Where It Runs",
+   "summary": "Run JavaScript in a browser or in Node.js, and know what each place provides.",
+   "level": "beginner",
+   "prereqs": [
+    "what-is-programming"
+   ],
+   "related": [
+    "javascript",
+    "js-values-types",
+    "python-first-program"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "JavaScript is a language that runs inside a host program. The core language, standardized as ECMAScript, defines values, functions, and objects. The host adds the rest: a browser provides the page and clicks, and Node.js provides files and servers.",
+   "why": "Knowing which features come from the language and which from the host tells you why some code works in a browser but fails in Node.js, or the other way around.",
+   "mental": "The language is an engine, and the host is the vehicle around it. The same engine can power a car or a boat, but only one of them has wheels.",
+   "points": [
+    "In a page, load a file with a script element. In a terminal, run node followed by the file name.",
+    "console.log prints to the browser console or to the terminal.",
+    "A plain script element stops the parser while it loads and runs. defer waits until the page is parsed.",
+    "Module scripts, with type=\"module\", are deferred by default.",
+    "document exists only in browsers. process exists in Node.js but not in browsers.",
+    "Statements can end with a semicolon. If you leave it out, the language adds one by fixed rules, which can surprise you.",
+    "Blocks use curly braces. Indentation is only for people."
+   ],
+   "steps": [
+    "The constant name holds a piece of text.",
+    "The loop variable starts at one and goes up to three.",
+    "Each pass builds a line with a template string and prints it.",
+    "After the loop, the code asks whether a document exists.",
+    "In Node.js there is none, so the host name becomes Node.js or similar.",
+    "The last line prints that host name."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "A greeting, a loop, and a host check",
+    "code": "// Run with: node hello.mjs\n// Or paste it into the console of a browser.\nconst name = \"Sam\";\n\nfor (let i = 1; i <= 3; i++) {\n  console.log(`${i}. Hello, ${name}!`);\n}\n\nconst inBrowser = typeof document !== \"undefined\";\nconst host = inBrowser ? \"a browser\" : \"Node.js or similar\";\nconsole.log(\"Running in\", host);\n\n// Expected output:\n// 1. Hello, Sam!\n// 2. Hello, Sam!\n// 3. Hello, Sam!\n// Running in Node.js or similar"
+   },
+   "usage": [
+    "Making web pages respond to clicks, typing, and new data.",
+    "Writing servers and command-line tools with Node.js."
+   ],
+   "mistakes": [
+    "Using document in Node.js. It throws a ReferenceError because the page belongs to the browser.",
+    "Running a plain script in the head that looks for elements not parsed yet. Use defer or a module.",
+    "Putting a line break right after return. The function then returns undefined."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between JavaScript and ECMAScript?",
+     "a": "ECMAScript is the language standard. JavaScript is the language as built into browsers and other hosts, which also add their own features.",
+     "level": "beginner"
+    },
+    {
+     "q": "What do defer and async do on a script element?",
+     "a": "Both download in parallel with parsing. defer runs scripts in order after parsing. async runs each one as soon as it arrives, in any order.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does typeof document work in Node.js while document alone throws?",
+     "a": "typeof on an undeclared name gives \"undefined\". Reading an undeclared name throws a ReferenceError.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "js-values-types",
+   "section": "learn-javascript",
+   "title": "JavaScript: Values, Types, and Coercion",
+   "summary": "The seven primitive types, objects, and how values change type on their own.",
+   "level": "beginner",
+   "prereqs": [
+    "js-first-program"
+   ],
+   "related": [
+    "js-scope",
+    "python-types-and-names",
+    "ts-basic-types"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "JavaScript has seven primitive types: string, number, bigint, boolean, undefined, symbol, and null. Everything else is an object, including arrays and functions. Operators may convert values to another type without asking, which is called coercion.",
+   "why": "Form fields and network data often arrive as strings. Without knowing the conversion rules, you get \"12\" instead of 3 and no error to warn you.",
+   "mental": "Coercion is an over-helpful clerk who reshapes any form to fit the slot, even when the result makes no sense.",
+   "points": [
+    "+ joins text if either side is a string after conversion. -, *, and / always do arithmetic.",
+    "=== compares without converting types. == converts first, by complex rules. Prefer ===.",
+    "Falsy values include false, 0, -0, 0n, \"\", null, undefined, and NaN. Empty arrays and objects are truthy.",
+    "NaN is not equal to anything, even itself. Test with Number.isNaN.",
+    "undefined means a value is missing. null is usually set on purpose to mean \"no object\".",
+    "typeof null gives \"object\", an old quirk that will not change.",
+    "Numbers are 64-bit floating point. Integers are exact only up to 2 to the power 53, minus 1. BigInt has no such limit."
+   ],
+   "steps": [
+    "Plus sees a string, so it joins one and two as text.",
+    "Minus has no text meaning, so both sides become numbers.",
+    "Number converts the form text on purpose, and the sum is correct.",
+    "Strict equality rejects a number and a string, while loose equality converts and accepts them.",
+    "The next line shows the type names of null, an array, and a function.",
+    "NaN is compared with itself and gives false.",
+    "The final line shows that the or operator replaces zero, while double question mark keeps it."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "Coercion on purpose and by accident",
+    "code": "console.log(\"1\" + 2);\nconsole.log(\"5\" - 2);\n\nconst fromForm = \"12\";\nconsole.log(Number(fromForm) + 3);\n\nconsole.log(1 === \"1\", 1 == \"1\");\nconsole.log(typeof null, typeof [], typeof (() => 1));\n\nconst bad = Number(\"abc\");\nconsole.log(bad, bad === bad, Number.isNaN(bad));\n\nconsole.log(Boolean(\"\"), Boolean(\"0\"), Boolean([]));\nconsole.log(0.1 + 0.2 === 0.3);\n\nconst volume = 0;\nconsole.log(volume || 50, volume ?? 50);\n\n// Expected output:\n// 12\n// 3\n// 15\n// false true\n// object object function\n// NaN false true\n// false true true\n// false\n// 50 0"
+   },
+   "usage": [
+    "Converting form input with Number and checking the result before using it.",
+    "Giving a default with ?? while still accepting 0 and the empty string."
+   ],
+   "mistakes": [
+    "Adding a form value to a number without converting it first.",
+    "Testing if (value) when 0 or \"\" is a valid value.",
+    "Mixing BigInt and Number in arithmetic. It throws a TypeError."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between == and ===?",
+     "a": "=== is false when the types differ. == may convert the operands first, so 1 == \"1\" is true.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between null and undefined?",
+     "a": "undefined is the default for something missing, such as an unset variable or property. null is a value a programmer assigns to say there is nothing.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do || and ?? differ?",
+     "a": "|| uses the right side for any falsy left side. ?? uses it only when the left side is null or undefined.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "js-scope",
+   "section": "learn-javascript",
+   "title": "JavaScript: Scope, let, and const",
+   "summary": "Where a name can be seen, and why let and const are safer than var.",
+   "level": "beginner",
+   "prereqs": [
+    "js-values-types",
+    "variables"
+   ],
+   "related": [
+    "js-functions-closures"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "Scope is the part of a program where a name can be used. let and const belong to the nearest block, while var belongs to the whole function. A let or const name exists from the start of its block, but using it before its declaration runs throws an error. That waiting period is called the temporal dead zone.",
+   "why": "Block scope stops a loop counter or a helper value from leaking into other code. Understanding it also explains a famous bug in which every callback prints the same number.",
+   "mental": "Scopes are rooms inside rooms with one-way glass. From an inner room you can see out, but nobody outside can see in.",
+   "points": [
+    "Use const by default, and let when the name must be reassigned.",
+    "const stops reassignment only. The object it refers to can still change.",
+    "var is hoisted and starts as undefined, so early use gives no error, only a wrong value.",
+    "A for loop with let makes a new variable for each pass. With var, all passes share one.",
+    "An inner name hides an outer name with the same spelling. This is called shadowing.",
+    "Declaring the same let name twice in one scope is a SyntaxError.",
+    "At the top level of a classic script, var creates a property on the global object. let and const do not."
+   ],
+   "steps": [
+    "The outer level is one, and the block makes its own level of two.",
+    "Inside the block the inner name wins, and outside the outer value is unchanged.",
+    "The settings object is constant, but its property can be changed.",
+    "The first loop uses var, so all three functions share one counter.",
+    "By the time they run, that counter is three.",
+    "The second loop uses let, so each function keeps its own number.",
+    "Reading late before its declaration throws a ReferenceError, which is caught."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "Blocks, loops, and the dead zone",
+    "code": "let level = 1;\n{\n  let level = 2;\n  console.log(\"inside:\", level);\n}\nconsole.log(\"outside:\", level);\n\nconst settings = { dark: false };\nsettings.dark = true;          // allowed: same object\nconsole.log(settings);\n\nconst withVar = [];\nfor (var i = 0; i < 3; i++) withVar.push(() => i);\nconsole.log(withVar.map((f) => f()));\n\nconst withLet = [];\nfor (let j = 0; j < 3; j++) withLet.push(() => j);\nconsole.log(withLet.map((f) => f()));\n\ntry {\n  console.log(late);\n  let late = 5;\n} catch (error) {\n  console.log(error.name);\n}\n\n// Expected output:\n// inside: 2\n// outside: 1\n// { dark: true }\n// [ 3, 3, 3 ]\n// [ 0, 1, 2 ]\n// ReferenceError"
+   },
+   "usage": [
+    "Keeping loop variables and temporary values out of the rest of a file.",
+    "Creating one event handler per item in a loop, each with its own item."
+   ],
+   "mistakes": [
+    "Expecting const to freeze an object. Use Object.freeze for a shallow freeze.",
+    "Declaring a variable inside an if block and using it after the block.",
+    "Assigning to a name that was never declared. Strict mode throws, but old scripts create a global."
+   ],
+   "interview": [
+    {
+     "q": "What is the temporal dead zone?",
+     "a": "It is the time from the start of a block until a let, const, or class declaration in it runs. Reading the name in that time throws a ReferenceError.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is hoisting?",
+     "a": "Declarations take effect for their whole scope before any code runs. A var starts as undefined, a function declaration is ready to call, and let and const cannot be used yet.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does const make a value immutable?",
+     "a": "No. It only prevents the name from being assigned again. The contents of an object or array can still change.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "js-functions-closures",
+   "section": "learn-javascript",
+   "title": "JavaScript: Functions and Closures",
+   "summary": "Functions are values, and they remember the variables around the place they were created.",
+   "level": "intermediate",
+   "prereqs": [
+    "js-scope",
+    "functions"
+   ],
+   "related": [
+    "js-arrays",
+    "python-decorators",
+    "js-this-classes",
+    "js-iterators-generators"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "A function in JavaScript is a value that you can store, pass, and return. A closure is a function together with the variables it can see from the place where it was written. Those variables stay alive as long as the function does, even after the outer function has returned.",
+   "why": "Closures are behind event handlers, private state, and most callbacks. They let you create functions that carry their own data without a class.",
+   "mental": "A closure is a hiker with a backpack. The outer function is the house where the backpack was packed. The hiker leaves home but keeps what is inside.",
+   "points": [
+    "Three common forms: function declarations, function expressions, and arrow functions.",
+    "An arrow function with an expression body returns that value without the word return.",
+    "Missing arguments are undefined, and extra arguments are ignored.",
+    "Default values are evaluated at each call, unlike in Python.",
+    "A closure holds the variable itself, not a copy, so later changes are visible.",
+    "Each call of the outer function creates a new set of variables.",
+    "Rest parameters, written ...args, collect extra arguments into a real array."
+   ],
+   "steps": [
+    "The first call to makeCounter creates a count of zero and returns two functions.",
+    "The second call creates a separate count.",
+    "Counter a is raised twice, and counter b once.",
+    "The values show that the two counts do not affect each other.",
+    "The count itself cannot be reached from outside.",
+    "The once function wraps setup and remembers that it already ran.",
+    "The second call returns the saved result, so setup prints only one time."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "Private counters and a run-once wrapper",
+    "code": "function makeCounter(step = 1) {\n  let count = 0;\n  return {\n    up: () => (count += step),\n    value: () => count,\n  };\n}\n\nconst a = makeCounter();\nconst b = makeCounter(10);\na.up();\na.up();\nb.up();\nconsole.log(a.value(), b.value(), a.count);\n\nfunction once(fn) {\n  let done = false;\n  let result;\n  return (...args) => {\n    if (!done) result = fn(...args);\n    done = true;\n    return result;\n  };\n}\n\nconst setup = once((name) => {\n  console.log(\"setting up\", name);\n  return name.length;\n});\nconsole.log(setup(\"cache\"), setup(\"other\"));\n\n// Expected output:\n// 2 10 undefined\n// setting up cache\n// 5 5"
+   },
+   "usage": [
+    "Event handlers that remember which item they belong to.",
+    "Hiding state that other code must not change directly."
+   ],
+   "mistakes": [
+    "Writing () => { total: 1 } to return an object. The braces are read as a block. Use () => ({ total: 1 }).",
+    "Passing handler() instead of handler as a callback. That calls it at once and passes its result.",
+    "Keeping a large object alive by accident because a long-lived closure still uses it."
+   ],
+   "interview": [
+    {
+     "q": "What is a closure?",
+     "a": "A function plus the variables in scope where it was created. The function can use them even after the outer function has returned.",
+     "level": "beginner"
+    },
+    {
+     "q": "Does a closure copy the variables it uses?",
+     "a": "No. It keeps the variables themselves, so every closure over the same variable sees the latest value.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do arrow functions differ from regular functions?",
+     "a": "Arrow functions have no this, arguments, or prototype of their own, and they cannot be called with new.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "js-objects-prototypes",
+   "section": "learn-javascript",
+   "title": "JavaScript: Objects and Prototypes",
+   "summary": "Objects hold named properties and borrow missing ones through the prototype chain.",
+   "level": "intermediate",
+   "prereqs": [
+    "js-functions-closures"
+   ],
+   "related": [
+    "js-this-classes",
+    "inheritance",
+    "python-dicts-sets"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "An object is a collection of properties, each with a string or symbol key. Every object also has a hidden link to another object or to null, called its prototype. When a property is not found on the object itself, JavaScript looks on the prototype, then on the prototype's prototype, until the chain ends.",
+   "why": "This lookup is how all arrays share one map method and how classes work underneath. It also explains why an object can seem to have properties you never gave it.",
+   "mental": "Looking for a property is like asking for a tool. If it is not in your own box, you ask your mentor, who may ask their mentor, until someone has it or nobody is left.",
+   "points": [
+    "Read a property with obj.name, or with obj[key] when the key is in a variable.",
+    "A missing property gives undefined. Reading a property of undefined or null throws a TypeError.",
+    "obj?.a?.b stops and gives undefined if a link is null or undefined.",
+    "Assigning a normal data property puts it on the object itself and hides one on the prototype.",
+    "Object.hasOwn checks the object alone. The in operator checks the whole chain.",
+    "{ ...a, ...b } makes a shallow copy. Later values win, and nested objects are shared.",
+    "Object keys are strings or symbols. Use a Map for keys of any type."
+   ],
+   "steps": [
+    "The animal object has a legs property and a describe method.",
+    "The bird object is created with animal as its prototype.",
+    "Bird gets its own name and its own legs value of two.",
+    "Calling describe finds the method on animal, but reads the values from bird.",
+    "The own-property check is false for describe, while the in check is true.",
+    "Deleting the bird's legs uncovers the four from the prototype.",
+    "The copy shares its nested object, so changing it affects the original."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "Follow the chain, then copy an object",
+    "code": "const animal = {\n  legs: 4,\n  describe() {\n    return `${this.name} has ${this.legs} legs`;\n  },\n};\n\nconst bird = Object.create(animal);\nbird.name = \"Robin\";\nbird.legs = 2;\n\nconsole.log(bird.describe());\nconsole.log(Object.hasOwn(bird, \"describe\"), \"describe\" in bird);\n\ndelete bird.legs;\nconsole.log(bird.describe());\nconsole.log(Object.getPrototypeOf(bird) === animal);\n\nconst original = { id: 1, tags: [\"a\"] };\nconst copy = { ...original, id: 2 };\ncopy.tags.push(\"b\");\nconsole.log(original, copy);\nconsole.log(copy.owner?.email);\n\n// Expected output:\n// Robin has 2 legs\n// false true\n// Robin has 4 legs\n// true\n// { id: 1, tags: [ 'a', 'b' ] } { id: 2, tags: [ 'a', 'b' ] }\n// undefined"
+   },
+   "usage": [
+    "Settings objects merged from defaults and user choices.",
+    "Reading optional fields safely in data that came from a server."
+   ],
+   "mistakes": [
+    "Expecting a spread copy to copy nested objects. Use structuredClone for a deep copy of plain data.",
+    "Comparing two objects with ===. It checks whether they are the same object, not whether they look alike.",
+    "Adding methods to Array.prototype or Object.prototype. Every piece of code in the program is affected."
+   ],
+   "interview": [
+    {
+     "q": "What is the prototype chain?",
+     "a": "It is the series of linked objects that JavaScript searches for a property. It normally ends at Object.prototype, whose own prototype is null.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between __proto__ and prototype?",
+     "a": "An object's hidden prototype link can be reached through the __proto__ accessor. The prototype property belongs to functions and becomes that link for objects made with new.",
+     "level": "advanced"
+    },
+    {
+     "q": "When is a Map better than an object?",
+     "a": "When keys are not strings, when entries are added and removed often, or when you need the size and easy looping.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "js-arrays",
+   "section": "learn-javascript",
+   "title": "JavaScript: Arrays and Iteration",
+   "summary": "Transform lists with map, filter, and reduce, and know which methods change the array.",
+   "level": "beginner",
+   "prereqs": [
+    "js-values-types",
+    "js-scope",
+    "functions"
+   ],
+   "related": [
+    "arrays",
+    "js-iterators-generators",
+    "python-lists-tuples"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "An array is an ordered, resizable list with indexes from zero. Methods such as map, filter, and reduce take a function and build a result, so you rarely need to manage an index yourself. Some methods change the array in place, and others return a new one.",
+   "why": "Most application code turns one list into another. Choosing the right method makes the intent clear, and knowing which ones mutate prevents hidden side effects.",
+   "mental": "map is a stamping machine: one item in, one item out. filter is a sieve. reduce is a snowball that gathers everything into one.",
+   "points": [
+    "map returns an array of the same length. filter keeps the items that pass a test.",
+    "find returns the first match or undefined. some and every return a boolean.",
+    "push, pop, splice, sort, and reverse change the array itself.",
+    "toSorted, toReversed, and with return a changed copy.",
+    "By default, sort compares items as text, so 10 comes before 9. Pass (a, b) => a - b for numbers.",
+    "for...of gives values. for...in gives keys as strings and is not meant for arrays.",
+    "Copies made with slice or spread are shallow."
+   ],
+   "steps": [
+    "Filter keeps the items that are in stock.",
+    "Map takes only the name of each of those items.",
+    "Reduce starts at zero and adds price times quantity for every item.",
+    "The sorted copy puts the most expensive item first, and the original order stays.",
+    "The default sort treats numbers as text and gives an odd order.",
+    "The compare function fixes it.",
+    "The for loop walks through pairs of index and name."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "From raw items to useful results",
+    "code": "const items = [\n  { name: \"lamp\", price: 30, qty: 2 },\n  { name: \"desk\", price: 120, qty: 0 },\n  { name: \"chair\", price: 45, qty: 4 },\n];\n\nconst inStock = items.filter((item) => item.qty > 0);\nconst names = inStock.map((item) => item.name);\nconsole.log(names);\n\nconst value = items.reduce((sum, item) => sum + item.price * item.qty, 0);\nconsole.log(\"stock value:\", value);\n\nconst byPrice = items.toSorted((a, b) => b.price - a.price);\nconsole.log(byPrice[0].name, items[0].name);\n\nconsole.log([10, 9, 1].sort());\nconsole.log([10, 9, 1].sort((a, b) => a - b));\n\nfor (const [index, name] of names.entries()) {\n  console.log(index, name);\n}\n\n// Expected output:\n// [ 'lamp', 'chair' ]\n// stock value: 240\n// desk lamp\n// [ 1, 10, 9 ]\n// [ 1, 9, 10 ]\n// 0 lamp\n// 1 chair"
+   },
+   "usage": [
+    "Turning server data into rows, options, or chart points.",
+    "Totals, averages, and grouped counts with reduce."
+   ],
+   "mistakes": [
+    "Sorting numbers with no compare function.",
+    "Using map only for its side effects. Use forEach or for...of when you do not need the new array.",
+    "Calling reduce on an empty array without a start value. It throws a TypeError."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between map and forEach?",
+     "a": "map returns a new array of results. forEach returns undefined and is used only for its side effects.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between slice and splice?",
+     "a": "slice returns a copy of a part and leaves the array alone. splice removes or inserts items in the array itself.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can you stop forEach early?",
+     "a": "Not without throwing an error. Use for...of with break, or some, every, or find, which stop on their own.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "js-iterators-generators",
+   "section": "learn-javascript",
+   "title": "JavaScript: Iterators and Generators",
+   "summary": "The small protocol behind for...of and spread, and functions that can pause.",
+   "level": "intermediate",
+   "prereqs": [
+    "js-arrays",
+    "js-objects-prototypes"
+   ],
+   "related": [
+    "python-comprehensions-generators",
+    "js-promises-async"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "An object is iterable if it has a method under the key Symbol.iterator that returns an iterator. An iterator has a next method that returns an object with value and done. A generator function, written with a star, builds such an object for you and pauses at each yield.",
+   "why": "One protocol lets for...of, spread, destructuring, Map, Set, and Array.from work with any data source, including your own types and endless sequences.",
+   "mental": "An iterator is a candy dispenser. Each press of next gives one candy, and at some point it says it is empty.",
+   "points": [
+    "Arrays, strings, Maps, and Sets are iterable. Plain objects are not.",
+    "Loop over a plain object with Object.keys, Object.values, or Object.entries.",
+    "for...of ignores the value that comes together with done: true.",
+    "Generators are lazy. Code inside runs only when a value is requested.",
+    "yield* passes on every value of another iterable.",
+    "Leaving a for...of loop early lets the generator run its finally block.",
+    "A generator object can be used only once."
+   ],
+   "steps": [
+    "The range object gets a generator method under the iterator key.",
+    "Spread asks it for values until it is done and collects them.",
+    "Destructuring takes just the first two values.",
+    "The naturals generator could run forever.",
+    "The take function passes on a value and stops after four.",
+    "Calling next by hand shows the value and the done flag.",
+    "A plain object is not iterable, so its entries are used instead."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "An iterable object and an endless generator",
+    "code": "const range = {\n  from: 1,\n  to: 5,\n  *[Symbol.iterator]() {\n    for (let n = this.from; n <= this.to; n++) yield n;\n  },\n};\nconsole.log([...range]);\nconst [first, second] = range;\nconsole.log(first, second);\n\nfunction* naturals() {\n  let n = 1;\n  while (true) yield n++;\n}\n\nfunction* take(count, source) {\n  if (count <= 0) return;\n  for (const value of source) {\n    yield value;\n    if (--count === 0) return;\n  }\n}\nconsole.log([...take(4, naturals())]);\nconst steps = take(1, \"xyz\");\nconsole.log(steps.next(), steps.next());\n\nfor (const [key, value] of Object.entries({ size: 7 })) console.log(key, value);\n\n// Expected output:\n// [ 1, 2, 3, 4, 5 ]\n// 1 2\n// [ 1, 2, 3, 4 ]\n// { value: 'x', done: false } { value: undefined, done: true }\n// size 7"
+   },
+   "usage": [
+    "Reading pages of results one by one, without loading them all first.",
+    "Letting your own collection work with for...of and spread."
+   ],
+   "mistakes": [
+    "Using for...of on a plain object. It throws a TypeError because the object is not iterable.",
+    "Spreading an endless generator. The program never finishes.",
+    "Expecting the return value of a generator to appear in a for...of loop."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between an iterable and an iterator?",
+     "a": "An iterable can produce an iterator through Symbol.iterator. An iterator produces values through next. Generator objects are both.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does next return?",
+     "a": "An object with two properties: value, and done, which is true when the sequence has ended.",
+     "level": "beginner"
+    },
+    {
+     "q": "What can you pass to next on a generator?",
+     "a": "A value that becomes the result of the paused yield expression. The value passed to the first next call is ignored.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "js-this-classes",
+   "section": "learn-javascript",
+   "title": "JavaScript: this and Classes",
+   "summary": "How a call decides the value of this, and how classes build on prototypes.",
+   "level": "intermediate",
+   "prereqs": [
+    "js-objects-prototypes"
+   ],
+   "related": [
+    "python-classes",
+    "ts-classes-modules"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "In a regular function, this depends on how the function is called, not on where it was written. In obj.method(), it is obj. A class is a tidy way to create objects that share methods through a prototype. It also supports fields, private names, getters, static members, and inheritance.",
+   "why": "Losing this is one of the most common errors in callbacks. Once you know the call rule, you can see the problem at a glance and pick the right fix.",
+   "mental": "this is like the word \"here\". Its meaning depends on where you are standing when you say it. An arrow function is a letter that keeps the address where it was written.",
+   "points": [
+    "A plain call such as fn() gives undefined for this in strict mode. Classes and modules are always strict.",
+    "Arrow functions have no this of their own. They use the one around them.",
+    "bind returns a function with a fixed this. call and apply set it for a single call.",
+    "Methods live on the prototype and are shared. Fields are created on each instance.",
+    "A name that starts with # is private to the class body and is enforced by the language.",
+    "A subclass constructor must call super() before it uses this.",
+    "Static members belong to the class itself, not to its instances."
+   ],
+   "steps": [
+    "A savings account is created, and super sets the owner first.",
+    "The deposit method changes the private balance and returns this, so calls can be chained.",
+    "The getter reads the private balance like a normal property.",
+    "The method is copied into a variable, so its link to the object is lost.",
+    "The plain call fails, because this is undefined.",
+    "The bound copy and the arrow function both keep the object and work.",
+    "The last line shows that methods live on the prototype."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "An account class and a lost this",
+    "code": "class Account {\n  #balance = 0;\n  constructor(owner) {\n    this.owner = owner;\n  }\n  deposit(amount) {\n    this.#balance += amount;\n    return this;\n  }\n  get balance() {\n    return this.#balance;\n  }\n}\n\nclass Savings extends Account {\n  constructor(owner, rate) {\n    super(owner);\n    this.rate = rate;\n  }\n  addInterest = () => this.deposit(this.balance * this.rate);\n}\n\nconst acc = new Savings(\"Kim\", 0.5).deposit(100);\nconsole.log(acc.owner, acc.balance);\n\nconst loose = acc.deposit;\ntry { loose(5); } catch (e) { console.log(e.name); }\nloose.bind(acc)(5);\n[1].forEach(acc.addInterest);\nconsole.log(acc.balance, Object.hasOwn(acc, \"deposit\"));\n\n// Expected output:\n// Kim 100\n// TypeError\n// 157.5 false"
+   },
+   "usage": [
+    "Modeling parts of an interface or a game that keep their own state.",
+    "Extending Error to create your own error types."
+   ],
+   "mistakes": [
+    "Passing obj.method as a callback. Use () => obj.method() or bind.",
+    "Using an arrow function as a method in an object literal. Its this is not the object.",
+    "Reading this in a subclass constructor before super(). It throws a ReferenceError."
+   ],
+   "interview": [
+    {
+     "q": "How is the value of this decided?",
+     "a": "For a regular function, by the call: the object before the dot, the new object with new, or the value given by call, apply, or bind. Arrow functions take it from the code around them.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Are JavaScript classes just functions?",
+     "a": "A class is a kind of function that uses prototypes. It adds rules of its own, such as needing new, strict mode, and private names.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the cost of an arrow function as a class field?",
+     "a": "Each instance gets its own copy, which uses more memory than a shared prototype method. In return, it keeps this when passed around.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "js-promises-async",
+   "section": "learn-javascript",
+   "title": "JavaScript: Promises and async/await",
+   "summary": "Handle results that arrive later without blocking, and predict the order things run.",
+   "level": "advanced",
+   "prereqs": [
+    "js-functions-closures"
+   ],
+   "related": [
+    "python-typing-asyncio",
+    "js-errors"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "A promise is an object that stands for a result that is not ready yet. It starts as pending and settles once, as either fulfilled or rejected. An async function always returns a promise, and await pauses that function until a promise settles while other code keeps running.",
+   "why": "Network calls, timers, and files all finish later. JavaScript normally runs your code on one thread, so waiting must not block it, or the whole page freezes.",
+   "mental": "A promise is the buzzer a restaurant hands you. You can sit down and talk. It goes off once, either with your food or with bad news.",
+   "points": [
+    "Code runs to completion first. Only then are waiting callbacks taken from the queues.",
+    "Promise callbacks, called microtasks, run before the next timer callback.",
+    "An async function runs normally up to its first await.",
+    "A rejected promise acts like a thrown error at the await, so try and catch work.",
+    "Promise.all waits for every promise and rejects as soon as one rejects.",
+    "Promise.allSettled reports every result, good or bad. Promise.race follows the first to settle.",
+    "Awaits in a row run one after another. Start the work first, then await it together."
+   ],
+   "steps": [
+    "The script prints line one and sets a timer for later.",
+    "A promise callback is queued as a microtask.",
+    "Load is called and prints its first line at once, then waits.",
+    "The last normal line prints, and the main code is finished.",
+    "Microtasks run next, in the order they were queued.",
+    "The timer callback runs after them.",
+    "The final function starts two waits together and collects both results."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "Order of execution, then parallel waits",
+    "code": "const wait = (ms, value) =>\n  new Promise((resolve) => setTimeout(() => resolve(value), ms));\n\nconsole.log(\"1 script start\");\nsetTimeout(() => console.log(\"6 timer\"), 0);\nPromise.resolve().then(() => console.log(\"4 microtask\"));\n\nasync function load() {\n  console.log(\"2 load runs until await\");\n  await null;\n  console.log(\"5 load continues\");\n}\nload();\nconsole.log(\"3 script end\");\n\nasync function both() {\n  const results = await Promise.all([wait(60, \"slow\"), wait(30, \"fast\")]);\n  console.log(results);\n  try {\n    await Promise.reject(new Error(\"no network\"));\n  } catch (error) {\n    console.log(\"caught:\", error.message);\n  }\n}\nboth();\n\n// Expected output:\n// 1 script start\n// 2 load runs until await\n// 3 script end\n// 4 microtask\n// 5 load continues\n// 6 timer\n// [ 'slow', 'fast' ]\n// caught: no network"
+   },
+   "usage": [
+    "Loading several pieces of data at once for a page.",
+    "Server code that waits on databases and other services."
+   ],
+   "mistakes": [
+    "Forgetting await. You get a promise object instead of the value, and errors escape your try block.",
+    "Using await inside forEach. forEach does not wait. Use for...of, or map with Promise.all.",
+    "Leaving a rejection unhandled. Node.js ends the process by default."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a microtask and a task?",
+     "a": "Promise callbacks are microtasks. Timers and events are tasks. After each task, all waiting microtasks run before the next task.",
+     "level": "advanced"
+    },
+    {
+     "q": "Does await block the thread?",
+     "a": "No. It pauses only the async function it is in. Other code can run until the promise settles.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When would you use allSettled instead of all?",
+     "a": "When you want every result even if some fail, such as sending many independent messages. all gives up at the first rejection.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "js-modules",
+   "section": "learn-javascript",
+   "title": "JavaScript: Modules",
+   "summary": "Split code into files with export and import, and load code only when it is needed.",
+   "level": "intermediate",
+   "prereqs": [
+    "js-scope",
+    "js-functions-closures"
+   ],
+   "related": [
+    "python-modules-venv",
+    "ts-classes-modules"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "A module is a file with its own scope. It shares only what it exports, and other files get those names with import. Each module runs once, and everyone who imports it shares the same copy. Imported names are live, read-only views of the exporter's variables.",
+   "why": "Modules replace long lists of script files that share global names. Tools can also see exactly what each file uses, which makes unused code easy to drop.",
+   "mental": "A module is a shop with a counter. Customers see only what is on the counter, everyone sees the same goods, and only the owner can change them.",
+   "points": [
+    "Named exports: export const x = 1, then import { x } from \"./file.js\". The names must match.",
+    "Default export: one per module. The importer picks the name and uses no braces.",
+    "Modules always run in strict mode, and this at the top level is undefined.",
+    "Static imports are resolved before the module's own code runs.",
+    "import() loads a module on demand and returns a promise.",
+    "In a browser, use type=\"module\" and serve the files over HTTP. Opening the page from disk does not work.",
+    "In Node.js, a file is an ES module if it ends in .mjs or if package.json has \"type\": \"module\"."
+   ],
+   "steps": [
+    "The source text holds a tiny module with a counter, a function, and a default export.",
+    "A data address lets us load that text as if it were a file.",
+    "The first import runs the module, which prints its loading line.",
+    "The second import returns the same module and prints nothing.",
+    "Calling increment changes the variable inside the module.",
+    "Reading count through the second import shows the new value.",
+    "Trying to assign to the imported name throws a TypeError."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "One module, loaded twice",
+    "code": "// In a real project this text would be a file named counter.js.\nconst source = `\n  console.log(\"counter module runs\");\n  export let count = 0;\n  export function increment() { count += 1; }\n  export default \"a small counter\";\n`;\nconst address = \"data:text/javascript,\" + encodeURIComponent(source);\n\nconst first = await import(address);\nconst second = await import(address);\nconsole.log(\"same module:\", first === second);\n\nfirst.increment();\nfirst.increment();\nconsole.log(\"live value:\", second.count);\n\nconst { default: title, increment } = first;\nconsole.log(title, typeof increment);\n\ntry {\n  first.count = 100;\n} catch (error) {\n  console.log(error.name);\n}\n\n// Expected output:\n// counter module runs\n// same module: true\n// live value: 2\n// a small counter function\n// TypeError"
+   },
+   "usage": [
+    "Splitting an app into files with clear edges.",
+    "Loading a heavy chart or editor only when the user opens it."
+   ],
+   "mistakes": [
+    "Mixing up import x and import { x }. The first asks for the default export.",
+    "Leaving out ./ or the file extension in a browser import. The browser cannot find the file.",
+    "Changing an imported variable directly. Export a function that changes it."
+   ],
+   "interview": [
+    {
+     "q": "What is a live binding?",
+     "a": "The importer sees the exporter's variable itself, not a copy. If the exporter changes it, the importer sees the new value.",
+     "level": "advanced"
+    },
+    {
+     "q": "How do ES modules differ from CommonJS?",
+     "a": "ES modules use import and export, which are resolved before the code runs. CommonJS uses require, a normal function that loads a file while the code is running.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many times does a module run if five files import it?",
+     "a": "Once. The result is stored, and all five share the same module.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "js-errors",
+   "section": "learn-javascript",
+   "title": "JavaScript: Errors",
+   "summary": "Throw useful errors, catch the ones you can handle, and always clean up.",
+   "level": "intermediate",
+   "prereqs": [
+    "js-this-classes",
+    "error-handling"
+   ],
+   "related": [
+    "js-promises-async",
+    "python-context-managers-errors"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-javascript"
+   ],
+   "what": "throw stops the current function and passes a value up through the callers until a catch block takes it. That value should be an Error object, which carries a name, a message, and usually a stack trace. A finally block runs whether or not an error happened.",
+   "why": "A clear error saves hours of searching. Catching only what you can handle keeps real bugs visible instead of leaving wrong data behind.",
+   "mental": "An error is a hot potato. Each caller either deals with it or lets it fly on to the next. finally is washing your hands afterward, no matter who caught it.",
+   "points": [
+    "Built-in types include TypeError, ReferenceError, RangeError, and SyntaxError.",
+    "catch receives every thrown value. Check it with instanceof and rethrow what you do not know.",
+    "Create your own type with class MyError extends Error, and set its name.",
+    "Pass { cause: error } as the second argument to keep the original error.",
+    "finally runs before control leaves, even after return. A return inside finally wins over the others.",
+    "try catches errors in awaited promises, but not errors in callbacks that run later.",
+    "JavaScript allows throwing any value. Throw Error objects so that you keep the stack trace."
+   ],
+   "steps": [
+    "The first text is valid, so readAge returns thirty.",
+    "The finally block prints checked for every call.",
+    "The second text is broken, so JSON parse throws a SyntaxError.",
+    "The catch block wraps it in an InputError and keeps the cause.",
+    "The third text parses, but its age is negative, so a RangeError is thrown.",
+    "The outer code handles InputError and RangeError in different ways."
+   ],
+   "code": {
+    "lang": "javascript",
+    "title": "Wrap low-level errors and handle them by type",
+    "code": "class InputError extends Error {\n  name = \"InputError\";\n}\n\nfunction readAge(text) {\n  try {\n    const { age } = JSON.parse(text);\n    if (age < 0) throw new RangeError(\"age is negative\");\n    return age;\n  } catch (error) {\n    if (error instanceof SyntaxError) {\n      throw new InputError(\"not valid JSON\", { cause: error });\n    }\n    throw error;\n  } finally {\n    console.log(\"checked\");\n  }\n}\nfor (const text of ['{\"age\": 30}', \"{age\", '{\"age\": -1}']) {\n  try {\n    console.log(\"age:\", readAge(text));\n  } catch (error) {\n    if (error instanceof InputError) {\n      console.log(error.name, \"caused by\", error.cause.name);\n    } else console.log(\"other:\", error.message);\n  }\n}\n\n// Expected output:\n// checked\n// age: 30\n// checked\n// InputError caused by SyntaxError\n// checked\n// other: age is negative"
+   },
+   "usage": [
+    "Showing a helpful message for bad input while logging the technical cause.",
+    "Releasing a lock or hiding a loading spinner in finally."
+   ],
+   "mistakes": [
+    "Writing an empty catch block. The failure disappears and shows up later as wrong data.",
+    "Throwing a plain string. It has no stack trace and no type to check.",
+    "Wrapping setTimeout in try and expecting to catch errors from its callback."
+   ],
+   "interview": [
+    {
+     "q": "What does a finally block do when the try block returns?",
+     "a": "It runs before the function really returns. If finally has its own return, that value replaces the first one.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why rethrow an error?",
+     "a": "A catch block takes every error. Rethrowing the ones you do not understand lets a better place handle them and keeps bugs visible.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is Error.cause for?",
+     "a": "It links a new, more meaningful error to the original one, so logs can show both.",
+     "level": "intermediate"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "js-first-program",
+   "type": "one",
+   "q": "What does this program print?\n\nlet text = \"\";\nfor (let i = 3; i > 0; i--) {\n  text += i;\n}\nconsole.log(text + \"go\");",
+   "options": [
+    "6go",
+    "123go",
+    "321go",
+    "3210go"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "text starts as a string, so += joins the digits 3, 2, 1 instead of adding them. The loop stops before 0."
+  },
+  {
+   "topic": "js-first-program",
+   "type": "one",
+   "q": "What does this program print?\n\nfunction area() {\n  return\n    5 * 4;\n}\nconsole.log(area());",
+   "options": [
+    "undefined",
+    "20",
+    "null",
+    "5"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A line break after return ends the statement, so the function returns undefined. The expression on the next line is never reached."
+  },
+  {
+   "topic": "js-values-types",
+   "type": "one",
+   "q": "What does this program print?\n\nconsole.log(1 + 2 + \"3\" + 4);",
+   "options": [
+    "10",
+    "3334",
+    "334",
+    "1234"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Evaluation goes from left to right: 1 + 2 is 3, then \"3\" turns the rest into text."
+  },
+  {
+   "topic": "js-values-types",
+   "type": "one",
+   "q": "What does this program print?\n\nconsole.log(typeof null, null ?? \"a\", 0 ?? \"b\", 0 || \"c\");",
+   "options": [
+    "null a b c",
+    "object a b c",
+    "null null 0 c",
+    "object a 0 c"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "typeof null is \"object\". ?? replaces only null and undefined, so 0 stays. || replaces any falsy value, so the last one is \"c\"."
+  },
+  {
+   "topic": "js-scope",
+   "type": "one",
+   "q": "What does this program print?\n\nconst out = [];\nfor (var i = 0; i < 3; i++) {\n  out.push(() => i);\n}\nconsole.log(out.map((f) => f()).join(\" \"));",
+   "options": [
+    "0 1 2",
+    "1 2 3",
+    "3 3 3",
+    "2 2 2"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "var makes one i for the whole function or file. The functions run after the loop, when i is already 3."
+  },
+  {
+   "topic": "js-scope",
+   "type": "one",
+   "q": "What does this program print?\n\nvar a = \"outer\";\nfunction show() {\n  console.log(a);\n  var a = \"inner\";\n}\nshow();",
+   "options": [
+    "undefined",
+    "outer",
+    "inner",
+    "null"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The inner var is hoisted to the top of show, so it hides the outer a. It has no value yet when it is printed."
+  },
+  {
+   "topic": "js-functions-closures",
+   "type": "one",
+   "q": "What does this program print?\n\nfunction make() {\n  let n = 0;\n  return () => ++n;\n}\nconst p = make();\nconst q = make();\nconsole.log(p(), p(), q());",
+   "options": [
+    "1 2 3",
+    "1 2 1",
+    "1 1 1",
+    "0 1 0"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each call to make creates its own n. p raises its n to 1 and 2, while q starts from its own 0 and returns 1."
+  },
+  {
+   "topic": "js-functions-closures",
+   "type": "one",
+   "q": "What does this program print?\n\nlet rate = 2;\nconst scale = (x) => x * rate;\nrate = 5;\nconsole.log(scale(3), ((a, b = a + 1) => a + b)(4));",
+   "options": [
+    "6 9",
+    "6 NaN",
+    "15 8",
+    "15 9"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The closure uses the variable rate, which is 5 when scale runs. The default for b is worked out at the call, so b is 5 and the sum is 9."
+  },
+  {
+   "topic": "js-objects-prototypes",
+   "type": "one",
+   "q": "What does this program print?\n\nconst base = { x: 1 };\nconst child = Object.create(base);\nchild.x = 5;\nbase.x = 9;\ndelete child.x;\nconsole.log(child.x);",
+   "options": [
+    "undefined",
+    "9",
+    "5",
+    "1"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Deleting removes only the child's own x. The lookup then reaches base, whose x is now 9."
+  },
+  {
+   "topic": "js-objects-prototypes",
+   "type": "one",
+   "q": "What does this program print?\n\nconst a = { n: 1, inner: { n: 1 } };\nconst b = { ...a };\nb.n = 2;\nb.inner.n = 2;\nconsole.log(a.n, a.inner.n);",
+   "options": [
+    "1 1",
+    "2 2",
+    "1 2",
+    "2 1"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Spread copies the top level only. b has its own n, but both objects share the same inner object."
+  },
+  {
+   "topic": "js-arrays",
+   "type": "one",
+   "q": "What does this program print?\n\nconsole.log([\"7\", \"8\", \"9\"].map(parseInt).join(\" \"));",
+   "options": [
+    "7 NaN NaN",
+    "7 8 9",
+    "NaN NaN NaN",
+    "7 8 NaN"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "map also passes the index, which parseInt reads as the number base. Base 0 means automatic, so 7 works. Base 1 is not valid, and \"9\" is not a digit in base 2."
+  },
+  {
+   "topic": "js-arrays",
+   "type": "one",
+   "q": "What does this program print?\n\nconst a = [3, 20, 100];\nconst b = a.sort();\nconsole.log(a.join(), a === b);",
+   "options": [
+    "3,20,100 false",
+    "3,20,100 true",
+    "100,20,3 true",
+    "100,20,3 false"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Without a compare function, items are compared as text, so \"100\" comes before \"20\" and \"3\". sort changes the array in place and returns that same array."
+  },
+  {
+   "topic": "js-iterators-generators",
+   "type": "one",
+   "q": "What does this program print?\n\nfunction* g() {\n  yield 1;\n  yield 2;\n  return 3;\n}\nconsole.log([...g()].join(\" \"));",
+   "options": [
+    "1 2 3",
+    "1",
+    "1 2 undefined",
+    "1 2"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Spread collects values only while done is false. The returned 3 comes with done: true, so it is left out."
+  },
+  {
+   "topic": "js-iterators-generators",
+   "type": "one",
+   "q": "Why does this program stop with an error?\n\nconst prices = { tea: 3, cake: 5 };\nfor (const p of prices) {\n  console.log(p);\n}",
+   "options": [
+    "The loop variable must be declared with let",
+    "Plain objects are not iterable, so for...of cannot loop over them",
+    "The object is a constant, so it cannot be read in a loop",
+    "for...of works only on arrays with at least three items"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A plain object has no Symbol.iterator method. Use Object.values(prices) or Object.entries(prices) instead."
+  },
+  {
+   "topic": "js-this-classes",
+   "type": "one",
+   "q": "What does this program print?\n\nconst one = {\n  id: \"one\",\n  get() { return this.id; },\n};\nconst two = { id: \"two\", get: one.get };\nconsole.log(one.get(), two.get(), one.get.call({ id: \"x\" }));",
+   "options": [
+    "one two x",
+    "one one one",
+    "one one x",
+    "one two one"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "this is the object before the dot at the time of the call. call sets it directly for the last one."
+  },
+  {
+   "topic": "js-this-classes",
+   "type": "one",
+   "q": "This file is run as a module. Why does it stop with an error?\n\nclass Timer {\n  seconds = 0;\n  tick() { this.seconds++; }\n}\nconst t = new Timer();\nconst tick = t.tick;\ntick();",
+   "options": [
+    "seconds must be declared with let inside the class",
+    "A method cannot be stored in a constant",
+    "tick is called without an object, so this is undefined inside it",
+    "tick must return a value before it can be called"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Class code is strict, so a plain call gives undefined for this. Reading seconds from undefined throws a TypeError. Use t.tick.bind(t) or an arrow function."
+  },
+  {
+   "topic": "js-promises-async",
+   "type": "one",
+   "q": "In what order are the letters printed?\n\nconst out = [];\nsetTimeout(() => { out.push(\"D\"); console.log(out.join(\"\")); }, 0);\nPromise.resolve().then(() => out.push(\"C\"));\n(async () => {\n  out.push(\"A\");\n})();\nout.push(\"B\");",
+   "options": [
+    "BACD",
+    "ABDC",
+    "ACBD",
+    "ABCD"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "An async function runs at once until its first await, so A comes first. B is normal code. C is a microtask, and D is a timer callback, which runs last."
+  },
+  {
+   "topic": "js-promises-async",
+   "type": "one",
+   "q": "What does this program print?\n\nasync function f() {\n  return 1;\n}\nasync function main() {\n  const a = f();\n  const b = await f();\n  console.log(a instanceof Promise, b + 1);\n}\nmain();",
+   "options": [
+    "false 2",
+    "true 2",
+    "true NaN",
+    "false NaN"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "An async function always returns a promise, so a is a promise. await unwraps the second one, so b is 1."
+  },
+  {
+   "topic": "js-modules",
+   "type": "one",
+   "q": "What does this program print?\n\nconst code = \"export let n = 1; export const add = () => { n += 1; };\";\nconst url = \"data:text/javascript,\" + encodeURIComponent(code);\nconst a = await import(url);\nconst b = await import(url);\na.add();\nb.add();\nconsole.log(a.n, b.n);",
+   "options": [
+    "1 1",
+    "2 2",
+    "3 3",
+    "2 3"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The module is loaded once, so a and b are the same module. Both calls raise the same n, which goes from 1 to 3."
+  },
+  {
+   "topic": "js-modules",
+   "type": "many",
+   "q": "The file math.js contains the lines below. Which import lines work as intended in another module beside it?\n\nexport const pi = 3.14;\nexport default function area(r) {\n  return pi * r * r;\n}",
+   "options": [
+    "import pi from \"./math.js\"; to get the number",
+    "import circle, { pi } from \"./math.js\";",
+    "import { area } from \"./math.js\";",
+    "import { pi as p } from \"./math.js\";"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The default export takes any name without braces, and a named export can be renamed with as. The first line would get the function, not the number. area is only the default export, so asking for it by name fails."
+  },
+  {
+   "topic": "js-errors",
+   "type": "one",
+   "q": "What does this program print?\n\nfunction f() {\n  try {\n    return \"try\";\n  } finally {\n    return \"finally\";\n  }\n}\nconsole.log(f());",
+   "options": [
+    "try",
+    "try finally",
+    "finally",
+    "undefined"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "finally runs before the function leaves, and its own return replaces the earlier one. This is why you should avoid return in finally."
+  },
+  {
+   "topic": "js-errors",
+   "type": "one",
+   "q": "What does this program print?\n\nconst log = [];\ntry {\n  log.push(\"a\");\n  null.x;\n  log.push(\"b\");\n} catch (e) {\n  log.push(e instanceof TypeError);\n} finally {\n  log.push(\"c\");\n}\nconsole.log(log.join(\" \"));",
+   "options": [
+    "a true c",
+    "a b true c",
+    "a false c",
+    "a true"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Reading a property of null throws a TypeError, so \"b\" is skipped. The catch block adds true, and finally adds \"c\"."
+  }
+ ],
+ "links": {
+  "js-first-program": [
+   {
+    "title": "JavaScript Guide: Introduction",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+   },
+   {
+    "title": "The script element",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+   }
+  ],
+  "js-values-types": [
+   {
+    "title": "JavaScript data types and data structures",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+   },
+   {
+    "title": "Strict equality (===)",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality"
+   }
+  ],
+  "js-scope": [
+   {
+    "title": "let",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+   }
+  ],
+  "js-functions-closures": [
+   {
+    "title": "Closures",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+   }
+  ],
+  "js-objects-prototypes": [
+   {
+    "title": "Inheritance and the prototype chain",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+   }
+  ],
+  "js-arrays": [
+   {
+    "title": "Array",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+   }
+  ],
+  "js-iterators-generators": [
+   {
+    "title": "Iteration protocols",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols"
+   }
+  ],
+  "js-this-classes": [
+   {
+    "title": "this",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+   },
+   {
+    "title": "Classes",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes"
+   }
+  ],
+  "js-promises-async": [
+   {
+    "title": "Using promises",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+   },
+   {
+    "title": "async function",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+   }
+  ],
+  "js-modules": [
+   {
+    "title": "JavaScript modules",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+   },
+   {
+    "title": "ECMAScript specification: scripts and modules",
+    "site": "Ecma International",
+    "url": "https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html"
+   }
+  ],
+  "js-errors": [
+   {
+    "title": "try...catch",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch"
+   },
+   {
+    "title": "Error",
+    "site": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error"
+   }
+  ]
+ }
+}

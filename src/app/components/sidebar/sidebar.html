@@ -2,16 +2,17 @@
   <div class="sidebar__filter">
     <input
       class="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-fg shadow-[var(--shadow-border)] placeholder:text-subtle"
-      placeholder="Filter pages"
+      [placeholder]="text('lessons.filter')"
+      [attr.aria-label]="text('lessons.filter')"
       [value]="q()"
       (input)="q.set($any($event.target).value)"
     />
   </div>
-  <nav class="sidebar__nav scroll" aria-label="Library">
+  <nav class="sidebar__nav scroll" [attr.aria-label]="text('lessons')">
     @for (group of groups(); track group.id) {
-      <div class="mb-3">
+      <div>
         @if (group.showTitle) {
-          <p class="px-2 pt-3 pb-1 font-mono text-xs tracking-wider text-subtle uppercase">{{ group.title }}</p>
+          <p class="px-2 pt-3 pb-1 font-mono text-xs tracking-wider text-subtle uppercase">{{ subject(group.title) }}</p>
         }
         @for (b of group.blocks; track b.id) {
           <div>
@@ -20,6 +21,7 @@
                 type="button"
                 class="flex size-9 shrink-0 items-center justify-center rounded-md text-subtle hover:bg-surface-2 hover:text-fg"
                 [attr.aria-expanded]="b.open"
+                [attr.aria-label]="subject(b.label)"
                 (click)="toggle(b.id)"
               >
                 <span [class.rotate-90]="b.open" class="inline-flex transition-transform"><cs-icon name="chevron" /></span>
@@ -31,7 +33,7 @@
                 [class.text-fg]="current() === b.id"
                 (click)="navigated.emit()"
               >
-                <span class="min-w-0 flex-1 truncate">{{ b.label }}</span>
+                <span class="min-w-0 flex-1 truncate">{{ subject(b.label) }}</span>
                 <span class="ml-2 font-mono text-xs text-subtle tabular-nums">{{ b.count }}</span>
               </a>
             </div>
@@ -42,8 +44,8 @@
                     <a
                       [routerLink]="topicHref(t.slug)"
                       class="block min-h-9 px-3 py-1.5 text-sm text-muted hover:bg-surface-2/80 hover:text-fg"
-                      [class.bg-surface-2]="current() === t.slug"
-                      [class.text-fg]="current() === t.slug"
+                      [class.sidebar__current]="current() === t.slug"
+                      [attr.aria-current]="current() === t.slug ? 'page' : null"
                       (click)="navigated.emit()"
                       >{{ t.title }}</a
                     >

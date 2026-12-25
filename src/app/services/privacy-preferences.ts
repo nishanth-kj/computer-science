@@ -5,8 +5,9 @@ export const CONSENT_KEY = "cs-cookie-consent";
 
 @Injectable({ providedIn: "root" })
 export class PrivacyPreferences {
-  readonly optionalServicesConfigured = OPTIONAL_SERVICES_CONFIGURED;
   readonly consent = signal<ConsentChoice | null>(readConsent());
+  /** Set when the reader reopens the notice to change an earlier choice. */
+  readonly reviewing = signal(false);
 
   choose(value: ConsentChoice) {
     try {
@@ -14,7 +15,11 @@ export class PrivacyPreferences {
     } catch {
       // Storage can be unavailable; the in-memory choice still applies for this visit.
     }
+    const withdrawn = this.consent() === "accepted" && value === "declined";
     this.consent.set(value);
+    this.reviewing.set(false);
+    // Scripts that already loaded can only be removed by loading the page again.
+    if (withdrawn && OPTIONAL_SERVICES_CONFIGURED) location.reload();
   }
 }
 

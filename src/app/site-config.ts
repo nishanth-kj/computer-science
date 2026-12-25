@@ -1,11 +1,11 @@
 export type ConsentChoice = "accepted" | "declined";
 
+export type AdPlacement = "inArticle" | "lessonEnd" | "sectionEnd";
+
 type SiteConfig = {
   analyticsMeasurementId: string;
   adsensePublisherId: string;
-  adsenseSlots: {
-    inArticle: string;
-  };
+  adsenseSlots: Record<AdPlacement, string>;
   supportUrl: string;
   digitalProductsUrl: string;
   newsletterUrl: string;
@@ -26,7 +26,9 @@ export const SITE_CONFIG: SiteConfig = {
   analyticsMeasurementId: validAnalyticsId(raw?.analyticsMeasurementId) ? raw!.analyticsMeasurementId! : "",
   adsensePublisherId: validPublisherId(raw?.adsensePublisherId) ? raw!.adsensePublisherId! : "",
   adsenseSlots: {
-    inArticle: validSlotId(raw?.adsenseSlots?.inArticle) ? raw!.adsenseSlots!.inArticle! : "",
+    inArticle: slotId("inArticle"),
+    lessonEnd: slotId("lessonEnd"),
+    sectionEnd: slotId("sectionEnd"),
   },
   supportUrl: validHttpsUrl(raw?.supportUrl) ? raw!.supportUrl! : "",
   digitalProductsUrl: validHttpsUrl(raw?.digitalProductsUrl) ? raw!.digitalProductsUrl! : "",
@@ -37,6 +39,11 @@ export const OPTIONAL_SERVICES_CONFIGURED = Boolean(
   SITE_CONFIG.analyticsMeasurementId ||
     (SITE_CONFIG.adsensePublisherId && Object.values(SITE_CONFIG.adsenseSlots).some(Boolean)),
 );
+
+function slotId(placement: AdPlacement) {
+  const value = raw?.adsenseSlots?.[placement];
+  return validSlotId(value) ? value : "";
+}
 
 function validAnalyticsId(value: unknown): value is string {
   return typeof value === "string" && /^G-[A-Z0-9]+$/.test(value);

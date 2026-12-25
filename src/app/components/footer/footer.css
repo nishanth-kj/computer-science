@@ -4,89 +4,105 @@
 }
 
 .site-footer {
+  padding: 2.5rem var(--page-x) 1.5rem;
   border-top: 1px solid var(--border);
-  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  background: var(--surface);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.site-footer__inner,
+.site-footer__end {
+  max-width: 68rem;
+  margin: 0 auto;
 }
 
 .site-footer__inner {
-  width: 100%;
-  padding: 2.5rem 1rem 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .site-footer__inner {
-    padding: 2.75rem 1.5rem 1.75rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .site-footer__inner {
-    padding: 2.75rem 2rem 1.75rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .site-footer__inner {
-    padding: 2.75rem 3rem 1.75rem;
-  }
-}
-
-.site-footer__grid {
   display: grid;
-  gap: 1.75rem;
-  width: 100%;
+  gap: 2rem;
 }
 
 @media (min-width: 720px) {
-  .site-footer__grid {
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
   }
 }
 
-.site-footer__mark {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.site-footer__blurb {
-  margin: 0.6rem 0 0;
-  max-width: 16rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.site-footer nav {
+.site-footer__brand {
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  align-items: flex-start;
+  gap: 0.9rem;
 }
 
-.site-footer nav p {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--subtle);
-}
-
-.site-footer a {
-  width: fit-content;
-  font-size: 0.875rem;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.site-footer a:hover {
+.site-footer__brand .logo-mark {
   color: var(--fg);
 }
 
-.site-footer__copy {
-  margin: 2rem 0 0;
-  font-size: 0.75rem;
-  color: var(--subtle);
+.site-footer__brand p {
+  max-width: 20rem;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.site-footer__brand strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* Two columns: the project, then the policies */
+.site-footer nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  justify-content: start;
+  gap: 0.65rem 3rem;
+}
+
+.site-footer a,
+.site-footer button {
+  width: fit-content;
+  color: var(--muted);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-footer a:hover,
+.site-footer button:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.site-footer__end p {
+  margin: 0;
+}
+
+.site-footer__end label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-footer__end select {
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
 }

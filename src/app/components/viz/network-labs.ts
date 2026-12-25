@@ -22,7 +22,7 @@ const WRAP = ["Application data", "+ TCP segment (ports, seq)", "+ IP packet (sr
       <div class="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div class="flex flex-col gap-1.5">
           @for (L of layers; track L.n; let i = $index) {
-            <button type="button" class="flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-left text-[#0c0e11]" [class]="L.color" [class.opacity-85]="selected() !== i" (click)="selected.set(i)">
+            <button type="button" class="flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-left text-[#141414]" [class]="L.color" [class.opacity-85]="selected() !== i" (click)="selected.set(i)">
               <span class="font-mono text-[11px] tabular-nums opacity-70">L{{ L.n }}</span>
               <span class="flex-1 text-sm font-medium">{{ L.name }}</span>
               <span class="font-mono text-[11px] opacity-70">{{ L.pdu }}</span>
@@ -198,7 +198,7 @@ const DEVICES: Device[] = [
         @for (d of devices; track d.id) {
           <button
             type="button"
-            class="rounded-md px-3 py-2 text-left text-[#0c0e11] transition-opacity"
+            class="rounded-md px-3 py-2 text-left text-[#141414] transition-opacity"
             [class]="d.color"
             [class.opacity-100]="selected().id === d.id"
             [class.opacity-70]="selected().id !== d.id"

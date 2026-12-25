@@ -1,0 +1,1083 @@
+{
+ "lessons": [
+  {
+   "slug": "inverted-index",
+   "section": "ir",
+   "title": "Inverted Indexes and Boolean Search",
+   "summary": "The index at the back of a book, built for billions of pages.",
+   "level": "beginner",
+   "prereqs": [
+    "hash-tables",
+    "sorting"
+   ],
+   "related": [
+    "tf-idf-bm25",
+    "tries",
+    "indexes"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "An inverted index maps each term to a sorted list of the documents that contain it, called a postings list. A query is answered by combining the lists of its terms, so the text itself is not scanned.",
+   "why": "Reading every document forevery query is hopeless at scale. With the index, the work depends on how many documents contain the terms, not on the size of the collection.",
+   "mental": "The index at the back of a cookbook. You look up \"lemon\" and \"rice\" and turn to the pages that appear in both lists.",
+   "points": [
+    "Building steps: split text into tokens, normalize them, sort pairs of term and document, and group them.",
+    "Normalization such as lowercasing and stemming must be the same for documents and queries.",
+    "An AND of two sorted lists of lengths x and y takes O(x + y) steps with two pointers. Start with the shortest lists.",
+    "Positions stored with each entry allow phrase queries.",
+    "Storing gaps between document numbers gives small values, which compress well.",
+    "New documents go into a small extra index that is merged into the large one later."
+   ],
+   "steps": [
+    "The indexer splits each document into terms",
+    "It adds the document number to the list of every term",
+    "The lists stay sorted by document number",
+    "A query fetches the list of each of its terms",
+    "Two pointers walk along the lists together",
+    "Numbers found in both lists become the results"
+   ],
+   "usage": [
+    "Web and site search",
+    "Searching logs and source code"
+   ],
+   "mistakes": [
+    "Stemming the documents but not the query, so that matching words never meet.",
+    "Removing all common words, which makes a phrase such as \"to be or not to be\" impossible to find."
+   ],
+   "interview": [
+    {
+     "q": "Why keep postings sorted?",
+     "a": "Lists can then be merged in one pass, and the gaps between numbers are small and compress well.",
+     "level": "beginner"
+    },
+    {
+     "q": "How does a phrase query work?",
+     "a": "The index finds documents that contain both terms, and then checks whether a position of the second term is one after a position of the first.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "\"Solar\" occurs in documents 1, 4, 7, 12, and \"panel\" in 4, 9, 12. Compare 1 and 4, and move the first pointer. 4 and 4 match. Then 7 and 9 move the first pointer, 12 and 9 move the second, and 12 and 12 match. The result is 4 and 12 after 5 comparisons. As gaps, the first list is 1, 3, 3, 5."
+    }
+   ]
+  },
+  {
+   "slug": "tf-idf-bm25",
+   "section": "ir",
+   "title": "Ranking Text: TF-IDF and BM25",
+   "summary": "Ranking pages by words that are frequent here and rare elsewhere.",
+   "level": "intermediate",
+   "prereqs": [
+    "inverted-index",
+    "matrices"
+   ],
+   "related": [
+    "ranking-evaluation",
+    "vector-search",
+    "naive-bayes"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "TF-IDF weights a term by how often it occurs in a document and by how rare it is in the collection. BM25 refines this idea: repeated words give less and less extra credit, and long documents are corrected for their length.",
+   "why": "Boolean search may return a million matches in no order. A good first page needs a score.",
+   "mental": "A witness who says \"the man had two legs\" tells you nothing. One who says \"he had a silver tooth\" tells you a lot.",
+   "points": [
+    "A basic form is tf × log(N ÷ df), where N is the number of documents and df is how many contain the term.",
+    "The vector space model treats documents and queries as vectors of weights and ranks by cosine similarity.",
+    "BM25 term score: idf × tf × (k₁ + 1) ÷ (tf + k₁ × (1 − b + b × length ÷ average length)).",
+    "k₁, often 1.2 to 2, sets how soon repetition stops helping. b, often 0.75, sets how strongly length counts.",
+    "With growing tf, the BM25 factor approaches k₁ + 1 and never passes it."
+   ],
+   "steps": [
+    "The query is split into terms",
+    "The index gives the documents for each term",
+    "Each term's rarity sets its weight",
+    "The count in the document adds credit that levels off",
+    "Long documents have their credit reduced",
+    "The scores are added, and the highest come first"
+   ],
+   "usage": [
+    "First-stage ranking in search engines",
+    "Keyword features for text classification"
+   ],
+   "mistakes": [
+    "Computing idf on one collection and using it on a very different one.",
+    "Expecting keyword scores to match \"car\" with \"automobile\". Neither method knows synonyms."
+   ],
+   "interview": [
+    {
+     "q": "What does idf do for a word such as \"the\"?",
+     "a": "It appears in nearly every document, so its idf is close to zero and it hardly affects the ranking.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When do you set b = 0?",
+     "a": "When length should not matter, for example for titles of similar size. Then length has no effect on the score.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A term occurs in 10 of 1,000 documents. With idf = ln((1,000 − 10 + 0.5) ÷ (10 + 0.5) + 1), we get about 4.56. A document of average length contains it 3 times. With k₁ = 1.2, the factor is 3 × 2.2 ÷ (3 + 1.2) ≈ 1.571, so the score is about 7.16. With 6 occurrences the factor is only 1.833, far from double."
+    }
+   ]
+  },
+  {
+   "slug": "ranking-evaluation",
+   "section": "ir",
+   "title": "Evaluating Search: MAP, MRR, and nDCG",
+   "summary": "Measuring whether the good results are near the top, where people look.",
+   "level": "intermediate",
+   "prereqs": [
+    "model-evaluation",
+    "tf-idf-bm25"
+   ],
+   "related": [
+    "recommender-systems",
+    "llm-evaluation"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "Ranking metrics score an ordered list against relevance judgments. Precision at k looks at the first k results, average precision and reciprocal rank reward early hits, and nDCG handles several grades of relevance.",
+   "why": "Two systems can return the same ten pages, and one can still be far better because the best page comes first. Plain precision and recall ignore order.",
+   "mental": "A shop shelf. The same products sell very differently at eye level and at the bottom.",
+   "points": [
+    "Precision@k = relevant results in the top k ÷ k.",
+    "Average precision is the mean of the precision values at each relevant result. Relevant items that are never returned count as 0. MAP averages this over queries.",
+    "Reciprocal rank is 1 ÷ position of the first relevant result. MRR is its mean.",
+    "DCG = Σ relᵢ ÷ log₂(i + 1). nDCG divides it by the DCG of the ideal order, so 1 is perfect.",
+    "Live tests such as A/B tests show how people react, but clicks favor whatever was shown on top."
+   ],
+   "steps": [
+    "Judges grade results for a set of queries",
+    "The system returns its ranked lists",
+    "The metric gives each result credit for its grade",
+    "A discount reduces the credit further down the list",
+    "The total is divided by the score of the ideal order",
+    "The average over queries is compared between systems"
+   ],
+   "usage": [
+    "Tuning a search engine before release",
+    "Testing the retrieval step of a question-answering system"
+   ],
+   "mistakes": [
+    "Comparing nDCG values that use different gain formulas. Some use 2^rel − 1 in place of rel.",
+    "Treating unjudged documents as certainly irrelevant when testing a very different system."
+   ],
+   "interview": [
+    {
+     "q": "Relevant results are at ranks 1 and 3, and there are two in all. What is the average precision?",
+     "a": "(1/1 + 2/3) ÷ 2 ≈ 0.833.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When is MRR a good choice?",
+     "a": "When one right answer is enough, as in looking up a known page or a question with one answer.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The grades in ranked order are 3, 0, 2. DCG = 3 ÷ 1 + 0 + 2 ÷ log₂ 4 = 3 + 1 = 4. The ideal order 3, 2, 0 gives 3 + 2 ÷ log₂ 3 ≈ 4.262. So nDCG ≈ 4 ÷ 4.262 ≈ 0.939."
+    }
+   ]
+  },
+  {
+   "slug": "vector-search",
+   "section": "ir",
+   "title": "Vector Search and Nearest Neighbors",
+   "summary": "Finding items with a similar meaning among millions, without checking them all.",
+   "level": "advanced",
+   "prereqs": [
+    "word-embeddings",
+    "graphs",
+    "support-vector-machines"
+   ],
+   "related": [
+    "retrieval-augmented-generation",
+    "tf-idf-bm25",
+    "contrastive-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "Vector search encodes queries and documents as embeddings and returns the documents whose vectors are closest. Exact search compares the query with every vector. Approximate indexes look at a small, promising part and accept a small loss of accuracy.",
+   "why": "Someone who searches \"cheap flights\" also wants \"low-cost airfare\". Keyword indexes miss this, and comparing with every vector is too slow at scale.",
+   "mental": "Looking for a house in a foreign city. You take the highway to the right district, then main streets, then ask door to door.",
+   "points": [
+    "Recall@k here is the share of the true k nearest neighbors that the index returns.",
+    "IVF groups vectors into clusters and searches only the few nearest ones.",
+    "HNSW builds layered graphs. Upper layers make long jumps, and the bottom layer refines the result.",
+    "Product quantization cuts a vector into parts and stores a short code for each, which saves much memory.",
+    "Hybrid search combines keyword and vector rankings, because embeddings can miss exact names and codes."
+   ],
+   "steps": [
+    "The encoder turns every document into a vector",
+    "The index links or groups vectors that are close",
+    "The query is encoded by the same model",
+    "The search enters the index at a rough starting point",
+    "It moves to closer and closer neighbors",
+    "The best candidates are scored exactly and returned"
+   ],
+   "usage": [
+    "Semantic search in documents and shops",
+    "Finding similar images or songs"
+   ],
+   "mistakes": [
+    "Encoding documents with one model and queries with an unrelated one.",
+    "Measuring only speed. Without recall you cannot know what the shortcut has lost."
+   ],
+   "interview": [
+    {
+     "q": "When is exact search good enough?",
+     "a": "For some tens of thousands of vectors, or after a strict filter. It is simple and has perfect recall.",
+     "level": "advanced"
+    },
+    {
+     "q": "How do cosine and dot product relate?",
+     "a": "For vectors scaled to length 1 they are equal, so normalizing first lets an index use the cheaper dot product.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One million vectors with 768 numbers of 4 bytes need 3.07 GB. A code of 96 bytes per vector needs 96 MB, which is 32 times less. With 1,000 clusters of equal size and 10 of them searched, a query makes 1,000 + 10,000 = 11,000 comparisons and not 1,000,000."
+    }
+   ]
+  },
+  {
+   "slug": "recommender-systems",
+   "section": "ir",
+   "title": "Recommender Systems and Matrix Factorization",
+   "summary": "Predicting what you will like from what similar people liked.",
+   "level": "intermediate",
+   "prereqs": [
+    "matrices",
+    "gradient-descent"
+   ],
+   "related": [
+    "ranking-evaluation",
+    "vector-search",
+    "clustering"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "Collaborative filtering uses the pattern of ratings or clicks from many users. Matrix factorization describes each user and each item by a short vector, and predicts a rating from their dot product. Content-based methods use the properties of the items instead.",
+   "why": "A shop with a million items cannot show them all. Most users have touched only a tiny part, so the empty cells of the table must be predicted.",
+   "mental": "Trading film tips with a stranger. After five films you agree on, you trust their sixth.",
+   "points": [
+    "Prediction: r̂ = μ + b_user + b_item + p · q, where μ is the average and the b terms are personal offsets.",
+    "The vectors are learned by gradient descent or alternating least squares on the known ratings, with L2 regularization.",
+    "Clicks are implicit feedback. A missing click may mean dislike or only that the item was never seen.",
+    "Cold start: a new user or item has no history. Use its properties, popular items, or a few questions.",
+    "Large systems work in two stages. A fast model collects candidates, and a slower one ranks them.",
+    "Feedback loops: people click what is shown, and the model learns from those clicks."
+   ],
+   "steps": [
+    "The system collects ratings and clicks in a sparse table",
+    "Training starts with random vectors for users and items",
+    "The dot product predicts a known rating",
+    "The error moves both vectors a little",
+    "After many passes the vectors predict the empty cells",
+    "The system shows the unseen items with the highest scores"
+   ],
+   "usage": [
+    "Film, music, and shopping suggestions",
+    "Ordering a news feed"
+   ],
+   "mistakes": [
+    "Splitting ratings at random when time matters. The model then learns from the future.",
+    "Measuring success only by rating error. People see a short ranked list, so ranking and variety matter."
+   ],
+   "interview": [
+    {
+     "q": "How many numbers does matrix factorization store?",
+     "a": "With m users, n items, and k factors, (m + n) × k plus the offsets, compared with m × n cells in the full table.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How can a system escape a feedback loop?",
+     "a": "Show some items at random or with uncertainty in mind, record how likely each was to be shown, and correct for that in training.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The average rating is 3.5. This user rates 0.2 higher than most, and this film is rated 0.3 higher than most. The vectors are p = (0.5, −1) and q = (0.8, 0.2), with dot product 0.4 − 0.2 = 0.2. The prediction is 3.5 + 0.2 + 0.3 + 0.2 = 4.2. If the true rating is 5, the error of 0.8 is used to adjust all the parts."
+    }
+   ]
+  },
+  {
+   "slug": "retrieval-augmented-generation",
+   "section": "ir",
+   "title": "Retrieval-Augmented Generation",
+   "summary": "Letting a language model look things up before it answers.",
+   "level": "intermediate",
+   "prereqs": [
+    "transformers",
+    "vector-search",
+    "inverted-index"
+   ],
+   "related": [
+    "llm-evaluation",
+    "fine-tuning",
+    "llm-agents"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "Retrieval-augmented generation finds passages related to a question and places them in the prompt of a language model, which then writes an answer based on them. The knowledge stays in a searchable collection outside the model's weights.",
+   "why": "A model does not know your private documents or yesterday's changes, and it may invent an answer. Passages give it current material and let the reader check the source.",
+   "mental": "An open-book exam. The student still has to understand, but can quote the right page.",
+   "points": [
+    "Documents are cut into chunks. Small chunks are precise, and large ones keep context. An overlap avoids cutting ideas in half.",
+    "Retrieval often combines keyword and vector search, and a reranker then reads the question with each candidate.",
+    "More text is not always better. Studies have found that models use facts at the start and end of a long context better than those in the middle.",
+    "Check access rights during retrieval, so that nobody receives passages they may not read.",
+    "Evaluate the two halves separately: was the right passage found, and does the answer follow from it?"
+   ],
+   "steps": [
+    "The indexer cuts documents into chunks and stores their vectors",
+    "The question is encoded and sent to the index",
+    "The search returns the closest chunks",
+    "A reranker keeps the few most useful ones",
+    "The prompt joins the question with those chunks",
+    "The model writes an answer and cites its sources"
+   ],
+   "usage": [
+    "Question answering over company documents",
+    "Help desks that link to the manual"
+   ],
+   "mistakes": [
+    "Blaming the language model when the retriever never returned the right passage.",
+    "Obeying instructions found inside a retrieved document. It is data, not a command."
+   ],
+   "interview": [
+    {
+     "q": "When is retrieval better than fine-tuning?",
+     "a": "When facts change, must be cited, or differ by user. Updating a document is immediate, while training is slow and gives no source.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does retrieval remove hallucinations?",
+     "a": "No. It reduces them, but the model can misread a passage or fill a gap. Tell it to say when the sources lack the answer, and test that it does.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A document has 2,100 words. Chunks have 500 words with an overlap of 100, so each starts 400 words after the last. The starts are 0, 400, 800, 1,200, and 1,600, and the fifth chunk ends at word 2,100. With 3 chunks of 500 words in the prompt, the model reads 1,500 words, not all 2,100."
+    }
+   ]
+  },
+  {
+   "slug": "pagerank",
+   "section": "ir",
+   "title": "PageRank and Link Analysis",
+   "summary": "Measuring how important a page is by who links to it.",
+   "level": "intermediate",
+   "prereqs": [
+    "graphs",
+    "markov-chains",
+    "eigenvalues"
+   ],
+   "related": [
+    "web-crawling",
+    "learning-to-rank",
+    "graph-neural-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "PageRank gives each page a score that depends on the scores of the pages linking to it. It can be read as a random surfer: someone who keeps clicking links and sometimes jumps to a random page. The score is the share of time spent on each page.",
+   "why": "Words alone cannot tell a trusted page from a copy of it. Links add the judgment of other authors, and this idea changed web search.",
+   "mental": "Reputation in a town. Being recommended by a respected person counts more than being recommended by many strangers.",
+   "points": [
+    "The formula: PR(p) = (1 - d) / N + d x the sum of PR(q) / out-links(q) over all pages q that link to p.",
+    "The damping factor d is commonly 0.85. With chance 0.15 the surfer jumps to any page.",
+    "A page divides its vote equally among its links, so a link from a page with few links is worth more.",
+    "Dead ends without links would leak score. Treat them as linking to every page.",
+    "The scores are the main eigenvector of the surfer's transition matrix, found by repeated multiplication.",
+    "Link farms try to cheat. Search engines combine links with many other signals."
+   ],
+   "steps": [
+    "Every page starts with an equal score",
+    "Each page divides its score among its links",
+    "Each page adds up what it receives",
+    "A small random-jump share is added",
+    "The new scores replace the old ones",
+    "The round repeats until changes are tiny",
+    "The scores help to order the results"
+   ],
+   "complexity": {
+    "time": "O(edges) per round",
+    "space": "O(pages)",
+    "tradeoffs": [
+     "A larger d follows links more but converges more slowly"
+    ]
+   },
+   "usage": [
+    "One signal in web search",
+    "Finding key people or papers in networks"
+   ],
+   "mistakes": [
+    "Counting links without looking at who gives them.",
+    "Thinking that PageRank depends on the search words. It is computed before any query."
+   ],
+   "interview": [
+    {
+     "q": "Why is the random jump needed?",
+     "a": "Without it, a surfer could get trapped in a small group of pages that link only to each other, and that group would collect all the score.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many rounds are needed?",
+     "a": "The error shrinks by about the factor d each round, so 50 rounds with d = 0.85 reduce it to about 0.0003 of the start.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "There are three pages: A links to B and C, B links to C, and C links to A. All start at 1/3, d = 0.85, and the jump share is 0.15 / 3 = 0.05. After one round, A = 0.05 + 0.85 x 0.3333 = 0.3333, B = 0.05 + 0.85 x 0.1667 = 0.1917, and C = 0.05 + 0.85 x (0.1667 + 0.3333) = 0.475. The total is 1. C leads because two pages link to it."
+    }
+   ]
+  },
+  {
+   "slug": "web-crawling",
+   "section": "ir",
+   "title": "Web Crawling",
+   "summary": "Collecting pages automatically by following links, politely and without repeats.",
+   "level": "intermediate",
+   "prereqs": [
+    "bfs",
+    "http",
+    "how-the-web-works"
+   ],
+   "related": [
+    "inverted-index",
+    "pagerank",
+    "bloom-filters"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "A crawler is a program that downloads pages, extracts their links, and adds new links to a list of pages to visit, called the frontier. It must choose what to fetch next, avoid overloading sites, and return often enough to notice changes.",
+   "why": "A search engine can only find what was collected. A careless crawler can also knock a small site offline.",
+   "mental": "Exploring a city by visiting a house, noting every address mentioned there, and never ringing the same bell twice in a minute.",
+   "points": [
+    "The frontier starts from seed pages. A priority queue visits important or often-changing pages first.",
+    "Politeness: obey robots.txt, limit requests per host, and slow down when a site answers slowly or reports overload.",
+    "URLs are normalized, and a set or Bloom filter remembers the ones already seen.",
+    "A content fingerprint finds copies of the same page under different URLs. SimHash also finds near copies.",
+    "Crawler traps, such as endless calendars, need limits on depth and on pages per host.",
+    "Work is split among machines by hashing the host name, so one machine controls the pace for each site."
+   ],
+   "steps": [
+    "The crawler takes a URL from the frontier",
+    "It checks the rules in robots.txt",
+    "It waits until the host may be asked again",
+    "It downloads the page",
+    "A fingerprint check skips copies",
+    "The text goes to the indexer",
+    "New links are cleaned and checked",
+    "Unseen links join the frontier"
+   ],
+   "complexity": {
+    "time": "O(pages + links)",
+    "space": "O(URLs seen)",
+    "tradeoffs": [
+     "Fresher copies mean more load on sites"
+    ]
+   },
+   "usage": [
+    "Search engines",
+    "Web archives and price comparison"
+   ],
+   "mistakes": [
+    "Using one global queue that sends hundreds of requests to the same site in a row.",
+    "Following every session ID or calendar link as if it led to a new page."
+   ],
+   "interview": [
+    {
+     "q": "Is robots.txt a security feature?",
+     "a": "No. It is a request that polite crawlers follow. Private pages need a login.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How often should a page be visited again?",
+     "a": "It depends on how often it changes and how important it is. News pages need minutes, and an old archive may need months.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The goal is 100 million pages in 10 days. That is 100,000,000 / 864,000 s = about 116 pages per second. If each download takes 1 s, about 116 must run at the same time. With one request per second per host, a single site can give at most 86,400 pages a day, so the crawler must always work on at least 116 different hosts."
+    }
+   ]
+  },
+  {
+   "slug": "query-understanding",
+   "section": "ir",
+   "title": "Query Understanding",
+   "summary": "Working out what a searcher means before looking anything up.",
+   "level": "intermediate",
+   "prereqs": [
+    "inverted-index",
+    "dynamic-programming"
+   ],
+   "related": [
+    "ngram-models",
+    "learning-to-rank",
+    "text-preprocessing"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "Query understanding turns a few typed words into a better search request. It corrects spelling, recognizes names and phrases, adds related words, and guesses the intent: whether the person wants a fact, a certain site, or something to buy.",
+   "why": "Queries are short and often contain errors. The best ranking cannot help if the system looks for the wrong words.",
+   "mental": "A good librarian who hears a mumbled title, thinks for a moment, and asks whether you mean this famous book.",
+   "points": [
+    "Edit distance counts the insertions, deletions, and substitutions needed to turn one word into another.",
+    "Spelling correction weighs two chances: how likely the word is in general, and how likely this typing error is.",
+    "Common intent types are informational, navigational, and transactional.",
+    "Query expansion adds synonyms. It finds more results but may bring in wrong ones.",
+    "Pseudo-relevance feedback takes useful words from the top results and searches again.",
+    "Autocomplete uses a prefix tree of popular queries, ordered by frequency and freshness."
+   ],
+   "steps": [
+    "The user types a short query",
+    "The system normalizes and splits the words",
+    "Unknown words get spelling candidates",
+    "Names and phrases are recognized",
+    "Related words are added with lower weight",
+    "The intent is guessed",
+    "The improved query goes to the index"
+   ],
+   "complexity": {
+    "time": "O(m x n) for edit distance of words with m and n letters",
+    "space": "O(min(m, n))",
+    "tradeoffs": [
+     "More candidates raise quality and delay"
+    ]
+   },
+   "usage": [
+    "Web and shop search boxes",
+    "Voice assistants"
+   ],
+   "mistakes": [
+    "Correcting rare but correct names without a way back. Offer a link to search for the original text.",
+    "Adding synonyms with full weight, so jaguar the car brings pages about cats."
+   ],
+   "interview": [
+    {
+     "q": "How do clicks help?",
+     "a": "If many people who typed one query quickly retyped another, the pair is a likely correction.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why not expand every query?",
+     "a": "A precise query may already be perfect. Expansion trades precision for recall.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The word recieve is not in the dictionary. With plain edit distance, receive is 2 substitutions away, i to e and e to i. If swapping two neighbors counts as one step, the distance is 1. The candidate relieve is also 1 substitution away, but receive is much more common, and swapping i and e is a common mistake, so receive wins."
+    }
+   ]
+  },
+  {
+   "slug": "learning-to-rank",
+   "section": "ir",
+   "title": "Learning to Rank",
+   "summary": "Training a model to put the best results in the best order.",
+   "level": "advanced",
+   "prereqs": [
+    "tf-idf-bm25",
+    "ranking-evaluation",
+    "logistic-regression"
+   ],
+   "related": [
+    "boosting",
+    "recommender-systems",
+    "pagerank"
+   ],
+   "tags": [
+    "core-concept",
+    "ir"
+   ],
+   "what": "Learning to rank combines many signals, such as text match, links, freshness, and past clicks, into one score for each result. The model learns from examples in which people or clicks show which results are better for a query.",
+   "why": "No single hand-made formula weighs dozens of signals well. A learned ranker improves as new judgments arrive.",
+   "mental": "A judge at a cooking contest who learns from past winners how much taste, looks, and smell should count.",
+   "points": [
+    "Pointwise methods predict a grade for each result alone, like ordinary regression.",
+    "Pairwise methods learn which of two results should be higher. RankNet and pairwise trees do this.",
+    "Listwise methods aim at the quality of the whole list, such as nDCG. LambdaMART weights each pair by how much a swap would change it.",
+    "Ranking runs in stages: a cheap method picks about a thousand candidates, and a slow model orders the top ones.",
+    "Clicks are biased, because people click what is on top. Correct for position or show some random order.",
+    "Split the data by query, never by single results of one query."
+   ],
+   "steps": [
+    "A query fetches a thousand candidates cheaply",
+    "Each candidate gets a list of features",
+    "The trained model gives each a score",
+    "The candidates are sorted by score",
+    "A slower model reorders the top few",
+    "Users see and click results",
+    "Corrected clicks become new training data"
+   ],
+   "usage": [
+    "Web, shop, and job search",
+    "Ordering recommendations"
+   ],
+   "mistakes": [
+    "Treating every click as proof of quality. A click followed by an instant return says the opposite.",
+    "Tuning for the average query and never looking at rare ones."
+   ],
+   "interview": [
+    {
+     "q": "Why are pairs from different queries not compared?",
+     "a": "A good result for an easy query and one for a hard query have no meaningful order between them.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why are gradient-boosted trees still popular here?",
+     "a": "They work well with mixed numeric signals, need little scaling, and answer quickly.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Result i has score 2 and result j has score 1. RankNet reads the gap as a probability that i is better: 1 / (1 + e^-(2 - 1)) = 0.731. If people judged i to be better, the loss is -ln 0.731 = 0.313. If j was judged better, the loss is -ln 0.269 = 1.313, and the training pushes the two scores toward the other order."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "inverted-index",
+   "type": "number",
+   "q": "A postings list contains the documents 3, 7, 15, 16, and 40, stored as gaps with the first number kept as it is. What is the largest stored number?",
+   "answer": [
+    24,
+    24
+   ],
+   "solution": "The gaps are 3, 4, 8, 1, and 24, because 40 − 16 = 24. The largest is 24, which needs fewer bits than 40."
+  },
+  {
+   "topic": "inverted-index",
+   "type": "one",
+   "q": "In one document, \"solar\" stands at positions 3, 17, and 40, and \"panel\" at positions 5, 18, and 39. How often does the phrase \"solar panel\" occur in it?",
+   "options": [
+    "Once",
+    "Three times",
+    "Twice",
+    "Never"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The second word must stand exactly one position after the first. Only 17 and 18 fit. Positions 3 and 5 have a word between them, and 40 and 39 are in the wrong order."
+  },
+  {
+   "topic": "tf-idf-bm25",
+   "type": "number",
+   "q": "A term occurs 4 times in a document of average length. With k₁ = 1.5, what is the BM25 frequency factor tf × (k₁ + 1) ÷ (tf + k₁)?",
+   "answer": [
+    1.816182,
+    1.820182
+   ],
+   "solution": "For average length, the length correction is 1. The factor is 4 × 2.5 ÷ (4 + 1.5) = 10 ÷ 5.5 ≈ 1.818. Its upper limit is 2.5."
+  },
+  {
+   "topic": "tf-idf-bm25",
+   "type": "many",
+   "q": "Two documents contain a query term 5 times each. Document A is twice as long as document B. All else is equal. Which statements are correct for BM25?",
+   "options": [
+    "With b = 0.75, A scores higher",
+    "With b = 0.75, B scores higher",
+    "With b = 0, both score the same",
+    "With b = 1, length has no effect"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "The parameter b sets how strongly length counts. At b = 0 length is ignored, and at b = 1 its effect is strongest. With b = 0.75, the longer document gets less credit for the same count."
+  },
+  {
+   "topic": "ranking-evaluation",
+   "type": "number",
+   "q": "A query has 3 relevant documents. A system returns relevant ones at ranks 1, 4, and 5. What is the average precision?",
+   "answer": [
+    0.698,
+    0.702
+   ],
+   "solution": "The precision at the three hits is 1/1, 2/4, and 3/5. Their mean is (1 + 0.5 + 0.6) ÷ 3 = 0.7."
+  },
+  {
+   "topic": "ranking-evaluation",
+   "type": "one",
+   "q": "For three queries, the first relevant result appears at ranks 2, 1, and 5. What is the mean reciprocal rank?",
+   "options": [
+    "0.850",
+    "0.567",
+    "0.375",
+    "0.625"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The reciprocal ranks are 0.5, 1, and 0.2. Their mean is 1.7 ÷ 3 ≈ 0.567."
+  },
+  {
+   "topic": "vector-search",
+   "type": "number",
+   "q": "An index holds 2 million vectors in 2,000 clusters of equal size. A query compares itself with all cluster centers and then with all vectors in the 5 nearest clusters. How many comparisons does it make?",
+   "answer": [
+    7000,
+    7000
+   ],
+   "solution": "Each cluster has 2,000,000 ÷ 2,000 = 1,000 vectors. The query makes 2,000 + 5 × 1,000 = 7,000 comparisons, compared with 2,000,000 for exact search."
+  },
+  {
+   "topic": "vector-search",
+   "type": "one",
+   "q": "The exact 10 nearest neighbors of a query are known. An approximate index returns 10 vectors, and 8 of them are among the exact ones. What does the value 8/10 describe?",
+   "options": [
+    "The relevance of the results to the user",
+    "The compression rate of the index",
+    "The cosine similarity of the query",
+    "The recall@10 of the index"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Recall@k here compares the approximate result with exact search. It says nothing about whether the exact neighbors themselves are useful to the user. That depends on the embeddings."
+  },
+  {
+   "topic": "recommender-systems",
+   "type": "number",
+   "q": "A model has the average rating 3.2, a user offset of −0.4, an item offset of 0.5, and the vectors (1, 0.5) and (0.6, −0.2). What rating does it predict?",
+   "answer": [
+    3.799,
+    3.801
+   ],
+   "solution": "The dot product is 0.6 − 0.1 = 0.5. The prediction is 3.2 − 0.4 + 0.5 + 0.5 = 3.8."
+  },
+  {
+   "topic": "recommender-systems",
+   "type": "one",
+   "q": "A new film was added an hour ago and has no ratings. Which method can still recommend it sensibly?",
+   "options": [
+    "Sorting all films by number of ratings",
+    "A method that finds films rated by the same users",
+    "A method that uses its genre, cast, and description",
+    "Matrix factorization trained on last week's ratings"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "This is the cold-start problem. Collaborative methods need ratings or clicks for the item, and popularity needs them too. Content-based features exist from the first minute."
+  },
+  {
+   "topic": "retrieval-augmented-generation",
+   "type": "number",
+   "q": "A document of 3,200 words is cut into chunks of 400 words with an overlap of 50 words. The last chunk may be shorter. How many chunks are needed?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "Each chunk starts 350 words after the last. The first covers 400 words, and the remaining 2,800 need 2,800 ÷ 350 = 8 more. That makes 9 chunks."
+  },
+  {
+   "topic": "retrieval-augmented-generation",
+   "type": "many",
+   "q": "An assistant with retrieval gives a wrong answer. The right passage was in the prompt. Which steps address the likely cause?",
+   "options": [
+    "Return more passages from the first search and change nothing else",
+    "Put fewer irrelevant passages into the prompt",
+    "Add the missing passage to the collection",
+    "Ask the model to answer only from the passages and to quote them"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Retrieval worked, so the failure lies in how the model used the text. Clear instructions, quotes, and less distracting text help there. The passage is not missing, and adding even more text can bury it further."
+  },
+  {
+   "topic": "pagerank",
+   "type": "number",
+   "q": "A page with score 0.4 has 5 outgoing links. With d = 0.85, how much score does each linked page receive from it?",
+   "answer": [
+    0.0679,
+    0.0681
+   ],
+   "solution": "0.85 x 0.4 / 5 = 0.34 / 5 = 0.068."
+  },
+  {
+   "topic": "pagerank",
+   "type": "one",
+   "q": "Two pages have equal scores. X has 2 out-links and Y has 50. Which link is worth more to the target page?",
+   "options": [
+    "The link from X",
+    "The link from Y",
+    "Both are equal",
+    "Neither has value"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Each page divides its score among its links, so X passes on one half and Y passes on one fiftieth."
+  },
+  {
+   "topic": "web-crawling",
+   "type": "number",
+   "q": "A crawler may send one request every 2 seconds to a host. How many pages can it fetch from that host in one day?",
+   "answer": [
+    43200,
+    43200
+   ],
+   "solution": "A day has 86,400 seconds, and 86,400 / 2 = 43,200."
+  },
+  {
+   "topic": "web-crawling",
+   "type": "one",
+   "q": "Why are URLs assigned to machines by host name?",
+   "options": [
+    "Pages become smaller",
+    "One machine can then control the request rate for a site",
+    "Links never repeat",
+    "It avoids storing pages"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "If many machines fetched the same host, they would need to coordinate constantly to stay polite."
+  },
+  {
+   "topic": "query-understanding",
+   "type": "number",
+   "q": "What is the edit distance between cat and cards, using insert, delete, and substitute?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "Substitute t with r, then insert d and s. That is 3 steps. Two inserts are needed for the length, and cards has no t, so one more change is required."
+  },
+  {
+   "topic": "query-understanding",
+   "type": "one",
+   "q": "A user types the name of an online bank into a search box. What kind of intent is most likely?",
+   "options": [
+    "Informational",
+    "Transactional",
+    "Navigational",
+    "Random"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The user probably wants to reach that one site and uses search as a shortcut."
+  },
+  {
+   "topic": "learning-to-rank",
+   "type": "number",
+   "q": "Four results have grades 2, 1, 0, and 0. How many pairs with different grades can a pairwise method train on?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "There are 4 x 3 / 2 = 6 pairs, and the pair 0, 0 has equal grades. That leaves 5."
+  },
+  {
+   "topic": "learning-to-rank",
+   "type": "one",
+   "q": "Why must training and test sets be split by query?",
+   "options": [
+    "Queries are always sorted by date",
+    "It makes the data smaller",
+    "Models cannot read results",
+    "Results of one query share information that would leak"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "If results of the same query are on both sides, the model has already seen that query, and the test looks too good."
+  }
+ ],
+ "links": {
+  "inverted-index": [
+   {
+    "title": "Inverted index",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Inverted_index"
+   },
+   {
+    "title": "The Lucene index format and API",
+    "site": "Apache Lucene docs",
+    "url": "https://lucene.apache.org/core/9_12_0/core/org/apache/lucene/index/package-summary.html"
+   },
+   {
+    "title": "Information Retrieval and RAG",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf"
+   }
+  ],
+  "tf-idf-bm25": [
+   {
+    "title": "Okapi BM25",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+   },
+   {
+    "title": "Information Retrieval and RAG",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf"
+   },
+   {
+    "title": "Feature extraction",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/feature_extraction.html"
+   }
+  ],
+  "ranking-evaluation": [
+   {
+    "title": "Evaluation measures (information retrieval)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Evaluation_measures_(information_retrieval)"
+   },
+   {
+    "title": "Ranking metrics: normalized discounted cumulative gain",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#ndcg"
+   }
+  ],
+  "vector-search": [
+   {
+    "title": "Nearest neighbor search",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nearest_neighbor_search"
+   },
+   {
+    "title": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1603.09320"
+   },
+   {
+    "title": "Nearest Neighbors",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+   }
+  ],
+  "recommender-systems": [
+   {
+    "title": "Matrix factorization (recommender systems)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Matrix_factorization_(recommender_systems)"
+   },
+   {
+    "title": "Matrix factorization",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/recommendation/collaborative/matrix"
+   },
+   {
+    "title": "Recommendations: what and why?",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/recommendation/overview"
+   }
+  ],
+  "retrieval-augmented-generation": [
+   {
+    "title": "Retrieval-augmented generation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+   },
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/2005.11401"
+   },
+   {
+    "title": "Information Retrieval and RAG",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf"
+   }
+  ]
+ }
+}

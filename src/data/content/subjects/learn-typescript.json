@@ -1,0 +1,1107 @@
+{
+ "lessons": [
+  {
+   "slug": "ts-first-program",
+   "section": "learn-typescript",
+   "title": "TypeScript: Why Types, and How It Compiles",
+   "summary": "TypeScript checks your JavaScript for mistakes, then removes the types and leaves plain JavaScript.",
+   "level": "beginner",
+   "prereqs": [
+    "js-first-program",
+    "js-values-types"
+   ],
+   "related": [
+    "typescript",
+    "type-systems",
+    "ts-basic-types"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "TypeScript is JavaScript plus a way to describe the shape of values. A checker reads your code before it runs and reports places where a value is used in the wrong way. The compiler, tsc, then removes the type annotations and writes ordinary JavaScript, which is what actually runs.",
+   "why": "JavaScript reports a misspelled property or a missing argument only when that line runs, if at all. TypeScript points at it while you type, and editors use the same information for completion and safe renaming.",
+   "mental": "The checker is a building inspector who studies the plans. It finds problems before anyone moves in, but it does not stay in the house afterward.",
+   "points": [
+    "Write a type after a colon: name: string. Types go on parameters, variables, and results.",
+    "Types are erased. They do not exist when the program runs and do not change its behavior.",
+    "By default, tsc still writes JavaScript when it finds type errors. Set noEmitOnError to stop that.",
+    "Valid JavaScript syntax is valid TypeScript, although the checker may object to some of it.",
+    "Many bundlers and recent Node.js versions strip types without checking them. Run tsc to check.",
+    "Data from a network or file is not checked by types. Validate it in code."
+   ],
+   "steps": [
+    "The interface describes a product, but it produces no JavaScript.",
+    "The label function promises to return a string.",
+    "The first call matches the shape, so it passes the check and prints.",
+    "The commented lines are mistakes that the checker would report.",
+    "JSON parse returns a value of type any, so the wrong price passes the checker.",
+    "At run time the price is a string, which shows that types were erased."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Types help while you write, then disappear",
+    "code": "interface Product {\n  name: string;\n  price: number;\n}\n\nfunction label(item: Product): string {\n  return `${item.name}: $${item.price.toFixed(2)}`;\n}\n\nconsole.log(label({ name: \"Mug\", price: 8 }));\n\n// Each of these lines would be reported before the program runs:\n// label({ name: \"Mug\" });               price is missing\n// label({ name: \"Mug\", price: \"8\" });   a string is not a number\n\n// Outside data is not checked for you:\nconst fromServer: Product = JSON.parse('{\"name\": \"Cup\", \"price\": \"5\"}');\nconsole.log(fromServer.name, typeof fromServer.price);\n\n// Expected output:\n// Mug: $8.00\n// Cup string"
+   },
+   "usage": [
+    "Large web apps where many people edit the same code.",
+    "Checking existing JavaScript step by step, starting with // @ts-check comments."
+   ],
+   "mistakes": [
+    "Believing that types check data from a server while the program runs. They do not.",
+    "Trying value instanceof MyInterface. Interfaces do not exist at run time.",
+    "Running code through a tool that only strips types and never running the checker."
+   ],
+   "interview": [
+    {
+     "q": "What does TypeScript do at run time?",
+     "a": "Nothing. Types are erased, and the output is JavaScript. A few features, such as enums, do create code, but type checks do not.",
+     "level": "beginner"
+    },
+    {
+     "q": "Can a program with type errors still run?",
+     "a": "Yes. The errors are reported, but by default tsc still writes the JavaScript, which may work or fail.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is structural typing?",
+     "a": "Two types are compatible if their members match. The name of the type and where it was declared do not matter.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "ts-basic-types",
+   "section": "learn-typescript",
+   "title": "TypeScript: Basic and Inferred Types",
+   "summary": "Annotate what you must, let inference do the rest, and choose unknown over any.",
+   "level": "beginner",
+   "prereqs": [
+    "ts-first-program"
+   ],
+   "related": [
+    "ts-unions-narrowing",
+    "js-values-types",
+    "js-arrays"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "The basic types are string, number, boolean, null, undefined, bigint, and symbol, plus arrays, tuples, and object types. TypeScript infers the type of a variable from its first value, so most variables need no annotation. Function parameters normally do need one.",
+   "why": "Good inference keeps code short, while annotations at function edges keep errors close to their cause. Knowing how any and unknown differ decides how much checking you really get.",
+   "mental": "Inference is a careful librarian who labels a book by looking inside. You add a label by hand only when the book has not arrived yet.",
+   "points": [
+    "let x = 5 has type number. const x = 5 has the narrower literal type 5.",
+    "An array type is written string[] or Array<string>.",
+    "A tuple type such as [string, number] fixes the length and the type at each position.",
+    "any turns checking off and spreads to everything it touches.",
+    "unknown accepts any value but must be checked before you use it.",
+    "as const makes literals exact and properties read-only.",
+    "A type assertion, value as Type, is a promise you make. It converts nothing."
+   ],
+   "steps": [
+    "The city name and the scores get their types from their first values.",
+    "Map knows each score is a number, so the callback needs no annotation.",
+    "The tuple holds a name and an age, and unpacking gives each its own type.",
+    "The describe function accepts any value but checks it before use.",
+    "A string is measured, a number is formatted, and anything else is refused.",
+    "The settings object is frozen for the checker by as const."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Inference, tuples, and unknown",
+    "code": "let city = \"Oslo\";             // string\nconst scores = [4, 8, 15];     // number[]\n\nconst doubled = scores.map((s) => s * 2);   // s is a number\nconsole.log(city.toUpperCase(), doubled);\n\nconst person: [string, number] = [\"Ada\", 36];\nconst [who, age] = person;\nconsole.log(who.length, age + 1);\n\nfunction describe(value: unknown): string {\n  if (typeof value === \"string\") return `text of length ${value.length}`;\n  if (typeof value === \"number\") return `number ${value.toFixed(1)}`;\n  return \"something else\";\n}\nconsole.log(describe(\"hey\"), \"/\", describe(2.5), \"/\", describe(null));\n\nconst settings = { mode: \"dark\", size: 12 } as const;\nconst mode: \"dark\" = settings.mode;         // exact type, not string\nconsole.log(mode);\n\n// Expected output:\n// OSLO [ 8, 16, 30 ]\n// 3 37\n// text of length 3 / number 2.5 / something else\n// dark"
+   },
+   "usage": [
+    "Typing the result of JSON.parse as unknown and checking it.",
+    "Returning a pair of values as a tuple, as many interface libraries do."
+   ],
+   "mistakes": [
+    "Annotating every variable. Repeating what inference knows adds noise.",
+    "Using any to silence an error. It hides every later mistake with that value.",
+    "Using as to force a type that is not true. The program then fails when it runs."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between any and unknown?",
+     "a": "Both accept every value. any lets you do anything with it unchecked. unknown makes you narrow the type first.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why does const x = \"a\" have a different type from let x = \"a\"?",
+     "a": "A const can never change, so its type is the literal \"a\". A let may be reassigned, so its type is widened to string.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does value as number convert a string to a number?",
+     "a": "No. It only changes what the checker believes. Use Number(value) to convert.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "ts-unions-narrowing",
+   "section": "learn-typescript",
+   "title": "TypeScript: Unions and Narrowing",
+   "summary": "Say that a value can be one of several types, then let checks prove which one it is.",
+   "level": "intermediate",
+   "prereqs": [
+    "ts-basic-types"
+   ],
+   "related": [
+    "ts-interfaces-aliases",
+    "js-errors"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "A union type, written A | B, means that a value is one of the listed types. You can use only what all members share until a check tells them apart. TypeScript follows your if, switch, and return statements and narrows the type in each branch.",
+   "why": "Real data has cases: found or not found, success or failure. Unions make you handle each case, and the checker complains when you forget one.",
+   "mental": "A union is a wrapped parcel that holds either a book or a mug. You may weigh it as it is, but you must look inside before you try to read it.",
+   "points": [
+    "typeof, instanceof, in, ===, and truthiness checks all narrow types.",
+    "With strictNullChecks, null and undefined must be listed and handled.",
+    "A discriminated union gives each member a shared literal field, such as kind.",
+    "Switching on that field narrows to the matching member.",
+    "never is the type with no values. Assigning to it in the default case proves that all cases are covered.",
+    "A type predicate, value is Cat, lets your own function narrow a type.",
+    "A truthiness check also removes 0 and \"\", which may be valid values."
+   ],
+   "steps": [
+    "The state type lists three shapes that share a status field.",
+    "The show function switches on that field.",
+    "In each case, only the fields of that shape can be used.",
+    "The default case would fail the check if a new state were added.",
+    "Three states are passed in, and each takes a different branch.",
+    "The size function narrows a union with typeof before doing arithmetic."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "A loading state that cannot be mishandled",
+    "code": "type State =\n  | { status: \"loading\" }\n  | { status: \"ok\"; items: string[] }\n  | { status: \"failed\"; reason: string };\n\nfunction show(state: State): string {\n  switch (state.status) {\n    case \"loading\":\n      return \"please wait\";\n    case \"ok\":\n      return `${state.items.length} items: ${state.items.join(\", \")}`;\n    case \"failed\":\n      return `error: ${state.reason}`;\n    default: {\n      const missing: never = state;   // fails to compile if a case is forgotten\n      return missing;\n    }\n  }\n}\n\nconsole.log(show({ status: \"loading\" }));\nconsole.log(show({ status: \"ok\", items: [\"tea\", \"milk\"] }));\nconsole.log(show({ status: \"failed\", reason: \"offline\" }));\n\nfunction size(value: number | string): number {\n  return typeof value === \"string\" ? value.length : value;\n}\nconsole.log(size(\"four\") + size(10));\n\n// Expected output:\n// please wait\n// 2 items: tea, milk\n// error: offline\n// 14"
+   },
+   "usage": [
+    "Modeling the states of a request or a screen.",
+    "Handling a value that may be missing, such as the result of find."
+   ],
+   "mistakes": [
+    "Using optional fields for everything instead of a discriminated union. Impossible mixes are then allowed.",
+    "Testing if (count) when 0 is valid. Compare with undefined instead.",
+    "Using ! to silence a possible null. It adds no check when the program runs."
+   ],
+   "interview": [
+    {
+     "q": "What is a discriminated union?",
+     "a": "It is a union whose members share a field with different literal types. Checking that field tells TypeScript which member it has.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is never used for?",
+     "a": "It marks code that cannot be reached. A default branch that assigns to never makes the checker report any case you forgot.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why can typeof value === \"object\" still leave null?",
+     "a": "In JavaScript, typeof null is \"object\", so TypeScript keeps null in the narrowed type. Check for null as well.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "ts-interfaces-aliases",
+   "section": "learn-typescript",
+   "title": "TypeScript: Interfaces and Type Aliases",
+   "summary": "Name the shape of your objects, combine shapes, and know when to use each form.",
+   "level": "beginner",
+   "prereqs": [
+    "ts-basic-types"
+   ],
+   "related": [
+    "ts-unions-narrowing",
+    "ts-classes-modules",
+    "js-objects-prototypes"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "An interface names the shape of an object. A type alias gives a name to any type, including unions, tuples, and functions. Both describe objects equally well, and TypeScript compares them by structure: a value fits if it has the required members.",
+   "why": "Named shapes let many functions agree on one definition. When a field changes, the checker lists every place that must change with it.",
+   "mental": "A shape is the outline on a tool board. Any tool that fills the outline can hang there, whoever made it.",
+   "points": [
+    "? marks an optional property. readonly blocks assignment in the checker only, not at run time.",
+    "An interface can extend others. Aliases are combined with &.",
+    "Two interfaces with the same name in one scope merge. A repeated alias is an error.",
+    "Only an alias can name a union, a tuple, or a mapped type.",
+    "An object literal given directly is checked for unknown properties, which catches typos.",
+    "An index signature, [key: string]: number, describes objects with open-ended keys.",
+    "readonly is shallow. A nested object can still be changed."
+   ],
+   "steps": [
+    "The user interface requires an id and a name, and allows an email.",
+    "Admin extends it with a list of rights.",
+    "The point object fits the named shape, although it was never declared as one.",
+    "Its extra field is accepted, because it comes through a variable.",
+    "The email line handles the case where the optional field is missing.",
+    "The stock object accepts any string key with a number value."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Shapes, extension, and structural matching",
+    "code": "interface User {\n  readonly id: number;\n  name: string;\n  email?: string;\n}\n\ninterface Admin extends User {\n  rights: string[];\n}\n\ntype Named = { name: string };\ntype ID = number | string;\n\nfunction hello(thing: Named): string {\n  return `Hello, ${thing.name}`;\n}\n\nconst root: Admin = { id: 1, name: \"Rae\", rights: [\"edit\", \"delete\"] };\nconst boat = { name: \"Sea Star\", length: 9 };\nconsole.log(hello(root), \"|\", hello(boat));\nconsole.log(root.email ?? \"no email\", root.rights.length);\n\nconst key: ID = \"a-17\";\nconst stock: { [item: string]: number } = { apples: 4 };\nstock.pears = 6;\nconsole.log(key, Object.keys(stock));\n\n// Expected output:\n// Hello, Rae | Hello, Sea Star\n// no email 2\n// a-17 [ 'apples', 'pears' ]"
+   },
+   "usage": [
+    "Describing the data that a server returns.",
+    "Describing the options object of a library function."
+   ],
+   "mistakes": [
+    "Expecting readonly to protect an object at run time. Use Object.freeze if you need that.",
+    "Writing an empty interface. Almost any value fits it.",
+    "Reading a missing key from an index signature. The type says number, but the value is undefined unless noUncheckedIndexedAccess is on."
+   ],
+   "interview": [
+    {
+     "q": "When should you use an interface or a type alias?",
+     "a": "Either works for object shapes. Use an alias for unions, tuples, and computed types. Use an interface when others may extend or merge it.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is an excess property check?",
+     "a": "When an object literal is assigned directly to a type, TypeScript reports properties the type does not have.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is declaration merging?",
+     "a": "Several interface declarations with the same name in one scope combine into one. Libraries use it to let you add fields.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "ts-functions",
+   "section": "learn-typescript",
+   "title": "TypeScript: Functions",
+   "summary": "Type parameters, results, callbacks, and overloads so that wrong calls are caught.",
+   "level": "intermediate",
+   "prereqs": [
+    "ts-basic-types",
+    "ts-interfaces-aliases",
+    "js-functions-closures"
+   ],
+   "related": [
+    "ts-generics",
+    "ts-unions-narrowing"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "You annotate the parameters of a function, and TypeScript can infer the result type. A function type is written like an arrow: (a: number) => string. Parameters can be optional, have defaults, or collect the rest, and a function may list several overload signatures.",
+   "why": "Functions are where different parts of a program meet. Typed edges let you change the inside freely, and the checker tells you when a caller breaks the agreement.",
+   "mental": "A function type is a socket. The shape of the holes says which plug fits, and nobody needs to see the wiring behind it.",
+   "points": [
+    "x?: number means the caller may leave it out, and inside the function it may be undefined.",
+    "A parameter with a default value is optional for the caller and never undefined inside.",
+    "Contextual typing gives types to callback parameters from the place where they are used.",
+    "A callback may take fewer parameters than the type offers.",
+    "void means the result should be ignored. never means the function does not return.",
+    "Overloads list the allowed calls. The implementation signature is not visible to callers.",
+    "Writing the result type of exported functions makes errors appear in the right place."
+   ],
+   "steps": [
+    "The apply function takes a list and a callback with a known type.",
+    "The first callback uses both the item and its index.",
+    "The second callback ignores the index, which is allowed.",
+    "The greet function is called with and without its optional title.",
+    "The parse function has two overloads, one for a string and one for a list.",
+    "Each call gets the result type of the overload it matches."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Callbacks, optional parameters, and overloads",
+    "code": "type Step = (value: number, index: number) => number;\n\nfunction apply(values: number[], step: Step): number[] {\n  const out: number[] = [];\n  values.forEach((v, i) => out.push(step(v, i)));\n  return out;\n}\nconsole.log(apply([5, 6, 7], (v, i) => v * i));\nconsole.log(apply([5, 6, 7], (v) => v + 1));\n\nfunction greet(name: string, title?: string, mark = \"!\"): string {\n  return `Hi ${title ? title + \" \" : \"\"}${name}${mark}`;\n}\nconsole.log(greet(\"Wu\"), greet(\"Wu\", \"Dr.\", \".\"));\n\nfunction parse(input: string): number;\nfunction parse(input: string[]): number[];\nfunction parse(input: string | string[]): number | number[] {\n  return typeof input === \"string\" ? Number(input) : input.map(Number);\n}\nconst one = parse(\"7\");            // number\nconst many = parse([\"1\", \"2\"]);    // number[]\nconsole.log(one + 1, many.length);\n\n// Expected output:\n// [ 0, 6, 14 ]\n// [ 6, 7, 8 ]\n// Hi Wu! Hi Dr. Wu.\n// 8 2"
+   },
+   "usage": [
+    "Typing event handlers and other callbacks.",
+    "Library functions that return a different type for each kind of input."
+   ],
+   "mistakes": [
+    "Marking a callback parameter optional when you always pass it. Callers must then handle undefined for nothing.",
+    "Using the type Function. It accepts any call and returns any.",
+    "Using overloads where a union parameter would do. The union is simpler."
+   ],
+   "interview": [
+    {
+     "q": "Can a function with fewer parameters be used where more are expected?",
+     "a": "Yes. Ignoring extra arguments is safe in JavaScript, so it is allowed. That is why map((x) => x) works.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between void and undefined as a result type?",
+     "a": "undefined says the result is that value. void says callers should not use the result. A callback typed to return void may return anything.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why annotate the result type if it can be inferred?",
+     "a": "It documents the promise the function makes and puts the error inside the function when the code does not keep it.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "ts-generics",
+   "section": "learn-typescript",
+   "title": "TypeScript: Generics",
+   "summary": "Write code once that works for many types and still remembers which one it got.",
+   "level": "intermediate",
+   "prereqs": [
+    "ts-functions",
+    "ts-interfaces-aliases"
+   ],
+   "related": [
+    "ts-type-operators",
+    "ts-utility-types"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "A generic function, class, or type has type parameters in angle brackets. When you use it, TypeScript fills them in, usually by looking at the arguments. A constraint, written with extends, says what the type must at least have.",
+   "why": "Without generics you must either repeat code for each type or use any and lose checking. Generics keep the link between what goes in and what comes out.",
+   "mental": "A generic is a labeled lunch box. The box works for any food, and the label always says what you put in, so you know what you will take out.",
+   "points": [
+    "function first<T>(items: T[]): T | undefined keeps the item type in the result.",
+    "Type arguments are usually inferred. Write them yourself when there is nothing to infer from.",
+    "T extends { length: number } lets the body use length.",
+    "K extends keyof T accepts only names of real properties of T.",
+    "T[K] is the type of the property K in T.",
+    "A type parameter can have a default: type Box<T = string>.",
+    "If a type parameter is used only once, you probably do not need it."
+   ],
+   "steps": [
+    "The first function returns the first item and keeps its type.",
+    "Pluck takes an object list and a property name that must exist.",
+    "Reading the names gives strings, and reading the ages gives numbers.",
+    "The longer function accepts anything with a length.",
+    "The stack is created for numbers, so only numbers can be pushed.",
+    "Popping returns the values in reverse order, then undefined when the stack is empty."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Generic functions and a generic class",
+    "code": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}\nconsole.log(first([3, 4])?.toFixed(1), first([\"a\", \"b\"])?.toUpperCase());\n\nfunction pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map((item) => item[key]);\n}\nconst people = [{ name: \"Ann\", age: 31 }, { name: \"Bo\", age: 25 }];\nconst names = pluck(people, \"name\");   // string[]\nconst ages = pluck(people, \"age\");     // number[]\nconsole.log(names.join(\"+\"), Math.max(...ages));\n\nfunction longer<T extends { length: number }>(a: T, b: T): T {\n  return a.length >= b.length ? a : b;\n}\nconsole.log(longer(\"cat\", \"horse\"), longer([1, 2, 3], [4]));\n\nclass Stack<T> {\n  private items: T[] = [];\n  push(item: T): void { this.items.push(item); }\n  pop(): T | undefined { return this.items.pop(); }\n}\nconst stack = new Stack<number>();\nstack.push(1);\nstack.push(2);\nconsole.log(stack.pop(), stack.pop(), stack.pop());\n\n// Expected output:\n// 3.0 A\n// Ann+Bo 31\n// horse [ 1, 2, 3 ]\n// 2 1 undefined"
+   },
+   "usage": [
+    "Containers and helpers, such as a cache, a queue, or a grouped list.",
+    "Typing a fetch helper whose caller names the expected result."
+   ],
+   "mistakes": [
+    "Using any where a type parameter would keep the link between input and output.",
+    "Trying to use a type parameter as a value, as in new T(). Types are erased, so pass the constructor instead.",
+    "Adding type parameters that appear only once. They link nothing."
+   ],
+   "interview": [
+    {
+     "q": "How is a generic different from any?",
+     "a": "any forgets the type. A generic remembers it, so the result has the same type as the input and stays checked.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does K extends keyof T mean?",
+     "a": "K must be one of the property names of T. Together with T[K], it gives the exact type of that property.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can you check T with typeof or instanceof at run time?",
+     "a": "No. T does not exist at run time. You can check the value itself, or pass in a constructor or a test function.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "ts-type-operators",
+   "section": "learn-typescript",
+   "title": "TypeScript: keyof, Mapped, and Conditional Types",
+   "summary": "Compute new types from existing ones, so that one definition drives the rest.",
+   "level": "advanced",
+   "prereqs": [
+    "ts-generics",
+    "ts-unions-narrowing"
+   ],
+   "related": [
+    "ts-utility-types"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "TypeScript can compute types: keyof T gives a union of the property names of T, and T[K] looks up a property type. A mapped type builds an object type by looping over keys. A conditional type, A extends B ? X : Y, chooses between two types.",
+   "why": "When types are computed from one source, they cannot drift apart. Change a field once, and every derived type changes with it.",
+   "mental": "Ordinary types are photos. These operators are a photo editor: crop the keys, apply a filter to every field, or pick one picture or another by a rule.",
+   "points": [
+    "typeof value, used in a type position, gives the type of an existing value.",
+    "{ [K in keyof T]: boolean } keeps the keys and replaces every value type.",
+    "Add or remove modifiers with readonly, ?, -readonly, and -?.",
+    "Rename keys with as, often with a template literal type. Mapping a key to never drops it.",
+    "infer names a part of a type inside a conditional: T extends (infer U)[] ? U : T.",
+    "With a bare type parameter, a conditional type is applied to each union member in turn.",
+    "Wrap both sides in square brackets to stop that."
+   ],
+   "steps": [
+    "The defaults object is an ordinary value, and its type is derived from it.",
+    "Flags has the same keys, but every value is a boolean.",
+    "Getters has renamed keys, such as getTheme, that hold functions.",
+    "The getters object must provide every one of those functions.",
+    "The element type is taken out of an array type, so a string is accepted.",
+    "The set function accepts only real keys with a matching value."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Derive several types from one object",
+    "code": "const defaults = { theme: \"light\", size: 12 };\ntype Settings = typeof defaults;            // { theme: string; size: number }\ntype Key = keyof Settings;                  // \"theme\" | \"size\"\n\ntype Flags<T> = { [K in keyof T]: boolean };\ntype Getters<T> = {\n  [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];\n};\n\nconst changed: Flags<Settings> = { theme: true, size: false };\nconst getters: Getters<Settings> = {\n  getTheme: () => defaults.theme,\n  getSize: () => defaults.size,\n};\nconsole.log(changed, getters.getTheme(), getters.getSize());\n\ntype ElementOf<T> = T extends (infer U)[] ? U : T;\nconst word: ElementOf<string[]> = \"alpha\";\nconst single: ElementOf<number> = 5;\nconsole.log(word, single);\n\nfunction set<K extends Key>(key: K, value: Settings[K]): void {\n  defaults[key] = value;\n}\nset(\"size\", 14);\nset(\"theme\", \"dark\");\nconsole.log(defaults);\n\n// Expected output:\n// { theme: true, size: false } light 12\n// alpha 5\n// { theme: 'dark', size: 14 }"
+   },
+   "usage": [
+    "Typing form state, where each field also needs an error message and a touched flag.",
+    "Library types that follow the shape of the user's own data."
+   ],
+   "mistakes": [
+    "Writing clever types that nobody can read. A plain interface is often better.",
+    "Confusing typeof in a type position with typeof in an expression. Only the second one runs.",
+    "Forgetting that conditional types spread over unions, which can give a surprising result."
+   ],
+   "interview": [
+    {
+     "q": "What does keyof give for { a: string; b: number }?",
+     "a": "The union of the literal types \"a\" and \"b\". It is a type, not a list of values you can loop over.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is a distributive conditional type?",
+     "a": "When the checked type is a bare type parameter and receives a union, the condition is applied to each member and the results are joined in a union.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does infer do?",
+     "a": "Inside the extends part of a conditional type, it captures a piece of the matched type, such as the item type of an array or the result of a function.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "ts-utility-types",
+   "section": "learn-typescript",
+   "title": "TypeScript: Utility Types",
+   "summary": "Built-in helpers such as Partial, Pick, Omit, and Record that reshape types you already have.",
+   "level": "intermediate",
+   "prereqs": [
+    "ts-generics"
+   ],
+   "related": [
+    "ts-type-operators",
+    "ts-interfaces-aliases"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "Utility types are ready-made generic types that come with TypeScript. They take a type and return a changed version of it, such as one with every property optional. You could write most of them yourself with mapped and conditional types.",
+   "why": "The same data appears in several forms: a full record, a draft, an update, a public view. Deriving these from one type avoids copies that slowly stop matching.",
+   "mental": "They are cookie cutters for types. The dough is your original type, and each cutter gives a different shape from the same dough.",
+   "points": [
+    "Partial makes all properties optional. Required does the opposite.",
+    "Readonly blocks reassignment of properties, one level deep.",
+    "Pick keeps the named properties. Omit removes them.",
+    "Record<K, V> builds an object type with keys K and values V.",
+    "Exclude and Extract work on unions. NonNullable removes null and undefined.",
+    "ReturnType and Parameters read a function type. Awaited unwraps a promise.",
+    "None of them do anything at run time. Omit does not remove a field from a real object."
+   ],
+   "steps": [
+    "The task type is the single source for the other types.",
+    "The update function takes a task and a partial set of changes.",
+    "Spread copies the task, and the changes overwrite one field.",
+    "The preview type leaves out the notes, so the object needs only two fields.",
+    "Record requires an entry for every status, and leaving one out is an error.",
+    "The last type comes from a function, so it always matches what it returns."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Several views of one task type",
+    "code": "interface Task {\n  id: number;\n  title: string;\n  notes: string;\n}\n\nfunction update(task: Task, changes: Partial<Omit<Task, \"id\">>): Task {\n  return { ...task, ...changes };\n}\nconst task: Task = { id: 1, title: \"Paint\", notes: \"two coats\" };\nconsole.log(update(task, { title: \"Paint wall\" }));\n\ntype Preview = Pick<Task, \"id\" | \"title\">;\nconst preview: Preview = { id: task.id, title: task.title };\nconsole.log(preview);\n\ntype Status = \"todo\" | \"doing\" | \"done\";\nconst labels: Record<Status, string> = {\n  todo: \"To do\",\n  doing: \"In progress\",\n  done: \"Finished\",\n};\ntype Open = Exclude<Status, \"done\">;\nconst current: Open = \"doing\";\nconsole.log(labels[current]);\n\nconst makePoint = () => ({ x: 1, y: 2 });\nconst p: ReturnType<typeof makePoint> = { x: 5, y: 6 };\nconsole.log(p.x + p.y);\n\n// Expected output:\n// { id: 1, title: 'Paint wall', notes: 'two coats' }\n// { id: 1, title: 'Paint' }\n// In progress\n// 11"
+   },
+   "usage": [
+    "Update functions that accept only the fields that changed.",
+    "Lookup tables that must have an entry for every case."
+   ],
+   "mistakes": [
+    "Expecting Omit to hide a secret field from the output. The field is still in the object.",
+    "Misspelling a key in Omit. It is not reported, because Omit accepts any key name.",
+    "Using Partial for a new object, which lets required fields be left out."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between Pick and Omit?",
+     "a": "Pick lists what to keep, and Omit lists what to leave out. Pick checks that the keys exist, while Omit does not.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between Omit and Exclude?",
+     "a": "Omit removes properties from an object type. Exclude removes members from a union.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How could you write Partial yourself?",
+     "a": "As a mapped type that adds a question mark: type MyPartial<T> = { [K in keyof T]?: T[K] }.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "ts-classes-modules",
+   "section": "learn-typescript",
+   "title": "TypeScript: Classes and Modules",
+   "summary": "Add typed fields, access rules, and contracts to classes, and import types safely.",
+   "level": "intermediate",
+   "prereqs": [
+    "ts-interfaces-aliases",
+    "js-this-classes",
+    "js-modules"
+   ],
+   "related": [
+    "ts-tsconfig-strict",
+    "python-classes"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "TypeScript adds type features to JavaScript classes: field types, public, protected, private, readonly, abstract classes, and implements clauses. Modules work as in JavaScript, and types can be exported and imported too. An import type line is always removed from the output.",
+   "why": "Access rules and contracts let a team depend on the outside of a class while its inside keeps changing. Type-only imports avoid loading a file just for its types.",
+   "mental": "private is a \"staff only\" sign that the checker enforces. A # name is a locked door that stays locked when the program runs.",
+   "points": [
+    "Fields must be set where they are declared or in the constructor when strictPropertyInitialization is on.",
+    "private and protected are checked by TypeScript only. #name is private at run time too.",
+    "constructor(private name: string) declares a field and assigns it in one step.",
+    "implements only checks that the class fits the interface. It adds nothing to the class.",
+    "An abstract class cannot be created directly. Subclasses must supply its abstract members.",
+    "Classes are compared by structure, unless they have private or protected members.",
+    "With noImplicitOverride on, the override keyword is required, which catches renamed parent methods."
+   ],
+   "steps": [
+    "The shape class defines describe and leaves area to its subclasses.",
+    "The rectangle takes its sides as parameter properties, so no assignments are needed.",
+    "The circle stores its radius in a private name with a hash sign.",
+    "The loop calls describe on each shape, which calls the right area method.",
+    "The total function accepts anything with an area method.",
+    "A plain object with that method works as well."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Abstract class, contract, and structural match",
+    "code": "interface HasArea {\n  area(): number;\n}\n\nabstract class Shape implements HasArea {\n  constructor(readonly label: string) {}\n  abstract area(): number;\n  describe(): string {\n    return `${this.label}: ${this.area().toFixed(1)}`;\n  }\n}\n\nclass Rect extends Shape {\n  constructor(private w: number, private h: number) {\n    super(\"rectangle\");\n  }\n  override area(): number { return this.w * this.h; }\n}\n\nclass Circle extends Shape {\n  #r: number;\n  constructor(r: number) { super(\"circle\"); this.#r = r; }\n  override area(): number { return Math.PI * this.#r ** 2; }\n}\n\nfor (const s of [new Rect(2, 3), new Circle(1)]) console.log(s.describe());\n\nconst total = (list: HasArea[]) => list.reduce((sum, x) => sum + x.area(), 0);\nconsole.log(total([new Rect(2, 3), { area: () => 4 }]));\n\n// Expected output:\n// rectangle: 6.0\n// circle: 3.1\n// 10"
+   },
+   "usage": [
+    "Services that depend on an interface, so that tests can pass in a simple fake.",
+    "Sharing types between a server and a browser app with import type."
+   ],
+   "mistakes": [
+    "Trusting private to hide a secret. The field is an ordinary property when the program runs.",
+    "Expecting implements to give types to method parameters. You must annotate them yourself.",
+    "Importing a type with a normal import in a tool that handles one file at a time. Use import type."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between private and #private?",
+     "a": "private is checked only by TypeScript and disappears from the output. #private is part of JavaScript and is enforced when the program runs.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between implements and extends?",
+     "a": "extends inherits code from a parent class. implements only checks that the class has the members of an interface.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does import type do?",
+     "a": "It imports a name for use in types only. The line is always removed from the JavaScript, so the other file is not loaded because of it.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "ts-tsconfig-strict",
+   "section": "learn-typescript",
+   "title": "TypeScript: tsconfig and Strict Mode",
+   "summary": "Set up a project with tsconfig.json, and see what each strict check protects you from.",
+   "level": "advanced",
+   "prereqs": [
+    "ts-classes-modules",
+    "ts-unions-narrowing"
+   ],
+   "related": [
+    "ts-type-operators",
+    "js-modules"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-typescript"
+   ],
+   "what": "tsconfig.json marks the root of a TypeScript project. It lists which files to include and holds the compiler options. The strict option turns on a family of checks at once, including strictNullChecks and noImplicitAny.",
+   "why": "The same code can pass or fail depending on these options. Strict checks find the most common JavaScript bug, using a value that is missing, before users do.",
+   "mental": "tsconfig is the control panel of the checker. strict is the master switch, and each check behind it has its own small switch.",
+   "points": [
+    "target sets which JavaScript version is written. module sets the module format.",
+    "Running tsc with no file names uses tsconfig.json. Naming files on the command line skips it, and TypeScript 6.0 and later report an error instead.",
+    "strictNullChecks makes null and undefined separate types that you must handle.",
+    "noImplicitAny reports values whose type would silently become any.",
+    "useUnknownInCatchVariables gives caught errors the type unknown.",
+    "noUncheckedIndexedAccess is not part of strict. It adds undefined to indexed reads.",
+    "strict is on by default from TypeScript 6.0. Before that, you had to set it."
+   ],
+   "steps": [
+    "The comment shows a small configuration file that suits this program.",
+    "The host function receives a value that may be undefined.",
+    "Strict null checks force the test before the text can be used.",
+    "The first item may be missing, so the code supplies a fallback.",
+    "The code in the try block throws an error.",
+    "The caught value is unknown, so it is tested before its message is read."
+   ],
+   "code": {
+    "lang": "typescript",
+    "title": "Code that satisfies strict mode",
+    "code": "// tsconfig.json:\n// {\n//   \"compilerOptions\": {\n//     \"target\": \"es2022\", \"module\": \"nodenext\",\n//     \"strict\": true, \"noUncheckedIndexedAccess\": true,\n//     \"noEmitOnError\": true, \"outDir\": \"dist\"\n//   },\n//   \"include\": [\"src\"]\n// }\n\nfunction host(url: string | undefined): string {\n  if (url === undefined) return \"no address\";   // needed by strictNullChecks\n  return new URL(url).host;\n}\nconsole.log(host(\"https://example.com/a\"), \"|\", host(undefined));\n\nconst list: string[] = [];\nconst top = list[0] ?? \"empty list\";            // list[0] may be undefined\nconsole.log(top);\n\ntry {\n  host(\"not a url\");\n} catch (error) {                               // error is unknown\n  const text = error instanceof Error ? error.name : String(error);\n  console.log(\"caught\", text);\n}\n\n// Expected output:\n// example.com | no address\n// empty list\n// caught TypeError"
+   },
+   "usage": [
+    "Starting a new project with strict on, so problems never pile up.",
+    "Moving an old project over by turning on one check at a time."
+   ],
+   "mistakes": [
+    "Running tsc file.ts and expecting the project settings to apply. Run tsc with no file names.",
+    "Turning strict off to make errors go away. Fix them or turn off one check for a while.",
+    "Expecting target to add missing library features. It changes syntax only. New built-in methods need a polyfill."
+   ],
+   "interview": [
+    {
+     "q": "What does strict turn on?",
+     "a": "A group of checks that includes strictNullChecks, noImplicitAny, strictFunctionTypes, strictPropertyInitialization, and useUnknownInCatchVariables. New versions may add more.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between target and lib?",
+     "a": "target decides the syntax of the output. lib tells the checker which built-in features exist. Changing target also changes the default lib.",
+     "level": "advanced"
+    },
+    {
+     "q": "How would you add strict mode to a large old project?",
+     "a": "Turn on one check at a time, fix or mark the errors, and keep the check on in automated builds so that new code follows it.",
+     "level": "intermediate"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "ts-first-program",
+   "type": "one",
+   "q": "This program passes the type check. What does it print when it runs?\n\nconst data: { count: number } = JSON.parse('{\"count\": \"4\"}');\nconsole.log(data.count + 1);",
+   "options": [
+    "5",
+    "41",
+    "NaN",
+    "Nothing, because the annotation raises an error"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "JSON.parse returns any, so the checker trusts the annotation. Types are erased, so count is still the string \"4\", and + joins text."
+  },
+  {
+   "topic": "ts-first-program",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\nfunction add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(add(2));",
+   "options": [
+    "The function must be declared with const",
+    "The number 2 must be written as 2.0",
+    "The result of add must be stored in a variable",
+    "The call passes one argument, but add needs two"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "TypeScript checks the number of arguments. Plain JavaScript would run this and give NaN, since b would be undefined."
+  },
+  {
+   "topic": "ts-basic-types",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\nfunction setAlign(side: \"left\" | \"right\") {\n  console.log(side);\n}\nconst options = { side: \"left\" };\nsetAlign(options.side);",
+   "options": [
+    "options.side has type string, which is wider than \"left\" | \"right\"",
+    "options is a constant, so its properties cannot be read",
+    "A parameter type cannot contain string literals",
+    "setAlign has no declared return type"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The property could be reassigned later, so its type is widened to string. Writing as const after the object keeps the literal type."
+  },
+  {
+   "topic": "ts-basic-types",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\nconst raw: unknown = JSON.parse(\"[1, 2, 3]\");\nconsole.log(raw.length);",
+   "options": [
+    "JSON.parse cannot return an array",
+    "unknown is not a real type name",
+    "raw must be narrowed to a known type before a property is read",
+    "length is a private property of arrays"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "unknown accepts any value but allows almost no operations. Check Array.isArray(raw) first, and then length is available."
+  },
+  {
+   "topic": "ts-unions-narrowing",
+   "type": "one",
+   "q": "Why does this fail to type-check in strict mode?\n\nconst words = [\"sun\", \"moon\"];\nconst hit = words.find((w) => w.startsWith(\"m\"));\nconsole.log(hit.toUpperCase());",
+   "options": [
+    "find returns an array, not a single string",
+    "find may return undefined, so hit must be checked first",
+    "The parameter w needs a type annotation",
+    "words must be declared as a tuple"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "hit has type string | undefined. Use hit?.toUpperCase() or check it with if before the call."
+  },
+  {
+   "topic": "ts-unions-narrowing",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\ntype Shape =\n  | { kind: \"circle\"; radius: number }\n  | { kind: \"square\"; side: number };\n\nfunction width(s: Shape): number {\n  return s.radius * 2;\n}\nconsole.log(width({ kind: \"circle\", radius: 2 }));",
+   "options": [
+    "kind must be a number in a discriminated union",
+    "A function cannot take a union as a parameter",
+    "The object passed to width is missing the field side",
+    "radius does not exist on every member of the union"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Only shared members, here kind, can be used before narrowing. Check s.kind === \"circle\" first."
+  },
+  {
+   "topic": "ts-interfaces-aliases",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\ninterface Options {\n  title: string;\n  color?: string;\n}\nconst o: Options = { title: \"Map\", colour: \"red\" };\nconsole.log(o.title);",
+   "options": [
+    "The object literal has a property, colour, that Options does not list",
+    "The optional property color is missing from the object",
+    "An interface cannot be used to annotate a constant",
+    "title must be marked readonly when the object is a constant"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A fresh object literal is checked for unknown properties. Since color is optional, the typo would otherwise go unnoticed."
+  },
+  {
+   "topic": "ts-interfaces-aliases",
+   "type": "one",
+   "q": "Which statement explains the error?\n\ninterface Point { x: number; y: number }\nconst a = { x: 1, y: 2, z: 3 };\nconst b = { x: 1 };\nconst p: Point = a;\nconst q: Point = b;",
+   "options": [
+    "p fails, because a has the extra property z",
+    "Both p and q fail, because neither object was declared as a Point",
+    "q fails, because b has no property y",
+    "Nothing fails, because an interface is only a hint"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Types are compared by structure. a has every required member, and extras are fine when they come through a variable. b lacks y."
+  },
+  {
+   "topic": "ts-functions",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\nfunction size(x: string): number;\nfunction size(x: unknown[]): number;\nfunction size(x: string | unknown[]): number {\n  return x.length;\n}\ndeclare const input: string | string[];\nconsole.log(size(input));",
+   "options": [
+    "The implementation must repeat both overload signatures in its body",
+    "No single overload accepts the union string | string[]",
+    "Overloads must return different types",
+    "unknown[] cannot be used as a parameter type"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A call must match one overload, and the union does not fit either one. The implementation signature is hidden from callers. One signature with a union parameter fixes this."
+  },
+  {
+   "topic": "ts-functions",
+   "type": "one",
+   "q": "This program passes the type check. What does it print?\n\ntype Handler = (text: string) => void;\nconst run = (h: Handler) => h(\"ok\");\nconst count: Handler = (t) => t.length;\nconsole.log(run(count), run(() => {}));",
+   "options": [
+    "undefined undefined",
+    "2 2",
+    "2 null",
+    "2 undefined"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A function that returns a value fits a type with a void result. The value 2 still exists at run time. The empty function returns undefined."
+  },
+  {
+   "topic": "ts-generics",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\nfunction size<T>(value: T): number {\n  return value.length;\n}\nconsole.log(size(\"four\"));",
+   "options": [
+    "The call must be written size<string>(\"four\")",
+    "A generic function cannot return number",
+    "T could be any type, so length may not exist on it",
+    "A string has no length property in TypeScript"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The body is checked for every possible T. Add the constraint T extends { length: number } to promise that the property exists."
+  },
+  {
+   "topic": "ts-generics",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\nfunction get<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\nconst car = { brand: \"Fiat\", doors: 3 };\nconsole.log(get(car, \"wheels\"));",
+   "options": [
+    "T and K must be written out in every call",
+    "\"wheels\" is not one of the keys \"brand\" | \"doors\"",
+    "The properties of car have two different types",
+    "A constant object cannot be passed to a generic function"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "K must extend keyof T, which is \"brand\" | \"doors\" here. Any other string is rejected."
+  },
+  {
+   "topic": "ts-type-operators",
+   "type": "one",
+   "q": "Only the last line fails to type-check. Why?\n\ntype List<T> = T extends unknown ? T[] : never;\nconst a: List<string | number> = [1, 2];\nconst b: List<string | number> = [\"x\", \"y\"];\nconst c: List<string | number> = [1, \"x\"];",
+   "options": [
+    "The type becomes string[] | number[], and a mixed array fits neither",
+    "The type becomes never, which accepts no arrays at all",
+    "A constant array may not hold more than one value",
+    "unknown cannot be used on the right side of extends"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The condition is applied to each union member and the results are joined. Writing [T] extends [unknown] would give (string | number)[] instead."
+  },
+  {
+   "topic": "ts-type-operators",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\ninterface Form { email: string; age: number }\ntype Errors<T> = { [K in keyof T]: string };\n\nconst e: Errors<Form> = { email: \"required\" };\nconsole.log(e.email);",
+   "options": [
+    "The value of email must be true or false",
+    "keyof cannot be applied to an interface",
+    "A mapped type needs the readonly modifier",
+    "The mapped type also requires the key age"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A mapped type keeps every key as it was, so both email and age are required. Writing [K in keyof T]?: string makes them optional."
+  },
+  {
+   "topic": "ts-utility-types",
+   "type": "one",
+   "q": "Why does this fail to type-check?\n\ntype Light = \"red\" | \"yellow\" | \"green\";\nconst seconds: Record<Light, number> = {\n  red: 30,\n  green: 25,\n};\nconsole.log(seconds.red);",
+   "options": [
+    "Record accepts only number keys",
+    "The values must be written as strings",
+    "The key yellow is missing, and Record requires every key",
+    "A union cannot be used as the first argument of Record"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Record<Light, number> needs one entry for each member of the union. Use Partial<Record<Light, number>> if some may be missing."
+  },
+  {
+   "topic": "ts-utility-types",
+   "type": "one",
+   "q": "This program passes the type check. What does it print?\n\ninterface User { name: string; password: string }\ntype PublicUser = Omit<User, \"password\">;\n\nconst user: User = { name: \"Ivy\", password: \"s3\" };\nconst shown: PublicUser = user;\nconsole.log(Object.keys(shown).length);",
+   "options": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Omit changes only the type. The object itself still has both properties. To hide the password, build a new object without it."
+  },
+  {
+   "topic": "ts-classes-modules",
+   "type": "one",
+   "q": "Why does this fail to type-check in strict mode?\n\nclass Player {\n  name: string;\n  score = 0;\n}\nconsole.log(new Player().score);",
+   "options": [
+    "name is never given a value, so it would be undefined",
+    "score has no type annotation",
+    "A class must have a constructor",
+    "new Player() must pass a name because fields are parameters"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "strictPropertyInitialization requires a value at the declaration or in the constructor. score is fine, because its type is inferred from 0."
+  },
+  {
+   "topic": "ts-classes-modules",
+   "type": "one",
+   "q": "This program passes the type check. What does it print?\n\nclass Safe {\n  private code = 1234;\n  #pin = 99;\n}\nconsole.log(JSON.stringify(new Safe()));",
+   "options": [
+    "{}",
+    "{\"code\":1234,\"pin\":99}",
+    "{\"pin\":99}",
+    "{\"code\":1234}"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "private is only a rule for the checker, so code is a normal property when the program runs. #pin is truly private and is not visible to JSON.stringify."
+  },
+  {
+   "topic": "ts-tsconfig-strict",
+   "type": "one",
+   "q": "Which strict check reports an error here, and why?\n\nfunction shout(text) {\n  return text.toUpperCase();\n}\nconsole.log(shout(\"hi\"));",
+   "options": [
+    "strictNullChecks, because shout may return null",
+    "noImplicitAny, because text has no type and becomes any",
+    "strictPropertyInitialization, because text has no first value",
+    "strictBindCallApply, because shout is called directly"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Nothing tells the checker what text is, so it would silently be any. Writing text: string fixes the error."
+  },
+  {
+   "topic": "ts-tsconfig-strict",
+   "type": "one",
+   "q": "Why does this fail to type-check in strict mode?\n\ntry {\n  JSON.parse(\"{\");\n} catch (e) {\n  console.log(e.message);\n}",
+   "options": [
+    "JSON.parse must not be called inside try",
+    "A catch block must rethrow the error",
+    "e has type unknown, because any value can be thrown",
+    "message is not a property of Error"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "useUnknownInCatchVariables makes e unknown. Check e instanceof Error first, and then message can be used."
+  }
+ ],
+ "links": {
+  "ts-first-program": [
+   {
+    "title": "The Basics",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html"
+   },
+   {
+    "title": "TypeScript for the New Programmer",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+   }
+  ],
+  "ts-basic-types": [
+   {
+    "title": "Everyday Types",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+   },
+   {
+    "title": "Type Inference",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+   }
+  ],
+  "ts-unions-narrowing": [
+   {
+    "title": "Narrowing",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+   }
+  ],
+  "ts-interfaces-aliases": [
+   {
+    "title": "Object Types",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+   },
+   {
+    "title": "Everyday Types: interfaces and aliases",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+   }
+  ],
+  "ts-functions": [
+   {
+    "title": "More on Functions",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+   }
+  ],
+  "ts-generics": [
+   {
+    "title": "Generics",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+   }
+  ],
+  "ts-type-operators": [
+   {
+    "title": "Mapped Types",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html"
+   },
+   {
+    "title": "Conditional Types",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+   }
+  ],
+  "ts-utility-types": [
+   {
+    "title": "Utility Types",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+   }
+  ],
+  "ts-classes-modules": [
+   {
+    "title": "Classes",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html"
+   },
+   {
+    "title": "Modules",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+   }
+  ],
+  "ts-tsconfig-strict": [
+   {
+    "title": "TSConfig Reference",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/tsconfig/"
+   },
+   {
+    "title": "What is a tsconfig.json",
+    "site": "TypeScript Documentation",
+    "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html"
+   }
+  ]
+ }
+}

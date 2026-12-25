@@ -1,0 +1,1303 @@
+{
+ "lessons": [
+  {
+   "slug": "parallel-computing",
+   "section": "parallel",
+   "title": "Parallel Computing and Amdahl's Law",
+   "summary": "Using many processors on one problem, and the limit set by the part that cannot be split.",
+   "level": "intermediate",
+   "prereqs": [
+    "threads",
+    "context-switching"
+   ],
+   "related": [
+    "memory-models",
+    "gpu-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "Parallel computing runs parts of a computation at the same time on several processors. Amdahl's Law gives the largest possible speed-up when a fraction of the work must stay sequential.",
+   "why": "Single cores no longer get much faster each year. More speed now means more cores, and programs must be written to use them.",
+   "mental": "Nine cooks can chop vegetables nine times faster, but the cake still needs its hour in the oven.",
+   "points": [
+    "Speed-up S(n) = 1 ÷ ((1 − p) + p ÷ n), where p is the part that can run in parallel.",
+    "As n grows, the speed-up approaches 1 ÷ (1 − p).",
+    "Gustafson's Law looks at larger problems: with more processors, people usually solve bigger ones, and the sequential part matters less.",
+    "Concurrency is dealing with many things at once. Parallelism is doing many things at once."
+   ],
+   "steps": [
+    "Split the input into equal pieces",
+    "Give each core its own piece",
+    "The cores work without sharing data",
+    "They wait for the slowest one",
+    "One step combines the results"
+   ],
+   "usage": [
+    "Scientific simulation and video encoding",
+    "Compiling large projects"
+   ],
+   "mistakes": [
+    "Expecting twice the speed from twice the cores.",
+    "Splitting work so finely that coordination costs more than the work."
+   ],
+   "interview": [
+    {
+     "q": "What is false sharing?",
+     "a": "Two cores write to different variables on the same cache line, so the line keeps moving between their caches. Separating the variables fixes it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What limits speed-up besides sequential code?",
+     "a": "Uneven division of work, communication, locks, and competition for memory bandwidth.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "90% of a program can run in parallel. On 10 cores the speed-up is 1 ÷ (0.1 + 0.09) ≈ 5.3, not 10. With unlimited cores it can never pass 1 ÷ 0.1 = 10."
+    }
+   ]
+  },
+  {
+   "slug": "memory-models",
+   "section": "parallel",
+   "title": "Memory Models and Atomics",
+   "summary": "What one thread is guaranteed to see of another thread's writes, and in what order.",
+   "level": "advanced",
+   "prereqs": [
+    "race-conditions",
+    "cache-memory"
+   ],
+   "related": [
+    "parallel-computing",
+    "lock-free"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "A memory model defines which values a read may return when threads share memory. Compilers and processors reorder operations for speed, and the model says when they must not.",
+   "why": "Code that looks correct line by line can fail on another processor. The rules explain why, and which tool prevents it.",
+   "mental": "Colleagues with private notepads who copy to the shared whiteboard when it suits them, unless you ask for it now.",
+   "points": [
+    "A data race is two threads accessing the same location at once, at least one writing, without synchronization. In C and C++ it is undefined behavior.",
+    "Releasing a lock happens before the next acquisition of it, so everything written earlier becomes visible.",
+    "An acquire read paired with a release write passes data safely without a lock.",
+    "Sequential consistency is the simplest model: all operations appear in one order that respects each thread's own order."
+   ],
+   "steps": [
+    "A writer fills in the data",
+    "It sets a flag with a release store",
+    "A reader sees the flag with an acquire load",
+    "Everything written before the flag is now visible",
+    "Without that pair, it might see the flag and old data"
+   ],
+   "usage": [
+    "Writing concurrent libraries",
+    "The Java and C++ language standards"
+   ],
+   "mistakes": [
+    "Using `volatile` for thread safety in C or C++. It does not provide atomicity or ordering between threads.",
+    "Assuming that `count++` is one operation. It is a read, an add, and a write."
+   ],
+   "interview": [
+    {
+     "q": "Two threads each run `count++` 1,000 times without synchronization. What can the total be?",
+     "a": "Anything up to 2,000, because updates overwrite each other. In C and C++ the program's behavior is undefined.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does \"happens before\" guarantee?",
+     "a": "That the effects of the earlier operation are visible to the later one.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "lock-free",
+   "section": "parallel",
+   "title": "Lock-Free Programming",
+   "summary": "Coordinating threads with atomic operations, so that no stalled thread can block the others.",
+   "level": "advanced",
+   "prereqs": [
+    "memory-models",
+    "mutex"
+   ],
+   "related": [
+    "parallel-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "A lock-free algorithm guarantees that some thread always makes progress, whatever the others are doing. Most are built on compare-and-swap, which changes a value only if it is still what you last saw.",
+   "why": "A thread that is paused while it holds a lock stops everyone waiting for it. Lock-free structures avoid that and cannot deadlock on themselves.",
+   "mental": "Editing a shared page: you save only if nobody changed it since you opened it. Otherwise you reload and try again.",
+   "points": [
+    "Compare-and-swap(address, expected, new) succeeds only if the current value equals the expected one.",
+    "Wait-free is stronger: every thread finishes in a bounded number of steps.",
+    "The ABA problem: a value changes from A to B and back to A, and compare-and-swap does not notice. Version tags solve it.",
+    "Memory cannot be freed while another thread may still read it, so special reclamation schemes are needed."
+   ],
+   "steps": [
+    "A thread reads the current top of a stack",
+    "It prepares a node that points at that top",
+    "It swaps the top only if it has not changed",
+    "Another thread got there first, so the swap fails",
+    "It reads the new top and tries again"
+   ],
+   "usage": [
+    "Queues in operating systems and audio software",
+    "Counters under heavy load"
+   ],
+   "mistakes": [
+    "Writing your own when a tested concurrent queue exists.",
+    "Assuming that lock-free means faster. Under light contention, a mutex is often as good."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between lock-free and wait-free?",
+     "a": "Lock-free guarantees that the system as a whole progresses, though one thread may retry for ever. Wait-free guarantees progress for each thread.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does a version tag solve ABA?",
+     "a": "The tag increases on every change, so A with tag 1 differs from A with tag 3 and the swap fails.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "gpu-computing",
+   "section": "parallel",
+   "title": "GPU Computing",
+   "summary": "Thousands of simple cores that do the same operation on large amounts of data.",
+   "level": "intermediate",
+   "prereqs": [
+    "parallel-computing"
+   ],
+   "related": [
+    "graphics-pipeline",
+    "neural-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "A graphics processing unit runs the same program on many data items at once. It trades the large caches and clever single-thread tricks of a CPU for far more arithmetic units and memory bandwidth.",
+   "why": "Graphics, simulation, and machine learning are the same small calculation repeated millions of times. A GPU does that many times faster than a CPU.",
+   "mental": "A CPU is a few experts, and a GPU is a stadium of students who can each do one simple sum.",
+   "points": [
+    "Threads run in groups that execute the same instruction together. When they take different branches, the group runs both, one after the other.",
+    "Copying data between CPU and GPU memory can cost more than the computation saves.",
+    "Memory next to each other is read together, so layout matters as much as the algorithm.",
+    "It suits work with much arithmetic per byte and little decision-making."
+   ],
+   "steps": [
+    "The CPU copies a large array to the GPU",
+    "It starts one small program for every element",
+    "Thousands of threads run it together",
+    "The results collect in GPU memory",
+    "The CPU copies back only what it needs"
+   ],
+   "usage": [
+    "Games and film rendering",
+    "Training neural networks and weather simulation"
+   ],
+   "mistakes": [
+    "Moving a small task to the GPU, where the copying dominates.",
+    "Writing code full of unpredictable branches."
+   ],
+   "interview": [
+    {
+     "q": "Why is matrix multiplication a good fit?",
+     "a": "Every output cell is the same independent calculation on different data, with much arithmetic for each number read.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is branch divergence?",
+     "a": "Threads in one group take different paths, so the group executes each path in turn and part of the hardware sits idle.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "message-passing",
+   "section": "parallel",
+   "title": "Message Passing and MPI",
+   "summary": "Parallel processes that share nothing and work together by sending messages.",
+   "level": "intermediate",
+   "prereqs": [
+    "parallel-computing",
+    "ipc"
+   ],
+   "related": [
+    "gpu-computing",
+    "mapreduce",
+    "distributed-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "In message passing, each process has its own memory and data moves only through explicit send and receive. MPI is the standard library for this on clusters. Many copies of one program run, and each uses its rank number to choose its part of the work.",
+   "why": "Thousands of machines cannot share one memory. Weather forecasts and physics simulations run in this way.",
+   "mental": "Researchers in separate offices who each solve one part of a map and mail the borders to their neighbors.",
+   "points": [
+    "A blocking send returns when its buffer may be reused, which is not always when the message has arrived.",
+    "Collective operations involve everyone: broadcast, scatter, gather, reduce, and barrier.",
+    "Message time is about start-up time + size ÷ bandwidth, so one large message beats many small ones.",
+    "In a grid problem, computation grows with the area of each part and communication with its border.",
+    "There are no data races on shared memory, but deadlock is still possible."
+   ],
+   "steps": [
+    "The first process reads the input",
+    "The first process scatters equal parts to all",
+    "Each process computes on its own part",
+    "Neighbors exchange their border values",
+    "Each process repeats the computation with the new borders",
+    "A reduce operation adds the partial results",
+    "The first process writes the final answer"
+   ],
+   "usage": [
+    "Scientific computing on clusters",
+    "Training large models on many machines"
+   ],
+   "mistakes": [
+    "Having two processes both send first with blocking calls, where each may wait for the other to receive.",
+    "Calling a collective operation in only some of the processes."
+   ],
+   "interview": [
+    {
+     "q": "How many rounds does a tree broadcast to 16 processes need?",
+     "a": "Four, since the number of processes that have the data doubles in each round: 1, 2, 4, 8, 16.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you avoid the deadlock when two neighbors exchange data?",
+     "a": "Let one send first and the other receive first, or use a combined send-receive or non-blocking calls.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Start-up time is 10 microseconds and bandwidth is 1,000 bytes per microsecond. One message of 100,000 bytes takes 10 + 100 = 110 microseconds. The same data in 100 messages of 1,000 bytes takes 100 × (10 + 1) = 1,100 microseconds, ten times as long."
+    }
+   ]
+  },
+  {
+   "slug": "openmp-programming",
+   "section": "parallel",
+   "title": "OpenMP: Sharing Loops Among Threads",
+   "summary": "Compiler directives that split a loop across threads which share one memory.",
+   "level": "intermediate",
+   "prereqs": [
+    "parallel-computing",
+    "threads",
+    "race-conditions"
+   ],
+   "related": [
+    "parallel-patterns",
+    "false-sharing",
+    "message-passing-mpi"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "OpenMP is a standard set of directives and library calls for C, C++, and Fortran. You mark a loop or block as parallel, and the compiler creates a team of threads, divides the work, and waits for all of them at the end.",
+   "why": "You can speed up an existing serial program one loop at a time, without writing thread creation and joining code by hand.",
+   "mental": "A foreman who reaches a big pile of bricks, calls in a crew, splits the pile, and sends the crew home when it is gone.",
+   "points": [
+    "The model is fork-join: one main thread runs alone, forks a team for a parallel region, and joins it at the end.",
+    "Variables declared outside the region are shared by default. Variables declared inside it, and the parallel loop counter, are private.",
+    "A reduction clause gives each thread a private copy, then combines the copies with an operator such as + or max.",
+    "Static scheduling fixes equal chunks in advance. Dynamic scheduling hands out chunks as threads become free, which costs more but balances uneven work.",
+    "Only loops whose iterations do not depend on each other can be split safely. The compiler does not check this for you."
+   ],
+   "steps": [
+    "The main thread reaches a parallel loop",
+    "The runtime wakes a team of threads",
+    "The schedule gives each thread a range of iterations",
+    "Each thread adds into its own private total",
+    "Threads that finish wait at the barrier",
+    "The runtime combines the private totals",
+    "The main thread continues alone with the result"
+   ],
+   "usage": [
+    "Scientific simulation codes on many-core machines",
+    "Speeding up image and matrix loops"
+   ],
+   "mistakes": [
+    "Adding to a shared total without a reduction, so that updates from different threads overwrite each other.",
+    "Splitting a loop in which iteration i reads the result of iteration i - 1."
+   ],
+   "interview": [
+    {
+     "q": "Why is a critical section inside the loop a poor replacement for a reduction?",
+     "a": "Threads would queue for the lock on every iteration. A reduction needs only one combining step for each thread.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When is dynamic scheduling worth its cost?",
+     "a": "When iterations take very different times, so equal counts would leave some threads idle.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Add the numbers 1 to 1000 with 4 threads and a static schedule. The threads take 1 to 250, 251 to 500, 501 to 750, and 751 to 1000. Their private totals are 31375, 93875, 156375, and 218875. The reduction adds these four numbers and gives 500500, the same as the serial loop."
+    }
+   ]
+  },
+  {
+   "slug": "message-passing-mpi",
+   "section": "parallel",
+   "title": "Message Passing with MPI",
+   "summary": "Processes with separate memories that cooperate only by sending and receiving messages.",
+   "level": "advanced",
+   "prereqs": [
+    "parallel-computing",
+    "processes"
+   ],
+   "related": [
+    "openmp-programming",
+    "parallel-sorting",
+    "remote-procedure-calls"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "MPI, the Message Passing Interface, is a standard library interface for programs that run as many processes, often on many machines. Each process has a number called its rank, owns its own data, and exchanges data with explicit send, receive, and group operations.",
+   "why": "One machine has a limit on cores and memory. Message passing lets a single computation use thousands of machines that share nothing but a network.",
+   "mental": "Accountants in separate offices. Nobody can look at another desk, so every shared figure must travel in an envelope.",
+   "points": [
+    "All processes usually run the same program and use their rank to decide which part of the data to handle.",
+    "The time for one message is about latency + size / bandwidth, so one large message beats many small ones.",
+    "A blocking receive waits until a matching message arrives. A nonblocking call returns at once, and you wait for it later.",
+    "Collective operations involve the whole group: broadcast, scatter, gather, reduce, and all-reduce.",
+    "A tree-shaped broadcast to P processes needs about log2 P rounds instead of P - 1 sends from one process.",
+    "Two processes that both block while sending to each other can deadlock. A combined send-receive call avoids this."
+   ],
+   "steps": [
+    "The launcher starts many copies of the program",
+    "Each process asks for its own rank",
+    "Rank 0 scatters parts of the data",
+    "Each process computes on its own part",
+    "Neighbors exchange the edge values they need",
+    "A reduce operation combines the partial answers",
+    "Rank 0 holds the final answer"
+   ],
+   "usage": [
+    "Weather and climate models",
+    "Physics simulations on supercomputers"
+   ],
+   "mistakes": [
+    "Letting every process send first and receive second with blocking calls.",
+    "Calling a collective operation in only some of the processes, which leaves the others waiting forever."
+   ],
+   "interview": [
+    {
+     "q": "Why do grid simulations keep extra rows called ghost cells?",
+     "a": "They store copies of a neighbor's edge values, so a process can update its whole block after one exchange.",
+     "level": "advanced"
+    },
+    {
+     "q": "Can MPI run on a single computer?",
+     "a": "Yes. The processes still have separate memories, but messages travel through shared memory and are faster.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Latency is 2 microseconds and bandwidth is 1000 bytes per microsecond. Sending 1,000,000 bytes at once costs 2 + 1000 = 1002 microseconds. Sending the same data as 1000 messages of 1000 bytes costs 1000 x (2 + 1) = 3000 microseconds, about three times as much."
+    }
+   ]
+  },
+  {
+   "slug": "gustafson-scaling",
+   "section": "parallel",
+   "title": "Strong and Weak Scaling: Amdahl and Gustafson",
+   "summary": "Two ways to judge a parallel program: same problem faster, or bigger problem in the same time.",
+   "level": "intermediate",
+   "prereqs": [
+    "parallel-computing"
+   ],
+   "related": [
+    "openmp-programming",
+    "work-stealing",
+    "capacity-estimation"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "Strong scaling keeps the problem size fixed and adds processors. Amdahl's law describes its limit. Weak scaling grows the problem along with the processors, so each processor keeps the same load. Gustafson's law describes the speedup in that case.",
+   "why": "Amdahl's law alone suggests that huge machines are pointless. In practice people use them to solve larger problems, and the second law shows why that works.",
+   "mental": "Four movers may not empty one small car faster than two. Give four movers a bigger house, and all of them stay busy.",
+   "points": [
+    "Speedup is the serial time divided by the parallel time. Efficiency is speedup divided by the number of processors.",
+    "Amdahl: speedup = 1 / (s + (1 - s) / N), where s is the serial share of the one-processor run.",
+    "Gustafson: scaled speedup = N - s x (N - 1), where s is the serial share measured in the N-processor run.",
+    "The two laws do not contradict each other. They measure s in different runs and ask different questions.",
+    "Real programs also pay for communication and waiting, so measured curves fall below both formulas."
+   ],
+   "steps": [
+    "Time the program on one processor",
+    "Fix the problem size and add processors",
+    "Record the speedup for strong scaling",
+    "Now grow the problem with the processor count",
+    "Record how the run time changes",
+    "Compare both curves with the ideal",
+    "Choose the processor count that still gives good efficiency"
+   ],
+   "usage": [
+    "Planning time on large computing clusters",
+    "Judging whether more cores will help a service"
+   ],
+   "mistakes": [
+    "Putting the same measured s into both formulas and calling one of them wrong.",
+    "Reporting speedup against a slow one-processor version of the parallel code instead of the best serial code."
+   ],
+   "interview": [
+    {
+     "q": "What does perfect weak scaling look like on a chart?",
+     "a": "A flat line. The run time stays the same as processors and problem size grow together.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What limits strong scaling even when s is tiny?",
+     "a": "Each processor gets less work, so communication and waiting become a larger part of the time.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take a serial share of 0.1 and 16 processors. Amdahl gives 1 / (0.1 + 0.9 / 16) = 1 / 0.15625 = 6.4. Gustafson, with 0.1 measured in the parallel run, gives 16 - 0.1 x 15 = 14.5. The first number is for a fixed problem, and the second is for a problem that grew."
+    }
+   ]
+  },
+  {
+   "slug": "parallel-patterns",
+   "section": "parallel",
+   "title": "Parallel Patterns: Map, Reduce, and Scan",
+   "summary": "A few standard shapes of computation that split safely across many workers.",
+   "level": "intermediate",
+   "prereqs": [
+    "parallel-computing",
+    "arrays"
+   ],
+   "related": [
+    "mapreduce",
+    "parallel-sorting",
+    "gpu-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "A parallel pattern is a reusable way to organize work. Map applies a function to every item independently, reduce combines all items into one value, and scan computes every running total. A stencil updates each cell from its neighbors.",
+   "why": "Most parallel programs are built from a handful of these shapes. If you can name the pattern, you can reuse a tested library and avoid most race conditions.",
+   "mental": "Map is a class where every student solves a different problem. Reduce is a knockout tournament. Scan is a queue that passes a growing total along.",
+   "points": [
+    "Map needs no communication between items, so it scales best.",
+    "Reduce needs an associative operator, where the grouping does not matter. A tree finishes in about log2 n steps.",
+    "An exclusive scan gives item i the total of all items before it. An inclusive scan also counts item i.",
+    "Scan looks serial, yet an up pass and a down pass over a tree finish in about 2 log2 n steps with O(n) total work.",
+    "Scan solves packing: mark the items to keep, scan the marks, and each kept item learns its output position.",
+    "Floating-point addition is only roughly associative, so a parallel sum can differ slightly from a serial one."
+   ],
+   "steps": [
+    "Pairs of neighbors are added in parallel",
+    "Their sums are added in pairs, level by level",
+    "The root holds the total of all items",
+    "The root is replaced by zero",
+    "Each parent passes its value to the left child",
+    "The right child gets that value plus the left sum",
+    "Every leaf now holds the total before it"
+   ],
+   "complexity": {
+    "time": "O(n) work, O(log n) depth",
+    "space": "O(n)",
+    "tradeoffs": [
+     "Does about twice the additions of a serial scan"
+    ]
+   },
+   "usage": [
+    "Array libraries for GPUs",
+    "Large-scale data processing systems"
+   ],
+   "mistakes": [
+    "Using subtraction or an average of averages as a reduce operator. Neither is associative.",
+    "Writing to a shared output index from a parallel loop when a scan would give every item its own place."
+   ],
+   "interview": [
+    {
+     "q": "Why is max a valid reduce operator?",
+     "a": "max(max(a, b), c) equals max(a, max(b, c)), so any grouping gives the same answer.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between work and depth?",
+     "a": "Work is the total number of operations. Depth is the longest chain that must run one after another.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Scan the list 2, 5, 1, 4, 3, 6, 2, 1. The up pass makes 7, 5, 9, 3, then 12, 12, then 24. The down pass gives the exclusive scan 0, 2, 7, 8, 12, 15, 21, 23. Check the last value: 23 + 1 = 24, the full total."
+    }
+   ]
+  },
+  {
+   "slug": "work-stealing",
+   "section": "parallel",
+   "title": "Task Graphs and Work Stealing",
+   "summary": "Describing work as dependent tasks and letting idle workers take tasks from busy ones.",
+   "level": "advanced",
+   "prereqs": [
+    "parallel-computing",
+    "queue",
+    "threads"
+   ],
+   "related": [
+    "parallel-patterns",
+    "openmp-programming",
+    "topological-sort"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "A task graph is a directed graph with no cycles in which each node is a piece of work and each edge means must finish first. A work-stealing scheduler gives every worker its own double-ended queue of ready tasks, and an idle worker steals from another queue.",
+   "why": "Recursive and irregular programs create uneven work that no fixed split can predict. Stealing balances the load while workers are running, with little overhead.",
+   "mental": "Cooks who each have their own order rail. A cook with an empty rail takes the oldest ticket from somebody else's rail.",
+   "points": [
+    "Work T1 is the total time of all tasks. Span Tinf is the time along the longest dependency chain.",
+    "No schedule on P workers beats the larger of T1 / P and Tinf.",
+    "A greedy schedule, which never leaves a worker idle while a task is ready, takes at most T1 / P + Tinf.",
+    "A worker pushes and pops at one end of its own queue, so related data stays in its cache.",
+    "Thieves take from the other end, where tasks are older and usually larger, so steals are rare.",
+    "Tasks that are too small cost more to schedule than to run. Stop splitting below a cutoff size."
+   ],
+   "steps": [
+    "A worker runs a task that creates two child tasks",
+    "It pushes one child on its own queue",
+    "It runs the other child at once",
+    "Another worker runs out of tasks",
+    "The idle worker picks a random victim",
+    "It steals the oldest task from the victim",
+    "Both workers stay busy until no tasks remain"
+   ],
+   "complexity": {
+    "time": "At most T1/P + Tinf for a greedy schedule",
+    "space": "One queue per worker",
+    "tradeoffs": [
+     "Needs tasks large enough to hide steal cost"
+    ]
+   },
+   "usage": [
+    "Fork-join pools in language runtimes",
+    "Build systems that compile files in parallel"
+   ],
+   "mistakes": [
+    "Creating one task for each tiny item, so scheduling takes longer than the work.",
+    "Blocking a worker on a slow file read, which removes that worker from the pool."
+   ],
+   "interview": [
+    {
+     "q": "Why steal from the opposite end of the queue?",
+     "a": "The owner and thief rarely touch the same item, and the oldest task usually contains the most work.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does a large span tell you?",
+     "a": "The program has a long serial chain. Adding workers cannot fix it. Only a different algorithm can.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A program has 100 ms of total work and a longest chain of 10 ms. On 4 workers, no schedule can beat max(100 / 4, 10) = 25 ms. A greedy schedule needs at most 25 + 10 = 35 ms. The parallelism is 100 / 10 = 10, so more than about 10 workers bring little."
+    }
+   ]
+  },
+  {
+   "slug": "parallel-sorting",
+   "section": "parallel",
+   "title": "Parallel Sorting: Sample Sort and Bitonic Networks",
+   "summary": "Sorting with many processors by splitting keys into ranges or by a fixed network of comparisons.",
+   "level": "advanced",
+   "prereqs": [
+    "merge-sort",
+    "parallel-patterns",
+    "quick-sort"
+   ],
+   "related": [
+    "message-passing-mpi",
+    "gpu-computing",
+    "mapreduce"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "Sample sort picks a few keys as splitters, sends each key to the processor that owns its range, and sorts each range locally. A bitonic network is a fixed pattern of compare-and-swap steps that does not depend on the data.",
+   "why": "Sorting is a step inside joins, indexes, and searches over data that does not fit on one machine. Moving the data is often the slowest part, so a good method moves each key once.",
+   "mental": "Sorting mail in a large office. First everyone drops letters into bins by postal area, then one clerk sorts each bin.",
+   "points": [
+    "A parallel merge sort with a serial final merge is limited, because one processor must touch all n keys at the end.",
+    "Sample sort needs balanced ranges, so it takes several samples from each processor before choosing splitters.",
+    "After the exchange, no merging between processors is needed, because the ranges are already in order.",
+    "A bitonic network for n = 2^k keys has k(k + 1) / 2 stages, each with n / 2 independent comparisons.",
+    "The network does more comparisons than merge sort, O(n log^2 n), but its fixed pattern suits GPUs and hardware."
+   ],
+   "steps": [
+    "Each processor sorts its own keys",
+    "Each one sends a few sample keys",
+    "The samples are sorted and splitters are chosen",
+    "Every processor cuts its list at the splitters",
+    "The pieces travel to the owner of each range",
+    "Each owner merges the pieces it receives",
+    "The ranges read in order form the sorted list"
+   ],
+   "complexity": {
+    "time": "About O((n/p) log n) plus the exchange",
+    "space": "O(n/p) per processor when balanced",
+    "tradeoffs": [
+     "Skewed keys can overload one processor"
+    ]
+   },
+   "usage": [
+    "Sorting tables larger than one machine",
+    "Ordering particles or triangles on a GPU"
+   ],
+   "mistakes": [
+    "Choosing splitters from only one processor, whose keys may not look like the rest.",
+    "Ignoring repeated keys, which can all fall into one range and overload its owner."
+   ],
+   "interview": [
+    {
+     "q": "Why is a data-independent pattern good for a GPU?",
+     "a": "Every lane runs the same comparison at the same time, so no branches split the group.",
+     "level": "advanced"
+    },
+    {
+     "q": "What dominates sample sort on a cluster?",
+     "a": "The exchange, in which almost every key crosses the network once.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Three processors hold 2 7 9 14, then 1 5 8 12, then 3 6 10 11. Each sends its middle two keys: 7, 9, 5, 8, 6, 10. Sorted, these are 5 6 7 8 9 10, and the splitters are 7 and 9. The ranges receive 1 2 3 5 6, then 7 8, then 9 10 11 12 14. The largest range has 5 keys, while a perfect split would have 4, so more samples would help."
+    }
+   ]
+  },
+  {
+   "slug": "simd-programming",
+   "section": "parallel",
+   "title": "SIMD: One Instruction, Many Values",
+   "summary": "Processor instructions that do the same operation on several values at once.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-instructions",
+    "loops",
+    "parallel-computing"
+   ],
+   "related": [
+    "gpu-computing",
+    "false-sharing",
+    "matrices"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "SIMD stands for single instruction, multiple data. A wide register holds several numbers side by side in lanes, and one instruction adds, multiplies, or compares all lanes together. This gives parallel work inside a single core.",
+   "why": "Every modern processor has these units. A loop that ignores them can leave most of the arithmetic power of the chip unused.",
+   "mental": "A rubber stamp with eight copies of a form. One press fills eight forms, as long as they are lined up.",
+   "points": [
+    "Lanes = register width / value width. A 256-bit register holds 8 floats of 32 bits or 4 doubles of 64 bits.",
+    "Compilers can vectorize simple loops by themselves if iterations are independent and pointers do not overlap.",
+    "An if inside the loop becomes a mask: both results are computed, and the mask selects one for each lane.",
+    "Values should sit next to each other in memory. A structure of arrays often works better than an array of structures.",
+    "Items left over when the count is not a multiple of the lane count are handled by a scalar tail loop."
+   ],
+   "steps": [
+    "The loop loads eight neighboring values into one register",
+    "It loads eight matching values into another",
+    "One instruction adds all eight pairs",
+    "One store writes eight results",
+    "The index moves forward by eight",
+    "A scalar loop handles the last few items"
+   ],
+   "usage": [
+    "Video and audio codecs",
+    "Matrix math in machine learning libraries"
+   ],
+   "mistakes": [
+    "Expecting a loop where each step uses the previous result to be vectorized directly.",
+    "Reading past the end of the array instead of writing a tail loop."
+   ],
+   "interview": [
+    {
+     "q": "How is SIMD different from threads?",
+     "a": "SIMD runs one instruction stream over many values inside one core. Threads run separate instruction streams, usually on several cores.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can pointer overlap stop the compiler?",
+     "a": "A write through one pointer might change a value that a later lane reads, so doing eight at once could change the answer.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Add two arrays of 1003 floats with 256-bit registers. The vector loop runs 1003 / 8 = 125 full times and covers 1000 items. The tail loop adds the last 3. That is 128 add instructions instead of 1003. The real speedup is usually lower than 8, because memory may not deliver values fast enough."
+    }
+   ]
+  },
+  {
+   "slug": "false-sharing",
+   "section": "parallel",
+   "title": "Performance Tuning and False Sharing",
+   "summary": "Threads that use different variables slow each other down because the variables share a cache line.",
+   "level": "advanced",
+   "prereqs": [
+    "cache-memory",
+    "threads",
+    "parallel-computing"
+   ],
+   "related": [
+    "openmp-programming",
+    "simd-programming",
+    "memory-models"
+   ],
+   "tags": [
+    "core-concept",
+    "parallel"
+   ],
+   "what": "Caches move memory in fixed blocks called lines, commonly 64 bytes. When two cores write different variables in the same line, the hardware must pass the whole line back and forth. This is false sharing: the data is separate, but the line is not.",
+   "why": "A correct parallel program can run slower than the serial one for this reason alone, and nothing in the source code looks wrong.",
+   "mental": "Two people write on different halves of one sheet of paper. They never touch the same words, yet only one can hold the sheet.",
+   "points": [
+    "The coherence hardware lets only one core own a line for writing at a time.",
+    "Sharing a line that is only read is harmless. At least one writer is needed to cause trouble.",
+    "Fixes: keep a private total and write it once, or pad and align each thread's data to its own line.",
+    "Tune in order: measure, find the hot spot, fix one cause, and measure again.",
+    "Other common limits are lock contention, uneven load, and a full memory bus, which more cores cannot help."
+   ],
+   "steps": [
+    "Core 1 writes counter A and owns the line",
+    "Core 2 writes counter B in the same line",
+    "The hardware invalidates the line in core 1",
+    "The line travels to core 2",
+    "Core 1 writes A again and misses",
+    "The line travels back to core 1",
+    "Both cores wait for transfers instead of counting"
+   ],
+   "usage": [
+    "Per-thread counters in servers",
+    "Queues between producer and consumer threads"
+   ],
+   "mistakes": [
+    "Padding every structure in a program. It wastes cache space where no sharing exists.",
+    "Guessing at the cause of a slowdown instead of measuring cache misses with a profiler."
+   ],
+   "interview": [
+    {
+     "q": "Is false sharing a race condition?",
+     "a": "No. The results are correct. Only the speed suffers.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why does a local total fix it?",
+     "a": "The local variable can stay in a register or on the thread's own stack, so the shared line is written only once at the end.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Eight threads each increment one 8-byte counter in an array. All eight counters fill 8 x 8 = 64 bytes, exactly one line if the array is aligned, so every write can force a transfer. With padding to 64 bytes for each counter, the array grows to 512 bytes, but each thread keeps its own line."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "parallel-computing",
+   "type": "number",
+   "q": "A program runs 4 times faster on 6 cores than on 1 core. Assume that Amdahl's Law describes it exactly. What is the largest speed-up it could reach with any number of cores?",
+   "answer": [
+    9.9,
+    10.1
+   ],
+   "solution": "From 1 ÷ ((1 − p) + p ÷ 6) = 4, we get (1 − p) + p ÷ 6 = 0.25, so p × 5/6 = 0.75 and p = 0.9. The limit is 1 ÷ (1 − 0.9) = 10. However many cores are added, the sequential 10% still has to run."
+  },
+  {
+   "topic": "parallel-computing",
+   "type": "one",
+   "q": "Eight threads count matches in separate parts of an array. Thread i adds to its own element counts[i] of a small shared array. The result is correct, but the program is hardly faster than with one thread. What is the most likely cause and fix?",
+   "options": [
+    "The threads race on the counters; protect each update with a lock or an atomic add",
+    "The counters share a cache line; keep each count in a local variable until the end",
+    "The final sum is sequential; compute the sum of the eight counters in parallel",
+    "The parts are too large for the cache; use more threads so that each part is smaller"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each thread writes only its own element, so there is no race. But the elements lie next to each other in memory, so each write takes the cache line away from the other cores. This is false sharing. Local variables or padding avoid it. A lock would make things slower, and adding eight numbers takes almost no time."
+  },
+  {
+   "topic": "memory-models",
+   "type": "many",
+   "q": "Shared x and y start at 0. Thread 1 runs x = 1 and then r1 = y. Thread 2 runs y = 1 and then r2 = x. Which results are possible under sequential consistency?",
+   "options": [
+    "r1 = 1, r2 = 0",
+    "r1 = 0, r2 = 1",
+    "r1 = 1, r2 = 1",
+    "r1 = 0, r2 = 0"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": "Under sequential consistency, all four operations happen in one order that keeps each thread's own order. Whichever write comes first is visible to the other thread's read, which comes later, so at least one of r1 and r2 is 1. Real processors can produce 0 and 0, because a write may wait in a store buffer while the next read runs."
+  },
+  {
+   "topic": "memory-models",
+   "type": "one",
+   "q": "In C++, a writer sets the ordinary variable data = 42 and then stores true to the atomic flag ready with release order. A reader loads ready with relaxed order, and if it is true, it reads data. What is guaranteed?",
+   "options": [
+    "The reader sees 42, because the flag is atomic and is written after data",
+    "The reader sees 42 on its second try, because the first load refreshes its cache",
+    "The reader sees 42, because a release store pushes data to all other threads",
+    "Nothing about data, because a relaxed load does not pair with the release store"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Order between threads needs both halves: a release store and an acquire load that reads its value. With a relaxed load there is no \"happens before\" relation, so the access to data is a data race and its behavior is undefined. Atomicity of the flag alone does not order other variables. Loading ready with acquire order fixes it."
+  },
+  {
+   "topic": "lock-free",
+   "type": "number",
+   "q": "A shared integer holds 5. T1 wants to add 1, T2 wants to add 3, and T3 wants to double it. Each reads the value, computes a new one, and uses compare-and-swap (CAS), and after a failure it reads again and retries. The order is: T1 reads, T2 reads, T2 does CAS, T3 reads, T1 does CAS, T1 reads, T3 does CAS, T1 does CAS, T1 reads, T1 does CAS. What is the final value?",
+   "answer": [
+    17,
+    17
+   ],
+   "solution": "T1 and T2 both read 5. T2 swaps 5 for 8. T3 reads 8. T1 expects 5, fails, and reads 8. T3 swaps 8 for 16. T1 expects 8, fails, and reads 16. T1 swaps 16 for 17. No update is lost. T1 failed twice, yet each time another thread had made progress, which is what lock-free means."
+  },
+  {
+   "topic": "lock-free",
+   "type": "one",
+   "q": "A lock-free stack holds A, then B, then C, with A on top. T1 starts a pop: it reads top = A and next = B, and then pauses. T2 pops A, pops B, and pushes the same node A again. T1 resumes with CAS(top, A, B). What happens?",
+   "options": [
+    "The CAS succeeds, and the stack is correct, because A is on top again",
+    "The CAS fails, because the stack has changed since T1 read the top",
+    "The CAS fails, because A now has a different next node than before",
+    "The CAS succeeds, and top now points at B, which was already removed"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The CAS compares only the value of top, and that is A again, so it succeeds. It installs the old next pointer, B, although the stack is now A and then C. This is the ABA problem. The CAS does not look at the next field or at the history. A version tag that increases on every change would make it fail."
+  },
+  {
+   "topic": "gpu-computing",
+   "type": "number",
+   "q": "A task takes 900 ms on the CPU. On the GPU the computation takes 30 ms, but 2.4 GB must be copied to the GPU first and 0.6 GB copied back afterward, over a link that moves 12 GB per second. The steps do not overlap. What is the overall speed-up, to one decimal place?",
+   "answer": [
+    3.2,
+    3.3
+   ],
+   "solution": "Copying 3.0 GB at 12 GB/s takes 250 ms, so the GPU version takes 250 + 30 = 280 ms. The speed-up is 900 ÷ 280 ≈ 3.2. The computation alone is 30 times faster, but the copying dominates. Keeping the data on the GPU between steps would help most."
+  },
+  {
+   "topic": "gpu-computing",
+   "type": "one",
+   "q": "A GPU runs threads in groups of 32 that execute the same instruction together. At an if statement, 8 threads of a group take a path of 10 cycles, and 24 take a path of 30 cycles. How long does the group need for the if statement?",
+   "options": [
+    "30 cycles, because it waits for the threads on the longer path",
+    "40 cycles, because it runs both paths one after the other",
+    "25 cycles, because it takes the average weighted by the threads",
+    "20 cycles, because it splits its time evenly over the two paths"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The group shares one instruction stream, so it runs one path with the other threads idle, and then the other path: 10 + 30 = 40 cycles. On a CPU with independent cores, the paths could run side by side in 30 cycles. If all 32 threads took the same path, only that path would run."
+  },
+  {
+   "topic": "message-passing",
+   "type": "number",
+   "q": "Sending a message costs 20 microseconds of start-up time plus 1 microsecond for each 500 bytes. How many microseconds are saved by sending 50,000 bytes as one message and not as 25 equal messages?",
+   "answer": [
+    480,
+    480
+   ],
+   "solution": "One message takes 20 + 100 = 120. Twenty-five messages take 25 × 20 + 100 = 600. The saving is 480 microseconds."
+  },
+  {
+   "topic": "message-passing",
+   "type": "one",
+   "q": "Two processes each call a blocking send to the other before calling receive. Why can this hang?",
+   "options": [
+    "Two messages can never cross in a network",
+    "A blocking receive destroys the message",
+    "Each send may wait for a receive that is never reached",
+    "Both processes have the same rank"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A large blocking send may need the partner to receive. Both are still sending, so neither gets to its receive."
+  },
+  {
+   "topic": "openmp-programming",
+   "type": "one",
+   "q": "A loop adds to one shared variable from 8 threads with no protection. What is the correct fix with the least waiting?",
+   "options": [
+    "A reduction on that variable",
+    "A critical section around the whole loop",
+    "More threads",
+    "A larger array"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A reduction gives every thread a private total and combines them once. A critical section around the whole loop makes the work serial again."
+  },
+  {
+   "topic": "openmp-programming",
+   "type": "number",
+   "q": "A static schedule splits 1200 equal iterations evenly over 8 threads. Each iteration takes 2 ms. How many milliseconds does the loop take, ignoring overhead?",
+   "answer": [
+    300,
+    300
+   ],
+   "solution": "Each thread gets 1200 / 8 = 150 iterations, and 150 x 2 = 300 ms. All threads run at the same time."
+  },
+  {
+   "topic": "message-passing-mpi",
+   "type": "number",
+   "q": "A tree broadcast doubles the number of processes that hold the data in each round. How many rounds reach 64 processes when one process starts with the data?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "After r rounds, 2^r processes hold the data. 2^6 = 64, so 6 rounds are needed."
+  },
+  {
+   "topic": "message-passing-mpi",
+   "type": "one",
+   "q": "Ranks 0 and 1 each call a blocking receive from the other before sending anything. What happens?",
+   "options": [
+    "Rank 0 finishes first",
+    "Both wait forever",
+    "The messages are merged",
+    "Both receive zeros"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Neither process reaches its send call, so neither message exists. This is a deadlock."
+  },
+  {
+   "topic": "gustafson-scaling",
+   "type": "number",
+   "q": "A program takes 120 s on 1 core and 20 s on 8 cores. What is its efficiency in percent?",
+   "answer": [
+    75,
+    75
+   ],
+   "solution": "Speedup is 120 / 20 = 6. Efficiency is 6 / 8 = 0.75, which is 75 percent."
+  },
+  {
+   "topic": "gustafson-scaling",
+   "type": "number",
+   "q": "In a run on 20 processors, 5 percent of the time is serial. What scaled speedup does Gustafson's law give?",
+   "answer": [
+    19.04,
+    19.06
+   ],
+   "solution": "N - s(N - 1) = 20 - 0.05 x 19 = 20 - 0.95 = 19.05."
+  },
+  {
+   "topic": "parallel-patterns",
+   "type": "one",
+   "q": "What is the exclusive scan of 4, 1, 3, 2 under addition?",
+   "options": [
+    "4, 5, 8, 10",
+    "0, 1, 3, 2",
+    "0, 4, 5, 8",
+    "10, 6, 5, 2"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Each position gets the sum of the items before it: 0, then 4, then 4 + 1 = 5, then 5 + 3 = 8."
+  },
+  {
+   "topic": "parallel-patterns",
+   "type": "many",
+   "q": "Which operators can safely be used in a parallel reduce over integers? Ignore overflow.",
+   "options": [
+    "Addition",
+    "Maximum",
+    "Subtraction",
+    "Bitwise AND"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "Addition, maximum, and AND are associative. (8 - 4) - 2 = 2 but 8 - (4 - 2) = 6, so subtraction is not."
+  },
+  {
+   "topic": "work-stealing",
+   "type": "number",
+   "q": "A task graph has 240 ms of work and a span of 30 ms. What is the best time in ms that any schedule could reach on 6 workers?",
+   "answer": [
+    40,
+    40
+   ],
+   "solution": "The bounds are 240 / 6 = 40 ms and the span of 30 ms. The larger one is 40 ms."
+  },
+  {
+   "topic": "work-stealing",
+   "type": "one",
+   "q": "Work is 90 ms and span is 15 ms. What is the largest useful speedup, however many workers you add?",
+   "options": [
+    "15",
+    "75",
+    "90",
+    "6"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The time can never fall below the span of 15 ms, so the speedup is at most 90 / 15 = 6."
+  },
+  {
+   "topic": "parallel-sorting",
+   "type": "number",
+   "q": "How many stages does a bitonic network need for 16 keys?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "16 = 2^4, so k = 4 and the network has 4 x 5 / 2 = 10 stages."
+  },
+  {
+   "topic": "parallel-sorting",
+   "type": "one",
+   "q": "In sample sort, why does the final result need no merge across processors?",
+   "options": [
+    "Each processor owns a separate key range",
+    "Every processor holds all keys",
+    "The samples are already the answer",
+    "The network merges the keys"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "All keys on processor 1 are smaller than all keys on processor 2, and so on. Reading them in order gives the sorted list."
+  },
+  {
+   "topic": "simd-programming",
+   "type": "number",
+   "q": "How many 16-bit integers fit in one 512-bit register?",
+   "answer": [
+    32,
+    32
+   ],
+   "solution": "512 / 16 = 32 lanes."
+  },
+  {
+   "topic": "simd-programming",
+   "type": "one",
+   "q": "Which loop body is easiest to vectorize?",
+   "options": [
+    "a[i] = a[i-1] + 1",
+    "c[i] = a[i] + b[i]",
+    "p = next[p]",
+    "total = f(total, a[i]) for an unknown f"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each item of c depends only on the same position of a and b. The other loops each depend on the previous step."
+  },
+  {
+   "topic": "false-sharing",
+   "type": "one",
+   "q": "Two threads only read neighboring values in one cache line. What happens?",
+   "options": [
+    "The line moves back and forth",
+    "The program has a race",
+    "Both cores keep a copy with no conflict",
+    "One thread must lock the line"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Several cores can hold the same line for reading. Transfers begin only when a core writes to it."
+  },
+  {
+   "topic": "false-sharing",
+   "type": "number",
+   "q": "Cache lines are 64 bytes. Sixteen threads each need a counter on its own line. How many bytes does the padded array use?",
+   "answer": [
+    1024,
+    1024
+   ],
+   "solution": "Each counter takes a full line, so 16 x 64 = 1024 bytes."
+  }
+ ],
+ "links": {
+  "parallel-computing": [
+   {
+    "title": "Parallel computing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Parallel_computing"
+   },
+   {
+    "title": "Introduction to Parallel Computing Tutorial",
+    "site": "Lawrence Livermore National Laboratory",
+    "url": "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial"
+   },
+   {
+    "title": "Lecture 7: Races and Parallelism",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/lecture-7-races-and-parallelism/"
+   }
+  ],
+  "memory-models": [
+   {
+    "title": "Memory model (programming)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Memory_model_(programming)"
+   },
+   {
+    "title": "std::memory_order",
+    "site": "cppreference",
+    "url": "https://en.cppreference.com/cpp/atomic/memory_order"
+   },
+   {
+    "title": "Programming Language Memory Models (Memory Models, Part 2)",
+    "site": "research!rsc",
+    "url": "https://research.swtch.com/plmm"
+   }
+  ],
+  "lock-free": [
+   {
+    "title": "Non-blocking algorithm",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Non-blocking_algorithm"
+   },
+   {
+    "title": "Lecture 17: Synchronization Without Locks",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/lecture-17-synchronization-without-locks/"
+   }
+  ],
+  "gpu-computing": [
+   {
+    "title": "General-purpose computing on graphics processing units",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/General-purpose_computing_on_graphics_processing_units"
+   },
+   {
+    "title": "CUDA Programming Guide",
+    "site": "NVIDIA docs",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+   },
+   {
+    "title": "WebGPU API",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+   }
+  ],
+  "message-passing": [
+   {
+    "title": "Message Passing Interface",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Message_Passing_Interface"
+   },
+   {
+    "title": "Message Passing Interface (MPI)",
+    "site": "Lawrence Livermore National Laboratory",
+    "url": "https://hpc-tutorials.llnl.gov/mpi/"
+   }
+  ]
+ }
+}

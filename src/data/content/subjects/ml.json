@@ -1,0 +1,4054 @@
+{
+ "lessons": [
+  {
+   "slug": "machine-learning-basics",
+   "section": "ml",
+   "title": "What Is Machine Learning?",
+   "summary": "Letting a program find the rule from examples when nobody can write the rule down.",
+   "level": "beginner",
+   "prereqs": [
+    "statistics"
+   ],
+   "related": [
+    "linear-regression",
+    "overfitting",
+    "model-evaluation"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Machine learning fits a model to data so that it makes useful predictions about data it has not seen. In supervised learning the examples have answers, in unsupervised learning they do not, and in reinforcement learning an agent learns from rewards.",
+   "why": "Nobody can write exact rules for recognizing a face or a spam message. Examples are easy to collect.",
+   "mental": "Learning to recognize ripe mangoes. Nobody gives you a formula. You try enough of them.",
+   "points": [
+    "Regression predicts a number. Classification predicts a category. Clustering finds groups.",
+    "Split the data into training, validation, and test sets. Touch the test set once, at the end.",
+    "Features are the inputs a model sees, and good ones often matter more than the choice of algorithm.",
+    "Start with a simple baseline, so that you know whether the complex model earns its cost."
+   ],
+   "steps": [
+    "Collect examples with known answers",
+    "Hold some of them back",
+    "Fit a model to the rest",
+    "Test it on the ones you held back",
+    "Use it, and keep checking that the world has not changed"
+   ],
+   "usage": [
+    "Spam filters and recommendations",
+    "Demand forecasting"
+   ],
+   "mistakes": [
+    "Data leakage: letting information from the test set, or from the future, into training.",
+    "Using machine learning where a simple rule would do."
+   ],
+   "interview": [
+    {
+     "q": "Why do you need a separate test set?",
+     "a": "A model can memorize its training data. Only unseen data shows how well it generalizes.",
+     "level": "beginner"
+    },
+    {
+     "q": "Is sorting customers into groups without labels supervised?",
+     "a": "No, it is unsupervised. Clustering is an example.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "linear-regression",
+   "section": "ml",
+   "title": "Linear Regression",
+   "summary": "Drawing the straight line that best fits the data, and knowing what \"best\" means.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-learning-basics",
+    "matrices"
+   ],
+   "related": [
+    "gradient-descent",
+    "logistic-regression"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Linear regression predicts a number as a weighted sum of inputs plus a constant. The usual method, least squares, picks the weights that minimize the sum of squared errors.",
+   "why": "It is fast, it explains itself, and it is a baseline that more complex models have to beat.",
+   "mental": "Stretching a rigid rod through a cloud of nails, each tied to it with a spring. It settles where the pull balances.",
+   "points": [
+    "Model: ŷ = w₁x₁ + … + wₙxₙ + b.",
+    "With one input: slope = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)², and the line passes through (x̄, ȳ).",
+    "R² is the share of variance explained. It never falls when you add inputs, so do not use it alone to choose a model.",
+    "Ridge (L2) shrinks weights, and lasso (L1) can set some to exactly zero."
+   ],
+   "steps": [
+    "Plot the points",
+    "Guess a line",
+    "Measure the vertical errors and square them",
+    "Move the line to reduce their sum",
+    "Check that the remaining errors show no pattern"
+   ],
+   "usage": [
+    "Estimating prices and demand",
+    "Trends in science and economics"
+   ],
+   "mistakes": [
+    "Predicting far outside the range of the data.",
+    "Reading a weight as a cause."
+   ],
+   "interview": [
+    {
+     "q": "Why square the errors?",
+     "a": "Positive and negative errors do not cancel, large ones count more, and the minimum has a simple formula. The price is sensitivity to outliers.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does multicollinearity do?",
+     "a": "When inputs are strongly correlated, individual weights become unstable and hard to interpret, though predictions may still be good.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Points (1, 2), (2, 3), (3, 5). The means are x̄ = 2 and ȳ = 10/3. The slope is ((−1)(−4/3) + 0 + (1)(5/3)) ÷ 2 = 1.5, and the intercept is 10/3 − 3 = 1/3. The line is ŷ = 1.5x + 0.33."
+    }
+   ]
+  },
+  {
+   "slug": "logistic-regression",
+   "section": "ml",
+   "title": "Logistic Regression",
+   "summary": "Turning a weighted sum into a probability, for yes-or-no questions.",
+   "level": "beginner",
+   "prereqs": [
+    "linear-regression",
+    "conditional-probability"
+   ],
+   "related": [
+    "model-evaluation",
+    "neural-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Logistic regression passes a weighted sum of the inputs through the sigmoid function to get a probability between 0 and 1. Despite its name, it is used for classification.",
+   "why": "Many decisions need a probability and not only a label, so that you can choose how careful to be.",
+   "mental": "A dimmer and not a switch. The evidence turns it up smoothly from \"surely not\" to \"surely\".",
+   "points": [
+    "Sigmoid: σ(z) = 1 ÷ (1 + e^(−z)), and σ(0) = 0.5.",
+    "The log-odds, ln(p ÷ (1 − p)), are linear in the inputs. Adding 1 to xᵢ multiplies the odds by e^(wᵢ).",
+    "It is trained by minimizing log loss, which punishes confident mistakes heavily.",
+    "The decision boundary is a straight line or plane. Softmax extends the model to several classes."
+   ],
+   "steps": [
+    "Add up the weighted evidence",
+    "Squash the sum to between 0 and 1",
+    "Compare it with a threshold",
+    "Predict yes or no",
+    "Move the threshold if one mistake is worse"
+   ],
+   "usage": [
+    "Credit and medical risk scores",
+    "Predicting clicks"
+   ],
+   "mistakes": [
+    "Always using 0.5 as the threshold, even when a miss costs far more than a false alarm.",
+    "Expecting it to separate classes that need a curved boundary without adding features."
+   ],
+   "interview": [
+    {
+     "q": "Why not use squared error here?",
+     "a": "With the sigmoid it is not convex and gives weak gradients for confident mistakes. Log loss is convex and matches maximum likelihood.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does a weight of 0.7 mean?",
+     "a": "One more unit of that input multiplies the odds by e^0.7 ≈ 2, if the others stay the same.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A model has w = 2 and b = −3. For x = 2, z = 1 and σ(1) ≈ 0.73, so it predicts yes at a threshold of 0.5. For x = 1, z = −1 and σ(−1) ≈ 0.27, so it predicts no."
+    }
+   ]
+  },
+  {
+   "slug": "gradient-descent",
+   "section": "ml",
+   "title": "Gradient Descent",
+   "summary": "Reaching the bottom of a valley in the fog by always stepping downhill.",
+   "level": "intermediate",
+   "prereqs": [
+    "linear-regression",
+    "maxima-minima"
+   ],
+   "related": [
+    "backpropagation",
+    "overfitting"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Gradient descent minimizes a function by repeatedly moving its parameters a small step against the gradient, which is the direction of steepest increase. The learning rate sets the size of the step.",
+   "why": "Most models have no formula for the best parameters. This simple loop trains nearly all of them, including the largest neural networks.",
+   "mental": "You are on a hillside in thick fog. Feel the slope under your feet, take a step down, and repeat.",
+   "points": [
+    "Update: w ← w − η × gradient, where η is the learning rate.",
+    "Too small a rate is slow. Too large a rate overshoots and may diverge.",
+    "Stochastic and mini-batch versions estimate the gradient from a few examples, which is noisier but far cheaper.",
+    "For a convex function, any local minimum is the global one. Neural network losses are not convex."
+   ],
+   "steps": [
+    "Start with a random guess",
+    "Measure the slope of the error there",
+    "Take a small step downhill",
+    "Measure again",
+    "Stop when the ground is flat"
+   ],
+   "usage": [
+    "Training neural networks",
+    "Fitting models too large for an exact solution"
+   ],
+   "mistakes": [
+    "Leaving features on very different scales, which makes the valley long and narrow.",
+    "Blaming the model when the learning rate is wrong."
+   ],
+   "interview": [
+    {
+     "q": "What do you try if the loss jumps up and down?",
+     "a": "Lower the learning rate first. Then check the scale of the features and the batch size.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does momentum help?",
+     "a": "It averages recent gradients, so steps add up along a consistent direction and cancel out across a narrow valley.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Minimize f(w) = w² from w = 4 with η = 0.1. The gradient is 2w. The steps give 4 → 3.2 → 2.56 → 2.05, each 0.8 times the last. With η = 1.1 the factor is −1.2, and the values grow without limit."
+    }
+   ]
+  },
+  {
+   "slug": "overfitting",
+   "section": "ml",
+   "title": "Overfitting and Regularization",
+   "summary": "When a model memorizes its examples in place of learning from them, and how to prevent it.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-learning-basics",
+    "linear-regression"
+   ],
+   "related": [
+    "model-evaluation",
+    "decision-trees"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A model overfits when it does well on training data and poorly on new data. It underfits when it is too simple to do well on either. Regularization discourages needless complexity.",
+   "why": "A perfect training score is easy and worthless. What matters is the next example.",
+   "mental": "A student who memorizes one practice sheet scores full marks on it and fails the exam.",
+   "points": [
+    "Expected squared error = bias² + variance + noise that cannot be removed.",
+    "Simple models have high bias. Flexible models have high variance.",
+    "Remedies include more data, fewer features, L1 or L2 penalties, early stopping, and dropout.",
+    "K-fold cross-validation uses every example for validation once and gives a steadier estimate."
+   ],
+   "steps": [
+    "Training error keeps falling",
+    "Validation error falls with it at first",
+    "Then validation error starts to rise",
+    "The model is now learning noise",
+    "Stop there, or simplify the model"
+   ],
+   "usage": [
+    "Every model that will meet new data",
+    "Choosing between candidate models"
+   ],
+   "mistakes": [
+    "Tuning against the test set until it is no longer unseen.",
+    "Adding complexity to fix a model that is already overfitting."
+   ],
+   "interview": [
+    {
+     "q": "Training accuracy is 99% and validation accuracy 70%. What is wrong and what do you do?",
+     "a": "The gap shows overfitting. Get more data, regularize, or simplify the model.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Both are 65%. Now what?",
+     "a": "It underfits. Use a more flexible model or better features. More data of the same kind will help little.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "model-evaluation",
+   "section": "ml",
+   "title": "Evaluating Models: Precision, Recall, and ROC",
+   "summary": "Why 99% accuracy can be useless, and which numbers to use then.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-learning-basics",
+    "logistic-regression"
+   ],
+   "related": [
+    "overfitting"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Model evaluation compares predictions with the truth on unseen data. For classification, the confusion matrix counts true and false positives and negatives, and the other measures come from it.",
+   "why": "The two kinds of mistake rarely cost the same. The measure you choose decides which one the model learns to avoid.",
+   "mental": "A smoke alarm. Precision is how often a ringing alarm means fire, and recall is how many fires make it ring.",
+   "points": [
+    "Precision = TP ÷ (TP + FP). Recall = TP ÷ (TP + FN).",
+    "F1 = 2PR ÷ (P + R), the harmonic mean, which is low if either one is low.",
+    "Raising the threshold never raises recall, and it usually raises precision.",
+    "ROC plots the true-positive rate against the false-positive rate. An area of 0.5 is guessing and 1 is perfect. With rare positives, prefer a precision–recall curve."
+   ],
+   "steps": [
+    "Of 1,000 people, 10 are ill.",
+    "A test finds 8 of them and wrongly flags 40 healthy people.",
+    "Precision is 8 ÷ 48 ≈ 17%, recall is 8 ÷ 10 = 80%, and accuracy is (8 + 950) ÷ 1,000 = 95.8%.",
+    "Calling everyone healthy would score 99% and help nobody."
+   ],
+   "usage": [
+    "Medical tests",
+    "Fraud and spam detection"
+   ],
+   "mistakes": [
+    "Reporting accuracy when one class is rare.",
+    "Comparing models on different test sets."
+   ],
+   "interview": [
+    {
+     "q": "When do you care more about recall?",
+     "a": "When a miss is worse than a false alarm, as in screening for a serious disease. For blocking email as spam, precision matters more.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why the harmonic mean in F1?",
+     "a": "It is pulled toward the smaller value, so a model cannot hide poor recall behind perfect precision.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "decision-trees",
+   "section": "ml",
+   "title": "Decision Trees and Random Forests",
+   "summary": "A flow chart learned from data, and why a crowd of them does better than one.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-learning-basics",
+    "binary-trees"
+   ],
+   "related": [
+    "overfitting",
+    "model-evaluation"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A decision tree predicts by asking a series of questions about the features, chosen so that each split makes the groups purer. A random forest averages many trees trained on random samples, and boosting builds trees that correct each other.",
+   "why": "Trees need little preparation and are easy to explain. Their ensembles are still among the best choices for data in tables.",
+   "mental": "The game of twenty questions. A good question splits the possibilities well.",
+   "points": [
+    "Entropy: H = −Σ pᵢ log₂ pᵢ. Information gain is the entropy before a split minus the weighted entropy after it.",
+    "Gini impurity: 1 − Σ pᵢ². It usually gives similar splits and is cheaper to compute.",
+    "A tree grown without limits memorizes its data. Limit the depth or prune it.",
+    "Bagging, as in forests, reduces variance. Boosting mainly reduces bias."
+   ],
+   "steps": [
+    "Try every question on the data",
+    "Keep the one that separates the classes best",
+    "Send the examples left or right",
+    "Repeat in each group",
+    "Stop when the groups are pure or small"
+   ],
+   "usage": [
+    "Credit decisions",
+    "Competitions on tabular data"
+   ],
+   "mistakes": [
+    "Reading a single deep tree as stable truth. A small change in the data can change it completely.",
+    "Trusting information gain on features with many values, such as an ID."
+   ],
+   "interview": [
+    {
+     "q": "Why does averaging trees help?",
+     "a": "Each makes different mistakes. If the errors are not strongly correlated, they partly cancel.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Do trees need scaled features?",
+     "a": "No. A split only compares a feature with a threshold, so its units do not matter.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A group has 4 yes and 4 no, so H = 1 bit. A question splits it into (4 yes, 1 no) and (0 yes, 3 no). The entropies are 0.72 and 0. The weighted average is 5/8 × 0.72 = 0.45, so the gain is 0.55 bits."
+    }
+   ]
+  },
+  {
+   "slug": "naive-bayes",
+   "section": "ml",
+   "title": "Naive Bayes",
+   "summary": "Classifying with Bayes' theorem and one bold simplification.",
+   "level": "beginner",
+   "prereqs": [
+    "conditional-probability",
+    "machine-learning-basics"
+   ],
+   "related": [
+    "logistic-regression",
+    "bayesian-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Naive Bayes picks the class with the highest probability given the features, assuming that the features are independent within each class. The assumption is usually false, and the classifier often works anyway.",
+   "why": "It trains in one pass, needs little data, and is a strong baseline for text.",
+   "mental": "Guessing a dish from its ingredients by letting each one vote, without asking which usually go together.",
+   "points": [
+    "Score of a class = P(class) × product of P(feature | class).",
+    "Add up logarithms and do not multiply many small numbers, or the result underflows to zero.",
+    "Laplace smoothing adds 1 to each count, so that an unseen word does not make the whole product zero.",
+    "The choice of class is often right even when the probabilities are too extreme."
+   ],
+   "steps": [
+    "Count how often each word appears in spam",
+    "Do the same for normal mail",
+    "A new message arrives",
+    "Multiply the evidence from its words",
+    "Choose the class with the larger score"
+   ],
+   "usage": [
+    "Spam filtering",
+    "Sorting documents by topic"
+   ],
+   "mistakes": [
+    "Forgetting smoothing, so that one new word rules out a class.",
+    "Treating its output as a well-calibrated probability."
+   ],
+   "interview": [
+    {
+     "q": "What makes it naive?",
+     "a": "It assumes that features are conditionally independent given the class. Words such as \"machine\" and \"learning\" clearly are not.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why does it still work?",
+     "a": "To classify correctly it only needs the right class to score highest. The exact values can be wrong.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "40% of mail is spam. \"Free\" appears in 50% of spam and 5% of other mail. For a message with \"free\", the scores are 0.4 × 0.5 = 0.2 and 0.6 × 0.05 = 0.03. The probability of spam is 0.2 ÷ 0.23 ≈ 87%."
+    }
+   ]
+  },
+  {
+   "slug": "support-vector-machines",
+   "section": "ml",
+   "title": "k-Nearest Neighbors and Support Vector Machines",
+   "summary": "Two geometric classifiers: ask the nearest examples, or draw the widest possible border.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-learning-basics",
+    "matrices"
+   ],
+   "related": [
+    "decision-trees",
+    "clustering"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "k-nearest neighbors labels a point by a vote among the k closest training examples. A support vector machine finds the boundary with the largest margin between the classes.",
+   "why": "They show two basic ideas: keep all the data and compare, or reduce it to the few points that matter.",
+   "mental": "To guess whether a house is in the old or new town, ask the neighbors, or find the widest street between the two.",
+   "points": [
+    "k-NN does no training, but each prediction searches the data. A small k is noisy, and a large k blurs the borders.",
+    "The support vectors are the points closest to the boundary. Moving any other point slightly changes nothing.",
+    "The margin has width 2 ÷ ‖w‖, so maximizing it means minimizing ‖w‖.",
+    "The kernel trick computes inner products in a higher-dimensional space without going there, which gives curved boundaries."
+   ],
+   "steps": [
+    "Two groups of points lie on a plane",
+    "Many lines separate them",
+    "Each line has a gap to the nearest points",
+    "The best line has the widest gap",
+    "Only the points at its edge matter"
+   ],
+   "usage": [
+    "Small and medium data sets",
+    "Similarity search, which is nearest neighbors at scale"
+   ],
+   "mistakes": [
+    "Leaving features unscaled. The one with the largest numbers then dominates the distance.",
+    "Using k-NN with hundreds of features, where all points are almost equally far apart."
+   ],
+   "interview": [
+    {
+     "q": "What does the C parameter do in an SVM?",
+     "a": "It sets the price of margin violations. A large C fits the training data tightly, and a small one allows a wider margin with some mistakes.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use an odd k for two classes?",
+     "a": "It avoids tied votes.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "clustering",
+   "section": "ml",
+   "title": "Clustering and k-Means",
+   "summary": "Finding groups in data that nobody has labeled.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-learning-basics"
+   ],
+   "related": [
+    "dimensionality-reduction",
+    "support-vector-machines"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Clustering puts similar items in the same group. k-means does it by repeatedly assigning each point to the nearest of k centers and moving each center to the mean of its points.",
+   "why": "Labels are expensive and often do not exist. Groups can still show structure that is worth examining.",
+   "mental": "Placing k ice-cream vans on a beach. People walk to the nearest one, and each van moves to the middle of its customers.",
+   "points": [
+    "Each step reduces the total squared distance or leaves it equal, so k-means always stops, but perhaps at a local optimum.",
+    "Run it several times from different starts, or use k-means++ to spread the first centers.",
+    "Choose k with the elbow or silhouette method, and with knowledge of the subject.",
+    "It favors round groups of similar size. DBSCAN finds odd shapes and marks outliers."
+   ],
+   "steps": [
+    "Drop k centers at random",
+    "Give each point to its nearest center",
+    "Move each center to the middle of its points",
+    "Some points change sides",
+    "Repeat until nothing moves"
+   ],
+   "usage": [
+    "Customer segments",
+    "Reducing the colors in an image"
+   ],
+   "mistakes": [
+    "Believing in the clusters because the algorithm returned them. It always returns k.",
+    "Forgetting to scale the features."
+   ],
+   "interview": [
+    {
+     "q": "Does k-means always find the best clustering?",
+     "a": "No. It finds a local optimum that depends on the start, so run it several times and keep the best.",
+     "level": "beginner"
+    },
+    {
+     "q": "How is hierarchical clustering different?",
+     "a": "It merges or splits groups step by step into a tree, so you can choose the number of clusters afterwards.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Cluster 1, 2, 9, 10 with starting centers 1 and 2. The first step groups {1} and {2, 9, 10}, with means 1 and 7. Now 2 is closer to 1, so the groups are {1, 2} and {9, 10}, with means 1.5 and 9.5. Nothing changes after that."
+    }
+   ]
+  },
+  {
+   "slug": "dimensionality-reduction",
+   "section": "ml",
+   "title": "Principal Component Analysis",
+   "summary": "Describing data with fewer numbers while keeping most of what makes the items differ.",
+   "level": "intermediate",
+   "prereqs": [
+    "eigenvalues",
+    "clustering"
+   ],
+   "related": [
+    "machine-learning-basics",
+    "matrices"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Principal component analysis finds new perpendicular axes along which the data varies most, and keeps only the first few. The axes are eigenvectors of the covariance matrix, and the eigenvalues are the variances along them.",
+   "why": "Hundreds of features are slow to process and impossible to plot. Often a few combinations carry most of the information.",
+   "mental": "Photographing a teapot. From the best angle, one flat picture shows almost everything.",
+   "points": [
+    "Center the data first, and usually scale it.",
+    "The share of variance kept by k components is the sum of the k largest eigenvalues divided by the sum of all.",
+    "Components are uncorrelated mixtures of the original features, so they can be hard to name.",
+    "t-SNE and UMAP make good pictures of neighborhoods, but the distances between far-apart groups in them mean little."
+   ],
+   "steps": [
+    "Plot points that lie along a slanted line",
+    "Move their average to the origin",
+    "Turn the axes until one follows the line",
+    "Measure the spread along each axis",
+    "Keep the long axis and drop the short one"
+   ],
+   "usage": [
+    "Plotting high-dimensional data",
+    "Compression and noise removal"
+   ],
+   "mistakes": [
+    "Fitting PCA on all the data before splitting off the test set.",
+    "Assuming that the direction of greatest variance is the best one for prediction."
+   ],
+   "interview": [
+    {
+     "q": "Why must features be scaled first?",
+     "a": "Variance depends on units. A length in millimetres would outweigh the same length in metres.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does PCA differ from feature selection?",
+     "a": "Selection keeps some original features. PCA creates new ones by combining all of them.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The eigenvalues are 6, 3, 0.8, and 0.2, which sum to 10. The first two components keep 9 ÷ 10 = 90% of the variance."
+    }
+   ]
+  },
+  {
+   "slug": "neural-networks",
+   "section": "ml",
+   "title": "Neural Networks",
+   "summary": "Layers of simple units that together can represent almost any function.",
+   "level": "intermediate",
+   "prereqs": [
+    "logistic-regression",
+    "matrices"
+   ],
+   "related": [
+    "backpropagation",
+    "convolutional-networks",
+    "transformers"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A neural network is a chain of layers. Each one multiplies its input by a matrix of weights, adds a bias, and applies a nonlinear activation function. The weights are learned from data.",
+   "why": "They learn their own features from raw pixels, sound, or text, where people struggled for decades to design them by hand.",
+   "mental": "A committee in layers. The first row notices edges, the next combines them into shapes, and the last one says \"cat\".",
+   "points": [
+    "One layer computes a = f(Wx + b). Without the nonlinearity f, any number of layers collapses into one linear layer.",
+    "ReLU, max(0, z), is a common activation. Sigmoid and softmax are used for output probabilities.",
+    "A layer from n inputs to m units has n × m weights and m biases.",
+    "A network with one large enough hidden layer can approximate any continuous function on a bounded region, but this does not say how to find the weights."
+   ],
+   "steps": [
+    "Numbers enter the first layer",
+    "Each unit adds up its weighted inputs",
+    "An activation decides how strongly it responds",
+    "The next layer combines those responses",
+    "The last layer gives the prediction"
+   ],
+   "usage": [
+    "Image, speech, and language systems",
+    "Approximating slow physical simulations"
+   ],
+   "mistakes": [
+    "Starting with all weights equal. The units then stay identical for ever.",
+    "Using a large network on a small table, where boosted trees often do better."
+   ],
+   "interview": [
+    {
+     "q": "Why can a single-layer perceptron not learn XOR?",
+     "a": "It can only draw a straight boundary, and XOR's classes cannot be separated by one. A hidden layer solves it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why are activation functions needed?",
+     "a": "They make the network nonlinear. A chain of linear layers is only another linear function.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A network maps 784 pixels to 128 hidden units and then to 10 digits. The first layer has 784 × 128 + 128 = 100,480 parameters and the second 128 × 10 + 10 = 1,290, or 101,770 in total."
+    }
+   ]
+  },
+  {
+   "slug": "backpropagation",
+   "section": "ml",
+   "title": "Backpropagation",
+   "summary": "Working out how much each weight contributed to the error, in one pass backwards.",
+   "level": "advanced",
+   "prereqs": [
+    "neural-networks",
+    "gradient-descent"
+   ],
+   "related": [
+    "convolutional-networks",
+    "transformers"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Backpropagation computes the gradient of the loss with respect to every weight by applying the chain rule from the output back to the input. It reuses intermediate results, so it costs only a few times as much as the forward pass.",
+   "why": "Changing each of a million weights separately to see its effect would take a million passes. This takes one.",
+   "mental": "Tracing a complaint back through a factory, where each station passes on its share of the blame.",
+   "points": [
+    "The forward pass stores each layer's output. The backward pass uses them.",
+    "Chain rule: dL/dw = dL/dy × dy/dz × dz/dw.",
+    "Gradients are products of many factors, so in deep networks they can vanish or explode. ReLU, careful initialization, normalization, and residual connections help.",
+    "Frameworks do this automatically by recording the operations. The technique is reverse-mode automatic differentiation."
+   ],
+   "steps": [
+    "The input flows forward to a prediction",
+    "The loss measures the error",
+    "The last layer receives its share of the blame",
+    "Each layer passes blame to the one before",
+    "Every weight moves a little to reduce it"
+   ],
+   "usage": [
+    "Training every modern neural network",
+    "Optimizing designs in engineering"
+   ],
+   "mistakes": [
+    "Forgetting to clear old gradients between steps in frameworks that add them up.",
+    "Confusing it with gradient descent. One computes the gradient, and the other uses it."
+   ],
+   "interview": [
+    {
+     "q": "Why do gradients vanish with sigmoid activations?",
+     "a": "The sigmoid's slope is at most 0.25, so multiplying many of them makes the gradient shrink quickly.",
+     "level": "advanced"
+    },
+    {
+     "q": "How do residual connections help?",
+     "a": "They add a layer's input to its output, which gives the gradient a direct path backwards.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let ŷ = w × x with w = 2 and x = 3, target 5, and L = (ŷ − 5)². Forward: ŷ = 6 and L = 1. Backward: dL/dŷ = 2 × (6 − 5) = 2, and dŷ/dw = 3, so dL/dw = 6. With a learning rate of 0.05, w becomes 1.7 and ŷ becomes 5.1, much closer."
+    }
+   ]
+  },
+  {
+   "slug": "convolutional-networks",
+   "section": "ml",
+   "title": "Convolutional Networks and Computer Vision",
+   "summary": "Small filters that slide over an image and find the same pattern wherever it appears.",
+   "level": "intermediate",
+   "prereqs": [
+    "neural-networks"
+   ],
+   "related": [
+    "image-processing",
+    "backpropagation"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A convolutional network uses layers in which one small set of weights is applied at every position of the input. Early layers respond to edges and textures, and later ones to parts and whole objects.",
+   "why": "Connecting every pixel to every unit would need enormous numbers of weights and would learn each position separately. Sharing weights solves both problems.",
+   "mental": "Searching a photograph with a small magnifying glass and asking the same question at every spot.",
+   "points": [
+    "Output size = (n − k + 2p) ÷ s + 1, rounded down, for input n, filter k, padding p, and stride s.",
+    "Pooling or strides shrink the image, so that later units see a larger area.",
+    "Classification names the image, detection adds boxes, and segmentation labels every pixel.",
+    "Transfer learning starts from a network trained on a large data set, which makes small data sets usable."
+   ],
+   "steps": [
+    "A small filter looks at one corner of the image",
+    "It slides across and marks where edges are",
+    "The next layer combines edges into corners and curves",
+    "The map shrinks and each unit sees more",
+    "The last layers name the object"
+   ],
+   "usage": [
+    "Medical images and quality control",
+    "Cameras in cars and phones"
+   ],
+   "mistakes": [
+    "Training from scratch on a few hundred images when a pretrained model is available.",
+    "Testing on photos from the same source as the training data, and being surprised by the real world."
+   ],
+   "interview": [
+    {
+     "q": "What are the advantages of weight sharing?",
+     "a": "Far fewer parameters, and a pattern learned in one place is recognized in every other.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is data augmentation?",
+     "a": "Creating extra training examples by changes that keep the label, such as flips, crops, and changes in brightness.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 32 × 32 image meets a 5 × 5 filter with padding 2 and stride 1. The output is (32 − 5 + 4) ÷ 1 + 1 = 32, so the size is unchanged. With 3 input channels, each filter has 5 × 5 × 3 + 1 = 76 parameters, whatever the size of the image."
+    }
+   ]
+  },
+  {
+   "slug": "transformers",
+   "section": "ml",
+   "title": "Transformers and Language Models",
+   "summary": "Networks in which every word looks at every other word to decide what it means.",
+   "level": "advanced",
+   "prereqs": [
+    "neural-networks",
+    "backpropagation"
+   ],
+   "related": [
+    "convolutional-networks",
+    "reinforcement-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A transformer processes a sequence with self-attention, in which each token gathers information from the others according to how relevant they are. A large language model is a transformer trained to predict the next token of text.",
+   "why": "The architecture is behind modern translation, assistants, and code completion, and is also used for images, sound, and proteins.",
+   "mental": "A meeting where each person asks a question, everyone holds up a card, and you listen most to those whose card matches.",
+   "points": [
+    "Attention(Q, K, V) = softmax(QKᵀ ÷ √d) V, where d is the size of the keys.",
+    "Attention compares every pair of tokens, so its basic cost grows with the square of the length.",
+    "It has no built-in sense of order, so position information is added to the tokens.",
+    "A language model produces likely text. It can state false things fluently, so check what matters."
+   ],
+   "steps": [
+    "The text is cut into tokens",
+    "Each token becomes a list of numbers",
+    "Every token looks at the others and weighs them",
+    "Layers repeat this and refine the meaning",
+    "The model gives a probability for each possible next token"
+   ],
+   "usage": [
+    "Translation, search, and assistants",
+    "Predicting the structure of proteins"
+   ],
+   "mistakes": [
+    "Treating a fluent answer as a verified one.",
+    "Putting private data in a prompt without knowing where it goes."
+   ],
+   "interview": [
+    {
+     "q": "Why divide by √d?",
+     "a": "Without it, dot products grow with the dimension and push softmax into regions where gradients are tiny.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does retrieval help a language model?",
+     "a": "Relevant documents are found and added to the prompt, so the answer can rest on current sources that the reader can check.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "reinforcement-learning",
+   "section": "ml",
+   "title": "Reinforcement Learning",
+   "summary": "Learning what to do from rewards, with nobody saying which action was right.",
+   "level": "advanced",
+   "prereqs": [
+    "intelligent-agents",
+    "random-variables"
+   ],
+   "related": [
+    "game-playing",
+    "dynamic-programming"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "In reinforcement learning an agent acts in an environment, receives rewards, and learns a policy that maximizes the total reward over time. The setting is usually described as a Markov decision process.",
+   "why": "Some skills have no correct answer for each moment, only a good or bad ending. Games, robots, and control systems are like this.",
+   "mental": "Teaching a dog a trick with treats. It must work out for itself which of its movements earned one.",
+   "points": [
+    "The discounted return is r₁ + γr₂ + γ²r₃ + …, with γ between 0 and 1.",
+    "Q-learning: Q(s, a) ← Q(s, a) + α[r + γ max Q(s′, a′) − Q(s, a)].",
+    "Exploration tries new actions and exploitation uses the best known one. Epsilon-greedy explores with a small probability ε.",
+    "The credit assignment problem: which of many earlier actions deserves the reward?"
+   ],
+   "steps": [
+    "The agent looks at its situation",
+    "It mostly picks its best action, and sometimes a new one",
+    "The world changes and returns a reward",
+    "The agent adjusts its estimate for that action",
+    "After many attempts, good habits remain"
+   ],
+   "usage": [
+    "Game-playing programs and robotics",
+    "Tuning recommendations and energy use"
+   ],
+   "mistakes": [
+    "Rewarding something easy to measure that is not what you want. The agent will find the loophole.",
+    "Using it where labeled examples exist. Supervised learning is simpler and needs less data."
+   ],
+   "interview": [
+    {
+     "q": "How does it differ from supervised learning?",
+     "a": "No one supplies the right action. Feedback is delayed, and the agent's own choices decide what data it sees.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is the Markov property?",
+     "a": "The future depends only on the current state and action, and not on how the agent got there.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let Q(s, a) = 2, α = 0.5, γ = 0.9, reward 1, and best next value 4. The target is 1 + 0.9 × 4 = 4.6, and the new estimate is 2 + 0.5 × (4.6 − 2) = 3.3."
+    }
+   ]
+  },
+  {
+   "slug": "learning-paradigms",
+   "section": "ml",
+   "title": "Supervised, Unsupervised, and Other Kinds of Learning",
+   "summary": "Choosing a method by asking what kind of feedback your data contains.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-learning-basics"
+   ],
+   "related": [
+    "clustering",
+    "logistic-regression",
+    "reinforcement-learning",
+    "contrastive-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Kinds of learning differ in the signal the model learns from. Supervised learning has a correct answer forevery example. Unsupervised learning has only the inputs. Semi-supervised learning mixes a few labels with much raw data, and self-supervised learning hides part of the data and predicts it.",
+   "why": "The kind of feedback decides which methods are possible, how you measure success, and what the project costs. Labels are often the largest expense.",
+   "mental": "Learning a language with a teacher who corrects you, by sorting overheard words yourself, or by covering words in a book and guessing them.",
+   "points": [
+    "Supervised tasks are classification, for categories, and regression, for numbers.",
+    "Unsupervised tasks include clustering, reducing dimensions, estimating density, and finding anomalies.",
+    "Reinforcement learning gets rewards for actions, often late, and not the correct action.",
+    "Semi-supervised learning helps only if the raw data comes from the same kind of source and its structure relates to the labels.",
+    "Active learning lets the model choose which examples a person should label next, usually the ones it is least sure about."
+   ],
+   "steps": [
+    "The team writes down what must be predicted or found",
+    "The team checks which examples already have answers",
+    "Full labels lead to supervised learning",
+    "No labels lead to clustering or density models",
+    "A few labels lead to semi-supervised or active learning",
+    "A test that matches the goal judges the result"
+   ],
+   "usage": [
+    "Planning a new machine learning project",
+    "Deciding how much labeling to pay for"
+   ],
+   "mistakes": [
+    "Calling a task unsupervised because labels are missing, when the goal clearly needs them.",
+    "Trusting labels that a model gave itself without checking a sample by hand."
+   ],
+   "interview": [
+    {
+     "q": "Is predicting tomorrow's temperature from past days supervised?",
+     "a": "Yes. The past supplies both inputs and correct answers. The target is a number, so it is regression.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you judge a clustering without labels?",
+     "a": "Use internal measures such as the silhouette, check that it is stable on new samples, and ask whether the groups help with a real decision.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A shop has 100,000 reviews, and 1,000 are labeled as praise or complaint. At 10 seconds per label, the other 99,000 would take 990,000 seconds, or 275 hours. Self-supervised pretraining on all the text, followed by supervised training on the 1,000 labels, avoids most of that work."
+    }
+   ]
+  },
+  {
+   "slug": "feature-engineering",
+   "section": "ml",
+   "title": "Feature Engineering and Scaling",
+   "summary": "Turning raw data into inputs that make the pattern easy to learn.",
+   "level": "beginner",
+   "prereqs": [
+    "machine-learning-basics",
+    "statistics"
+   ],
+   "related": [
+    "cross-validation",
+    "ridge-lasso",
+    "dimensionality-reduction"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Feature engineering converts raw records into useful numbers. It includes scaling, encoding categories, filling missing values, and combining columns. Every step must be learned from the training data only and then applied unchanged to new data.",
+   "why": "A date written as text or an income a thousand times larger than an age can defeat a good algorithm. Better inputs often help more than a more complex model.",
+   "mental": "Preparing vegetables before cooking. The recipe is easy once everything is washed, peeled, and cut to a similar size.",
+   "points": [
+    "Standardization: z = (x − mean) ÷ standard deviation. Min–max scaling maps the training range to 0–1 and is sensitive to outliers.",
+    "Distance methods, regularized linear models, and neural networks need scaling. Decision trees do not.",
+    "One-hot encoding gives each category its own 0/1 column. Numbering categories 1, 2, 3 invents an order.",
+    "For repeating values such as the hour, use the sine and cosine of the angle, so 23:00 is close to 00:00.",
+    "Fill gaps with a simple value such as the median, and add a column that marks what was missing.",
+    "Leakage: a feature that would not be known at prediction time makes tests look wonderful and fails in use."
+   ],
+   "steps": [
+    "The data is split before anything is measured",
+    "The scaler learns the mean and spread from the training part",
+    "The encoder learns the list of categories",
+    "The pipeline transforms the training data and fits the model",
+    "The same pipeline transforms the test data",
+    "The test shows whether the new features help"
+   ],
+   "usage": [
+    "Preparing tables for any classical model",
+    "Turning timestamps, text, and locations into inputs"
+   ],
+   "mistakes": [
+    "Computing the mean on all the data before the split, which leaks information from the test set.",
+    "Encoding a column with thousands of categories as one-hot and drowning the useful columns."
+   ],
+   "interview": [
+    {
+     "q": "Why can category numbers mislead a linear model?",
+     "a": "With red = 1, green = 2, and blue = 3, the model must treat green as halfway between red and blue. One-hot columns avoid this.",
+     "level": "beginner"
+    },
+    {
+     "q": "What should happen when a new category appears after training?",
+     "a": "The encoder needs a rule in advance, such as an \"other\" column. Without one, the pipeline fails or gives a wrong input.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Training incomes are 20, 30, and 40 thousand. The mean is 30 and the standard deviation is √(200 ÷ 3) ≈ 8.165. The scaled values are −1.22, 0, and 1.22. A new income of 50 becomes 20 ÷ 8.165 ≈ 2.45. We use the training mean, although the new value lies outside the old range."
+    }
+   ]
+  },
+  {
+   "slug": "cross-validation",
+   "section": "ml",
+   "title": "Cross-Validation and Hyperparameter Tuning",
+   "summary": "Letting every example take a turn as the exam, and tuning without fooling yourself.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-learning-basics",
+    "overfitting"
+   ],
+   "related": [
+    "model-evaluation",
+    "bias-variance",
+    "feature-engineering"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "K-fold cross-validation splits the data into k parts, trains k times on all but one part, and tests on the part left out. The average score estimates how a method does on new data. It is used to compare models and to choose hyperparameters, the settings that training does not learn.",
+   "why": "With little data, one lucky or unlucky split can pick the wrong model. Averaging several splits makes the choice steadier.",
+   "mental": "A class of five friends who take turns being examined while the other four write the study notes.",
+   "points": [
+    "Common choices are k = 5 and k = 10. Leave-one-out uses k = n and costs n trainings.",
+    "Stratified folds keep the share of each class the same in every fold.",
+    "Keep all rows of one person or one machine in the same fold. For time series, always train on the past and test on the future.",
+    "Put scaling and feature selection inside the loop, so that each fold learns them afresh.",
+    "Grid search tries every combination. Random search often finds good settings with fewer trials when only a few settings matter.",
+    "Nested cross-validation tunes in an inner loop and measures in an outer one."
+   ],
+   "steps": [
+    "The data is shuffled and cut into five folds",
+    "The first fold waits while the model trains on the other four",
+    "The model is scored on the waiting fold",
+    "The next fold takes its turn until all have waited once",
+    "The average score ranks the candidate settings",
+    "The best setting is trained once more on all five folds"
+   ],
+   "usage": [
+    "Choosing between models on small data sets",
+    "Setting the strength of regularization"
+   ],
+   "mistakes": [
+    "Selecting features on the whole data set first and cross-validating afterwards. The score is then far too good.",
+    "Reporting the best cross-validation score as the expected result. Picking the maximum makes it optimistic, so keep a separate test set."
+   ],
+   "interview": [
+    {
+     "q": "What does a large k change?",
+     "a": "Each training set is closer to the full data, so the estimate is less pessimistic, but more trainings are needed.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why not use random folds for time series?",
+     "a": "The model would train on days after the ones it predicts. Real use never allows that.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Five folds give 0.80, 0.84, 0.78, 0.82, and 0.86. The mean is 0.82, and the sample standard deviation is about 0.032. Testing 12 settings with 5 folds takes 60 trainings, plus 1 final training, so 61 in all."
+    }
+   ]
+  },
+  {
+   "slug": "bias-variance",
+   "section": "ml",
+   "title": "The Bias–Variance Trade-off",
+   "summary": "Why a model can be wrong in two different ways, and why curing one can worsen the other.",
+   "level": "intermediate",
+   "prereqs": [
+    "overfitting",
+    "random-variables"
+   ],
+   "related": [
+    "cross-validation",
+    "boosting",
+    "ridge-lasso"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Imagine training the same method on many different samples. Bias is how far the average prediction is from the truth. Variance is how much the predictions scatter around their own average. For squared error, the expected error is bias² + variance + noise.",
+   "why": "\"The model is bad\" does not tell you what to do. High bias asks for a richer model, and high variance asks for more data or more restraint.",
+   "mental": "Two archers. One groups arrows tightly but left of the target. The other scatters them all around the center.",
+   "points": [
+    "Simple models tend to high bias. Flexible models tend to high variance.",
+    "High bias shows as poor scores on both training and validation data. High variance shows as a large gap between them.",
+    "More data reduces variance but not the bias of a model that is too simple.",
+    "Averaging many models reduces variance, as in bagging. Boosting mainly reduces bias.",
+    "Very large neural networks can fit the training data perfectly and still generalize well. The simple U-shaped curve is not the whole story there."
+   ],
+   "steps": [
+    "Several training samples are drawn from the same source",
+    "The method fits one model to each sample",
+    "Every model predicts the same new point",
+    "The distance from the average prediction to the truth is the bias",
+    "The scatter around the average is the variance",
+    "Learning curves then show which of the two dominates"
+   ],
+   "usage": [
+    "Diagnosing a disappointing model",
+    "Deciding whether to buy more data"
+   ],
+   "mistakes": [
+    "Collecting far more data for a model that already fails on its training data.",
+    "Trying to measure bias and variance from one trained model. They describe the method over many samples."
+   ],
+   "interview": [
+    {
+     "q": "A k-nearest-neighbor model goes from k = 1 to k = 50. What happens?",
+     "a": "Bias usually rises, because distant points are included. Variance falls, because more votes are averaged.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can both bias and variance fall together?",
+     "a": "Yes. Better features, or a model that suits the problem, can lower both. The trade-off applies when you change only the flexibility.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The true value is 9. Four models trained on different samples predict 8, 12, 10, and 14. The average is 11, so the bias is 2 and its square is 4. The variance is (9 + 1 + 1 + 9) ÷ 4 = 5. The mean squared error is (1 + 9 + 1 + 25) ÷ 4 = 9 = 4 + 5."
+    }
+   ]
+  },
+  {
+   "slug": "ridge-lasso",
+   "section": "ml",
+   "title": "Ridge, Lasso, and Elastic Net",
+   "summary": "Charging a price for large weights so that a linear model stays calm.",
+   "level": "intermediate",
+   "prereqs": [
+    "linear-regression",
+    "overfitting"
+   ],
+   "related": [
+    "feature-engineering",
+    "bias-variance",
+    "cross-validation"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Ridge regression adds λ times the sum of squared weights to the squared error, which shrinks all weights smoothly. Lasso adds λ times the sum of absolute weights, which can push some to exactly zero. Elastic net uses both penalties.",
+   "why": "With many or strongly related inputs, plain least squares gives large, unstable weights. A small penalty gives up a little fit for a much steadier model.",
+   "mental": "Packing for a flight. Ridge is a fee per kilogram that makes everything lighter. Lasso also makes you leave some items at home.",
+   "points": [
+    "Ridge has a formula: w = (XᵀX + λI)⁻¹Xᵀy. It has a unique solution forevery λ > 0.",
+    "The lasso penalty has a corner at zero, and that is why weights land there. It has no general formula, so it is solved step by step.",
+    "A larger λ means more bias and less variance. Choose it with cross-validation.",
+    "Among a group of similar features, lasso often keeps one almost arbitrarily. Elastic net tends to keep them together.",
+    "Scale the features first, and do not penalize the intercept."
+   ],
+   "steps": [
+    "Least squares proposes weights that fit the training data",
+    "The penalty adds a cost for the size of each weight",
+    "Ridge pulls every weight toward zero in proportion",
+    "Lasso subtracts a fixed amount and stops at zero",
+    "Cross-validation tries several strengths",
+    "The strength with the best validation score is kept"
+   ],
+   "usage": [
+    "Prediction with more features than examples",
+    "Building short, readable models"
+   ],
+   "mistakes": [
+    "Penalizing features on different scales. A length in millimeters gets a tiny weight and escapes the penalty.",
+    "Reading features dropped by lasso as proof that they are irrelevant. A related feature may have taken their place."
+   ],
+   "interview": [
+    {
+     "q": "Which would you choose if you believe that few of 1,000 features matter?",
+     "a": "Lasso, because it sets many weights to zero and gives a short model.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What prior does each penalty correspond to?",
+     "a": "Ridge matches a Gaussian prior on the weights and lasso a Laplace prior, when we look for the most probable weights.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One input without intercept: x = 1, 2, 3 and y = 2, 4, 6. Then Σxy = 28 and Σx² = 14, so least squares gives w = 2. Ridge gives 28 ÷ (14 + λ), which is 1 for λ = 14 and never exactly 0. Lasso with loss ½Σ(y − wx)² + λ|w| gives (28 − λ) ÷ 14, which is also 1 for λ = 14 but exactly 0 for λ ≥ 28."
+    }
+   ]
+  },
+  {
+   "slug": "multiclass-classification",
+   "section": "ml",
+   "title": "Multi-Class Classification and Softmax",
+   "summary": "Choosing one of many labels, with probabilities that add up to one.",
+   "level": "intermediate",
+   "prereqs": [
+    "logistic-regression",
+    "model-evaluation"
+   ],
+   "related": [
+    "neural-networks",
+    "decoding-strategies",
+    "linear-discriminant-analysis"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Softmax regression computes a score for each class and turns the scores into probabilities that sum to 1. It is trained with cross-entropy, which is minus the logarithm of the probability given to the correct class. Any two-class method can also be extended by training several of them.",
+   "why": "Digits, species, and support topics have more than two labels. The softmax layer is also the last step of most neural classifiers and of language models.",
+   "mental": "Dividing one cake among the candidates. If one gets a larger slice, the others must get less.",
+   "points": [
+    "Softmax: pₖ = e^(zₖ) ÷ Σⱼ e^(zⱼ). Adding the same number to every score changes nothing.",
+    "The gradient of the loss with respect to score k is pₖ − yₖ, which is prediction minus truth.",
+    "One-vs-rest trains K models for K classes. One-vs-one trains K(K − 1) ÷ 2 and lets them vote.",
+    "If an item can have several labels at once, use a separate sigmoid for each label.",
+    "Macro averaging gives every class equal weight. Micro averaging gives every example equal weight."
+   ],
+   "steps": [
+    "The model computes one score forevery class",
+    "The exponential makes every score positive",
+    "Dividing by the total gives the probabilities",
+    "Cross-entropy reads the probability of the correct class",
+    "The gradient raises that score and lowers the others",
+    "The class with the highest probability is predicted"
+   ],
+   "usage": [
+    "Recognizing digits, products, and species",
+    "Routing messages to the right team"
+   ],
+   "mistakes": [
+    "Applying softmax twice, once in the model and once inside the loss function.",
+    "Reporting only overall accuracy when one class is much more common than the rest."
+   ],
+   "interview": [
+    {
+     "q": "How do you avoid overflow in softmax?",
+     "a": "Subtract the largest score from all scores first. The probabilities stay the same, and no exponential exceeds 1.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is softmax with two classes?",
+     "a": "The same as the sigmoid of the difference between the two scores, so it matches logistic regression.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The scores are 2, 1, and 0. The exponentials are 7.389, 2.718, and 1, with sum 11.107. The probabilities are 0.665, 0.245, and 0.090. If class 1 is correct, the loss is −ln 0.665 ≈ 0.408. If class 3 is correct, it is about 2.408, and the wrong confidence costs six times as much."
+    }
+   ]
+  },
+  {
+   "slug": "linear-discriminant-analysis",
+   "section": "ml",
+   "title": "Linear Discriminant Analysis",
+   "summary": "Finding the direction along which the classes stand furthest apart for their spread.",
+   "level": "intermediate",
+   "prereqs": [
+    "dimensionality-reduction",
+    "conditional-probability",
+    "eigenvalues"
+   ],
+   "related": [
+    "multiclass-classification",
+    "naive-bayes",
+    "logistic-regression"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Linear discriminant analysis models each class as a Gaussian cloud, with one covariance matrix shared by all classes, and assigns a point to the most probable class. It can also project data onto the few directions that separate the classes best.",
+   "why": "Principal component analysis keeps the direction of greatest spread, which may have nothing to do with the classes. When labels exist, it is better to use them.",
+   "mental": "Two swarms of bees seen from different sides. From one side they overlap, and from another there is clear air between them.",
+   "points": [
+    "For two classes, Fisher's criterion compares (difference of projected means)² with the sum of the projected spreads.",
+    "The best direction is w ∝ S_W⁻¹(m₁ − m₂), where S_W measures the spread within the classes.",
+    "With C classes and d features, there are at most min(C − 1, d) useful directions.",
+    "A shared covariance gives straight boundaries. Quadratic discriminant analysis gives each class its own and gets curved ones.",
+    "Class frequencies move the boundary: a rare class needs stronger evidence."
+   ],
+   "steps": [
+    "The method computes the mean of each class",
+    "It measures the common spread inside the classes",
+    "It searches for a direction with distant means and small spread",
+    "All points are projected onto that direction",
+    "A threshold between the projected means divides the line",
+    "A new point receives the class of its side"
+   ],
+   "usage": [
+    "Plotting labeled data in two dimensions",
+    "A quick baseline for several classes with little data"
+   ],
+   "mistakes": [
+    "Using LDA when the class means are equal and only the spreads differ. No linear direction helps.",
+    "Confusing it with latent Dirichlet allocation, a topic model with the same initials."
+   ],
+   "interview": [
+    {
+     "q": "How does LDA differ from PCA?",
+     "a": "PCA ignores labels and keeps the total variance. LDA uses labels and keeps the separation between classes.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How does LDA differ from logistic regression?",
+     "a": "Both give linear boundaries. LDA models how the inputs are distributed in each class, and logistic regression models the class probability directly, so it relies on fewer assumptions.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "On direction A, the class means are 2 and 6, and each class has spread 1, so the score is 4² ÷ (1 + 1) = 8. On direction B, the means are 0 and 10, but each spread is 25, so the score is 100 ÷ 50 = 2. Direction A separates better although its means are closer."
+    }
+   ]
+  },
+  {
+   "slug": "kernel-methods",
+   "section": "ml",
+   "title": "Kernels and the Kernel Trick",
+   "summary": "Drawing curved boundaries with a straight-line method by changing how similarity is measured.",
+   "level": "advanced",
+   "prereqs": [
+    "support-vector-machines",
+    "matrices"
+   ],
+   "related": [
+    "ridge-lasso",
+    "feature-engineering",
+    "dimensionality-reduction"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A kernel function K(x, z) returns the inner product of two points after a mapping to a richer feature space, without computing the mapping. Any algorithm that uses the data only through inner products can swap in a kernel and become nonlinear.",
+   "why": "Mapping data to many new features can make it separable but costly to store. The kernel gives the same result for the cost of comparing pairs.",
+   "mental": "Red and blue dots mixed on a tablecloth in rings. Lift the center of the cloth, and a flat sheet of glass can divide them.",
+   "points": [
+    "The polynomial kernel (x · z + c)ᵈ covers products of up to d features.",
+    "The Gaussian kernel exp(−γ‖x − z‖²) is 1 for equal points and falls toward 0 with distance. Its feature space has infinitely many dimensions.",
+    "A large γ makes each example influence only its close surroundings, so the boundary can overfit.",
+    "An SVM predicts with the sign of Σ αᵢ yᵢ K(xᵢ, x) + b. Only support vectors have αᵢ > 0.",
+    "The kernel matrix has n² entries, so exact methods struggle with hundreds of thousands of examples.",
+    "A valid kernel must give a symmetric matrix with no negative eigenvalues forevery set of points."
+   ],
+   "steps": [
+    "The kernel compares every pair of training points",
+    "The solver finds the widest margin using only these comparisons",
+    "Most points receive a weight of zero",
+    "The remaining support vectors are stored",
+    "A new point is compared with each support vector",
+    "The weighted sum of similarities decides its class"
+   ],
+   "usage": [
+    "Classification with a few thousand examples",
+    "Comparing strings, graphs, and molecules"
+   ],
+   "mistakes": [
+    "Using a Gaussian kernel on unscaled features. The feature with the largest numbers then decides every distance.",
+    "Tuning C while leaving γ fixed. The two interact, so search over both."
+   ],
+   "interview": [
+    {
+     "q": "Which points become support vectors in a soft-margin SVM?",
+     "a": "Points on the margin, inside it, or on the wrong side. The others could be removed without changing the boundary.",
+     "level": "advanced"
+    },
+    {
+     "q": "Is every similarity function a kernel?",
+     "a": "No. It must correspond to an inner product in some space, so its matrix may never have a negative eigenvalue.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let x = (1, 2), z = (3, 1), and K(x, z) = (x · z)². The dot product is 3 + 2 = 5, so K = 25. The long way maps (a, b) to (a², √2ab, b²). That gives (1, 2√2, 4) and (9, 3√2, 1), with inner product 9 + 12 + 4 = 25. The answers agree, and the kernel needed no mapping."
+    }
+   ]
+  },
+  {
+   "slug": "boosting",
+   "section": "ml",
+   "title": "Ensembles: Bagging, Boosting, and Stacking",
+   "summary": "Combining many weak models so that each one repairs what the others missed.",
+   "level": "intermediate",
+   "prereqs": [
+    "decision-trees",
+    "bias-variance"
+   ],
+   "related": [
+    "gradient-descent",
+    "cross-validation",
+    "model-interpretability"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "An ensemble combines the predictions of several models. Bagging trains them independently on resampled data and averages them. Boosting trains them one after another, each on the mistakes left so far. Stacking trains a final model on the outputs of the others.",
+   "why": "Gradient-boosted trees are among the strongest and most practical methods for data in tables, often ahead of much heavier models.",
+   "mental": "Marking up a draft in rounds. The first reader fixes the big problems, and each later reader looks only at what is still wrong.",
+   "points": [
+    "Gradient boosting for squared error fits each new tree to the residuals, y − ŷ, and adds a small part of it.",
+    "For other losses, the trees fit the negative gradient. This is gradient descent on predictions, not on weights.",
+    "A small learning rate needs more trees but usually generalizes better.",
+    "AdaBoost raises the weight of misclassified examples. A model with error ε gets the vote α = ½ ln((1 − ε) ÷ ε).",
+    "Extra trees in a bagged forest do not cause overfitting by themselves. Extra boosting rounds can, so stop when the validation score stops improving."
+   ],
+   "steps": [
+    "The ensemble starts with a constant prediction",
+    "It computes the error left on every example",
+    "A small tree learns to predict those errors",
+    "The ensemble adds a fraction of that tree",
+    "The errors shrink, and the next tree studies what remains",
+    "A validation set decides when to stop"
+   ],
+   "usage": [
+    "Credit risk, prices, and demand from tables",
+    "Ranking search results"
+   ],
+   "mistakes": [
+    "Using deep trees and a high learning rate together, which memorizes noise quickly.",
+    "Judging the number of rounds on training error. It can keep falling forever."
+   ],
+   "interview": [
+    {
+     "q": "Why does bagging help trees more than linear regression?",
+     "a": "Bagging reduces variance. Deep trees have much of it, and linear regression with few features has little.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What must the inputs of a stacking model be?",
+     "a": "Predictions made for examples that the base models did not train on, usually from cross-validation. Without this, the final model trusts models that memorized.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The targets are 10, 14, 18, and 22. The first prediction is the mean, 16, with residuals −6, −2, 2, and 6 and squared error 80. A tree with one split predicts −4 for the first two and 4 for the others. With learning rate 0.5, the predictions become 14, 14, 18, 18. The residuals are −4, 0, 0, 4, and the squared error falls to 32."
+    }
+   ]
+  },
+  {
+   "slug": "hierarchical-clustering",
+   "section": "ml",
+   "title": "Hierarchical Clustering",
+   "summary": "Merging the closest groups step by step, and keeping the whole family tree.",
+   "level": "intermediate",
+   "prereqs": [
+    "clustering",
+    "binary-trees"
+   ],
+   "related": [
+    "gaussian-mixtures",
+    "minimum-spanning-tree",
+    "anomaly-detection"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Agglomerative clustering starts with every point as its own cluster and repeatedly merges the two closest clusters until one is left. The merges form a tree called a dendrogram. Cutting the tree at some height gives a clustering.",
+   "why": "You often do not know how many groups there are, or the groups contain smaller groups. The tree shows every level at once.",
+   "mental": "Small streams joining into rivers. Early joins connect close neighbors, and late ones connect whole regions.",
+   "points": [
+    "Single linkage uses the closest pair between two clusters. It follows long shapes but can chain separate groups together.",
+    "Complete linkage uses the farthest pair and gives compact groups. Average linkage lies in between.",
+    "Ward's method merges the pair that raises the total squared distance to the centers least.",
+    "The height of a join is the distance at which it happened. A long gap between joins suggests a good place to cut.",
+    "It needs all pairwise distances, so memory is O(n²), and it does not suit millions of points."
+   ],
+   "steps": [
+    "Every point starts as its own cluster",
+    "The algorithm finds the two closest clusters",
+    "It merges them and records the distance",
+    "The linkage rule updates the distances to the new cluster",
+    "Merging repeats until one cluster holds all points",
+    "A cut across the tree gives the final groups"
+   ],
+   "usage": [
+    "Family trees of species and genes",
+    "Grouping customers or documents at several levels"
+   ],
+   "mistakes": [
+    "Reading the left-to-right order of the leaves as closeness. Branches can be flipped, and only the join height counts.",
+    "Mixing unscaled features, so that one of them decides every merge."
+   ],
+   "interview": [
+    {
+     "q": "How does it differ from k-means?",
+     "a": "It needs no k in advance, gives a tree, and is deterministic apart from ties. It is slower and never undoes a merge.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Which known graph algorithm resembles single linkage?",
+     "a": "Kruskal's algorithm for a minimum spanning tree. Both always join the closest two separate groups.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The points are 1, 2, 6, and 9. First, 1 and 2 merge at distance 1. Next, 6 and 9 merge at distance 3. The last merge joins {1, 2} and {6, 9}. Single linkage records 6 − 2 = 4, and complete linkage records 9 − 1 = 8. A cut at height 3.5 gives two groups in both cases."
+    }
+   ]
+  },
+  {
+   "slug": "gaussian-mixtures",
+   "section": "ml",
+   "title": "Gaussian Mixtures and the EM Algorithm",
+   "summary": "Soft clustering: every point belongs a little to every group.",
+   "level": "advanced",
+   "prereqs": [
+    "clustering",
+    "probability-distributions",
+    "conditional-probability"
+   ],
+   "related": [
+    "hierarchical-clustering",
+    "linear-discriminant-analysis",
+    "anomaly-detection"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A Gaussian mixture model assumes that the data comes from several bell-shaped clouds with different sizes, centers, and shapes. The expectation–maximization algorithm fits it by alternating two steps: guess which cloud each point came from, then update the clouds.",
+   "why": "k-means gives each point to exactly one round group. Real groups overlap and stretch, and a probability is more honest than a hard choice.",
+   "mental": "Two radio stations heard together. You guess which sounds belong to which, use that to learn each station better, and guess again.",
+   "points": [
+    "Density: p(x) = Σ πₖ N(x | μₖ, Σₖ), where the weights πₖ sum to 1.",
+    "E-step: the responsibility of cloud k for x is πₖ N(x | k) divided by the sum over all clouds.",
+    "M-step: each cloud takes the weighted mean, covariance, and share of its points.",
+    "The likelihood never falls from one round to the next, but EM can stop at a local optimum.",
+    "k-means resembles the limit of equal, round, very narrow clouds, where responsibilities become 0 or 1.",
+    "Choose the number of clouds with a criterion such as BIC, which rewards fit and charges for parameters."
+   ],
+   "steps": [
+    "The clouds start at rough positions, often from k-means",
+    "The E-step asks how likely each cloud made each point",
+    "Every point splits its membership among the clouds",
+    "The M-step moves and reshapes each cloud around its share",
+    "The likelihood rises, and the two steps repeat",
+    "The algorithm stops when nothing changes much"
+   ],
+   "usage": [
+    "Modeling speech sounds and image colors",
+    "Soft customer segments"
+   ],
+   "mistakes": [
+    "Letting a cloud shrink onto one point. Its density grows without limit, so set a smallest variance.",
+    "Running EM once from a single start and trusting the result."
+   ],
+   "interview": [
+    {
+     "q": "What are the hidden variables here?",
+     "a": "The label of the cloud that produced each point. If we knew the labels, fitting would be simple averages, and if we knew the clouds, the labels would follow from Bayes' rule.",
+     "level": "advanced"
+    },
+    {
+     "q": "When is k-means preferable?",
+     "a": "When groups are roughly round and similar, the data is large, and hard labels are enough. It is simpler and faster.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two clouds with equal weight have means 0 and 4 and variance 1. For x = 1, the densities are proportional to e^(−0.5) ≈ 0.607 and e^(−4.5) ≈ 0.011. The first cloud has responsibility 0.607 ÷ 0.618 ≈ 0.982. For x = 2, both are 0.5, because the point lies halfway."
+    }
+   ]
+  },
+  {
+   "slug": "anomaly-detection",
+   "section": "ml",
+   "title": "Anomaly Detection",
+   "summary": "Spotting the rare event when you have hardly any examples of it.",
+   "level": "intermediate",
+   "prereqs": [
+    "statistics",
+    "model-evaluation"
+   ],
+   "related": [
+    "gaussian-mixtures",
+    "autoencoders",
+    "monitoring"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Anomaly detection learns what normal data looks like and flags what does not fit. Methods measure the distance from the mean, the density of the surroundings, how easily a point can be separated, or how badly a model rebuilds it.",
+   "why": "Frauds and failures are rare and keep changing. A classifier needs many labeled examples of them, while normal data is plentiful.",
+   "mental": "A night guard who knows the usual sounds of the building. An unfamiliar one makes them look up, although they cannot name it.",
+   "points": [
+    "The z-score is (x − mean) ÷ standard deviation. Extreme values distort both of these numbers.",
+    "A robust version uses the median and the MAD, the median distance from the median.",
+    "An isolation forest splits the data at random. Odd points end up alone after few splits.",
+    "Local outlier factor compares the density around a point with the density around its neighbors.",
+    "Anomalies can be single points, values odd only in their context, or sequences that are odd together.",
+    "The threshold is a business decision about missed cases and false alarms."
+   ],
+   "steps": [
+    "The model studies data that is mostly normal",
+    "It learns the usual range and the usual combinations",
+    "A new record arrives and receives an anomaly score",
+    "The threshold decides whether to raise an alarm",
+    "A person checks the alarm",
+    "The answer helps to improve the threshold"
+   ],
+   "usage": [
+    "Card fraud and network intrusion",
+    "Early warning for machines"
+   ],
+   "mistakes": [
+    "Reporting accuracy. If 1 in 1,000 events is a fraud, never raising an alarm gives 99.9%.",
+    "Training on data that already contains many undetected anomalies, which then look normal."
+   ],
+   "interview": [
+    {
+     "q": "How does it differ from classification of a rare class?",
+     "a": "Classification needs labeled examples of both classes. Anomaly detection models only the normal class and can flag kinds of trouble never seen before.",
+     "level": "intermediate"
+    },
+    {
+     "q": "1% of events are bad. A detector finds 90% of them with a 5% false-alarm rate. What share of alarms is real?",
+     "a": "0.009 ÷ (0.009 + 0.0495) ≈ 15%. Most alarms are false, although the detector looks good.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The readings are 10, 11, 12, 13, and 100. The mean is 29.2 and the standard deviation is about 35.4, so 100 has a z-score of only 2.0. The outlier has hidden itself. The median is 12 and the distances from it are 2, 1, 0, 1, and 88, so the MAD is 1. Now 100 lies 88 MADs away."
+    }
+   ]
+  },
+  {
+   "slug": "time-series-forecasting",
+   "section": "ml",
+   "title": "Time Series Forecasting",
+   "summary": "Predicting the next values of something measured again and again over time.",
+   "level": "intermediate",
+   "prereqs": [
+    "linear-regression",
+    "statistics"
+   ],
+   "related": [
+    "recurrent-networks",
+    "cross-validation",
+    "anomaly-detection"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A time series is a sequence of values in time order. Forecasting models describe its trend, its repeating seasons, and how values depend on recent ones. Exponential smoothing and ARIMA are classic methods, and regression on past values allows any other model.",
+   "why": "Stock, staff, and electricity must be planned before demand is known. Neighboring values are related, so the usual shuffled train–test split gives false confidence.",
+   "mental": "Guessing tomorrow's crowd at a beach. You think of today, of last Saturday, and of the fact that summer is ending.",
+   "points": [
+    "Always compare with simple baselines: the last value, or the value one season ago.",
+    "Simple exponential smoothing: new level = α × observation + (1 − α) × old level. Older values fade geometrically.",
+    "ARIMA(p, d, q) uses p past values, d rounds of differencing, and q past errors.",
+    "A stationary series keeps the same mean and variance over time. Differencing can remove a trend.",
+    "MAE is easy to read, MAPE fails near zero, and MASE compares the error with that of a naive forecast.",
+    "Report a range, not only one number. Uncertainty grows with the horizon."
+   ],
+   "steps": [
+    "The analyst plots the series and looks for trend and season",
+    "The naive forecast sets the score to beat",
+    "The model trains on the past up to a chosen date",
+    "It predicts the following days",
+    "The origin moves forward, and the test repeats",
+    "The average error over all origins is reported"
+   ],
+   "usage": [
+    "Sales, traffic, and energy planning",
+    "Server capacity and budgets"
+   ],
+   "mistakes": [
+    "Using a feature that is not known at forecast time, such as tomorrow's actual weather.",
+    "Shuffling the days before splitting into training and test sets."
+   ],
+   "interview": [
+    {
+     "q": "How does the choice of α matter?",
+     "a": "Near 1, the forecast follows the last value. Near 0, it hardly moves. The best value is chosen by the error on past forecasts.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why difference a series?",
+     "a": "Many methods assume steady behavior over time. The changes from day to day often have a stable mean when the values themselves do not.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The level is 100 and α = 0.3. Today's sales are 110, so the new level is 0.3 × 110 + 0.7 × 100 = 103, which is tomorrow's forecast. Tomorrow's sales are 104, and the next level is 0.3 × 104 + 0.7 × 103 = 103.3. A larger α would follow the latest value faster but also chase noise."
+    }
+   ]
+  },
+  {
+   "slug": "fairness-in-ml",
+   "section": "ml",
+   "title": "Fairness in Machine Learning",
+   "summary": "Checking whether a model's mistakes fall more heavily on some people than on others.",
+   "level": "intermediate",
+   "prereqs": [
+    "model-evaluation",
+    "conditional-probability"
+   ],
+   "related": [
+    "model-interpretability",
+    "ml-in-production",
+    "preference-tuning"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Fairness analysis compares the decisions and errors of a model across groups of people. Several definitions exist, such as equal selection rates, equal true-positive rates, or scores that mean the same foreveryone. They can conflict, so choosing one is a decision about values as well as mathematics.",
+   "why": "A model trained on past decisions can repeat past injustice at great speed. A good average score can hide a group for which the model fails.",
+   "mental": "A bathroom scale that is right on average but always reads high for one family. The average hides it, and the family feels it.",
+   "points": [
+    "Demographic parity asks for equal shares of positive decisions in each group.",
+    "Equal opportunity asks for equal true-positive rates. Equalized odds also asks for equal false-positive rates.",
+    "Calibration asks that among people with a score of 0.7, about 70% are positive in every group.",
+    "When base rates differ and prediction is imperfect, calibration and equal error rates cannot in general all hold together.",
+    "Bias enters through who is in the data, how labels were made, and what the target really measures.",
+    "Remedies act on the data, on the training objective, or on the decision thresholds, and each has a cost."
+   ],
+   "steps": [
+    "The team names the groups that could be harmed",
+    "The team chooses a fairness measure and explains why",
+    "The evaluation splits the results by group",
+    "The gaps between the groups are measured",
+    "The team corrects the data, the model, or the threshold",
+    "The measure is watched after release"
+   ],
+   "usage": [
+    "Lending, hiring, and medical decisions",
+    "Face and speech recognition for all users"
+   ],
+   "mistakes": [
+    "Deleting the sensitive column and calling the model fair. A ZIP code or a school can stand in for it.",
+    "Testing groups one at a time and missing harm at their overlap, such as older women."
+   ],
+   "interview": [
+    {
+     "q": "Can one model satisfy every fairness definition?",
+     "a": "In general no. With different base rates and imperfect prediction, some of them contradict each other, so the choice must be made and justified for the case.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is label bias?",
+     "a": "The recorded answer differs from what we mean. Arrest records, for example, measure police activity as well as crime.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "In group A, 50 of 100 people are qualified, and the model accepts 40 of these. In group B, 20 of 100 are qualified, and it accepts 12. The true-positive rates are 40 ÷ 50 = 0.8 and 12 ÷ 20 = 0.6, a gap of 0.2. Even a perfect model would accept 50% of A and 20% of B, so it would fail demographic parity."
+    }
+   ]
+  },
+  {
+   "slug": "model-interpretability",
+   "section": "ml",
+   "title": "Interpreting Models: Importance and Shapley Values",
+   "summary": "Asking a model why it decided this way, and knowing how far to trust the answer.",
+   "level": "intermediate",
+   "prereqs": [
+    "linear-regression",
+    "decision-trees"
+   ],
+   "related": [
+    "fairness-in-ml",
+    "boosting",
+    "ml-in-production"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Interpretability methods explain how inputs influence predictions. Some models, such as small trees and linear models, can be read directly. For others, permutation importance describes the whole model, and Shapley values divide one prediction among its features.",
+   "why": "Explanations reveal errors that scores hide, such as a model that detects a hospital's label on an X-ray and not the disease. They also help people question a decision.",
+   "mental": "Splitting a restaurant bill fairly. You ask how much the bill grew when each guest joined, averaged over all orders of arrival.",
+   "points": [
+    "Permutation importance shuffles one feature and measures how much the test score drops.",
+    "A partial dependence plot shows the average prediction as one feature changes.",
+    "The Shapley value of a feature is its average added effect over all orders of adding features. The values sum to the prediction minus the baseline.",
+    "With n features there are 2ⁿ subsets, so practical tools use samples or the structure of trees.",
+    "A counterfactual says what smallest change would have altered the decision.",
+    "An explanation describes the model, not the world. It does not prove a cause."
+   ],
+   "steps": [
+    "The model gives one prediction",
+    "The method starts from an average baseline",
+    "It adds the features in some order and notes each change",
+    "It repeats this for the other orders",
+    "The average change becomes each feature's share",
+    "The shares add up to the full difference from the baseline"
+   ],
+   "usage": [
+    "Finding data leakage and shortcuts",
+    "Giving reasons for credit decisions"
+   ],
+   "mistakes": [
+    "Trusting permutation importance when two features carry the same information. Shuffling one alone changes little, so both look useless.",
+    "Showing a convincing explanation as proof that the model is right."
+   ],
+   "interview": [
+    {
+     "q": "When should you choose a simple model over an explained complex one?",
+     "a": "When stakes are high and accuracy is similar. A simple model is its own explanation, and there is no second method that could be wrong.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between global and local explanations?",
+     "a": "A global one describes behavior over the whole data set. A local one describes a single prediction.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A price model gives 100 with no features, 130 with size alone, 110 with location alone, and 160 with both. Size adds 30 if it comes first and 160 − 110 = 50 if it comes second, so its value is 40. Location adds 10 or 30, so its value is 20. Together they explain 60 = 160 − 100."
+    }
+   ]
+  },
+  {
+   "slug": "ml-in-production",
+   "section": "ml",
+   "title": "Putting a Model into Production",
+   "summary": "Everything between a good notebook and a model that people can rely on every day.",
+   "level": "intermediate",
+   "prereqs": [
+    "model-evaluation",
+    "feature-engineering"
+   ],
+   "related": [
+    "monitoring",
+    "deployment-strategies",
+    "ci-cd",
+    "fairness-in-ml"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Running a model in production means serving predictions, watching quality, and replacing the model safely. The data pipeline, the features, and the model are all versioned, and a release is tested on a small share of traffic before it reaches everyone.",
+   "why": "A model starts to age the day it is released, because the world changes. A quiet failure can go on for months, as the service still answers every request.",
+   "mental": "A garden and not a statue. Planting is the visible part, and the regular care decides how it looks next year.",
+   "points": [
+    "Batch prediction computes results in advance. Online prediction answers each request, so latency matters.",
+    "Training–serving skew: the same feature is computed differently in the two places. Share one implementation.",
+    "Data drift means the inputs change. Concept drift means the relation between inputs and answer changes.",
+    "A shadow model runs beside the current one without affecting users. A canary release serves a few of them.",
+    "Record the version of the data, code, and settings, so that any model can be rebuilt or rolled back.",
+    "True labels often arrive late, so watch the inputs and the predictions as early signs."
+   ],
+   "steps": [
+    "The pipeline checks the new data and builds the features",
+    "The training job fits a candidate model",
+    "A gate compares the candidate with the current model",
+    "A small share of requests goes to the candidate",
+    "Monitoring watches errors, delay, and drift",
+    "The candidate takes over, or the system rolls back"
+   ],
+   "usage": [
+    "Fraud checks at payment time",
+    "Daily demand forecasts for shops"
+   ],
+   "mistakes": [
+    "Retraining automatically on new data without a quality gate, so bad data goes straight to users.",
+    "Watching only whether the service is up. A model can be fast, available, and wrong."
+   ],
+   "interview": [
+    {
+     "q": "The inputs have drifted. Must you retrain?",
+     "a": "Not always. Check quality on recent labeled examples first. Some shifts do not hurt, and others need new features, not only new weights.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why start with a simple model?",
+     "a": "It tests the whole path from data to user early. Problems in the pipeline are easier to see, and later models have a baseline to beat.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "In training, half of the users were on phones. Now 80% are. The population stability index is Σ (new − old) × ln(new ÷ old) = 0.3 × ln 1.6 + (−0.3) × ln 0.4 ≈ 0.141 + 0.275 = 0.416. A common rule of thumb calls values above 0.25 a large shift, so the team should check the quality on phones."
+    }
+   ]
+  },
+  {
+   "slug": "data-cleaning-imbalance",
+   "section": "ml",
+   "title": "Data Cleaning and Class Imbalance",
+   "summary": "Repairing messy data and learning from examples where one class is rare.",
+   "level": "intermediate",
+   "prereqs": [
+    "machine-learning-basics",
+    "model-evaluation"
+   ],
+   "related": [
+    "feature-engineering",
+    "cross-validation",
+    "anomaly-detection"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Data cleaning finds and handles missing values, duplicates, wrong units, and impossible entries before training. Class imbalance means that one answer is much rarer than the other, such as fraud, so a model can look good while ignoring the rare class.",
+   "why": "A model learns the errors in its data as faithfully as the facts. With rare classes, a high accuracy can hide a model that is useless.",
+   "mental": "Cooking with vegetables from a garden. You wash them first, and if one spice is rare, you make sure it is not lost in the pot.",
+   "points": [
+    "Ask why a value is missing. An empty income field may mean refused to answer, which is itself information.",
+    "Filling gaps with the median is simple. Adding a was missing column keeps the signal.",
+    "Compute medians, scales, and all other statistics from the training set only, then apply them to the test set.",
+    "For rare classes, use class weights, take more samples of the rare class, or take fewer of the common one.",
+    "SMOTE creates new rare examples between existing neighbors. Use it only inside the training data.",
+    "Judge with precision, recall, and the precision-recall curve, not with accuracy. The decision threshold can also be moved."
+   ],
+   "steps": [
+    "The team looks at ranges, gaps, and duplicates",
+    "It fixes units and removes repeated rows",
+    "The data is split into training and test sets",
+    "Medians and scales are learned from the training set",
+    "Rare training examples get more weight",
+    "The model is trained",
+    "Precision and recall are checked on untouched data"
+   ],
+   "usage": [
+    "Fraud and fault detection",
+    "Preparing any real business data"
+   ],
+   "mistakes": [
+    "Copying rare rows before splitting. The same row then sits in both training and test sets.",
+    "Deleting every outlier. In fraud detection, the outliers may be the answer."
+   ],
+   "interview": [
+    {
+     "q": "Should the test set be balanced too?",
+     "a": "No. It should look like real life, or the measured precision will be wrong.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When is it fine to drop rows with gaps?",
+     "a": "When few rows are affected and the gaps are random, so the remaining data still represents everyone.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A set has 1000 rows, and 20 are fraud. A model that always says no fraud has 98 percent accuracy and catches nothing. Balanced class weights use total / (2 x class count): fraud gets 1000 / 40 = 25, and normal gets 1000 / 1960 = 0.51. The 20 fraud rows now pull as hard as the 980 normal ones, because 20 x 25 = 500 and 980 x 0.51 = 500."
+    }
+   ]
+  },
+  {
+   "slug": "association-rules",
+   "section": "ml",
+   "title": "Association Rules and Apriori",
+   "summary": "Finding items that appear together more often than chance would explain.",
+   "level": "intermediate",
+   "prereqs": [
+    "sets-relations",
+    "conditional-probability"
+   ],
+   "related": [
+    "clustering",
+    "recommender-systems",
+    "olap"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Association rule mining looks through many sets of items, such as shopping baskets, for rules of the form if X then Y. Three numbers describe a rule: how often it appears, how reliable it is, and how much better it is than pure chance.",
+   "why": "It needs no labels and gives results that people can read. Shops use it for product placement, and engineers use it to find faults that occur together.",
+   "mental": "A shopkeeper who notices that people with flashlights in their baskets usually have batteries too.",
+   "points": [
+    "Support is the share of baskets that contain all the items of the rule.",
+    "Confidence of X -> Y is support(X and Y) / support(X), the chance of Y given X.",
+    "Lift is confidence / support(Y). A lift of 1 means no connection, and above 1 means they attract each other.",
+    "The Apriori rule: if a set is rare, every larger set that contains it is at least as rare, so skip it.",
+    "FP-growth avoids building candidate sets by packing the baskets into a tree.",
+    "With thousands of items, some rules look strong by chance. Check them on new data."
+   ],
+   "steps": [
+    "Count how often each single item appears",
+    "Drop the items below the minimum support",
+    "Build pairs from the items that remain",
+    "Count the pairs and drop the rare ones",
+    "Grow larger sets the same way",
+    "Stop when no set is frequent",
+    "Turn frequent sets into rules",
+    "Keep rules with high confidence and lift"
+   ],
+   "complexity": {
+    "time": "Up to O(2^n) item sets in the worst case",
+    "space": "Holds the candidate counts",
+    "tradeoffs": [
+     "Higher minimum support is faster but misses rare patterns"
+    ]
+   },
+   "usage": [
+    "Product placement and offers",
+    "Finding alarms that occur together"
+   ],
+   "mistakes": [
+    "Trusting confidence alone. If 90 percent of all people buy milk, any rule that ends in milk looks confident.",
+    "Reading a rule as cause and effect. It shows only that things appear together."
+   ],
+   "interview": [
+    {
+     "q": "Is lift the same in both directions?",
+     "a": "Yes. It equals P(X and Y) / (P(X) P(Y)), which does not change when X and Y are swapped. Confidence does change.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What happens if minimum support is set very low?",
+     "a": "The number of frequent sets can explode, and most of the rules will be noise.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "In 200 baskets, 80 have bread, 50 have butter, and 40 have both. Support is 40 / 200 = 0.2. Confidence of bread -> butter is 40 / 80 = 0.5. Butter alone has support 50 / 200 = 0.25, so lift is 0.5 / 0.25 = 2. Bread buyers are twice as likely as an average customer to buy butter."
+    }
+   ]
+  },
+  {
+   "slug": "semi-supervised-learning",
+   "section": "ml",
+   "title": "Learning from Few Labels: Semi- and Self-Supervision",
+   "summary": "Using plenty of unlabeled data to help a model that has only a few labeled examples.",
+   "level": "advanced",
+   "prereqs": [
+    "learning-paradigms",
+    "overfitting"
+   ],
+   "related": [
+    "contrastive-learning",
+    "pretraining",
+    "transfer-learning"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Semi-supervised learning trains on a small labeled set together with a large unlabeled one. Self-supervised learning goes further and makes its own training task from the data, such as predicting a hidden part. The learned features are then reused for the real task.",
+   "why": "Raw data is cheap, but labels cost expert time. A doctor may need minutes to label one scan, while thousands of unlabeled scans already exist.",
+   "mental": "Learning a language from a few translated sentences and a whole library of books with no translation.",
+   "points": [
+    "Self-training: the model labels new data, keeps only confident labels, and trains again on both sets.",
+    "Consistency training: a slightly changed input should get the same answer, even when the true label is unknown.",
+    "Graph methods spread labels along links between similar examples.",
+    "These methods assume that similar inputs share labels and that class borders pass through empty regions.",
+    "Self-supervised tasks include predicting a masked word, a hidden image patch, or whether two views show the same picture.",
+    "If unlabeled data comes from another source or contains other classes, it can make the model worse."
+   ],
+   "steps": [
+    "A model trains on the few labeled examples",
+    "It predicts labels for the unlabeled data",
+    "Only very confident predictions are kept",
+    "These become extra training labels",
+    "The model trains again on both sets",
+    "Accuracy is checked on a true labeled set",
+    "The loop stops when it no longer improves"
+   ],
+   "usage": [
+    "Medical images with few expert labels",
+    "Pretraining of language and vision models"
+   ],
+   "mistakes": [
+    "Measuring success on pseudo-labels. The test labels must come from people.",
+    "Keeping all predictions, so the model learns its own mistakes with growing confidence."
+   ],
+   "interview": [
+    {
+     "q": "How do self-supervised and unsupervised learning differ?",
+     "a": "Self-supervised learning still predicts a target, but the target is taken from the data itself. Classic unsupervised learning looks for groups or structure.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why does predicting hidden words teach useful features?",
+     "a": "To fill the gap well, the model must use grammar and meaning, and later tasks need the same knowledge.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "There are 100 labeled and 10,000 unlabeled images. The first model reaches 70 percent. It is more than 95 percent confident on 4,000 images, and in a hand check of 200 of those, 190 are right. The new training set has 100 true labels plus about 4,000 labels with roughly 5 percent errors. A second model trained on these reaches 78 percent on the same held-out images. These figures show the shape of a typical run, not a promise."
+    }
+   ]
+  },
+  {
+   "slug": "multi-armed-bandits",
+   "section": "ml",
+   "title": "Multi-Armed Bandits",
+   "summary": "Learning which option is best while already using the options.",
+   "level": "intermediate",
+   "prereqs": [
+    "random-variables",
+    "reinforcement-learning"
+   ],
+   "related": [
+    "q-learning",
+    "decision-theory",
+    "hypothesis-testing"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A multi-armed bandit is a problem with several options, called arms, each with an unknown average reward. You pick one arm at a time and see only its reward. You must balance exploring arms you know little about with exploiting the arm that looks best.",
+   "why": "A fixed test sends half of all users to the worse version until it ends. A bandit moves users to the better version while it learns.",
+   "mental": "Choosing lunch in a new city. You could return to the good place you found or try one that might be better.",
+   "points": [
+    "Regret is the reward you lost compared with always playing the best arm. A good method makes it grow slowly.",
+    "Epsilon-greedy plays a random arm with a small chance e and the best-looking arm otherwise.",
+    "UCB adds a bonus for uncertainty: score = average + sqrt(2 ln t / n), where n is the number of plays of that arm.",
+    "Thompson sampling keeps a belief about each arm, draws one random guess from each, and plays the best guess.",
+    "A contextual bandit also looks at features of the user or situation before it chooses.",
+    "There are no states that change over time. That is what separates a bandit from full reinforcement learning."
+   ],
+   "steps": [
+    "Every arm is tried once",
+    "The method keeps an average and a count",
+    "It adds a bonus to arms with few plays",
+    "It plays the arm with the highest score",
+    "The reward updates that arm's average",
+    "The bonus shrinks as the count grows",
+    "Plays concentrate on the best arm"
+   ],
+   "complexity": {
+    "time": "O(K) per step for K arms",
+    "space": "O(K)",
+    "tradeoffs": [
+     "More exploring costs reward now and saves it later"
+    ]
+   },
+   "usage": [
+    "Choosing headlines and layouts",
+    "Adaptive experiments"
+   ],
+   "mistakes": [
+    "Never exploring. A good arm with one unlucky first try would be ignored forever.",
+    "Using a plain bandit when rewards change with the season, without forgetting old data."
+   ],
+   "interview": [
+    {
+     "q": "When is a normal A/B test better?",
+     "a": "When you need a clear measured difference with a known error rate, rather than the most reward during the test.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does epsilon-greedy with a fixed e never reach perfect play?",
+     "a": "It keeps choosing random arms at the same rate forever, so its regret grows in a straight line.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "After t = 60 plays, arm A has average 0.6 from 50 plays, and arm B has average 0.5 from 10 plays. ln 60 = 4.094. The score of A is 0.6 + sqrt(8.189 / 50) = 0.6 + 0.405 = 1.005. The score of B is 0.5 + sqrt(8.189 / 10) = 0.5 + 0.905 = 1.405. UCB plays B, because it knows too little about it."
+    }
+   ]
+  },
+  {
+   "slug": "q-learning",
+   "section": "ml",
+   "title": "Q-Learning Worked Step by Step",
+   "summary": "Learning how good each action is in each state from trial and error alone.",
+   "level": "advanced",
+   "prereqs": [
+    "reinforcement-learning",
+    "markov-decision-processes"
+   ],
+   "related": [
+    "multi-armed-bandits",
+    "policy-gradients",
+    "deep-q-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "Q-learning keeps a table with one number for each pair of state and action. The number Q(s, a) estimates the total future reward after taking action a in state s and acting well from then on. Every step of experience moves one number a little closer to a better estimate.",
+   "why": "It needs no model of how the world works. An agent can learn good behavior only from what it tries and what reward it sees.",
+   "mental": "Notes in the margin of a maze map. Each time you walk a corridor, you correct the note about how good that corridor is.",
+   "points": [
+    "The update is Q(s,a) = Q(s,a) + alpha x (r + gamma x max Q(s',b) - Q(s,a)), where s' is the next state.",
+    "Alpha is the learning rate. Gamma, from 0 to 1, says how much later rewards count.",
+    "The bracket is the temporal-difference error: the new estimate minus the old one.",
+    "It is off-policy: it learns about the best action even while it explores with random ones. SARSA uses the action really taken next.",
+    "The table converges to the right values if every pair is tried again and again and alpha shrinks suitably.",
+    "A state that ends the task has no future, so the target is just r."
+   ],
+   "steps": [
+    "The agent sees its current state",
+    "It picks a mostly greedy action",
+    "The world returns a reward and a new state",
+    "The agent looks up the best value there",
+    "It adds that value, discounted, to the reward",
+    "It moves the old value toward this target",
+    "The new state becomes the current state"
+   ],
+   "complexity": {
+    "time": "O(A) per step for A actions",
+    "space": "O(S x A)",
+    "tradeoffs": [
+     "Needs many visits to every state and action"
+    ]
+   },
+   "usage": [
+    "Small control and game tasks",
+    "The base for deep reinforcement learning"
+   ],
+   "mistakes": [
+    "Adding a future value after the final state of an episode.",
+    "Always choosing the best-known action from the start, so better paths are never found."
+   ],
+   "interview": [
+    {
+     "q": "Why does reward spread backward slowly?",
+     "a": "Each update moves value by only one step. A reward ten steps away needs many visits to reach the start.",
+     "level": "advanced"
+    },
+    {
+     "q": "When does the table stop being practical?",
+     "a": "When there are too many states, such as camera images. A neural network can then replace the table.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Q(s, right) = 2. The agent goes right, gets reward 1, and reaches a state whose best value is 5. With gamma = 0.9 the target is 1 + 0.9 x 5 = 5.5. The error is 5.5 - 2 = 3.5. With alpha = 0.5 the new value is 2 + 0.5 x 3.5 = 3.75."
+    }
+   ]
+  },
+  {
+   "slug": "policy-gradients",
+   "section": "ml",
+   "title": "Policy Gradients",
+   "summary": "Improving behavior directly by making actions that led to good results more likely.",
+   "level": "advanced",
+   "prereqs": [
+    "q-learning",
+    "gradient-descent",
+    "logistic-regression"
+   ],
+   "related": [
+    "preference-tuning",
+    "deep-q-networks",
+    "multi-armed-bandits"
+   ],
+   "tags": [
+    "core-concept",
+    "ml"
+   ],
+   "what": "A policy gives the probability of each action in each state. Policy gradient methods store the policy as a function with adjustable numbers and change those numbers in the direction that raises the expected reward, without first learning a table of action values.",
+   "why": "This works with smooth actions such as motor force, and with policies that must stay random. It is also used to tune language models with feedback.",
+   "mental": "A coach who watches a whole match and then says do more of what you did on good days and less of what you did on bad days.",
+   "points": [
+    "The basic rule, REINFORCE: change = alpha x G x gradient of log pi(a|s), where G is the return after the action.",
+    "Subtracting a baseline b from G does not change the average direction but lowers the noise.",
+    "G - b is an advantage: how much better the action was than expected.",
+    "Actor-critic methods learn the policy (actor) and a value estimate (critic) that supplies the baseline.",
+    "PPO limits how far the policy may move in one update, which keeps training stable.",
+    "Samples are normally used once and thrown away, because they came from the old policy. That needs a lot of experience."
+   ],
+   "steps": [
+    "The policy gives a probability for each action",
+    "The agent samples actions and plays an episode",
+    "It adds up the rewards after each action",
+    "It subtracts the expected result",
+    "Good surprises raise the action's probability",
+    "Bad surprises lower it",
+    "The new policy plays the next episode"
+   ],
+   "usage": [
+    "Robot control",
+    "Tuning language models with feedback"
+   ],
+   "mistakes": [
+    "Using very large steps. One bad update ruins the policy, and then all new data is bad too.",
+    "Forgetting that rewards before an action cannot depend on it. Count only the rewards that follow."
+   ],
+   "interview": [
+    {
+     "q": "Why use the logarithm of the probability?",
+     "a": "Its gradient lets an average over sampled actions estimate the gradient of the expected reward.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does a baseline do if all rewards are positive?",
+     "a": "Without it, every tried action becomes more likely, even poor ones. With it, below-average actions are pushed down.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two actions have scores 0 and 0, so softmax gives each a chance of 0.5. The agent takes action 1 and gets return 4. The baseline is 1, so the advantage is 3. The gradient of the log is 1 - 0.5 = 0.5 for action 1 and -0.5 for action 2. With alpha = 0.2 the scores become 0.3 and -0.3. The new chance of action 1 is 1 / (1 + e^-0.6) = 0.646."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "machine-learning-basics",
+   "type": "one",
+   "q": "Which of these steps leaks information from the test set into training?",
+   "options": [
+    "Scaling all the data with its overall mean and spread, and then splitting it",
+    "Choosing the number of trees by the score on a separate validation part",
+    "Fitting the scaler on the training part, and then applying it to the test part",
+    "Training again on training plus validation data once the settings are fixed"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The overall mean and spread are computed partly from the test rows, so the training data already carries information about them. The scaler must be fitted on the training part only and then applied unchanged to the rest. Using a validation part for choices, or adding it to the training data later, does not touch the test set."
+  },
+  {
+   "topic": "machine-learning-basics",
+   "type": "many",
+   "q": "Which of these are supervised learning problems?",
+   "options": [
+    "Predict the price of an apartment from past sales with known prices",
+    "Detect fractures from X-rays that doctors have already labeled",
+    "Learn to balance a pole from a penalty received when it falls",
+    "Group news articles by similarity when no topics are given"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "Supervised learning needs examples with the correct answer attached. Known sale prices and labels from doctors are such answers. Grouping articles without topics is clustering, which is unsupervised. The pole is reinforcement learning: a penalty says that something went wrong, but not which action would have been right."
+  },
+  {
+   "topic": "linear-regression",
+   "type": "number",
+   "q": "A least-squares line is fitted to the points (0, 1), (1, 3), (2, 4), and (3, 8). What does it predict for x = 5?",
+   "answer": [
+    11.65,
+    11.75
+   ],
+   "solution": "The means are 1.5 and 4. The sum of products is (−1.5)(−3) + (−0.5)(−1) + (0.5)(0) + (1.5)(4) = 11, and the sum of squares is 2.25 + 0.25 + 0.25 + 2.25 = 5. The slope is 11 ÷ 5 = 2.2, and the intercept is 4 − 2.2 × 1.5 = 0.7. For x = 5 the line gives 11.7. This is outside the range of the data, so treat it with care."
+  },
+  {
+   "topic": "linear-regression",
+   "type": "one",
+   "q": "You add a column of random numbers to a linear regression as an extra input and fit it again on the same data with least squares. The R² on the training data rises from 0.71 to 0.73. What should you conclude?",
+   "options": [
+    "The column carries real information, because a useless input would leave R² at 0.71",
+    "Nothing about usefulness, because training R² never falls when an input is added",
+    "The model generalizes better, because it explains more of the variance than before",
+    "The fit has a mistake, because random numbers would have to lower the value of R²"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Least squares could always give the new input a weight of zero and keep the old fit, so the training error cannot grow. Any chance correlation lowers it a little. To judge an input, compare the models on data that was not used for fitting."
+  },
+  {
+   "topic": "logistic-regression",
+   "type": "number",
+   "q": "A logistic regression model gives a patient a probability of 0.2. The weight of one input is ln 3 ≈ 1.0986. That input now rises by 2, and all others stay the same. What probability does the model give now, to two decimal places?",
+   "answer": [
+    0.69,
+    0.7
+   ],
+   "solution": "A probability of 0.2 means odds of 0.2 ÷ 0.8 = 0.25. Each unit of the input multiplies the odds by e^(ln 3) = 3, so two units multiply them by 9, which gives 2.25. The probability is 2.25 ÷ 3.25 ≈ 0.69. The weight acts on the odds, so multiplying the probability by 9 would be wrong."
+  },
+  {
+   "topic": "logistic-regression",
+   "type": "one",
+   "q": "A model outputs reliable probabilities that a machine is about to fail. Missing a failure costs 9 times as much as a needless inspection, and correct decisions cost nothing. Above which probability should you inspect to keep the expected cost lowest?",
+   "options": [
+    "0.90",
+    "0.50",
+    "0.10",
+    "0.11"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "With probability p of failure, not inspecting costs 9p on average, and inspecting costs 1 − p. Inspecting is cheaper when 1 − p < 9p, so when p > 1/10. The threshold 0.5 is right only if both mistakes cost the same. The value 1/9 ≈ 0.11 comes from comparing 9p with 1, which ignores that inspecting is needless only when no failure is coming."
+  },
+  {
+   "topic": "gradient-descent",
+   "type": "number",
+   "q": "Gradient descent minimizes f(w) = 2(w − 5)² from w = 1 with a learning rate of 0.1. What is w after two steps?",
+   "answer": [
+    3.55,
+    3.57
+   ],
+   "solution": "The gradient is 4(w − 5). At w = 1 it is −16, so w becomes 1 + 1.6 = 2.6. At w = 2.6 it is −9.6, so w becomes 2.6 + 0.96 = 3.56. Each step multiplies the distance to the minimum at 5 by 0.6: 4, then 2.4, then 1.44."
+  },
+  {
+   "topic": "gradient-descent",
+   "type": "one",
+   "q": "Gradient descent minimizes f(w) = 3w² from w = 1 with a learning rate of 0.3. How does w behave?",
+   "options": [
+    "It moves away from 0 and changes sign every step",
+    "It jumps between 1 and −1 without getting closer",
+    "It converges to 0 and stays positive all the time",
+    "It converges to 0 and changes sign at every step"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The gradient is 6w, so each step gives w − 0.3 × 6w = −0.8w. The sign flips each time because the step overshoots the minimum, but the size shrinks by a factor of 0.8, so it converges. The values are 1, −0.8, 0.64, and so on. At a rate of 1/3 it would jump between 1 and −1, and above that it would diverge."
+  },
+  {
+   "topic": "overfitting",
+   "type": "one",
+   "q": "Three models have these training and validation errors. Model A: 22% and 23%. Model B: 9% and 11%. Model C: 2% and 19%. Which one is likely to gain the most from a lot more training data of the same kind?",
+   "options": [
+    "A, because the high errors show high bias",
+    "C, because the large gap shows high variance",
+    "A, because its two errors are nearly equal",
+    "B, because it has the lowest validation error"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "C fits the training data almost perfectly but does much worse on new data. That gap is overfitting, and more data makes it harder to memorize noise. A does badly on both, so it underfits, and more data of the same kind helps little; it needs a more flexible model or better features. B has only a small gap to close."
+  },
+  {
+   "topic": "overfitting",
+   "type": "number",
+   "q": "You tune a model with 5-fold cross-validation over 4 penalty strengths combined with 3 depths. Then you train the best setting once on all the training data. How many times is a model trained in total?",
+   "answer": [
+    61,
+    61
+   ],
+   "solution": "There are 4 × 3 = 12 settings. Each is trained 5 times, with a different fold held out each time, which makes 60 trainings. The final training on all the data brings it to 61. The test set is used only after that, once."
+  },
+  {
+   "topic": "model-evaluation",
+   "type": "number",
+   "q": "Of 200 emails, 40 are spam. A filter flags 50 emails as spam, and 30 of those really are spam. What is its F1 score, to two decimal places?",
+   "answer": [
+    0.66,
+    0.67
+   ],
+   "solution": "Precision is 30 ÷ 50 = 0.6, and recall is 30 ÷ 40 = 0.75. F1 = 2 × 0.6 × 0.75 ÷ (0.6 + 0.75) = 0.9 ÷ 1.35 ≈ 0.67. The harmonic mean is a little below the ordinary average of 0.675."
+  },
+  {
+   "topic": "model-evaluation",
+   "type": "one",
+   "q": "A test finds 90% of the people who are ill and wrongly flags 5% of the healthy. In a trial where half of the people were ill, its precision was about 95%. It is now used on a population in which 1% are ill. What is its precision there?",
+   "options": [
+    "About 15%",
+    "About 90%",
+    "About 95%",
+    "About 50%"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Take 10,000 people: 100 are ill and 9,900 are healthy. The test flags 90 ill people and 5% of 9,900 = 495 healthy ones. Precision is 90 ÷ 585 ≈ 15%. Recall and the false-positive rate stay the same, but precision depends on how common the condition is, because rare positives are buried under false alarms."
+  },
+  {
+   "topic": "decision-trees",
+   "type": "number",
+   "q": "A node holds 6 yes and 6 no examples. A question splits it into a group with 3 yes and 0 no and a group with 3 yes and 6 no. What is the information gain in bits, to two decimal places?",
+   "answer": [
+    0.31,
+    0.32
+   ],
+   "solution": "Before the split the entropy is 1 bit. The first group is pure, so its entropy is 0. The second has shares 1/3 and 2/3, with entropy 0.918. Weighted by size, the entropy after the split is 3/12 × 0 + 9/12 × 0.918 ≈ 0.689. The gain is 1 − 0.689 ≈ 0.31 bits."
+  },
+  {
+   "topic": "decision-trees",
+   "type": "one",
+   "q": "A random forest has 200 trees. One very strong feature is at the top of nearly every tree, so the trees make almost the same mistakes. Which change is most likely to reduce the variance of the forest?",
+   "options": [
+    "Let each split choose from all of the features at every node",
+    "Grow 2,000 trees in the same way instead of the present 200",
+    "Let each split choose from a smaller random set of features",
+    "Train every tree on the same full data set without sampling"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Averaging cancels only the errors that differ between trees. When the trees are strongly correlated, more of the same trees hardly help. Offering fewer features at each split forces some trees to use other features, which makes their errors more independent. Using all features or the same data makes the trees even more alike."
+  },
+  {
+   "topic": "naive-bayes",
+   "type": "number",
+   "q": "In the training mail, spam contains 8 words in total, and \"win\" is 3 of them. Normal mail contains 10 words in total, and \"win\" never appears. The vocabulary has 6 words, and 25% of mail is spam. Using Laplace smoothing (add 1 to each word count), what is the probability that a message consisting only of the word \"win\" is spam? Give two decimal places.",
+   "answer": [
+    0.6,
+    0.61
+   ],
+   "solution": "With smoothing, P(win | spam) = (3 + 1) ÷ (8 + 6) = 4/14 ≈ 0.286 and P(win | normal) = (0 + 1) ÷ (10 + 6) = 1/16 = 0.0625. The scores are 0.25 × 0.286 ≈ 0.0714 and 0.75 × 0.0625 ≈ 0.0469. The probability of spam is 0.0714 ÷ 0.1183 ≈ 0.60. Without smoothing it would be 1, on the evidence of a single word."
+  },
+  {
+   "topic": "naive-bayes",
+   "type": "one",
+   "q": "By mistake, a naive Bayes classifier receives one useful feature twice, as two identical columns. How does this change its predictions?",
+   "options": [
+    "That evidence counts twice, so the probabilities move closer to 0 or 1",
+    "That evidence cancels out, so the probabilities move closer to 0.5",
+    "Training fails, because the features must be independent to be counted",
+    "Nothing changes, because the second column adds no new information"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Naive Bayes multiplies P(feature | class) for every column, as if each were separate evidence. The copy squares that factor, so the model becomes too sure of itself. Correlated features have the same effect in a weaker form. Training is only counting, so it runs whether or not the assumption is true."
+  },
+  {
+   "topic": "support-vector-machines",
+   "type": "number",
+   "q": "A linear SVM is trained on just two points: (1, 1) in one class and (4, 5) in the other. It is scaled so that the margin has width 2 ÷ ‖w‖. What is ‖w‖ for the boundary with the largest margin?",
+   "answer": [
+    0.4,
+    0.4
+   ],
+   "solution": "With one point per class, the widest margin lies along the line that joins them, so its width is their distance: √(3² + 4²) = 5. From 2 ÷ ‖w‖ = 5 we get ‖w‖ = 0.4. The boundary crosses the middle, (2.5, 3), at a right angle to that line. A wider margin means a smaller ‖w‖."
+  },
+  {
+   "topic": "support-vector-machines",
+   "type": "one",
+   "q": "The training points on a line are 2.9 (class A), 3.7 (A), 4.5 (A), 5.8 (B), and 6.0 (B). How does k-nearest neighbors classify the point 5.0 for k = 1, k = 3, and k = 5?",
+   "options": [
+    "B, B, A",
+    "A, A, A",
+    "A, B, B",
+    "A, B, A"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The distances from 5.0 are 0.5 (A), 0.8 (B), 1.0 (B), 1.3 (A), and 2.1 (A). For k = 1 the nearest is A. For k = 3 the votes are A, B, B, so B wins. For k = 5 there are three A and two B, so A wins. When k equals the number of points, the answer is always the most common class."
+  },
+  {
+   "topic": "clustering",
+   "type": "number",
+   "q": "k-means with k = 2 runs on the numbers 1, 3, 8, 10, and 12, starting with centers at 1 and 3. After it stops, what is the total squared distance from the points to their centers?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "The first step gives {1} and {3, 8, 10, 12}, with means 1 and 8.25. Now 3 is closer to 1, so the groups become {1, 3} and {8, 10, 12}, with means 2 and 10. Nothing changes after that. The total is 1 + 1 + 4 + 0 + 4 = 10."
+  },
+  {
+   "topic": "clustering",
+   "type": "one",
+   "q": "You run k-means well for k = 1, 2, 3, and so on up to the number of points, and you note the best total squared distance each time. Why can you not simply choose the k with the smallest total?",
+   "options": [
+    "It is smallest at the true k, but rounding errors hide this minimum",
+    "It depends only on the starting centers and not on the number k at all",
+    "It never rises with k and reaches 0 when each point is its own cluster",
+    "It always rises with k, so the smallest total would give one cluster"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "An extra center can always be placed on a point without making any other point worse off, so the best total cannot rise. With one center per point it is 0, which says nothing about groups. The elbow method therefore looks for the k after which the total falls only slowly, and the silhouette method compares distances within and between groups."
+  },
+  {
+   "topic": "dimensionality-reduction",
+   "type": "number",
+   "q": "The covariance matrix of a data set with five features has the eigenvalues 8, 5, 4, 2, and 1. How many principal components do you need to keep at least 85% of the variance?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "The eigenvalues are the variances along the components, and they sum to 20. One component keeps 8/20 = 40%, two keep 13/20 = 65%, and three keep 17/20 = 85%. So three are enough."
+  },
+  {
+   "topic": "dimensionality-reduction",
+   "type": "one",
+   "q": "Centered data with two features has the covariance matrix [[5, 2], [2, 2]]. Along which direction does the first principal component point?",
+   "options": [
+    "(1, −2)",
+    "(2, 1)",
+    "(1, 2)",
+    "(1, 1)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The matrix times (2, 1) is (12, 6) = 6 × (2, 1), so (2, 1) is an eigenvector with eigenvalue 6. The matrix times (1, −2) is (1, −2), so that is the other eigenvector, with eigenvalue 1. The first component belongs to the larger eigenvalue and keeps 6/7 of the variance. The directions (1, 1) and (1, 2) are not eigenvectors."
+  },
+  {
+   "topic": "neural-networks",
+   "type": "one",
+   "q": "A network has two inputs that are 0 or 1. Its hidden units are h1 = ReLU(x1 + x2) and h2 = ReLU(x1 + x2 − 1), and its output is h1 − 2 × h2. Which logic function does it compute?",
+   "options": [
+    "OR",
+    "NAND",
+    "XOR",
+    "AND"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "For inputs (0, 0), h1 = 0 and h2 = 0, so the output is 0. For (0, 1) and (1, 0), h1 = 1 and h2 = 0, so the output is 1. For (1, 1), h1 = 2 and h2 = 1, so the output is 2 − 2 = 0. That is XOR, which no network without a hidden layer can compute, because its classes cannot be separated by a straight line."
+  },
+  {
+   "topic": "neural-networks",
+   "type": "number",
+   "q": "A fully connected network has 20 inputs, hidden layers of 50 and 30 units, and 4 outputs. Every unit has a bias. How many parameters does it have?",
+   "answer": [
+    2704,
+    2704
+   ],
+   "solution": "A layer from n inputs to m units has n × m weights and m biases. The layers have 20 × 50 + 50 = 1,050, then 50 × 30 + 30 = 1,530, then 30 × 4 + 4 = 124 parameters. The sum is 2,704."
+  },
+  {
+   "topic": "backpropagation",
+   "type": "number",
+   "q": "A small network computes z = w·x + b, a = ReLU(z), and y = v·a, and the loss is L = (y − t)². The values are w = 2, x = 1.5, b = −1, v = 3, and t = 5. What is dL/dw?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "Forward: z = 2 × 1.5 − 1 = 2, a = 2, y = 6, and L = 1. Backward: dL/dy = 2 × (6 − 5) = 2, dy/da = v = 3, da/dz = 1 because z is positive, and dz/dw = x = 1.5. The product is 2 × 3 × 1 × 1.5 = 9."
+  },
+  {
+   "topic": "backpropagation",
+   "type": "one",
+   "q": "A gradient passes backward through five sigmoid layers. Suppose that each connecting weight is 1. The slope of the sigmoid is at most 0.25. What is the most that can remain of a gradient of size 1?",
+   "options": [
+    "About 0.25",
+    "About 1.25",
+    "About 0.05",
+    "About 0.001"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The chain rule multiplies the slopes, so the factor is at most 0.25⁵ ≈ 0.00098. It is a product, not a sum (1.25) and not a division by the number of layers (0.05). This is the vanishing gradient problem. ReLU has a slope of 1 for positive inputs, and residual connections give the gradient a direct path."
+  },
+  {
+   "topic": "convolutional-networks",
+   "type": "number",
+   "q": "A 64 × 64 image with 3 channels passes through 16 filters of size 5 × 5 (stride 2, padding 2), then 2 × 2 pooling with stride 2, and then 32 filters of size 3 × 3 (stride 1, no padding). How many numbers does the final output contain?",
+   "answer": [
+    6272,
+    6272
+   ],
+   "solution": "The first layer gives (64 − 5 + 4) ÷ 2 = 31.5, rounded down to 31, plus 1 = 32, so 32 × 32 × 16. Pooling gives 16 × 16 × 16. The last layer gives 16 − 3 + 1 = 14, so 14 × 14 × 32 = 6,272 numbers. The number of filters sets the number of output channels."
+  },
+  {
+   "topic": "convolutional-networks",
+   "type": "one",
+   "q": "A convolutional layer receives a 16 × 16 map with 16 channels and applies 32 filters of size 3 × 3, each with a bias. How many parameters does the layer have, and what happens to this number if the map becomes 32 × 32?",
+   "options": [
+    "4,640, and it stays the same",
+    "320, and it stays the same",
+    "320, and it becomes four times as large",
+    "4,640, and it becomes four times as large"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Each filter covers all 16 channels, so it has 3 × 3 × 16 = 144 weights and 1 bias. With 32 filters, that is 32 × 145 = 4,640. The result 320 forgets the input channels. The same filters are used at every position, so a larger map means more computation but no more parameters."
+  },
+  {
+   "topic": "transformers",
+   "type": "number",
+   "q": "In a self-attention head with key size d = 4, a query has the dot products 0 and 2 × ln 3 with two keys. The values that belong to them are the numbers 8 and 4. What does the head output for this query?",
+   "answer": [
+    4.95,
+    5.05
+   ],
+   "solution": "Dividing by √4 = 2 gives the scores 0 and ln 3. The softmax uses e⁰ = 1 and e^(ln 3) = 3, so the weights are 1/4 and 3/4. The output is 0.25 × 8 + 0.75 × 4 = 5. Forgetting to divide by √d would give weights of 0.1 and 0.9 and an output of 4.4."
+  },
+  {
+   "topic": "transformers",
+   "type": "one",
+   "q": "A self-attention layer without causal masking is applied to token vectors that carry no position information. How does its output for the token \"bit\" compare in \"dog bit man\" and \"man bit dog\"?",
+   "options": [
+    "It is the same, because attention ignores all the other tokens",
+    "It is the same, because the layer sees the same set of tokens",
+    "It differs, because the dot products depend on the word order",
+    "It differs, because \"bit\" has another word before it each time"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The output for \"bit\" is a weighted sum over all tokens, and each weight depends only on the two vectors involved. Reordering the tokens only reorders the terms of the sum. The two sentences have different meanings, so position information must be added to the tokens. \"Bit\" does attend to the other tokens, but it cannot tell where they stand."
+  },
+  {
+   "topic": "reinforcement-learning",
+   "type": "number",
+   "q": "A Q-learning agent has Q(s, a) = 5. It takes action a, receives a reward of −1, and reaches a state whose three actions have the Q-values 6, 10, and 3. With α = 0.2 and γ = 0.8, what is the new Q(s, a)?",
+   "answer": [
+    5.4,
+    5.4
+   ],
+   "solution": "The target uses the best next value: −1 + 0.8 × 10 = 7. The new estimate moves 20% of the way from 5 to 7: 5 + 0.2 × (7 − 5) = 5.4. Q-learning uses the largest next value even if the agent then explores with another action."
+  },
+  {
+   "topic": "reinforcement-learning",
+   "type": "many",
+   "q": "Policy A receives the rewards 4, 0, 0, 0. Policy B receives 0, 0, 0, 10. The return is r1 + γ·r2 + γ²·r3 + γ³·r4. For which values of the discount factor γ does B have the higher return?",
+   "options": [
+    "γ = 0.5",
+    "γ = 0.9",
+    "γ = 0.75",
+    "γ = 0.7"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "A returns 4. B returns 10γ³, so B is better when γ³ > 0.4, which means γ > 0.737. The values are 7.29 for γ = 0.9, 4.22 for 0.75, 3.43 for 0.7, and 1.25 for 0.5. A smaller discount factor makes the agent more short-sighted."
+  },
+  {
+   "topic": "learning-paradigms",
+   "type": "one",
+   "q": "A hospital has 200,000 scans, and 500 are labeled. It wants to detect one known disease. Which plan uses the data best?",
+   "options": [
+    "Cluster all scans and call the smallest cluster ill",
+    "Train on the 500 labeled scans and delete the rest",
+    "Pretrain on all scans without labels, then train on the 500 labeled ones",
+    "Use reinforcement learning with the scans as rewards"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Self-supervised pretraining learns general features from the unlabeled scans, and the labels then teach the disease. Clusters need not match the disease, and deleting data wastes information."
+  },
+  {
+   "topic": "learning-paradigms",
+   "type": "many",
+   "q": "Which tasks are supervised learning when set up in the usual way?",
+   "options": [
+    "Deciding whether a message is spam from marked examples",
+    "Finding groups of similar customers without labels",
+    "Predicting house prices from past sales",
+    "Learning a game only from wins and losses"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Past prices and marked messages supply a correct answer for each example. Grouping without labels is unsupervised. Wins and losses are rewards, so the game is reinforcement learning."
+  },
+  {
+   "topic": "feature-engineering",
+   "type": "number",
+   "q": "The training values of a feature are 4, 8, and 12. A test value is 14. What is its standardized value, with the standard deviation computed by dividing by n?",
+   "answer": [
+    1.832117,
+    1.842117
+   ],
+   "solution": "The mean is 8 and the variance is (16 + 0 + 16) ÷ 3 ≈ 10.667, so the standard deviation is about 3.266. The result is (14 − 8) ÷ 3.266 ≈ 1.837. The test value does not take part in the mean."
+  },
+  {
+   "topic": "feature-engineering",
+   "type": "one",
+   "q": "A model predicts whether a customer will cancel. In testing it is almost perfect, and in use it is poor. Which feature is the most likely cause?",
+   "options": [
+    "The number of support calls last month",
+    "The date of the closing invoice",
+    "The customer's region, one-hot encoded",
+    "The age of the contract"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A closing invoice exists only after the customer has canceled. The model reads the answer from it in testing, but at prediction time the value is missing. This is leakage."
+  },
+  {
+   "topic": "cross-validation",
+   "type": "number",
+   "q": "You compare 3 methods with 8 settings each using 10-fold cross-validation, then train the winner once on all the data. How many trainings is that?",
+   "answer": [
+    241,
+    241
+   ],
+   "solution": "There are 3 × 8 = 24 candidates and 24 × 10 = 240 trainings. The final one makes 241."
+  },
+  {
+   "topic": "cross-validation",
+   "type": "many",
+   "q": "A data set holds 20 photos of each of 50 people, and the model will be used on new people. Which choices give an honest estimate?",
+   "options": [
+    "Keep all photos of one person in the same fold",
+    "Shuffle all the photos and cut them into folds at random",
+    "Compute the scaling values inside each training part",
+    "Choose the best features on all the data before making the folds"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "With random folds, the same person appears in training and testing, so the model can recognize the person. Scaling or selecting features on all the data leaks information from the test folds."
+  },
+  {
+   "topic": "bias-variance",
+   "type": "number",
+   "q": "The true value is 20. Models trained on four different samples predict 17, 19, 16, and 20. What is the squared bias of the method at this point?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "The average prediction is 72 ÷ 4 = 18. The bias is 18 − 20 = −2, and its square is 4. The variance is (1 + 1 + 4 + 4) ÷ 4 = 2.5."
+  },
+  {
+   "topic": "bias-variance",
+   "type": "one",
+   "q": "A model has an error of 24% on training data and 25% on validation data. A person makes 3% errors. What should you try first?",
+   "options": [
+    "Much more data of the same kind",
+    "Averaging many copies of the same model",
+    "Stronger regularization",
+    "A more flexible model or better features"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Both errors are high and close together, which means high bias. More data, stronger regularization, and averaging act on variance, and regularization would even add bias."
+  },
+  {
+   "topic": "ridge-lasso",
+   "type": "number",
+   "q": "For one input without intercept, Σxy = 30 and Σx² = 10. What weight does ridge regression give with λ = 5?",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "w = Σxy ÷ (Σx² + λ) = 30 ÷ 15 = 2. Plain least squares gives 30 ÷ 10 = 3."
+  },
+  {
+   "topic": "ridge-lasso",
+   "type": "one",
+   "q": "For one input without intercept, Σxy = 6 and Σx² = 4. Lasso minimizes ½Σ(y − wx)² + λ|w| with λ = 8. What is the weight?",
+   "options": [
+    "0.5",
+    "−0.5",
+    "0",
+    "1.5"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Lasso reduces Σxy by λ and stops at zero. Since 6 < 8, the weight is exactly 0. It does not change sign to −0.5. Least squares would give 6 ÷ 4 = 1.5, and ridge with the same form gives 6 ÷ 12 = 0.5."
+  },
+  {
+   "topic": "multiclass-classification",
+   "type": "number",
+   "q": "Three classes have the scores ln 1, ln 3, and ln 4. What probability does softmax give to the second class?",
+   "answer": [
+    0.374,
+    0.376
+   ],
+   "solution": "The exponentials are 1, 3, and 4, with sum 8. The probability is 3 ÷ 8 = 0.375."
+  },
+  {
+   "topic": "multiclass-classification",
+   "type": "one",
+   "q": "How many two-class models does one-vs-one training need for 9 classes?",
+   "options": [
+    "36",
+    "9",
+    "81",
+    "72"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "There is one model per pair of classes: 9 × 8 ÷ 2 = 36. One-vs-rest would need 9."
+  },
+  {
+   "topic": "linear-discriminant-analysis",
+   "type": "number",
+   "q": "On a line, class A has the projected mean 3 and spread 4, and class B has the mean 9 and spread 5. What is Fisher's score, the squared difference of the means divided by the sum of the spreads?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "(9 − 3)² ÷ (4 + 5) = 36 ÷ 9 = 4."
+  },
+  {
+   "topic": "linear-discriminant-analysis",
+   "type": "one",
+   "q": "Data has 50 features and 4 classes. What is the largest number of useful directions that linear discriminant analysis can give?",
+   "options": [
+    "49",
+    "50",
+    "4",
+    "3"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The limit is the smaller of C − 1 = 3 and the number of features, 50. Four class means span at most three dimensions around their common center."
+  },
+  {
+   "topic": "kernel-methods",
+   "type": "number",
+   "q": "What is the value of the kernel (x · z + 1)² for x = (2, 1) and z = (1, 3)?",
+   "answer": [
+    36,
+    36
+   ],
+   "solution": "The dot product is 2 + 3 = 5. Adding 1 gives 6, and 6² = 36."
+  },
+  {
+   "topic": "kernel-methods",
+   "type": "many",
+   "q": "An SVM with a Gaussian kernel scores 100% on training data and 62% on validation data. Which changes are likely to help?",
+   "options": [
+    "Raise γ",
+    "Lower C",
+    "Raise C",
+    "Lower γ"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The model overfits. A lower γ makes each support vector act over a wider area, and a lower C tolerates some training mistakes. Both give a smoother boundary. Raising either one does the opposite."
+  },
+  {
+   "topic": "boosting",
+   "type": "number",
+   "q": "A model misclassifies 10% of the weighted examples. Which vote α = ½ ln((1 − ε) ÷ ε) does AdaBoost give it?",
+   "answer": [
+    1.095612,
+    1.101612
+   ],
+   "solution": "(1 − 0.1) ÷ 0.1 = 9, and ½ × ln 9 = ln 3 ≈ 1.099. A model with 50% error would get a vote of 0."
+  },
+  {
+   "topic": "boosting",
+   "type": "one",
+   "q": "The target of an example is 30 and the current prediction is 22. The next tree predicts the residual exactly. The learning rate is 0.25. What is the new prediction?",
+   "options": [
+    "28",
+    "23",
+    "24",
+    "30"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The residual is 30 − 22 = 8. The ensemble adds 0.25 × 8 = 2, which gives 24. Small steps need more trees but tend to generalize better."
+  },
+  {
+   "topic": "hierarchical-clustering",
+   "type": "number",
+   "q": "Cluster A holds the points 1 and 4, and cluster B holds 9 and 11. What is the average-linkage distance between them?",
+   "answer": [
+    7.499,
+    7.501
+   ],
+   "solution": "The four pair distances are 8, 10, 5, and 7. Their mean is 30 ÷ 4 = 7.5. Single linkage gives 5 and complete linkage gives 10."
+  },
+  {
+   "topic": "hierarchical-clustering",
+   "type": "one",
+   "q": "Two dense groups are joined by a thin line of closely spaced points. Which linkage is most likely to merge the groups too early?",
+   "options": [
+    "Single linkage",
+    "Ward's method",
+    "Complete linkage",
+    "Average linkage"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Single linkage looks only at the closest pair, so it can walk along the line from point to point. This is called chaining. The other rules take the whole clusters into account."
+  },
+  {
+   "topic": "gaussian-mixtures",
+   "type": "number",
+   "q": "For one point, cloud 1 has weight 0.3 and density 0.2, and cloud 2 has weight 0.7 and density 0.02. What is the responsibility of cloud 1?",
+   "answer": [
+    0.808811,
+    0.812811
+   ],
+   "solution": "The products are 0.3 × 0.2 = 0.06 and 0.7 × 0.02 = 0.014. The responsibility is 0.06 ÷ 0.074 ≈ 0.811."
+  },
+  {
+   "topic": "gaussian-mixtures",
+   "type": "many",
+   "q": "Which statements about the EM algorithm for Gaussian mixtures are correct?",
+   "options": [
+    "It gives each point to exactly one cloud in every round",
+    "It always finds the best possible fit",
+    "Different starting points can lead to different results",
+    "The likelihood of the training data never falls from one round to the next"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "Each round keeps or raises the likelihood, but the algorithm can stop at a local optimum that depends on the start. Memberships are probabilities, not hard choices."
+  },
+  {
+   "topic": "anomaly-detection",
+   "type": "number",
+   "q": "1 in 200 parts is faulty. A detector flags 80% of the faulty parts and 2% of the good ones. What percentage of the flagged parts is really faulty?",
+   "answer": [
+    16.536402,
+    16.936402
+   ],
+   "solution": "Real alarms make up 0.005 × 0.8 = 0.004 of all parts, and false ones 0.995 × 0.02 = 0.0199. The share is 0.004 ÷ 0.0239 ≈ 16.7%."
+  },
+  {
+   "topic": "anomaly-detection",
+   "type": "one",
+   "q": "A temperature of 25 °C is normal in July but strange in January at the same place. What kind of anomaly is a reading of 25 °C in January?",
+   "options": [
+    "A point anomaly",
+    "A contextual anomaly",
+    "A collective anomaly",
+    "No anomaly, because the value has occurred before"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The value itself is ordinary, and only the context of the season makes it odd. A point anomaly is odd on its own, and a collective anomaly is a sequence that is odd as a whole."
+  },
+  {
+   "topic": "time-series-forecasting",
+   "type": "number",
+   "q": "Simple exponential smoothing has α = 0.4 and a current level of 50. The next two observations are 60 and 45. What is the level after both?",
+   "answer": [
+    50.399,
+    50.401
+   ],
+   "solution": "After 60, the level is 0.4 × 60 + 0.6 × 50 = 54. After 45, it is 0.4 × 45 + 0.6 × 54 = 18 + 32.4 = 50.4."
+  },
+  {
+   "topic": "time-series-forecasting",
+   "type": "one",
+   "q": "A shop sells far more on Saturdays. Which simple baseline should a new daily forecast first be compared with?",
+   "options": [
+    "The sales on the same weekday one week earlier",
+    "The average of all past days",
+    "The sales of the previous day",
+    "The highest sales so far"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The series has a weekly season, so the seasonal naive forecast is the fair baseline. The previous day fails on Saturdays and Sundays, and the overall average ignores the season."
+  },
+  {
+   "topic": "fairness-in-ml",
+   "type": "number",
+   "q": "In group A, 90 people are qualified and 72 of them are accepted. In group B, 40 are qualified and 26 are accepted. What is the gap between the true-positive rates?",
+   "answer": [
+    0.149,
+    0.151
+   ],
+   "solution": "The rates are 72 ÷ 90 = 0.80 and 26 ÷ 40 = 0.65. The gap is 0.15."
+  },
+  {
+   "topic": "fairness-in-ml",
+   "type": "many",
+   "q": "Two groups have different shares of qualified people. A model decides without any error. Which statements are correct?",
+   "options": [
+    "The groups are accepted at the same rate",
+    "Both groups have equal true-positive rates",
+    "Demographic parity holds",
+    "Both groups have equal false-positive rates"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Without errors, both true-positive rates are 1 and both false-positive rates are 0. The acceptance rate equals the share of qualified people, which differs, so demographic parity fails."
+  },
+  {
+   "topic": "model-interpretability",
+   "type": "number",
+   "q": "A model predicts 50 with no features, 70 with A alone, 60 with B alone, and 90 with both. What is the Shapley value of A?",
+   "answer": [
+    25,
+    25
+   ],
+   "solution": "A adds 20 when it comes first and 90 − 60 = 30 when it comes second. The average is 25. B gets (10 + 20) ÷ 2 = 15, and together they explain 40 = 90 − 50."
+  },
+  {
+   "topic": "model-interpretability",
+   "type": "one",
+   "q": "Two features are exact copies of each other, and a forest uses both. Shuffling either one alone barely lowers the score. What follows?",
+   "options": [
+    "The model has not been trained",
+    "Both features are useless",
+    "The two together may still be very important",
+    "The features must have different scales"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "When one copy is shuffled, the model still has the other. Shuffle related features together, or remove one and train again, to see their real importance."
+  },
+  {
+   "topic": "ml-in-production",
+   "type": "number",
+   "q": "In training, 60% of requests came from group X and 40% from group Y. Now the shares are 50% and 50%. What is the population stability index, Σ (new − old) × ln(new ÷ old)?",
+   "answer": [
+    0.039547,
+    0.041547
+   ],
+   "solution": "The terms are −0.1 × ln(0.5 ÷ 0.6) ≈ 0.0182 and 0.1 × ln(0.5 ÷ 0.4) ≈ 0.0223. The sum is about 0.0405, which is a small shift by the usual rule of thumb."
+  },
+  {
+   "topic": "ml-in-production",
+   "type": "one",
+   "q": "The inputs of a fraud model look the same as last year, but criminals now behave in a new way, so the same inputs mean something else. What is this called?",
+   "options": [
+    "A canary release",
+    "Training–serving skew",
+    "Data drift only",
+    "Concept drift"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The relation between the inputs and the answer has changed while the distribution of the inputs has not. Watching the inputs alone would miss it, so recent labels are needed."
+  },
+  {
+   "topic": "data-cleaning-imbalance",
+   "type": "number",
+   "q": "A data set has 950 normal and 50 rare rows. What accuracy in percent does a model get that always answers normal?",
+   "answer": [
+    95,
+    95
+   ],
+   "solution": "It is right on 950 of 1000 rows, which is 95 percent, while finding none of the rare cases."
+  },
+  {
+   "topic": "data-cleaning-imbalance",
+   "type": "one",
+   "q": "When should extra copies of the rare class be created?",
+   "options": [
+    "After splitting, in the training part only",
+    "Before splitting",
+    "In the test part only",
+    "In both parts"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Copies made before the split can land on both sides, so the model is tested on rows it has already seen."
+  },
+  {
+   "topic": "association-rules",
+   "type": "number",
+   "q": "Of 500 baskets, 100 contain A, 200 contain B, and 60 contain both. What is the lift of A -> B?",
+   "answer": [
+    1.499,
+    1.501
+   ],
+   "solution": "Confidence is 60 / 100 = 0.6. The support of B is 0.4. Lift is 0.6 / 0.4 = 1.5."
+  },
+  {
+   "topic": "association-rules",
+   "type": "one",
+   "q": "The pair {tea, soap} is below the minimum support. What can Apriori skip?",
+   "options": [
+    "Every set containing tea",
+    "Every larger set containing tea and soap",
+    "Every set containing soap",
+    "Nothing"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A larger set appears in at most as many baskets as the pair inside it. Tea alone may still be frequent."
+  },
+  {
+   "topic": "semi-supervised-learning",
+   "type": "one",
+   "q": "What is the main danger of self-training?",
+   "options": [
+    "It needs no computer memory",
+    "It uses too many human labels",
+    "The model reinforces its own errors",
+    "It cannot use images"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Wrong but confident labels enter the training set, and the next model learns them as if they were true."
+  },
+  {
+   "topic": "semi-supervised-learning",
+   "type": "many",
+   "q": "Which training targets are self-supervised?",
+   "options": [
+    "A masked word in a sentence",
+    "The missing patch of an image",
+    "A label typed by a doctor",
+    "Whether two crops come from the same photo"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "These targets come from the data itself. The doctor's label is human supervision."
+  },
+  {
+   "topic": "multi-armed-bandits",
+   "type": "number",
+   "q": "Epsilon-greedy uses e = 0.1 with 5 arms, and a random pick may also hit the best-looking arm. What is the chance of playing the best-looking arm?",
+   "answer": [
+    0.919,
+    0.921
+   ],
+   "solution": "It is chosen on purpose with 0.9 and by random choice with 0.1 / 5 = 0.02. The total is 0.92."
+  },
+  {
+   "topic": "multi-armed-bandits",
+   "type": "one",
+   "q": "Two arms have the same average reward so far. Which one does UCB play?",
+   "options": [
+    "The one with more plays",
+    "Always the first one",
+    "Neither",
+    "The one with fewer plays"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The bonus sqrt(2 ln t / n) is larger when n is smaller, so the less-tested arm has the higher score."
+  },
+  {
+   "topic": "q-learning",
+   "type": "number",
+   "q": "Q(s,a) = 4, r = -1, gamma = 0.5, the best next value is 6, and alpha = 0.1. What is the new Q(s,a)?",
+   "answer": [
+    3.7999,
+    3.8001
+   ],
+   "solution": "The target is -1 + 0.5 x 6 = 2. The error is 2 - 4 = -2. The new value is 4 - 0.2 = 3.8."
+  },
+  {
+   "topic": "q-learning",
+   "type": "one",
+   "q": "What makes Q-learning off-policy?",
+   "options": [
+    "Its target uses the best next action, not the one taken",
+    "It never explores",
+    "It needs a model of the world",
+    "It stores no values"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The max in the target describes the greedy policy, while the agent may behave differently."
+  },
+  {
+   "topic": "policy-gradients",
+   "type": "one",
+   "q": "An action had a return of 2 while the baseline was 5. What happens to its probability?",
+   "options": [
+    "It goes up",
+    "It goes down",
+    "It stays the same",
+    "It becomes zero at once"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The advantage is 2 - 5 = -3. A negative advantage pushes the probability of that action down by a small step."
+  },
+  {
+   "topic": "policy-gradients",
+   "type": "number",
+   "q": "Softmax scores for two actions are 1 and 0. What is the probability of the first action?",
+   "answer": [
+    0.726059,
+    0.736059
+   ],
+   "solution": "e^1 / (e^1 + e^0) = 2.718 / 3.718 = 0.731."
+  }
+ ],
+ "links": {
+  "machine-learning-basics": [
+   {
+    "title": "Machine learning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Machine_learning"
+   },
+   {
+    "title": "What is Machine Learning?",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+   },
+   {
+    "title": "Supervised Machine Learning",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch7.html"
+   }
+  ],
+  "linear-regression": [
+   {
+    "title": "Linear regression",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Linear_regression"
+   },
+   {
+    "title": "Linear regression",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression"
+   },
+   {
+    "title": "Linear Models",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+   }
+  ],
+  "logistic-regression": [
+   {
+    "title": "Logistic regression",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Logistic_regression"
+   },
+   {
+    "title": "Logistic Regression",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+   },
+   {
+    "title": "Logistic regression",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+   }
+  ],
+  "gradient-descent": [
+   {
+    "title": "Gradient descent",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gradient_descent"
+   },
+   {
+    "title": "Linear regression: Gradient descent",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+   },
+   {
+    "title": "Landscapes and Gradient Descent",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_optimization/gd.html"
+   }
+  ],
+  "overfitting": [
+   {
+    "title": "Overfitting",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Overfitting"
+   },
+   {
+    "title": "Overfitting",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+   },
+   {
+    "title": "Generalization",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_linear-regression/generalization.html"
+   }
+  ],
+  "model-evaluation": [
+   {
+    "title": "Precision and recall",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Precision_and_recall"
+   },
+   {
+    "title": "Metrics and scoring: quantifying the quality of predictions",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+   },
+   {
+    "title": "Classification: Accuracy, recall, precision, and related metrics",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+   }
+  ],
+  "decision-trees": [
+   {
+    "title": "Decision tree learning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Decision_tree_learning"
+   },
+   {
+    "title": "Decision Trees",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/tree.html"
+   },
+   {
+    "title": "Decision Forests",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/decision-forests"
+   }
+  ],
+  "naive-bayes": [
+   {
+    "title": "Naive Bayes classifier",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Naive_Bayes_classifier"
+   },
+   {
+    "title": "Naive Bayes",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/naive_bayes.html"
+   }
+  ],
+  "support-vector-machines": [
+   {
+    "title": "Support vector machine",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Support_vector_machine"
+   },
+   {
+    "title": "Support Vector Machines",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/svm.html"
+   },
+   {
+    "title": "Nearest Neighbors",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+   }
+  ],
+  "clustering": [
+   {
+    "title": "K-means clustering",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/K-means_clustering"
+   },
+   {
+    "title": "Clustering",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/clustering.html"
+   }
+  ],
+  "dimensionality-reduction": [
+   {
+    "title": "Principal component analysis",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Principal_component_analysis"
+   },
+   {
+    "title": "Decomposing signals in components (matrix factorization problems)",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+   }
+  ],
+  "neural-networks": [
+   {
+    "title": "Neural network (machine learning)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)"
+   },
+   {
+    "title": "Neural networks",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+   },
+   {
+    "title": "Multilayer Perceptrons",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html"
+   }
+  ],
+  "backpropagation": [
+   {
+    "title": "Backpropagation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Backpropagation"
+   },
+   {
+    "title": "Backpropagation, Intuitions",
+    "site": "Stanford CS231n",
+    "url": "https://cs231n.github.io/optimization-2/"
+   },
+   {
+    "title": "Backpropagation",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"
+   }
+  ],
+  "convolutional-networks": [
+   {
+    "title": "Convolutional neural network",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Convolutional_neural_network"
+   },
+   {
+    "title": "Convolutional Neural Networks",
+    "site": "Stanford CS231n",
+    "url": "https://cs231n.github.io/convolutional-networks/"
+   },
+   {
+    "title": "Convolutions for Images",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html"
+   }
+  ],
+  "transformers": [
+   {
+    "title": "Transformer (deep learning)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)"
+   },
+   {
+    "title": "Attention Is All You Need",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1706.03762"
+   },
+   {
+    "title": "The Transformer Block",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_transformers/transformer-block.html"
+   }
+  ],
+  "reinforcement-learning": [
+   {
+    "title": "Reinforcement learning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Reinforcement_learning"
+   },
+   {
+    "title": "Part 1: Key Concepts in RL",
+    "site": "OpenAI Spinning Up",
+    "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html"
+   },
+   {
+    "title": "Reinforcement Learning",
+    "site": "Artificial Intelligence: Foundations of Computational Agents",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch13.html"
+   }
+  ],
+  "learning-paradigms": [
+   {
+    "title": "Machine learning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Machine_learning"
+   },
+   {
+    "title": "What is Machine Learning?",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+   }
+  ],
+  "feature-engineering": [
+   {
+    "title": "Feature engineering",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Feature_engineering"
+   },
+   {
+    "title": "Preprocessing data",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+   },
+   {
+    "title": "Working with numerical data",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/numerical-data"
+   }
+  ],
+  "cross-validation": [
+   {
+    "title": "Cross-validation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cross-validation"
+   },
+   {
+    "title": "Cross-validation: evaluating estimator performance",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+   },
+   {
+    "title": "Tuning the hyper-parameters of an estimator",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/grid_search.html"
+   }
+  ],
+  "bias-variance": [
+   {
+    "title": "Bias–variance tradeoff",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff"
+   },
+   {
+    "title": "Bias Variance Tradeoff",
+    "site": "MLU-Explain",
+    "url": "https://mlu-explain.github.io/bias-variance/"
+   },
+   {
+    "title": "Validation curves: plotting scores to evaluate models",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/learning_curve.html"
+   }
+  ],
+  "ridge-lasso": [
+   {
+    "title": "Ridge regression",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ridge_regression"
+   },
+   {
+    "title": "Ridge regression and classification",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification"
+   },
+   {
+    "title": "Lasso",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/linear_model.html#lasso"
+   }
+  ],
+  "multiclass-classification": [
+   {
+    "title": "Softmax function",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Softmax_function"
+   },
+   {
+    "title": "Multiclass and multioutput algorithms",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/multiclass.html"
+   },
+   {
+    "title": "Softmax Regression",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_linear-classification/softmax-regression.html"
+   }
+  ],
+  "linear-discriminant-analysis": [
+   {
+    "title": "Linear discriminant analysis",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Linear_discriminant_analysis"
+   },
+   {
+    "title": "Linear and Quadratic Discriminant Analysis",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/lda_qda.html"
+   }
+  ],
+  "kernel-methods": [
+   {
+    "title": "Kernel method",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kernel_method"
+   },
+   {
+    "title": "Kernel functions",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/svm.html#kernel-functions"
+   },
+   {
+    "title": "Pairwise metrics, Affinities and Kernels",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/metrics.html"
+   }
+  ],
+  "boosting": [
+   {
+    "title": "Ensemble learning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ensemble_learning"
+   },
+   {
+    "title": "Ensembles: Gradient boosting, random forests, bagging, voting, stacking",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+   },
+   {
+    "title": "Gradient Boosted Decision Trees",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt"
+   }
+  ],
+  "hierarchical-clustering": [
+   {
+    "title": "Hierarchical clustering",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hierarchical_clustering"
+   },
+   {
+    "title": "Hierarchical clustering",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering"
+   }
+  ],
+  "gaussian-mixtures": [
+   {
+    "title": "Mixture model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mixture_model"
+   },
+   {
+    "title": "Gaussian mixture models",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/mixture.html"
+   },
+   {
+    "title": "Mixtures of Gaussians and the EM algorithm",
+    "site": "Stanford CS229",
+    "url": "https://cs229.stanford.edu/notes2020spring/cs229-notes7b.pdf"
+   }
+  ],
+  "anomaly-detection": [
+   {
+    "title": "Anomaly detection",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
+   },
+   {
+    "title": "Novelty and Outlier Detection",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+   }
+  ],
+  "time-series-forecasting": [
+   {
+    "title": "Time series",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Time_series"
+   },
+   {
+    "title": "Getting started",
+    "site": "Forecasting: Principles and Practice",
+    "url": "https://otexts.com/fpp3/intro.html"
+   },
+   {
+    "title": "Introduction to Time Series Analysis",
+    "site": "NIST",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm"
+   }
+  ],
+  "fairness-in-ml": [
+   {
+    "title": "Fairness (machine learning)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fairness_(machine_learning)"
+   },
+   {
+    "title": "Classification",
+    "site": "Fairness and Machine Learning",
+    "url": "https://fairmlbook.org/classification.html"
+   },
+   {
+    "title": "Fairness",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/fairness"
+   }
+  ],
+  "model-interpretability": [
+   {
+    "title": "Explainable artificial intelligence",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence"
+   },
+   {
+    "title": "Shapley Values",
+    "site": "Interpretable Machine Learning",
+    "url": "https://christophm.github.io/interpretable-ml-book/shapley.html"
+   },
+   {
+    "title": "Permutation feature importance",
+    "site": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/modules/permutation_importance.html"
+   }
+  ],
+  "ml-in-production": [
+   {
+    "title": "MLOps",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/MLOps"
+   },
+   {
+    "title": "Rules of Machine Learning",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/guides/rules-of-ml"
+   },
+   {
+    "title": "Production ML systems",
+    "site": "Google Machine Learning",
+    "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems"
+   }
+  ]
+ }
+}

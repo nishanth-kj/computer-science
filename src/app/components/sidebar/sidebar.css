@@ -45,3 +45,10 @@
   flex: none;
   height: auto;
 }
+
+.sidebar__nav li > a.sidebar__current {
+  background: color-mix(in oklab, var(--link) 12%, transparent);
+  box-shadow: inset 2px 0 var(--link);
+  font-weight: 500;
+  color: var(--fg);
+}

@@ -1,0 +1,1000 @@
+{
+ "lessons": [
+  {
+   "slug": "c-first-program",
+   "section": "learn-c",
+   "title": "C: Your First Program and How It Is Compiled",
+   "summary": "Write, compile, and run a C program, and see what each build stage does.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "c-types-operators",
+    "compiler-phases",
+    "c-language"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "A C program is a set of functions, and execution begins in the one named main. The source is plain text. A compiler turns each source file into machine code, and a linker joins that code with the library functions it uses to make one executable file.",
+   "why": "Most early errors make sense once you know which stage reported them. A missing semicolon is a compiler error, a missing function body is a linker error, and a wrong answer is a mistake in your logic.",
+   "mental": "Think of printing a book. The preprocessor pastes in the shared pages, the compiler typesets each chapter, and the linker binds the chapters into one volume you can open.",
+   "points": [
+    "The preprocessor handles lines that start with #, such as #include, before the compiler proper checks the code.",
+    "#include <stdio.h> brings in the declaration of printf. The body of printf lives in the standard library and is linked in later.",
+    "main returns an int to the operating system. Zero means success, and a nonzero value conventionally means failure.",
+    "Since C99, reaching the closing brace of main without a return statement acts like return 0.",
+    "To build and run with GCC: gcc -std=c17 -Wall -Wextra hello.c -o hello, then ./hello.",
+    "Warnings point at code that compiles but is probably wrong. Turn them on from the first day."
+   ],
+   "steps": [
+    "The operating system starts the program, and main begins to run.",
+    "The variable year is created and given the value 1972.",
+    "The first printf writes a fixed line of text.",
+    "The second printf replaces percent d with the value of year.",
+    "The third printf works out 2 plus 3 and prints 5.",
+    "main returns 0, which tells the system that the program succeeded."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "A first C program",
+    "code": "#include <stdio.h>\n\n/* main is where every C program starts. */\nint main(void) {\n    int year = 1972;\n\n    printf(\"Hello, C!\\n\");\n    printf(\"C dates from about %d.\\n\", year);\n    printf(\"2 + 3 = %d\\n\", 2 + 3);\n\n    return 0;   /* 0 means success */\n}\n\n// Output:\n// Hello, C!\n// C dates from about 1972.\n// 2 + 3 = 5"
+   },
+   "usage": [
+    "Command-line tools and system utilities are often single C programs that report success or failure through the value main returns.",
+    "Firmware projects run the same compile and link stages, but link against a small library for the target chip."
+   ],
+   "mistakes": [
+    "Leaving out #include <stdio.h>. Modern C has no implicit function declarations, so the compiler reports that printf is undeclared.",
+    "Using a format that does not match the argument, such as %d for a double. The behavior is undefined, and -Wall warns about it.",
+    "Editing the source and running the old executable without compiling again."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between compiling and linking?",
+     "a": "Compiling translates one source file into object code. Linking joins object files and libraries and connects each function call to its definition.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why does main return an int?",
+     "a": "The value goes back to the host environment as the exit status. Scripts and other programs use it to tell success from failure.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does an undefined reference error mean?",
+     "a": "The compiler accepted the call because it saw a declaration, but the linker found no definition. Usually a source file or library is missing from the link command.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "c-types-operators",
+   "section": "learn-c",
+   "title": "C: Types, Operators, and Conversions",
+   "summary": "Integer and floating types, integer division, and the conversions C applies silently.",
+   "level": "beginner",
+   "prereqs": [
+    "c-first-program"
+   ],
+   "related": [
+    "c-control-flow",
+    "data-types",
+    "number-systems"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "Every C variable has a type that fixes how much storage it takes and what its bits mean. Operators combine values, and when the two sides have different types C converts them to a common type first. These conversions happen without any message.",
+   "why": "Integer division, overflow, and mixed signed and unsigned arithmetic cause many real bugs. Knowing the rules lets you predict a result before you run the program.",
+   "mental": "A type is a labeled container of a fixed size. Pouring from one container to another can spill part of the value, and C rarely stops you.",
+   "points": [
+    "The standard fixes minimum sizes: int has at least 16 bits and long long at least 64. On most current systems int has 32 bits.",
+    "sizeof gives a size in units of char, and sizeof(char) is always 1.",
+    "Dividing two integers drops the fraction toward zero, so 7 / 2 is 3 and -7 / 2 is -3.",
+    "The remainder takes the sign of the left operand, so -7 % 2 is -1.",
+    "Unsigned arithmetic wraps around modulo a power of two. Signed overflow is undefined behavior.",
+    "Types smaller than int are promoted to int before arithmetic.",
+    "A cast such as (double)a asks for a conversion where you want it."
+   ],
+   "steps": [
+    "The integers a and b are set to 7 and 2.",
+    "Integer division gives 3, and the remainder is 1.",
+    "The cast turns a into a double, so the next division gives 3.50.",
+    "With minus 7, the quotient is minus 3 and the remainder is minus 1.",
+    "The unsigned char c starts at 250, close to its limit of 255.",
+    "Adding 10 gives 260, and storing it back wraps the value to 4.",
+    "Finally x is increased after its old value 5 is copied into y."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "Division, casts, and wrapping",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 7, b = 2;\n    printf(\"%d %d\\n\", a / b, a % b);\n    printf(\"%.2f\\n\", (double)a / b);\n    printf(\"%d %d\\n\", -7 / 2, -7 % 2);\n\n    unsigned char c = 250;     /* 8 bits on this machine: 0 to 255 */\n    c = (unsigned char)(c + 10);\n    printf(\"%d\\n\", c);\n\n    int x = 5;\n    int y = x++;               /* y gets the old value */\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n\n// Output:\n// 3 1\n// 3.50\n// -3 -1\n// 4\n// 6 5"
+   },
+   "usage": [
+    "Checksums and hash functions rely on unsigned wraparound because the standard defines it exactly.",
+    "Drivers and file parsers use fixed-width types such as uint32_t from stdint.h so that layouts match a specification."
+   ],
+   "mistakes": [
+    "Writing double r = 1 / 2; and expecting 0.5. Both operands are integers, so the result is 0 before it is converted.",
+    "Comparing a negative int with an unsigned int. The negative value converts to a very large unsigned value.",
+    "Using = where == was meant inside a condition. It assigns, then tests the assigned value."
+   ],
+   "interview": [
+    {
+     "q": "What is integer promotion?",
+     "a": "Values of types with lower rank than int, such as char and short, are converted to int, or to unsigned int if int cannot hold every value. This happens before arithmetic.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do signed and unsigned overflow differ?",
+     "a": "Unsigned arithmetic wraps modulo 2 to the power of the bit width. Signed overflow is undefined, so the compiler may assume it never happens.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between x++ and ++x?",
+     "a": "Both add one to x. The value of x++ is the old value, and the value of ++x is the new value.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "c-control-flow",
+   "section": "learn-c",
+   "title": "C: Control Flow",
+   "summary": "if, switch, while, do, and for, with break, continue, and switch fall-through.",
+   "level": "beginner",
+   "prereqs": [
+    "c-types-operators"
+   ],
+   "related": [
+    "c-functions-scope",
+    "conditionals",
+    "loops"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "Control flow decides which statement runs next. C offers if and switch for choices, and while, do, and for for repetition. The break statement leaves the nearest loop or switch, and continue skips to the next pass of a loop.",
+   "why": "Every algorithm is built from choices and repetition. The details here, such as a missing break in a switch, are common sources of bugs and common test questions.",
+   "mental": "Imagine a train on a track. An if is a junction, a loop is a circular track with a gate that is checked on every lap, and break is an exit ramp.",
+   "points": [
+    "A condition is false when it compares equal to zero and true for any other value.",
+    "while and for test before each pass. do tests after the body, so its body runs at least once.",
+    "In a for loop, the third expression runs after the body, including after a continue.",
+    "switch jumps to the matching case label and then runs forward until a break or the end of the block.",
+    "case labels must be integer constant expressions, and no two may be equal in one switch.",
+    "&& and || stop as soon as the result is known, so the right side may never run."
+   ],
+   "steps": [
+    "The loop counter i starts at 1 and runs up to 6.",
+    "For i equal to 4, continue skips the rest of the body.",
+    "The switch on i modulo 3 picks a starting label.",
+    "A remainder of 0 prints fizz and breaks out of the switch.",
+    "A remainder of 1 prints one and falls through to the next label.",
+    "Afterwards the do loop runs once, although its condition is false."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "Loops, continue, and fall-through",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 6; i++) {\n        if (i == 4)\n            continue;          /* jump to i++ */\n        printf(\"%d:\", i);\n        switch (i % 3) {\n        case 0:\n            printf(\" fizz\");\n            break;\n        case 1:\n            printf(\" one\");    /* no break: falls through */\n            /* fall through */\n        default:\n            printf(\" rest\");\n        }\n        printf(\"\\n\");\n    }\n\n    int n = 10;\n    do {\n        printf(\"n = %d\\n\", n);\n        n++;\n    } while (n < 5);\n    return 0;\n}\n\n// Output:\n// 1: one rest\n// 2: rest\n// 3: fizz\n// 5: rest\n// 6: fizz\n// n = 10"
+   },
+   "usage": [
+    "Protocol parsers and interpreters often use a switch inside a loop, with one case for each message or instruction.",
+    "Validation code uses short-circuit tests such as p != NULL && p->size > 0 to avoid touching bad data."
+   ],
+   "mistakes": [
+    "Forgetting break in a switch, so the next case also runs. Mark any fall-through you intend with a comment.",
+    "Putting a semicolon right after for (...) or while (...). The loop body becomes empty.",
+    "Counting down with an unsigned variable and testing i >= 0. That test is always true."
+   ],
+   "interview": [
+    {
+     "q": "When would you choose do over while?",
+     "a": "When the body must run once before the test makes sense, such as reading input and then checking whether to repeat.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does continue do in a for loop?",
+     "a": "It ends the current pass. The third expression still runs, and then the condition is tested again.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why does p != NULL && p->x > 0 not crash when p is null?",
+     "a": "The && operator evaluates its left side first and skips the right side when the left is false, so p is never dereferenced.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "c-functions-scope",
+   "section": "learn-c",
+   "title": "C: Functions, Scope, and Storage Duration",
+   "summary": "Pass by value, prototypes, scope, and static variables that keep their value.",
+   "level": "beginner",
+   "prereqs": [
+    "c-control-flow"
+   ],
+   "related": [
+    "c-arrays-strings",
+    "functions",
+    "recursion",
+    "stack-and-heap"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "A function names a block of code, takes parameters, and may return one value. Each parameter is a new variable that starts as a copy of the argument. Scope says where a name can be used, and storage duration says how long the object behind it lives.",
+   "why": "Functions let you test and reuse code in small parts. Many beginner bugs come from expecting a function to change its caller, or from returning the address of a variable that no longer exists.",
+   "mental": "Calling a function is like handing over a photocopy. The function can scribble on its copy, but your original page stays clean.",
+   "points": [
+    "Arguments are passed by value. To change a variable in the caller, pass its address.",
+    "A prototype such as int cube(int); tells the compiler the types before the definition appears.",
+    "A name declared inside a block is visible only from its declaration to the end of that block.",
+    "An inner declaration can hide an outer variable with the same name.",
+    "Automatic variables are created on entry to a block and end when the block is left.",
+    "A static local variable is initialized once and keeps its value between calls.",
+    "static on a file-level function or variable gives it internal linkage, so other source files cannot refer to it by name."
+   ],
+   "steps": [
+    "main sets n to 5 and calls try_change with a copy of it.",
+    "The copy becomes 99, but n in main is still 5.",
+    "next_id runs three times, and its static variable counts 1, 2, 3.",
+    "An inner block declares a second n, which hides the outer one.",
+    "The inner n prints 7, and it disappears when the block ends.",
+    "The last line prints the outer n, which is still 5."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "Copies, static locals, and hidden names",
+    "code": "#include <stdio.h>\n\nstatic int next_id(void);     /* prototype */\nstatic void try_change(int n) {\n    n = 99;                   /* changes only the copy */\n    printf(\"inside: %d\\n\", n);\n}\n\nint main(void) {\n    int n = 5;\n    try_change(n);\n    printf(\"after: %d\\n\", n);\n    for (int i = 0; i < 3; i++)\n        printf(\"id %d\\n\", next_id());\n    {\n        int n = 7;            /* hides the outer n */\n        printf(\"block: %d\\n\", n);\n    }\n    printf(\"outer: %d\\n\", n);\n    return 0;\n}\n\nstatic int next_id(void) {\n    static int id = 0;        /* initialized once */\n    return ++id;\n}\n\n// Output:\n// inside: 99\n// after: 5\n// id 1\n// id 2\n// id 3\n// block: 7\n// outer: 5"
+   },
+   "usage": [
+    "Header files hold prototypes so that several source files can call the same function safely.",
+    "Libraries mark helper functions static so that their names do not clash with names in user code."
+   ],
+   "mistakes": [
+    "Returning the address of an automatic local variable. The object no longer exists when the caller uses the pointer.",
+    "Expecting an assignment to a parameter to change the caller's variable.",
+    "Reading an automatic variable before giving it a value. Its value is indeterminate."
+   ],
+   "interview": [
+    {
+     "q": "Is C pass by value or pass by reference?",
+     "a": "Always by value. Passing a pointer copies the address, and the function can use that address to reach the caller's object.",
+     "level": "beginner"
+    },
+    {
+     "q": "What are the two main meanings of static in C?",
+     "a": "On a local variable it gives static storage duration, so the value lasts for the whole run. On a file-level name it gives internal linkage.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Are function arguments evaluated from left to right?",
+     "a": "C does not specify the order. Avoid arguments whose side effects depend on each other.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "c-arrays-strings",
+   "section": "learn-c",
+   "title": "C: Arrays and Strings",
+   "summary": "Fixed-size arrays, array-to-pointer conversion, and strings that end with a null character.",
+   "level": "beginner",
+   "prereqs": [
+    "c-functions-scope"
+   ],
+   "related": [
+    "c-pointers",
+    "arrays"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "An array is a row of elements of one type, stored next to each other and numbered from 0. C has no separate string type. A string is an array of char whose text ends with a null character, written '\\0'.",
+   "why": "Arrays carry no length at run time and C does not check indexes. Knowing where the size goes, and where the null character sits, prevents buffer overflows.",
+   "mental": "Picture a row of numbered lockers. A string is text spread one letter per locker, with an empty locker marking where to stop reading.",
+   "points": [
+    "Valid indexes for an array of n elements run from 0 to n - 1. Going outside is undefined behavior.",
+    "In most expressions an array turns into a pointer to its first element.",
+    "sizeof a / sizeof a[0] counts elements, but only where a is still an array and not a parameter.",
+    "An array parameter is really a pointer, so pass the length as a second argument.",
+    "char s[] = \"code\" has 5 elements, because the null character needs a place.",
+    "strlen counts characters before the null character and scans the whole string to do so.",
+    "Compare text with strcmp, which returns 0 when two strings are equal."
+   ],
+   "steps": [
+    "The array marks is created with four integers.",
+    "sum receives a pointer to the first element, and the length 4.",
+    "The loop adds 70, 85, 90, and 55 to reach 300.",
+    "The word array holds four letters and a null character.",
+    "sizeof reports 5, while strlen reports 4.",
+    "Replacing the first letter changes the text from code to mode.",
+    "strcmp returns 0, so the program reports that the strings are equal."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "Summing an array and editing a string",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nstatic int sum(const int a[], size_t n) {\n    int total = 0;\n    for (size_t i = 0; i < n; i++)\n        total += a[i];\n    return total;\n}\n\nint main(void) {\n    int marks[] = {70, 85, 90, 55};\n    size_t n = sizeof marks / sizeof marks[0];\n    printf(\"%zu marks, sum %d\\n\", n, sum(marks, n));\n\n    char word[] = \"code\";\n    printf(\"sizeof %zu, strlen %zu\\n\", sizeof word, strlen(word));\n\n    word[0] = 'm';\n    printf(\"%s\\n\", word);\n\n    if (strcmp(word, \"mode\") == 0)\n        printf(\"equal\\n\");\n    return 0;\n}\n\n// Output:\n// 4 marks, sum 300\n// sizeof 5, strlen 4\n// mode\n// equal"
+   },
+   "usage": [
+    "Network code reads bytes into a fixed char buffer and tracks how many bytes are valid.",
+    "Lookup tables, such as days in each month, are small constant arrays indexed by a number."
+   ],
+   "mistakes": [
+    "Looping with i <= n. The last pass reads one element past the end.",
+    "Comparing strings with ==. That compares two addresses and not the text.",
+    "Writing to a string literal through a char pointer. That is undefined behavior, so copy it into an array first."
+   ],
+   "interview": [
+    {
+     "q": "Why does sizeof give the wrong count inside a function?",
+     "a": "An array parameter is adjusted to a pointer, so sizeof measures the pointer. The caller must pass the length.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between char s[] = \"hi\" and const char *p = \"hi\"?",
+     "a": "s is an array you own and may modify. p points to a string literal, which must not be modified.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the time cost of strlen?",
+     "a": "It is linear in the length, because it reads until it finds the null character. Do not call it in every pass of a loop condition.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "c-pointers",
+   "section": "learn-c",
+   "title": "C: Pointers",
+   "summary": "Addresses, dereferencing, pointer arithmetic, and pointers to functions.",
+   "level": "intermediate",
+   "prereqs": [
+    "c-arrays-strings"
+   ],
+   "related": [
+    "c-dynamic-memory",
+    "pointers",
+    "cpp-references-const"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "A pointer is a variable that holds the address of an object or a function. The & operator produces an address, and the * operator follows it to the object. A pointer that refers to nothing holds the null pointer value.",
+   "why": "Pointers let functions change their caller's data, make linked structures possible, and give access to memory you request at run time. They are also where most serious C bugs live.",
+   "mental": "A pointer is a house address written on a card. Copying the card does not copy the house, and an old card may lead to a house that has been torn down.",
+   "points": [
+    "int *p = &x; makes p point to x. After that, *p is another way to write x.",
+    "Adding 1 to a pointer moves it by one element, not by one byte.",
+    "a[i] means exactly the same as *(a + i).",
+    "Pointer arithmetic is valid only inside one array, or one step past its last element.",
+    "Dereferencing a null pointer is undefined behavior. Check for null before use.",
+    "const int *p forbids changes through p. int *const p forbids changing p itself.",
+    "A function pointer stores which function to call, so behavior can be passed as an argument."
+   ],
+   "steps": [
+    "x and y are set to 3 and 8.",
+    "swap receives their two addresses and exchanges the values.",
+    "The first line prints 8 and 3.",
+    "The pointer p starts at the first element of the array.",
+    "Adding 2 moves p to the third element, which is 30.",
+    "Subtracting the array start from p gives the index 2.",
+    "apply calls twice through a pointer, which turns 30 into 60."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "Swap, arithmetic, and a function pointer",
+    "code": "#include <stdio.h>\n\nstatic void swap(int *p, int *q) {\n    int t = *p;\n    *p = *q;\n    *q = t;\n}\n\nstatic int twice(int v) { return 2 * v; }\n\nstatic int apply(int (*f)(int), int v) {\n    return f(v);              /* call through the pointer */\n}\n\nint main(void) {\n    int x = 3, y = 8;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n\n    int a[] = {10, 20, 30, 40};\n    int *p = a;               /* same as &a[0] */\n    p += 2;\n    printf(\"%d at index %d\\n\", *p, (int)(p - a));\n    printf(\"%d %d\\n\", p[-1], *(p + 1));\n\n    printf(\"%d\\n\", apply(twice, *p));\n    return 0;\n}\n\n// Output:\n// 8 3\n// 30 at index 2\n// 20 40\n// 60"
+   },
+   "usage": [
+    "The standard function qsort takes a pointer to a comparison function, so one routine can sort any type.",
+    "Operating system drivers register tables of function pointers that the kernel calls when events occur."
+   ],
+   "mistakes": [
+    "Using a pointer before it points to anything. An uninitialized pointer holds an indeterminate value.",
+    "Declaring int* p, q; and expecting two pointers. Only p is a pointer.",
+    "Keeping a pointer to memory that was freed or to a local variable that has ended. This is a dangling pointer."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between a null pointer and a dangling pointer?",
+     "a": "A null pointer has a known value that means it points to nothing, so it can be tested. A dangling pointer once pointed to a live object and cannot be detected by a test.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does const int *p mean compared with int *const p?",
+     "a": "The first promises not to change the int through p. The second fixes the pointer itself but allows the int to change.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why can a void pointer not be dereferenced?",
+     "a": "void has no size and no values, so the compiler does not know how many bytes to read. Convert it to a complete object type first.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "c-dynamic-memory",
+   "section": "learn-c",
+   "title": "C: Dynamic Memory",
+   "summary": "Request memory with malloc, grow it with realloc, and release it with free.",
+   "level": "intermediate",
+   "prereqs": [
+    "c-pointers"
+   ],
+   "related": [
+    "c-structs-unions",
+    "memory-allocation",
+    "stack-and-heap",
+    "cpp-smart-pointers-move"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "Dynamic memory is storage you request while the program runs. The functions malloc, calloc, and realloc return a pointer to a block, or a null pointer on failure. The block stays yours until you pass its address to free.",
+   "why": "You often do not know how much data there will be until run time. Manual memory also brings leaks, double frees, and use after free, which are major sources of security problems.",
+   "mental": "It is like a coat check. malloc hands you a ticket for a space, free returns the ticket, and a lost ticket means the space stays taken.",
+   "points": [
+    "malloc leaves the block uninitialized. calloc sets every byte to zero.",
+    "Check the returned pointer before you use it, because any request can fail.",
+    "realloc keeps the old contents up to the smaller of the two sizes, and it may move the block.",
+    "If realloc fails, the old block is still valid. Store the result in a temporary pointer first.",
+    "free(NULL) does nothing. Freeing the same block twice is undefined behavior.",
+    "Every successful allocation needs exactly one matching free.",
+    "Tools such as AddressSanitizer (gcc -fsanitize=address) find many of these errors while the program runs."
+   ],
+   "steps": [
+    "The program starts with room for two integers.",
+    "The loop stores the squares 1, 4, 9, 16, and 25.",
+    "When the block is full, the capacity doubles.",
+    "realloc returns a block with the old values still in place.",
+    "The capacity grows from 2 to 4, and then to 8.",
+    "After the loop all five values are printed.",
+    "free gives the memory back to the allocator."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "A growing array",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    size_t cap = 2, len = 0;\n    int *data = malloc(cap * sizeof *data);\n    if (data == NULL)\n        return 1;\n\n    for (int i = 1; i <= 5; i++) {\n        if (len == cap) {\n            int *bigger = realloc(data, 2 * cap * sizeof *data);\n            if (bigger == NULL) {\n                free(data);     /* the old block is still ours */\n                return 1;\n            }\n            data = bigger;\n            cap *= 2;\n            printf(\"grew to %zu\\n\", cap);\n        }\n        data[len++] = i * i;\n    }\n\n    for (size_t i = 0; i < len; i++)\n        printf(\"%d \", data[i]);\n    printf(\"\\n\");\n\n    free(data);\n    return 0;\n}\n\n// Output:\n// grew to 4\n// grew to 8\n// 1 4 9 16 25"
+   },
+   "usage": [
+    "Text editors and parsers grow a buffer as input arrives, usually by doubling its size.",
+    "Linked lists, trees, and hash tables in C allocate nodes one at a time."
+   ],
+   "mistakes": [
+    "Writing p = realloc(p, n). If the call fails, the only pointer to the old block is lost.",
+    "Using sizeof on the pointer when you need the size of the element. Prefer malloc(n * sizeof *p).",
+    "Using a block after free. The memory may already belong to another part of the program."
+   ],
+   "interview": [
+    {
+     "q": "How do malloc and calloc differ?",
+     "a": "calloc takes a count and an element size and zeroes the block. malloc takes one size and leaves the contents indeterminate.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why double the capacity when an array grows?",
+     "a": "Doubling makes the total copying proportional to the final length, so each append costs constant time on average.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a memory leak?",
+     "a": "A block that was allocated and never freed, and whose address is no longer known. A long-running program that leaks can run out of memory.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "c-structs-unions",
+   "section": "learn-c",
+   "title": "C: Structs, Unions, and Enums",
+   "summary": "Group related data in a struct, share storage in a union, and name values in an enum.",
+   "level": "intermediate",
+   "prereqs": [
+    "c-pointers"
+   ],
+   "related": [
+    "c-dynamic-memory",
+    "cpp-classes-raii",
+    "linked-lists"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "A struct groups members of different types into one object, stored in the order you declare them. A union gives all its members the same storage, so it holds one of them at a time. An enum gives names to a set of integer constants.",
+   "why": "Real data comes in groups, such as a name with a score. Structs keep the group together, and unions save space when only one of several forms is in use.",
+   "mental": "A struct is a lunch box with a slot for each item. A union is a single slot that holds a sandwich or a salad, but not both.",
+   "points": [
+    "Use a dot with a struct object and an arrow with a pointer. p->x means (*p).x.",
+    "Assigning one struct to another copies every member, including arrays inside it.",
+    "The compiler may insert unnamed padding between members or at the end, but never before the first member.",
+    "A union is at least as large as its largest member.",
+    "Pair a union with an enum tag that records which member is in use.",
+    "typedef gives a type a shorter name. It does not create a new type."
+   ],
+   "steps": [
+    "The program builds an array of two shapes, a circle and a rectangle.",
+    "Each shape stores a tag and one member of the union.",
+    "The loop passes the address of each shape to area.",
+    "For the circle, the tag selects the radius formula and gives 12.57.",
+    "For the rectangle, the tag selects width times height and gives 12.00.",
+    "A copy of the rectangle is changed, and the original stays the same."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "A tagged union",
+    "code": "#include <stdio.h>\n\ntypedef enum { CIRCLE, RECT } Kind;\ntypedef struct {\n    Kind kind;                      /* says which member is in use */\n    union {\n        double radius;\n        struct { double w, h; } rect;\n    } as;\n} Shape;\n\nstatic double area(const Shape *s) {\n    switch (s->kind) {\n    case CIRCLE: return 3.14159265 * s->as.radius * s->as.radius;\n    case RECT:   return s->as.rect.w * s->as.rect.h;\n    }\n    return 0.0;\n}\n\nint main(void) {\n    Shape shapes[] = { { .kind = CIRCLE, .as.radius = 2.0 },\n                       { .kind = RECT, .as.rect = { 3.0, 4.0 } } };\n    for (int i = 0; i < 2; i++)\n        printf(\"%.2f\\n\", area(&shapes[i]));\n\n    Shape copy = shapes[1];         /* copies every member */\n    copy.as.rect.w = 10.0;\n    printf(\"%.0f %.0f\\n\", shapes[1].as.rect.w, copy.as.rect.w);\n    return 0;\n}\n\n// Output:\n// 12.57\n// 12.00\n// 3 10"
+   },
+   "usage": [
+    "Compilers store syntax tree nodes as tagged unions, with one form for each kind of expression.",
+    "Embedded code maps structs onto device registers, after checking the exact layout for that compiler."
+   ],
+   "mistakes": [
+    "Comparing two structs with ==. It does not compile, so compare the members one by one.",
+    "Using memcmp to compare structs. Padding bytes may differ even when all members are equal.",
+    "Reading a different union member from the one last stored without a clear reason. The bytes are reinterpreted as the new type."
+   ],
+   "interview": [
+    {
+     "q": "Why can sizeof a struct exceed the sum of its members?",
+     "a": "Members must meet alignment requirements, so the compiler inserts padding between them and at the end.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When would you use a union?",
+     "a": "When a value takes one of several forms and never two at once. A tag beside it records the current form.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can a struct contain itself?",
+     "a": "Not directly, since its size would be infinite. It can contain a pointer to its own type, which is how linked lists work.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "c-files-preprocessor",
+   "section": "learn-c",
+   "title": "C: Files and the Preprocessor",
+   "summary": "Read and write files through FILE streams, and use macros and headers with care.",
+   "level": "advanced",
+   "prereqs": [
+    "c-structs-unions",
+    "c-dynamic-memory"
+   ],
+   "related": [
+    "c-first-program",
+    "system-calls",
+    "compiler-phases"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-c"
+   ],
+   "what": "The standard library reads and writes files through a FILE pointer returned by fopen. The preprocessor works earlier, before compilation. It copies in headers, expands macros by replacing text, and keeps or drops code according to conditions.",
+   "why": "Almost every useful program reads or writes files, and every larger C project is split into headers. Both areas fail quietly unless you check results and write macros carefully.",
+   "mental": "A FILE stream is a bookmark that moves forward as you read. A macro is find and replace, done by a helper who does not understand C.",
+   "points": [
+    "fopen returns a null pointer on failure. Check it, and use perror to print the reason.",
+    "fgets reads at most one line and never writes past the size you give it.",
+    "Use the return value of the read function to stop a loop. feof becomes true only after a read has failed.",
+    "fclose flushes buffered output, so a failed close can mean lost data.",
+    "Put parentheses around each macro parameter and around the whole result.",
+    "#x turns a macro argument into a string, and ## joins two tokens.",
+    "An include guard (#ifndef, #define, #endif) keeps a header from being processed twice."
+   ],
+   "steps": [
+    "tmpfile opens a temporary file for both writing and reading.",
+    "Three lines of text go into the file.",
+    "rewind moves the position back to the start.",
+    "fgets returns one line each time, and the counter reaches 3.",
+    "fclose closes the file, and the system removes it.",
+    "SQUARE(1 + 2) expands with parentheses and gives 9.",
+    "BAD_SQUARE(1 + 2) expands without them and gives 5."
+   ],
+   "code": {
+    "lang": "c",
+    "title": "A temporary file and two macros",
+    "code": "#include <stdio.h>\n\n#define SQUARE(x) ((x) * (x))\n#define BAD_SQUARE(x) x * x       /* missing parentheses */\n#define SHOW(e) printf(\"%s = %d\\n\", #e, (e))\n\nint main(void) {\n    FILE *f = tmpfile();\n    if (f == NULL) {\n        perror(\"tmpfile\");\n        return 1;\n    }\n    fprintf(f, \"red\\ngreen\\nblue\\n\");\n    rewind(f);\n\n    char line[32];\n    int count = 0;\n    while (fgets(line, sizeof line, f) != NULL) {\n        count++;\n        printf(\"%d %s\", count, line);\n    }\n    fclose(f);\n\n    SHOW(SQUARE(1 + 2));\n    SHOW(BAD_SQUARE(1 + 2));      /* 1 + 2 * 1 + 2 */\n    return 0;\n}\n\n// Output:\n// 1 red\n// 2 green\n// 3 blue\n// SQUARE(1 + 2) = 9\n// BAD_SQUARE(1 + 2) = 5"
+   },
+   "usage": [
+    "Configuration loaders read a text file line by line with fgets and then split each line.",
+    "Portable projects use #if and #ifdef to select code for each operating system."
+   ],
+   "mistakes": [
+    "Writing while (!feof(f)). The loop runs once too often, because the end is noticed only after a failed read.",
+    "Passing an argument with side effects to a macro. SQUARE(i++) changes i twice without sequencing, which is undefined behavior.",
+    "Opening a binary file in text mode. On some systems line endings are translated and the data is damaged."
+   ],
+   "interview": [
+    {
+     "q": "Why prefer a function or an inline function to a macro?",
+     "a": "A function checks argument types, evaluates each argument once, and shows up in a debugger. A macro does none of these.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between #include <a.h> and #include \"a.h\"?",
+     "a": "Both paste in a file. In practice the quoted form searches near the current source file first and then falls back to the system places.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is an include guard for?",
+     "a": "It stops the contents of a header from being processed more than once in one source file, which would repeat type definitions.",
+     "level": "beginner"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "c-first-program",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n\nint main(void) {\n    int a = 4;\n    printf(\"%d\", a);\n    printf(\"%d\\n\", a + 1);\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+   "options": [
+    "4\n5\n4",
+    "45\n4",
+    "45\n5",
+    "4 5\n4"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The first printf has no newline, so the next output continues on the same line: 4 and then 5 gives 45. The newline follows, and a is still 4 because a + 1 does not change it."
+  },
+  {
+   "topic": "c-first-program",
+   "type": "one",
+   "q": "A file main.c contains only the code below. No other file is given to the compiler. What happens when you build it into a program?\n\nint helper(int x);\n\nint main(void) {\n    return helper(1);\n}",
+   "options": [
+    "The preprocessor stops because there is no #include line",
+    "The compiler proper rejects the call to helper",
+    "It compiles, but the linker reports that helper is not defined",
+    "It builds, and helper returns 0 by default"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The declaration tells the compiler all it needs to check the call, so compiling succeeds. The linker then looks for the body of helper and finds none, so it reports an undefined reference."
+  },
+  {
+   "topic": "c-types-operators",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n\nint main(void) {\n    int a = 7, b = 2;\n    double x = a / b;\n    double y = a / (double)b;\n    printf(\"%.1f %.1f %d\\n\", x, y, -a % b);\n    return 0;\n}",
+   "options": [
+    "3.0 3.5 -1",
+    "3.5 3.5 -1",
+    "3.0 3.5 1",
+    "3.0 3.0 -1"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "a / b divides two integers, so the result 3 is converted to 3.0 only afterwards. The cast makes the second division use double, giving 3.5. The remainder takes the sign of the left operand, so -7 % 2 is -1."
+  },
+  {
+   "topic": "c-types-operators",
+   "type": "number",
+   "q": "unsigned char has 8 bits on this machine. What number does this C program print?\n\n#include <stdio.h>\n\nint main(void) {\n    unsigned char c = 200;\n    int wide = c + 100;\n    c = (unsigned char)(c + 100);\n    printf(\"%d\\n\", wide - c);\n    return 0;\n}",
+   "answer": [
+    256,
+    256
+   ],
+   "solution": "c is promoted to int before the addition, so wide is 300. Storing 300 back into 8 unsigned bits keeps 300 modulo 256, which is 44. The difference is 300 - 44 = 256."
+  },
+  {
+   "topic": "c-control-flow",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n\nint main(void) {\n    int s = 0;\n    for (int i = 1; i <= 4; i++) {\n        switch (i) {\n        case 1: s += 1;\n        case 2: s += 10; break;\n        case 3: continue;\n        default: s += 100;\n        }\n        s += 1000;\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}",
+   "options": [
+    "3111",
+    "4121",
+    "3121",
+    "2121"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "For i = 1 the first case falls through, adding 1 and 10, then 1000. For i = 2 it adds 10 and 1000. For i = 3, continue skips the 1000. For i = 4 it adds 100 and 1000. The total is 1011 + 1010 + 1100 = 3121."
+  },
+  {
+   "topic": "c-control-flow",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\n\nstatic int calls = 0;\n\nstatic int check(int v) {\n    calls++;\n    return v;\n}\n\nint main(void) {\n    if (check(0) && check(1))\n        calls += 10;\n    if (check(1) || check(0))\n        calls += 100;\n    printf(\"%d\\n\", calls);\n    return 0;\n}",
+   "answer": [
+    102,
+    102
+   ],
+   "solution": "In the first test check(0) is false, so && skips the second call. That is one call. In the second test check(1) is true, so || skips the second call. That is another call, and then 100 is added. The total is 1 + 1 + 100 = 102."
+  },
+  {
+   "topic": "c-functions-scope",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\n\nstatic int f(int n) {\n    static int total = 0;\n    total += n;\n    n = 100;\n    return total;\n}\n\nint main(void) {\n    int n = 3;\n    f(n);\n    f(n);\n    printf(\"%d\\n\", f(n) + n);\n    return 0;\n}",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "total is static, so it keeps growing: 3, 6, 9. Setting the parameter n to 100 changes only the copy inside f, so n in main is still 3. The program prints 9 + 3 = 12."
+  },
+  {
+   "topic": "c-functions-scope",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n\nstatic int x = 1;\n\nstatic void show(void) {\n    printf(\"%d \", x);\n}\n\nint main(void) {\n    int x = 2;\n    show();\n    {\n        int x = 3;\n        x++;\n        printf(\"%d \", x);\n    }\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+   "options": [
+    "2 4 2",
+    "1 4 4",
+    "1 3 2",
+    "1 4 2"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "show can see only the file-level x, so it prints 1. The inner block has its own x, which goes from 3 to 4. When the block ends, the x of main is visible again, and it is still 2."
+  },
+  {
+   "topic": "c-arrays-strings",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"stack\";\n    printf(\"%zu %zu \", sizeof s, strlen(s));\n    s[3] = '\\0';\n    printf(\"%zu %zu %s\\n\", sizeof s, strlen(s), s);\n    return 0;\n}",
+   "options": [
+    "5 5 5 3 sta",
+    "6 5 6 3 sta",
+    "6 5 4 3 sta",
+    "6 6 6 3 stack"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The array holds 5 letters and a null character, so its size is 6 and never changes. strlen stops at the first null character. After s[3] becomes the null character, the string is sta with length 3."
+  },
+  {
+   "topic": "c-arrays-strings",
+   "type": "many",
+   "q": "Which statements about this C function are true? Select all that apply.\n\nint total(int a[10], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += a[i];\n    return s;\n}",
+   "options": [
+    "Inside the function, a is a pointer to int",
+    "sizeof a inside the function gives the size of 10 ints",
+    "The function can be called with an array of 4 ints when n is 4",
+    "The loop reads outside the array if n is larger than the real length"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "An array parameter is adjusted to a pointer, so the 10 has no effect and sizeof a is the size of a pointer. Any array works if n is right. C does not check indexes, so a value of n that is too large reads out of bounds, which is undefined behavior."
+  },
+  {
+   "topic": "c-pointers",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n\nint main(void) {\n    int a[] = {5, 10, 15, 20};\n    int *p = a + 1;\n    int *q = &a[3];\n    *p += 2;\n    p++;\n    printf(\"%d %d %d\\n\", a[1], *p, (int)(q - p));\n    return 0;\n}",
+   "options": [
+    "12 15 1",
+    "10 15 1",
+    "12 17 1",
+    "12 15 2"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "p starts at a[1], so *p += 2 changes a[1] from 10 to 12. Then p moves to a[2], which is 15. q points to a[3], one element further, so q - p is 1."
+  },
+  {
+   "topic": "c-pointers",
+   "type": "one",
+   "q": "Which marked line fails to compile, and why?\n\nint main(void) {\n    int x = 1, y = 2;\n    const int *p = &x;\n    int *const q = &x;\n    p = &y;      /* line A */\n    *q = 5;      /* line B */\n    *p = 7;      /* line C */\n    x = 9;       /* line D */\n    return 0;\n}",
+   "options": [
+    "Line A, because p is a const pointer",
+    "Line B, because q is const",
+    "Line D, because x is pointed to by a const pointer",
+    "Line C, because p points to const int"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "const int *p says that the int may not be changed through p, so *p = 7 is rejected. p itself may be changed, so line A is fine. q is a constant pointer to a plain int, so *q = 5 is fine. x is not const, so it can be changed directly."
+  },
+  {
+   "topic": "c-dynamic-memory",
+   "type": "one",
+   "q": "Assume that every allocation succeeds. What does this C program print?\n\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = calloc(3, sizeof *p);\n    if (p == NULL) return 1;\n    p[1] = 4;\n    int *q = realloc(p, 5 * sizeof *q);\n    if (q == NULL) { free(p); return 1; }\n    q[3] = 6;\n    printf(\"%d %d %d %d\\n\", q[0], q[1], q[2], q[3]);\n    free(q);\n    return 0;\n}",
+   "options": [
+    "0 0 0 6",
+    "4 0 0 6",
+    "0 4 0 6",
+    "Random values, because realloc clears the old data"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "calloc sets all three elements to 0, and then p[1] becomes 4. realloc keeps the old contents, so the first three elements are 0, 4, 0. The new element q[3] is assigned 6 before it is read."
+  },
+  {
+   "topic": "c-dynamic-memory",
+   "type": "one",
+   "q": "What is the main problem with this C function?\n\nint *grow(int *p, size_t n) {\n    p = realloc(p, n * sizeof *p);\n    if (p == NULL)\n        return NULL;\n    return p;\n}",
+   "options": [
+    "sizeof *p reads memory through p",
+    "If realloc fails, the old block can no longer be freed through p",
+    "realloc always discards the old contents",
+    "The function must call free before realloc"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "When realloc fails it returns a null pointer and leaves the old block allocated. The assignment overwrites p, the only copy of the address in this function. Keep the result in a second pointer and check it first. sizeof *p is evaluated from the type, so no memory is read."
+  },
+  {
+   "topic": "c-structs-unions",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n\nstruct Box { int v[2]; int *link; };\n\nint main(void) {\n    int n = 1;\n    struct Box a = { {1, 2}, &n };\n    struct Box b = a;\n    b.v[0] = 50;\n    *b.link = 60;\n    printf(\"%d %d %d\\n\", a.v[0], b.v[0], *a.link);\n    return 0;\n}",
+   "options": [
+    "50 50 60",
+    "1 50 1",
+    "50 50 1",
+    "1 50 60"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Assignment copies every member. The array inside the struct is copied, so changing b.v[0] leaves a.v[0] at 1. The pointer is copied too, but both copies refer to the same n, so a.link also sees 60."
+  },
+  {
+   "topic": "c-structs-unions",
+   "type": "one",
+   "q": "int has 4 bytes and must sit at an address divisible by 4 on this machine. char has 1 byte. What does this C program print?\n\n#include <stdio.h>\n\nstruct A { char c; int n; char d; };\nstruct B { int n; char c; char d; };\n\nint main(void) {\n    printf(\"%zu %zu\\n\", sizeof(struct A), sizeof(struct B));\n    return 0;\n}",
+   "options": [
+    "12 8",
+    "6 6",
+    "12 12",
+    "8 8"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "In A, 3 padding bytes follow c so that n is aligned, and 3 more follow d so that the next array element is aligned: 1 + 3 + 4 + 1 + 3 = 12. In B the two chars sit together after n, and 2 padding bytes follow: 4 + 1 + 1 + 2 = 8."
+  },
+  {
+   "topic": "c-files-preprocessor",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\n\n#define DOUBLE(x) x + x\n#define HALF(x) ((x) / 2)\n\nint main(void) {\n    printf(\"%d\\n\", 3 * DOUBLE(4) + HALF(6 + 4));\n    return 0;\n}",
+   "answer": [
+    21,
+    21
+   ],
+   "solution": "The macro DOUBLE has no parentheses, so the text becomes 3 * 4 + 4 + ((6 + 4) / 2). That is 12 + 4 + 5 = 21. With parentheses around the result, the first part would have been 3 * 8."
+  },
+  {
+   "topic": "c-files-preprocessor",
+   "type": "one",
+   "q": "The file holds two lines: \"ab\" and \"cd\", each ending with a newline. What does this C program print?\n\n#include <stdio.h>\n\nint main(void) {\n    FILE *f = tmpfile();\n    if (f == NULL) return 1;\n    fputs(\"ab\\ncd\\n\", f);\n    rewind(f);\n    char s[3];\n    int n = 0;\n    while (fgets(s, sizeof s, f) != NULL)\n        n++;\n    printf(\"%d\\n\", n);\n    fclose(f);\n    return 0;\n}",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The buffer has 3 places, so fgets reads at most 2 characters and adds a null character. The calls read \"ab\", then the newline, then \"cd\", then the second newline. That is 4 successful calls before it returns a null pointer."
+  }
+ ],
+ "links": {
+  "c-first-program": [
+   {
+    "title": "Main function",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/main_function"
+   },
+   {
+    "title": "Phases of translation",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/translation_phases"
+   }
+  ],
+  "c-types-operators": [
+   {
+    "title": "Arithmetic types",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/arithmetic_types"
+   },
+   {
+    "title": "Implicit conversions",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/conversion"
+   }
+  ],
+  "c-control-flow": [
+   {
+    "title": "Statements",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/statements"
+   },
+   {
+    "title": "switch statement",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/switch"
+   }
+  ],
+  "c-functions-scope": [
+   {
+    "title": "Functions",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/functions"
+   },
+   {
+    "title": "Storage-class specifiers",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/storage_duration"
+   }
+  ],
+  "c-arrays-strings": [
+   {
+    "title": "Array declaration",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/array"
+   },
+   {
+    "title": "Null-terminated byte strings",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/string/byte"
+   }
+  ],
+  "c-pointers": [
+   {
+    "title": "Pointer declaration",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/pointer"
+   },
+   {
+    "title": "Arithmetic operators: pointer arithmetic",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/operator_arithmetic"
+   }
+  ],
+  "c-dynamic-memory": [
+   {
+    "title": "Dynamic memory management",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/memory"
+   },
+   {
+    "title": "realloc",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/memory/realloc"
+   }
+  ],
+  "c-structs-unions": [
+   {
+    "title": "Struct declaration",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/struct"
+   },
+   {
+    "title": "Union declaration",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/language/union"
+   }
+  ],
+  "c-files-preprocessor": [
+   {
+    "title": "File input/output",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/io"
+   },
+   {
+    "title": "Replacing text macros",
+    "site": "cppreference.com",
+    "url": "https://en.cppreference.com/c/preprocessor/replace"
+   }
+  ]
+ }
+}

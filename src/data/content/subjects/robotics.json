@@ -1,0 +1,923 @@
+{
+ "lessons": [
+  {
+   "slug": "robot-kinematics",
+   "section": "robotics",
+   "title": "Forward and Inverse Kinematics",
+   "summary": "From joint angles to the position of the hand, and back again.",
+   "level": "intermediate",
+   "prereqs": [
+    "transformations-3d",
+    "matrices"
+   ],
+   "related": [
+    "motion-planning",
+    "pid-control",
+    "linear-equations"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "Forward kinematics computes the position of a robot's hand from its joint angles by chaining transformations from one link to the next. Inverse kinematics asks the opposite: which angles put the hand at a chosen place?",
+   "why": "Motors turn joints, but tasks are described in space, such as \"grasp the cup there\". Every arm movement needs a translation between the two.",
+   "mental": "Your own arm. Shoulder and elbow angles decide where your finger is, and you can touch the same spot with the elbow high or low.",
+   "points": [
+    "For a flat arm with two links: x = l₁ cos θ₁ + l₂ cos(θ₁ + θ₂) and y = l₁ sin θ₁ + l₂ sin(θ₁ + θ₂).",
+    "Forward kinematics has one answer. Inverse kinematics may have none, one, several, or infinitely many.",
+    "For the two-link arm, cos θ₂ = (x² + y² − l₁² − l₂²) ÷ (2 l₁ l₂). Its two solutions are elbow up and elbow down.",
+    "The Jacobian matrix links joint speeds to hand speed: v = J(θ) θ̇.",
+    "At a singularity, such as a fully stretched arm, J loses rank and the hand cannot move in some direction."
+   ],
+   "steps": [
+    "The base joint turns and carries the whole arm",
+    "The first link moves the elbow to a new place",
+    "The elbow turns the second link relative to the first",
+    "Adding both links gives the position of the hand",
+    "The inverse solver compares this with the target",
+    "It adjusts the angles until the hand arrives"
+   ],
+   "usage": [
+    "Factory arms and surgical robots",
+    "Animating characters whose feet must touch the ground"
+   ],
+   "mistakes": [
+    "Adding the second link with θ₂ alone. Its direction in space is θ₁ + θ₂.",
+    "Commanding a straight path through a singularity, where the needed joint speeds become extreme."
+   ],
+   "interview": [
+    {
+     "q": "When can the two-link arm not reach a point?",
+     "a": "When its distance from the base is more than l₁ + l₂ or less than |l₁ − l₂|.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use numerical inverse kinematics?",
+     "a": "Arms with many joints often have no simple formula. A solver steps along the Jacobian, and can also respect joint limits.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Both links are 1 m long, θ₁ = 30° and θ₂ = 60°. Then x = cos 30° + cos 90° ≈ 0.866 and y = sin 30° + sin 90° = 1.5. Backward: x² + y² = 0.75 + 2.25 = 3, so cos θ₂ = (3 − 2) ÷ 2 = 0.5. That gives θ₂ = 60°, or −60° for the other elbow position."
+    }
+   ]
+  },
+  {
+   "slug": "pid-control",
+   "section": "robotics",
+   "title": "Feedback and PID Control",
+   "summary": "Steering by the present error, the past error, and where the error is heading.",
+   "level": "intermediate",
+   "prereqs": [
+    "limits-continuity",
+    "integration"
+   ],
+   "related": [
+    "robot-kinematics",
+    "kalman-filter",
+    "congestion-control"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "A feedback controller measures the output, compares it with a target, and acts on the difference. A PID controller adds three terms: one proportional to the error, one to its integral over time, and one to its derivative.",
+   "why": "Motors, slopes, and loads are never exactly known. Feedback corrects for what the plan did not foresee, and PID does so without a detailed model.",
+   "mental": "Driving in a crosswind. You steer back when off course, lean a little against the steady wind, and ease off as you near the line.",
+   "points": [
+    "Law: u = K_p e + K_i ∫e dt + K_d de/dt, where e = target − measurement.",
+    "P acts at once, but alone it often leaves a steady error against a constant load.",
+    "I removes that steady error, but too much of it causes overshoot and swinging.",
+    "D damps the motion, but it amplifies sensor noise, so its input is usually filtered.",
+    "Integral windup: while the motor is at its limit, the sum keeps growing. Stop or limit the sum then."
+   ],
+   "steps": [
+    "The sensor measures the present state",
+    "The controller subtracts it from the target",
+    "The proportional term pushes against the error",
+    "The integral term builds up against a lasting error",
+    "The derivative term slows the approach",
+    "The motor acts, and the loop starts again"
+   ],
+   "usage": [
+    "Drones, ovens, and cruise control",
+    "Keeping a line-following robot on its path"
+   ],
+   "mistakes": [
+    "Raising the proportional gain again and again to remove a steady error. The loop may start to oscillate.",
+    "Letting the loop run at irregular times while the code assumes a fixed interval."
+   ],
+   "interview": [
+    {
+     "q": "Why does P control leave an error when holding a weight?",
+     "a": "Holding needs a constant push. With P alone, a push exists only if there is an error, so the arm settles slightly below the target.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you tune by hand?",
+     "a": "Raise K_p until the response is quick with slight swinging, add K_d to calm it, and then add a little K_i to remove the remaining error.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The gains are K_p = 2, K_i = 0.5, and K_d = 1. The error is 3, its integral so far is 4, and it is falling by 1 per second. The output is 2 × 3 + 0.5 × 4 + 1 × (−1) = 7. The derivative term already reduces the push, because the error is shrinking."
+    }
+   ]
+  },
+  {
+   "slug": "kalman-filter",
+   "section": "robotics",
+   "title": "State Estimation and the Kalman Filter",
+   "summary": "Blending a prediction with a noisy measurement, each trusted by how certain it is.",
+   "level": "advanced",
+   "prereqs": [
+    "conditional-probability",
+    "probability-distributions",
+    "matrices"
+   ],
+   "related": [
+    "slam",
+    "pid-control",
+    "probabilistic-inference"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "A Kalman filter tracks an unknown state, such as position and speed, with a mean and a variance. It alternates between predicting with a motion model and correcting with a measurement. For linear systems with Gaussian noise, its estimate is optimal.",
+   "why": "Wheels slip and satellite positions jump. No single sensor is right, but a weighted combination is better than either one.",
+   "mental": "Finding your seat in a dark theater. You count your steps, then touch a chair, and trust each clue as much as it deserves.",
+   "points": [
+    "Predict: the state moves by the model, and the variance grows by the motion noise.",
+    "Gain in one dimension: K = P ÷ (P + R), where P is the variance of the prediction and R that of the sensor.",
+    "Update: x ← x + K(z − x) and P ← (1 − K)P. The difference z − x is called the innovation.",
+    "K near 1 trusts the sensor, and K near 0 trusts the prediction.",
+    "The extended Kalman filter linearizes curved models. A particle filter uses many weighted samples and can hold several guesses at once."
+   ],
+   "steps": [
+    "The motion model predicts the next position",
+    "The uncertainty grows, because motion is never exact",
+    "The sensor delivers a noisy measurement",
+    "The gain weighs the prediction against the sensor",
+    "The filter moves its estimate toward the measurement",
+    "The uncertainty shrinks, and the cycle repeats"
+   ],
+   "usage": [
+    "Navigation in phones, aircraft, and spacecraft",
+    "Tracking moving objects in video"
+   ],
+   "mistakes": [
+    "Setting the motion noise almost to zero. The filter becomes overconfident and ignores its sensors.",
+    "Using one Gaussian when the robot could be in either of two similar rooms."
+   ],
+   "interview": [
+    {
+     "q": "How does the Kalman filter relate to Bayes' rule?",
+     "a": "The prediction is the prior and the measurement is the evidence. For Gaussian beliefs and linear models, the result is again Gaussian, so a mean and a variance are enough.",
+     "level": "advanced"
+    },
+    {
+     "q": "Does an update ever raise the variance?",
+     "a": "In the linear filter, no. A measurement only adds information. The variance grows in the prediction step.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The prediction is 10 m with variance 4. The sensor reads 12 m with variance 1. The gain is 4 ÷ (4 + 1) = 0.8. The new estimate is 10 + 0.8 × 2 = 11.6 m, and its variance is 0.2 × 4 = 0.8. The result is more certain than either source alone."
+    }
+   ]
+  },
+  {
+   "slug": "slam",
+   "section": "robotics",
+   "title": "Mapping and SLAM",
+   "summary": "Drawing a map while working out where you are on it.",
+   "level": "advanced",
+   "prereqs": [
+    "kalman-filter",
+    "camera-geometry"
+   ],
+   "related": [
+    "motion-planning",
+    "image-features",
+    "graphs"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "Simultaneous localization and mapping estimates a robot's path and a map of its surroundings at the same time from noisy sensors. Graph-based SLAM stores poses as nodes and measurements as edges, and finds the arrangement that fits all of them best.",
+   "why": "A map needs known positions, and positions need a map. In a new building, a mine, or a home, the robot starts with neither.",
+   "mental": "Exploring a cave with paper and pencil. When you walk back into a chamber you have drawn, you can straighten the whole map.",
+   "points": [
+    "Odometry adds up small movements, so its error grows with the distance traveled.",
+    "Loop closure recognizes a place seen earlier and corrects the drift along the whole path.",
+    "An occupancy grid stores for each cell the probability that it is blocked. Log-odds turn repeated updates into additions.",
+    "Main families are extended Kalman filters, particle filters, and graph optimization.",
+    "A wrong loop closure can fold the map, so candidates are checked and strange edges get less weight."
+   ],
+   "steps": [
+    "The robot moves, and odometry guesses its new pose",
+    "The sensor sees walls or landmarks",
+    "The front end matches them with earlier views",
+    "Each match becomes an edge between two poses",
+    "A loop closure links the present with a much earlier pose",
+    "The optimizer shifts all poses until the edges agree"
+   ],
+   "usage": [
+    "Robot vacuum cleaners and warehouse robots",
+    "Augmented reality headsets"
+   ],
+   "mistakes": [
+    "Trusting two corridors that look the same as one place.",
+    "Mapping moving people as if they were walls."
+   ],
+   "interview": [
+    {
+     "q": "What does the front end do, and what does the back end do?",
+     "a": "The front end turns sensor data into constraints by matching features or scans. The back end finds the poses that best satisfy all the constraints.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does localization differ from SLAM?",
+     "a": "Localization has a map and estimates only the pose. SLAM must estimate both.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A robot drives around a square of four 10 m sides. Its odometry says that it ends 0.4 m from the start, but a loop closure shows that it is exactly at the start. If the four legs are equally reliable, the correction is shared, and each leg changes by 0.1 m. In a grid, a cell seen as blocked twice with probability 0.7 each time has odds (7/3)² ≈ 5.44, so its probability is about 0.845."
+    }
+   ]
+  },
+  {
+   "slug": "motion-planning",
+   "section": "robotics",
+   "title": "Motion Planning: Configuration Space, PRM, and RRT",
+   "summary": "Finding a path that a whole robot can follow without hitting anything.",
+   "level": "advanced",
+   "prereqs": [
+    "a-star-search",
+    "robot-kinematics",
+    "graphs"
+   ],
+   "related": [
+    "slam",
+    "uninformed-search",
+    "pid-control"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "Motion planning searches the configuration space, in which each point is one complete setting of all the robot's joints or its pose. Obstacles become forbidden regions there. Sampling-based planners explore this space with random points and avoid building it explicitly.",
+   "why": "A grid over six joints is far too large to search. Random sampling finds paths in such spaces in practical time.",
+   "mental": "Moving a sofa through an apartment. You think in positions and turns of the sofa, and some of them simply do not fit.",
+   "points": [
+    "A round robot can be treated as a point if every obstacle is grown by the robot's radius.",
+    "A probabilistic roadmap samples many free points, connects near ones, and answers many queries with graph search.",
+    "An RRT grows a tree from the start, always toward a random sample, and suits single queries.",
+    "PRM and RRT are probabilistically complete: if a robust path exists, the chance of finding one approaches 1. A plain RRT path is usually not the shortest.",
+    "RRT* also rewires the tree, so its path cost approaches the optimum as samples are added.",
+    "The path is then smoothed and given speeds that the motors can follow."
+   ],
+   "steps": [
+    "The planner draws a random configuration",
+    "The tree finds its node nearest to that sample",
+    "The tree grows one small step toward it",
+    "The collision checker accepts or rejects the step",
+    "The tree reaches the goal region",
+    "The planner traces the path back and smooths it"
+   ],
+   "usage": [
+    "Arms that work around obstacles",
+    "Parking and drone flight"
+   ],
+   "mistakes": [
+    "Checking for collisions only at the ends of a step. A thin wall can lie between them.",
+    "Following a planned path blindly when people move around. Plan again as the map changes."
+   ],
+   "interview": [
+    {
+     "q": "Why are narrow passages hard for sampling planners?",
+     "a": "They fill a tiny part of the space, so random points rarely land in them. Sampling near obstacles helps.",
+     "level": "advanced"
+    },
+    {
+     "q": "When is A* on a grid a better choice?",
+     "a": "In two or three dimensions, where the grid is small. It finds the best path on that grid and detects when none exists.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Dividing each of 6 joints into 100 values gives 100⁶ = 10¹² cells. At a million checks per second, visiting all of them would take about 11.6 days. A round robot of radius 0.25 m in a corridor 0.8 m wide leaves its center a free strip of 0.8 − 0.5 = 0.3 m."
+    }
+   ]
+  },
+  {
+   "slug": "robot-perception",
+   "section": "robotics",
+   "title": "Robot Sensors and Perception",
+   "summary": "How robots measure the world and turn noisy signals into a usable picture.",
+   "level": "intermediate",
+   "prereqs": [
+    "sensors-actuators",
+    "random-variables"
+   ],
+   "related": [
+    "kalman-filter",
+    "slam",
+    "camera-geometry"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "Perception turns raw sensor readings into knowledge about the robot and its surroundings. Internal sensors, such as wheel encoders and gyroscopes, measure the robot itself. External sensors, such as cameras, lidar, and radar, measure the world around it.",
+   "why": "Every sensor is wrong in its own way. A robot that trusts a single one will sooner or later drive into glass or get lost.",
+   "mental": "Finding your way in a dark house. Your steps, your hands, and faint sounds each tell a little, and together they are enough.",
+   "points": [
+    "Lidar measures distance by the travel time of light: distance = c x t / 2. It is exact but has trouble with glass and heavy fog.",
+    "Cameras are cheap and show color and texture, but they give no direct distance and suffer in the dark.",
+    "Radar sees speed and works in rain and fog, but its picture is coarse.",
+    "Wheel encoders are smooth over short distances, but errors add up, so the position drifts.",
+    "Independent measurements are combined with weights of 1 / variance. The result is better than either one.",
+    "All sensors need calibration: their exact position on the robot and a shared clock."
+   ],
+   "steps": [
+    "Each sensor takes a reading with a time stamp",
+    "The readings are corrected with calibration data",
+    "They are moved into one shared frame",
+    "Outliers are removed",
+    "Each source is weighted by its reliability",
+    "The weighted values are combined",
+    "The robot updates its map and position"
+   ],
+   "usage": [
+    "Self-driving vehicles",
+    "Warehouse and cleaning robots"
+   ],
+   "mistakes": [
+    "Averaging a good and a bad sensor equally, which makes the good one worse.",
+    "Ignoring time stamps. A fast robot has moved between two readings."
+   ],
+   "interview": [
+    {
+     "q": "Why does a gyroscope drift?",
+     "a": "It measures turning speed. Adding a tiny constant error again and again gives a growing angle error.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use different kinds of sensors instead of two equal ones?",
+     "a": "Equal sensors fail in the same situation. Radar still works in fog that blinds both cameras.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Sonar says the wall is at 10.0 m with variance 4. Lidar says 12.0 m with variance 1. The weights are 1/4 = 0.25 and 1/1 = 1. The estimate is (0.25 x 10 + 1 x 12) / 1.25 = 11.6 m. The new variance is 1 / 1.25 = 0.8, smaller than that of the lidar alone."
+    }
+   ]
+  },
+  {
+   "slug": "path-following",
+   "section": "robotics",
+   "title": "Path Following and Mobile Robot Control",
+   "summary": "Steering a robot so that it stays on a planned path.",
+   "level": "intermediate",
+   "prereqs": [
+    "pid-control",
+    "motion-planning"
+   ],
+   "related": [
+    "robot-kinematics",
+    "robot-perception",
+    "slam"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "A planner gives a path, and a path follower turns it into wheel or steering commands many times per second. It measures how far the robot is from the path and chooses a turn that brings it back smoothly.",
+   "why": "Wheels slip, floors are uneven, and motors lag. Without constant correction, a perfect plan ends in a wall.",
+   "mental": "Riding a bicycle along a painted line. You look at a point a little ahead, not at your front wheel.",
+   "points": [
+    "Cross-track error is the sideways distance to the path. Heading error is the difference in direction.",
+    "A two-wheeled robot turns by speed difference: turn rate = (right - left) / wheel distance.",
+    "Pure pursuit aims at a point on the path a fixed look-ahead distance L away.",
+    "The curve needed is 2y / L^2, where y is the sideways offset of that point in the robot's frame.",
+    "A short look-ahead follows closely but may swing from side to side. A long one is smooth but cuts corners.",
+    "A car-like robot cannot move sideways or turn on the spot, so its path must respect a smallest turning radius."
+   ],
+   "steps": [
+    "The robot estimates its position and heading",
+    "It finds the nearest point on the path",
+    "It picks a target point a little ahead",
+    "It computes the curve to that point",
+    "The curve becomes wheel speeds",
+    "The robot moves for a short moment",
+    "New sensor data starts the next round"
+   ],
+   "usage": [
+    "Self-driving vehicles and tractors",
+    "Robots in warehouses"
+   ],
+   "mistakes": [
+    "Keeping the same look-ahead at all speeds. A faster robot needs to look farther ahead.",
+    "Asking for a sharper turn than the robot can make."
+   ],
+   "interview": [
+    {
+     "q": "Why slow down before a sharp curve?",
+     "a": "The sideways force grows with the square of the speed, so the wheels may slip.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does model predictive control add?",
+     "a": "It simulates several future steps, picks the best commands within the limits, applies the first, and repeats.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The look-ahead is 2 m, and the target point lies 0.5 m to the left. The curvature is 2 x 0.5 / 2^2 = 0.25 per meter, a circle with a radius of 4 m. For a car-like robot with 1.2 m between its axles, the steering angle is atan(1.2 x 0.25) = atan(0.3) = 16.7 degrees to the left."
+    }
+   ]
+  },
+  {
+   "slug": "robot-operating-system",
+   "section": "robotics",
+   "title": "The Robot Operating System (ROS)",
+   "summary": "A common framework that lets many small robot programs talk to each other.",
+   "level": "intermediate",
+   "prereqs": [
+    "processes",
+    "event-driven-architecture"
+   ],
+   "related": [
+    "robot-perception",
+    "path-following",
+    "slam"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "ROS is an open source set of libraries and tools for robot software. It is not an operating system in the usual sense, since it runs on top of one. A robot program is split into nodes, and the nodes exchange typed messages.",
+   "why": "A robot needs drivers, maps, planning, and control. With shared message formats, teams can reuse each other's parts instead of writing everything again.",
+   "mental": "A newsroom with bulletin boards. Reporters pin notes on a named board, and anyone who cares about that subject reads it.",
+   "points": [
+    "A topic is a named stream. Publishers and subscribers do not need to know each other.",
+    "A service is a short question with one answer. An action is a long task with progress reports and a way to cancel.",
+    "The transform system keeps track of where each part of the robot is relative to the others, over time.",
+    "ROS 2 nodes find each other without a central master and send data through DDS or similar middleware.",
+    "Quality-of-service settings choose between reliable delivery and speed. A lost camera frame matters less than a lost stop command.",
+    "Recorded messages, called bags, let you replay a real run on your desk."
+   ],
+   "steps": [
+    "The camera node publishes an image",
+    "The detector node receives it",
+    "It publishes the position of an obstacle",
+    "The planner combines this with the map",
+    "It publishes a new path",
+    "The controller turns the path into speeds",
+    "The motor driver moves the wheels"
+   ],
+   "usage": [
+    "Research and service robots",
+    "Prototypes of autonomous vehicles"
+   ],
+   "mistakes": [
+    "Using a service for a task that takes a minute. The caller waits with no progress and no clean way to cancel. Use an action.",
+    "Mixing reference frames, such as treating a position from the camera frame as if it were in the map frame."
+   ],
+   "interview": [
+    {
+     "q": "Why split a robot into many nodes?",
+     "a": "One can crash and restart alone, run on another machine, or be replaced by a simulator.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can ROS promise hard real-time control?",
+     "a": "Not by itself. Fast safety loops usually run on a microcontroller or a real-time system beneath it.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A mobile robot has a camera at 30 frames per second with images of 640 x 480 x 3 bytes. Each image has 921,600 bytes, so the topic carries about 27.6 MB per second. Two subscribers on another computer would double that on the network. Sending compressed images, or running the detector on the robot, keeps the link free for control messages."
+    }
+   ]
+  },
+  {
+   "slug": "robot-grasping",
+   "section": "robotics",
+   "title": "Manipulation and Grasping",
+   "summary": "Picking up objects by choosing contact points and forces that hold them firmly.",
+   "level": "advanced",
+   "prereqs": [
+    "robot-kinematics",
+    "motion-planning"
+   ],
+   "related": [
+    "robot-perception",
+    "pose-estimation",
+    "path-following"
+   ],
+   "tags": [
+    "core-concept",
+    "robotics"
+   ],
+   "what": "Manipulation is changing the world with a robot arm: reaching, grasping, moving, and placing. A grasp is a set of contacts between gripper and object. A good grasp resists gravity and bumps without crushing the object.",
+   "why": "Factories already handle identical parts in fixed places. Mixed objects in homes and warehouses are much harder and are the key to useful helper robots.",
+   "mental": "Picking up a wet bar of soap. Squeeze too little and it falls. Squeeze in the wrong place and it shoots away.",
+   "points": [
+    "Friction lets a contact push sideways up to mu x N, where N is the pressing force and mu is the friction coefficient.",
+    "The allowed force directions form a cone with half angle atan(mu) around the contact normal.",
+    "Two opposing fingers hold well if the line between them lies inside both friction cones. This is an antipodal grasp.",
+    "Force closure means the contacts can resist a push or twist from any direction.",
+    "The arm must also reach the grasp, avoid collisions, and stay away from singular poses, where it loses a direction of motion.",
+    "Learned systems score many possible grasps from a depth image and try the best one."
+   ],
+   "steps": [
+    "The camera captures the object",
+    "The system finds its shape or position",
+    "It proposes many possible grasps",
+    "It scores stability and reach",
+    "The arm plans a path above the object",
+    "It moves down and closes the gripper",
+    "Force sensors confirm the hold",
+    "The arm lifts and places the object"
+   ],
+   "usage": [
+    "Order picking in warehouses",
+    "Assembly in factories"
+   ],
+   "mistakes": [
+    "Ignoring the speed of the arm. Fast upward motion adds to the weight the fingers must hold.",
+    "Grasping far from the center of mass, so the object swings."
+   ],
+   "interview": [
+    {
+     "q": "Why are suction cups so common in warehouses?",
+     "a": "They need only one flat, airtight spot and no space beside the object for fingers.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does force control add?",
+     "a": "The robot reacts to contact, so it can insert a plug or wipe a table without knowing positions exactly.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A gripper with two fingers holds a 2 kg box, and mu is 0.5. The weight is 2 x 9.8 = 19.6 N. Both fingers together can hold 2 x 0.5 x N, which equals N. So each finger must press with at least 19.6 N. With a safety factor of 2 the command is about 39 N. The friction cone has a half angle of atan(0.5) = 26.6 degrees."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "robot-kinematics",
+   "type": "number",
+   "q": "A flat arm has links of 2 m and 1 m. The first joint is at 0° and the second at 90°. How far is the hand from the base, in meters?",
+   "answer": [
+    2.231068,
+    2.241068
+   ],
+   "solution": "The elbow is at (2, 0), and the second link points straight up, so the hand is at (2, 1). The distance is √5 ≈ 2.236 m."
+  },
+  {
+   "topic": "robot-kinematics",
+   "type": "one",
+   "q": "A flat arm has links of 0.5 m and 0.3 m and free joints. Which distance from the base can it not reach?",
+   "options": [
+    "0.5 m",
+    "0.1 m",
+    "0.8 m",
+    "0.2 m"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The reachable distances run from |0.5 − 0.3| = 0.2 m to 0.5 + 0.3 = 0.8 m. A point at 0.1 m is too close."
+  },
+  {
+   "topic": "pid-control",
+   "type": "number",
+   "q": "A controller has K_p = 4, K_i = 2, and K_d = 0.5. The error is 1.5, its integral is 0.8, and its rate of change is −2 per second. What is the output?",
+   "answer": [
+    6.599,
+    6.601
+   ],
+   "solution": "The output is 4 × 1.5 + 2 × 0.8 + 0.5 × (−2) = 6 + 1.6 − 1 = 6.6."
+  },
+  {
+   "topic": "pid-control",
+   "type": "one",
+   "q": "An arm holds a weight under proportional control and settles slightly below the target. Which change removes this steady error?",
+   "options": [
+    "Add an integral term",
+    "Add a derivative term",
+    "Filter the sensor signal",
+    "Halve the proportional gain"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The integral keeps growing while any error remains, until it supplies the constant force needed. The derivative term is zero when nothing moves. A lower gain makes the error larger."
+  },
+  {
+   "topic": "kalman-filter",
+   "type": "number",
+   "q": "A filter predicts 20 with variance 9. A sensor with variance 3 reads 24. What is the updated estimate?",
+   "answer": [
+    22.999,
+    23.001
+   ],
+   "solution": "The gain is 9 ÷ (9 + 3) = 0.75. The estimate is 20 + 0.75 × (24 − 20) = 23, closer to the more certain sensor."
+  },
+  {
+   "topic": "kalman-filter",
+   "type": "many",
+   "q": "A sensor becomes much noisier, and the filter is told so by a larger R. What happens in the one-dimensional update?",
+   "options": [
+    "The innovation z − x is always zero",
+    "The variance after the update becomes larger than before the update",
+    "The gain becomes smaller",
+    "The estimate stays closer to the prediction"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "K = P ÷ (P + R) falls when R grows, so the measurement has less influence. An update still never raises the variance, since 1 − K is at most 1. The innovation depends on the reading itself."
+  },
+  {
+   "topic": "slam",
+   "type": "number",
+   "q": "A grid cell starts at probability 0.5. Two independent readings each say that it is blocked with probability 0.8. What is its probability of being blocked after both?",
+   "answer": [
+    0.939176,
+    0.943176
+   ],
+   "solution": "Each reading multiplies the odds by 0.8 ÷ 0.2 = 4. From odds of 1, two readings give 16. The probability is 16 ÷ 17 ≈ 0.941."
+  },
+  {
+   "topic": "slam",
+   "type": "one",
+   "q": "A robot has driven a long loop and recognizes the place where it started. What is the main benefit?",
+   "options": [
+    "The motors become more accurate",
+    "All moving objects disappear from the map",
+    "The robot no longer needs its sensors",
+    "The error built up along the whole loop can be corrected"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Loop closure adds a strong link between a late and an early pose. The optimizer spreads the correction over all poses in between, so earlier parts of the map improve too."
+  },
+  {
+   "topic": "motion-planning",
+   "type": "number",
+   "q": "A robot arm has 4 joints, and each is divided into 50 values. How many cells does a full grid over the configuration space have?",
+   "answer": [
+    6250000,
+    6250000
+   ],
+   "solution": "Each joint multiplies the number of cells: 50⁴ = 6,250,000. With 6 joints it would be more than 15 billion, which is why sampling is preferred."
+  },
+  {
+   "topic": "motion-planning",
+   "type": "many",
+   "q": "Which statements about a plain RRT are correct?",
+   "options": [
+    "If a path with some free room around it exists, the chance of finding one approaches 1 with more samples",
+    "Its first path is guaranteed to be the shortest",
+    "It reports with certainty after a fixed number of samples that no path exists",
+    "It grows its tree toward random samples in the configuration space"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "RRT is probabilistically complete but not optimal. RRT* rewires the tree to approach the best cost. Failure after many samples suggests that no path exists but does not prove it."
+  },
+  {
+   "topic": "robot-perception",
+   "type": "number",
+   "q": "A lidar pulse returns after 40 ns. Light travels 0.3 m per ns. How many meters away is the object?",
+   "answer": [
+    5.999,
+    6.001
+   ],
+   "solution": "The light travels 0.3 x 40 = 12 m there and back, so the object is 6 m away."
+  },
+  {
+   "topic": "robot-perception",
+   "type": "number",
+   "q": "Two independent sensors have variances 2 and 2. What is the variance after combining them optimally?",
+   "answer": [
+    0.999,
+    1.001
+   ],
+   "solution": "The weights add to 1/2 + 1/2 = 1, and the new variance is 1 / 1 = 1."
+  },
+  {
+   "topic": "path-following",
+   "type": "number",
+   "q": "A robot has wheels 0.5 m apart. The left wheel moves at 0.8 m/s and the right at 1.0 m/s. What is the turn rate in radians per second?",
+   "answer": [
+    0.399,
+    0.401
+   ],
+   "solution": "(1.0 - 0.8) / 0.5 = 0.4 radians per second, to the left."
+  },
+  {
+   "topic": "path-following",
+   "type": "one",
+   "q": "A robot swings left and right around its path. Which change to pure pursuit helps?",
+   "options": [
+    "A longer look-ahead distance",
+    "A shorter look-ahead distance",
+    "A higher speed",
+    "A narrower robot"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Aiming farther ahead gives gentler corrections. A short look-ahead reacts too strongly to small errors."
+  },
+  {
+   "topic": "robot-operating-system",
+   "type": "one",
+   "q": "A robot arm needs 20 seconds to reach a place, and the user wants progress and a cancel button. What fits best?",
+   "options": [
+    "A topic",
+    "An action",
+    "A service",
+    "A parameter"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Actions are made for long tasks: they accept a goal, send feedback, and can be canceled."
+  },
+  {
+   "topic": "robot-operating-system",
+   "type": "number",
+   "q": "A laser scanner publishes 20 messages per second of 6000 bytes each. How many kilobytes per second is that, with 1 kB = 1000 bytes?",
+   "answer": [
+    120,
+    120
+   ],
+   "solution": "20 x 6000 = 120,000 bytes per second, which is 120 kB."
+  },
+  {
+   "topic": "robot-grasping",
+   "type": "number",
+   "q": "Two fingers hold a 1 kg object. mu is 0.4 and g is 9.8 m/s^2. What is the smallest pressing force per finger in newtons?",
+   "answer": [
+    12.24,
+    12.26
+   ],
+   "solution": "2 x 0.4 x N must be at least 9.8, so N is at least 9.8 / 0.8 = 12.25 N."
+  },
+  {
+   "topic": "robot-grasping",
+   "type": "one",
+   "q": "What does force closure mean?",
+   "options": [
+    "The gripper is fully closed",
+    "The object is completely covered",
+    "The grasp can resist a push or twist from any direction",
+    "The motors are locked"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "With force closure, suitable contact forces can balance any outside force or torque."
+  }
+ ],
+ "links": {
+  "robot-kinematics": [
+   {
+    "title": "Robot kinematics",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Robot_kinematics"
+   },
+   {
+    "title": "Basic Pick and Place",
+    "site": "MIT Robotic Manipulation",
+    "url": "https://manipulation.csail.mit.edu/pick.html"
+   }
+  ],
+  "pid-control": [
+   {
+    "title": "PID controller",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/PID_controller"
+   },
+   {
+    "title": "Introduction to PID",
+    "site": "WPILib docs",
+    "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html"
+   }
+  ],
+  "kalman-filter": [
+   {
+    "title": "Kalman filter",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kalman_filter"
+   },
+   {
+    "title": "How a Kalman filter works, in pictures",
+    "site": "Bzarg",
+    "url": "https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/"
+   }
+  ],
+  "slam": [
+   {
+    "title": "Simultaneous localization and mapping",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping"
+   }
+  ],
+  "motion-planning": [
+   {
+    "title": "Motion planning",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Motion_planning"
+   },
+   {
+    "title": "Sampling-Based Motion Planning",
+    "site": "Planning Algorithms",
+    "url": "https://lavalle.pl/planning/ch5.pdf"
+   },
+   {
+    "title": "The Configuration Space",
+    "site": "Planning Algorithms",
+    "url": "https://lavalle.pl/planning/ch4.pdf"
+   }
+  ]
+ }
+}

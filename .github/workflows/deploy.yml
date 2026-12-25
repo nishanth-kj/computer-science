@@ -68,17 +68,21 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
+      # Optional settings, such as ADSENSE_PUBLISHER_ID, are repository variables. See docs/deployment.md.
+      - name: Read optional settings
+        env:
+          SETTINGS: ${{ toJSON(vars) }}
+        run: |
+          jq -r 'to_entries[]
+            | select(.key | test("^(GA_|ADSENSE_|GOOGLE_SITE_|BING_SITE_)|_URL$"))
+            | "\(.key)=\(.value | gsub("[\r\n]"; ""))"' <<< "$SETTINGS" >> "$GITHUB_ENV"
+
       - name: Build for Pages
         env:
           SITE_ORIGIN: ${{ steps.pages.outputs.base_url }}
           BASE_HREF: ${{ steps.pages.outputs.base_path }}/
-          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
-          ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
-          ADSENSE_IN_ARTICLE_SLOT: ${{ vars.ADSENSE_IN_ARTICLE_SLOT }}
-          SUPPORT_URL: ${{ vars.SUPPORT_URL }}
-          DIGITAL_PRODUCTS_URL: ${{ vars.DIGITAL_PRODUCTS_URL }}
-          NEWSLETTER_URL: ${{ vars.NEWSLETTER_URL }}
         run: |
+          npm run catalog
           node scripts/generate-sitemap.mjs
           npx ng build --base-href "$BASE_HREF"
           node scripts/configure-site.mjs

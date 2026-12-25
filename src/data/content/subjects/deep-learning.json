@@ -1,0 +1,1492 @@
+{
+ "lessons": [
+  {
+   "slug": "optimizers",
+   "section": "deep-learning",
+   "title": "Optimizers: Momentum, Adam, and Learning Rate Schedules",
+   "summary": "Smarter ways to step downhill when the slope is noisy and uneven.",
+   "level": "intermediate",
+   "prereqs": [
+    "gradient-descent",
+    "backpropagation"
+   ],
+   "related": [
+    "residual-networks",
+    "batch-normalization"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "An optimizer turns gradients into weight updates. Plain gradient descent uses only the current slope. Momentum also remembers past slopes, and Adam gives every weight its own step size based on how large its gradients have been.",
+   "why": "The same network can train in an hour or not at all, depending on how its steps are chosen. The learning rate is usually the first setting worth tuning.",
+   "mental": "A heavy ball rolling down a rough valley. Small bumps barely turn it, and a long slope makes it faster.",
+   "points": [
+    "Momentum: v ← βv + g, then w ← w − ηv. With a constant gradient, the step grows toward 1 ÷ (1 − β) times the plain one.",
+    "Adam keeps two running averages: m for the gradient and v for its square. The update is w ← w − η × m̂ ÷ (√v̂ + ε).",
+    "Both averages start at zero, so Adam divides them by 1 − β₁ᵗ and 1 − β₂ᵗ to correct the early steps. This is what the hats mean.",
+    "Common Adam settings are β₁ = 0.9, β₂ = 0.999, and η = 0.001, but η still needs tuning.",
+    "A schedule changes η during training. A short warmup raises it from near zero, and then a cosine or step decay lowers it.",
+    "AdamW applies weight decay directly to the weights and keeps it out of the gradient averages."
+   ],
+   "steps": [
+    "Backpropagation delivers the gradient for each weight",
+    "The optimizer blends it into a running average of past gradients",
+    "A second average tracks how large the squared gradients are",
+    "Adam divides the first average by the root of the second",
+    "The schedule supplies the learning rate for this step",
+    "Each weight moves by its own scaled amount"
+   ],
+   "usage": [
+    "Training language and vision models",
+    "Fitting any model that has gradients but no formula for its best weights"
+   ],
+   "mistakes": [
+    "Comparing two optimizers at one shared learning rate. Each needs its own tuning.",
+    "Decaying the learning rate so early that training stalls far from a good solution."
+   ],
+   "interview": [
+    {
+     "q": "Why does Adam need bias correction?",
+     "a": "Its averages start at zero, so the first values are far too small. Dividing by 1 − βᵗ removes that bias, and the effect fades as t grows.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use warmup?",
+     "a": "Early gradients are erratic and Adam's averages are unreliable. Small first steps keep the weights from jumping to a bad region.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When might plain momentum be preferred to Adam?",
+     "a": "On some tasks, such as image classification with convolutional networks, tuned momentum can generalize as well or better, and it stores one average per weight, not two.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The first gradient of a weight is g = 4. Adam gets m = 0.1 × 4 = 0.4 and v = 0.001 × 16 = 0.016. The corrections give m̂ = 0.4 ÷ 0.1 = 4 and v̂ = 0.016 ÷ 0.001 = 16. The step is η × 4 ÷ √16 = η. A gradient of 400 would give the same first step, because Adam cares about direction and consistency more than raw size."
+    }
+   ]
+  },
+  {
+   "slug": "dropout",
+   "section": "deep-learning",
+   "title": "Dropout and Weight Initialization",
+   "summary": "Starting weights at a sensible size, and switching units off at random so none is indispensable.",
+   "level": "intermediate",
+   "prereqs": [
+    "neural-networks",
+    "overfitting"
+   ],
+   "related": [
+    "batch-normalization",
+    "optimizers"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "Initialization chooses the random starting weights so that signals neither fade nor blow up as they cross the layers. Dropout is a regularizer that sets each unit to zero with probability p during training, so the network cannot lean on any single unit.",
+   "why": "A deep network with a poor start may never learn, and a large one with a good start may simply memorize. These two small choices address both dangers.",
+   "mental": "A sports team that trains with random players missing. Everyone learns to cover, so no star is irreplaceable on match day.",
+   "points": [
+    "For a layer with n inputs, He initialization uses a weight variance of 2 ÷ n and suits ReLU. Xavier uses 2 ÷ (inputs + outputs) and suits tanh.",
+    "Weights must be random. Identical units would receive identical gradients and stay identical.",
+    "Inverted dropout divides the surviving outputs by 1 − p during training, so the expected signal is unchanged.",
+    "At prediction time dropout is switched off and every unit takes part.",
+    "Each training step uses a different thinned network. The full network then acts roughly like an average of them."
+   ],
+   "steps": [
+    "Initialization gives every weight a small random value",
+    "A training batch enters the layer",
+    "Dropout zeroes a random share of the outputs",
+    "The layer scales up the outputs that survive",
+    "Backpropagation updates only the paths that were active",
+    "At prediction time the whole layer works together"
+   ],
+   "usage": [
+    "Regularizing large fully connected and transformer layers",
+    "Estimating uncertainty by sampling several masks"
+   ],
+   "mistakes": [
+    "Leaving dropout on when making predictions, so the same input gives different answers.",
+    "Setting every weight to zero at the start, which stops hidden units from becoming different."
+   ],
+   "interview": [
+    {
+     "q": "Why divide by 1 − p?",
+     "a": "Only that fraction of units survives on average. Scaling restores the expected input to the next layer, so nothing needs to change at prediction time.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What happens if initial weights are too large in a deep network?",
+     "a": "Outputs and gradients can grow layer by layer until they overflow, or saturate activations such as tanh so that little gradient passes.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Where is dropout less useful?",
+     "a": "When the model is underfitting, or when data is so plentiful that overfitting is not the problem.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A layer outputs 2, 4, 6, 8 and dropout uses p = 0.5. The mask keeps the first and last units. They are divided by 0.5, which gives 4, 0, 0, 16. The original sum is 20, and so is this one. Other masks give other sums, but the average over all masks is 20."
+    }
+   ]
+  },
+  {
+   "slug": "batch-normalization",
+   "section": "deep-learning",
+   "title": "Batch and Layer Normalization",
+   "summary": "Rescaling the numbers inside a network so that each layer receives inputs of a steady size.",
+   "level": "intermediate",
+   "prereqs": [
+    "neural-networks",
+    "statistics"
+   ],
+   "related": [
+    "residual-networks",
+    "optimizers",
+    "recurrent-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "Normalization layers subtract a mean and divide by a standard deviation, then apply a learned scale γ and shift β. Batch normalization computes these statistics per feature across the examples in a batch. Layer normalization computes them across the features of one example.",
+   "why": "Without it, small changes in early layers shift the inputs of all later ones, and training needs tiny steps. With it, deeper networks and higher learning rates become practical.",
+   "mental": "A sound engineer between two musicians, who keeps the volume level so that each can hear the other clearly.",
+   "points": [
+    "Formula: y = γ × (x − μ) ÷ √(σ² + ε) + β. The small ε avoids division by zero.",
+    "γ and β let the network undo the normalization if that helps.",
+    "Batch normalization uses batch statistics in training and stored running averages in prediction, so the two modes behave differently.",
+    "Layer normalization does not depend on the batch and works the same way in both modes. Transformers use it or a close relative.",
+    "Batch normalization becomes noisy with very small batches."
+   ],
+   "steps": [
+    "A batch of activations reaches the normalization layer",
+    "The layer measures the mean and spread of each feature",
+    "It subtracts the mean and divides by the spread",
+    "A learned scale and shift adjust the result",
+    "Running averages record the statistics for later use",
+    "At prediction time the layer uses those stored values"
+   ],
+   "usage": [
+    "Convolutional image networks",
+    "Transformer blocks, as layer normalization"
+   ],
+   "mistakes": [
+    "Forgetting to switch the model to evaluation mode, so predictions depend on the other items in the batch.",
+    "Using batch normalization with batches of one or two examples."
+   ],
+   "interview": [
+    {
+     "q": "Why are γ and β needed?",
+     "a": "Forcing mean 0 and variance 1 could limit what a layer can express. The learned values restore that freedom while keeping training stable.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why do language models prefer layer normalization?",
+     "a": "Sequences vary in length and generation may process one item at a time. Statistics from a single example avoid any dependence on the batch.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One feature has the values 2, 4, 6, 8 in a batch. The mean is 5 and the variance is (9 + 1 + 1 + 9) ÷ 4 = 5, so the standard deviation is about 2.236. The normalized values are −1.34, −0.45, 0.45, 1.34. With γ = 2 and β = 1 they become −1.68, 0.11, 1.89, 3.68."
+    }
+   ]
+  },
+  {
+   "slug": "residual-networks",
+   "section": "deep-learning",
+   "title": "Residual Networks and Skip Connections",
+   "summary": "Letting each block add a small correction to its input, so that very deep networks can learn.",
+   "level": "intermediate",
+   "prereqs": [
+    "convolutional-networks",
+    "backpropagation"
+   ],
+   "related": [
+    "batch-normalization",
+    "vision-transformers"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "A residual block outputs y = x + F(x), where F is a few layers and x travels around them on a skip connection. The block learns only the change that is needed, not the whole mapping.",
+   "why": "Plain networks can get worse on the training data itself when more layers are added. Skip connections removed that barrier and made networks of a hundred layers and more trainable.",
+   "mental": "Editing a draft with margin notes. If a page is already fine, you write nothing and the page passes through unchanged.",
+   "points": [
+    "To act as the identity, a block only has to push F toward zero. That is easier than learning x → x from scratch.",
+    "The slope of the block is 1 + F′(x), so gradients have a direct route back even when F′ is small.",
+    "If F changes the size of x, a 1 × 1 convolution on the skip path makes the shapes match.",
+    "Bottleneck blocks shrink the channels, convolve, and expand again to save computation.",
+    "Transformers place a skip connection around both attention and the feed-forward layers."
+   ],
+   "steps": [
+    "The input reaches a fork before the block",
+    "One copy passes through the weighted layers",
+    "The other copy takes the skip connection untouched",
+    "The block adds the two together",
+    "Backward, the addition sends the gradient along both routes",
+    "Early layers still receive a clear signal"
+   ],
+   "usage": [
+    "Backbones for detection and segmentation",
+    "Every modern transformer"
+   ],
+   "mistakes": [
+    "Thinking the failure of deep plain networks is only overfitting. Their training error is higher too.",
+    "Adding tensors of different shapes on the skip path without a projection."
+   ],
+   "interview": [
+    {
+     "q": "What is the degradation problem?",
+     "a": "Beyond some depth, a plain network has higher training error than a shallower one, although it could in principle copy the shallow one and leave the extra layers as the identity.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Do skip connections add parameters?",
+     "a": "An identity skip adds none. A 1 × 1 projection adds some, so it is used only where shapes change.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take 10 layers in a chain with one number each. If every plain layer has slope 0.5, the gradient at the start is 0.5¹⁰ ≈ 0.001 of that at the end. If every residual block has F′ = 0.05, each slope is 1.05, and the product is 1.05¹⁰ ≈ 1.63. The signal survives."
+    }
+   ]
+  },
+  {
+   "slug": "recurrent-networks",
+   "section": "deep-learning",
+   "title": "Recurrent Networks, LSTM, and GRU",
+   "summary": "Reading a sequence one step at a time while carrying a memory forward.",
+   "level": "intermediate",
+   "prereqs": [
+    "neural-networks",
+    "backpropagation"
+   ],
+   "related": [
+    "transformers",
+    "ngram-models",
+    "machine-translation"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "A recurrent network updates a hidden state at each step from the current input and the previous state, using the same weights every time. LSTM and GRU cells add gates that decide what to keep, what to forget, and what to output.",
+   "why": "Text, sound, and sensor data arrive in order and vary in length. A recurrent network handles any length with a fixed set of weights and a fixed amount of memory.",
+   "mental": "Reading a novel with one index card. After each page you may rewrite the card, and the card is all you carry forward.",
+   "points": [
+    "Basic update: hₜ = tanh(W hₜ₋₁ + U xₜ + b).",
+    "Backpropagation through time unrolls the loop. The gradient is a product of many similar factors, so it tends to vanish or explode.",
+    "An LSTM keeps a separate cell state c. Its update cₜ = f × cₜ₋₁ + i × c̃ is mostly addition, which helps gradients last.",
+    "A GRU merges the gates into two and has no separate cell state, so it has fewer weights.",
+    "Clipping the gradient to a maximum length controls explosion, but not vanishing.",
+    "Steps must run in order, so training is hard to parallelize. That is a main reason transformers replaced recurrence in many tasks."
+   ],
+   "steps": [
+    "The network starts with an empty hidden state",
+    "The next item of the sequence arrives",
+    "The forget gate decides which old memory to keep",
+    "The input gate decides which new information to store",
+    "The output gate shows part of the memory to the next layer",
+    "The updated state travels on to the next item"
+   ],
+   "usage": [
+    "Speech and handwriting recognition on small devices",
+    "Sensor streams and forecasting"
+   ],
+   "mistakes": [
+    "Shuffling the time steps of a sequence. Order is the information.",
+    "Using a bidirectional network for live prediction, where the future is not available yet."
+   ],
+   "interview": [
+    {
+     "q": "How many weights does an LSTM have compared with a basic recurrent layer?",
+     "a": "Four times as many for the same sizes, because it has three gates and one candidate, each with its own weights.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does a forget gate of 1 with an input gate of 0 do?",
+     "a": "It copies the cell state unchanged, so information can cross many steps.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does gradient clipping fix vanishing gradients?",
+     "a": "No. It only shrinks gradients that are too large. Gates and skip-like paths help with vanishing.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The gradient over 50 steps is multiplied by about the same factor each time. With 0.9 it becomes 0.9⁵⁰ ≈ 0.005, so step 1 hardly learns from step 50. With 1.1 it becomes 1.1⁵⁰ ≈ 117, and the update explodes. An LSTM whose forget gate is 0.99 keeps 0.99⁵⁰ ≈ 0.61 of its cell state."
+    }
+   ]
+  },
+  {
+   "slug": "autoencoders",
+   "section": "deep-learning",
+   "title": "Autoencoders and Variational Autoencoders",
+   "summary": "Squeezing data through a narrow code and rebuilding it, to learn what matters.",
+   "level": "advanced",
+   "prereqs": [
+    "neural-networks",
+    "dimensionality-reduction"
+   ],
+   "related": [
+    "diffusion-models",
+    "generative-adversarial-networks",
+    "anomaly-detection"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "An autoencoder has an encoder that compresses an input into a short code and a decoder that rebuilds the input from it. A variational autoencoder makes the code a probability distribution, so new samples can be drawn and decoded.",
+   "why": "It learns useful features without labels. The variational form also gives a smooth space of codes in which nearby points decode to similar things.",
+   "mental": "Describing a face to a sketch artist by phone in ten words. You soon learn which ten words matter.",
+   "points": [
+    "The loss compares the output with the input, so no labels are needed.",
+    "With linear layers and squared error, the best autoencoder spans the same subspace as principal component analysis.",
+    "A denoising autoencoder receives a damaged input and must rebuild the clean one.",
+    "A VAE encoder outputs a mean μ and a spread σ. Its loss is reconstruction error plus a KL term that pulls the codes toward a standard normal distribution.",
+    "Reparameterization writes z = μ + σ × ε with random ε, so gradients can pass through μ and σ."
+   ],
+   "steps": [
+    "The encoder reads the input and outputs a mean and a spread",
+    "Random noise is scaled by the spread and added to the mean",
+    "The decoder turns this code into a rebuilt input",
+    "The reconstruction loss measures what was lost",
+    "The KL term pulls the code toward a standard normal",
+    "To create something new, the decoder receives a random code"
+   ],
+   "usage": [
+    "Finding unusual machine readings by their high rebuilding error",
+    "Compressing images before a diffusion model works on them"
+   ],
+   "mistakes": [
+    "Making the code as large as the input, so that the network can copy without learning anything.",
+    "Sampling random codes from a plain autoencoder. Its code space has gaps that decode to nonsense."
+   ],
+   "interview": [
+    {
+     "q": "Why not sample z directly inside the network?",
+     "a": "Gradients cannot pass through a random draw. Moving the randomness into ε leaves a simple differentiable formula in μ and σ.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why are VAE images often blurry?",
+     "a": "Common reconstruction losses reward an average of the plausible outputs, and an average of sharp images is soft.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "For one code dimension, the KL term is ½ × (μ² + σ² − 1 − ln σ²). With μ = 0 and σ = 1 it is 0. With μ = 1 and σ = 1 it is ½ × 1 = 0.5. With noise ε = −0.4, the code for μ = 1 and σ = 0.5 is 1 − 0.2 = 0.8."
+    }
+   ]
+  },
+  {
+   "slug": "generative-adversarial-networks",
+   "section": "deep-learning",
+   "title": "Generative Adversarial Networks",
+   "summary": "A forger and a detective train against each other until the forgeries pass.",
+   "level": "advanced",
+   "prereqs": [
+    "neural-networks",
+    "backpropagation"
+   ],
+   "related": [
+    "autoencoders",
+    "diffusion-models"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "A generative adversarial network trains two models together. The generator turns random noise into samples, and the discriminator estimates whether a sample is real or generated. Each improves by exploiting the weaknesses of the other.",
+   "why": "Writing a formula for \"looks like a real photo\" is hopeless. Here a second network learns that judgment, and one pass of the generator then makes a sample.",
+   "mental": "A counterfeiter and a bank clerk. Better fakes make the clerk sharper, and a sharper clerk makes the fakes better.",
+   "points": [
+    "The game is min over G, max over D of E[log D(x)] + E[log(1 − D(G(z)))].",
+    "For a fixed generator, the best discriminator is D(x) = p_data(x) ÷ (p_data(x) + p_gen(x)).",
+    "If the generator matches the data exactly, the best discriminator can only answer 0.5.",
+    "In practice the generator maximizes log D(G(z)), which gives stronger gradients early in training.",
+    "Mode collapse means the generator makes only a few kinds of output that happen to fool the discriminator."
+   ],
+   "steps": [
+    "Random noise enters the generator",
+    "The generator turns it into a fake sample",
+    "The discriminator scores real and fake samples",
+    "The discriminator learns from its wrong calls",
+    "The generator learns which changes raise its score",
+    "The two take turns until fakes and real samples look alike"
+   ],
+   "usage": [
+    "Raising image resolution",
+    "Translating images between styles"
+   ],
+   "mistakes": [
+    "Reading the generator loss as a measure of quality. It depends on how strong the discriminator is at that moment.",
+    "Training one network far ahead of the other, so the weaker one gets no useful signal."
+   ],
+   "interview": [
+    {
+     "q": "What is mode collapse?",
+     "a": "The generator covers only part of the variety in the data, for example one style of face. Each sample may look fine, but the set lacks diversity.",
+     "level": "advanced"
+    },
+    {
+     "q": "How do GANs compare with diffusion models?",
+     "a": "A GAN samples in one pass, so it is fast, but training is unstable. Diffusion trains more steadily and usually covers the data better, but needs many steps to sample.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "At some image x, the real density is 0.3 and the generator's density is 0.1. The best discriminator says 0.3 ÷ 0.4 = 0.75, so x looks more real than fake. The generator gains by making such images more often. When both densities are 0.3, the answer is 0.5 and the detective is guessing."
+    }
+   ]
+  },
+  {
+   "slug": "diffusion-models",
+   "section": "deep-learning",
+   "title": "Diffusion Models",
+   "summary": "Learning to remove a little noise, then starting from pure noise and repeating.",
+   "level": "advanced",
+   "prereqs": [
+    "neural-networks",
+    "probability-distributions",
+    "autoencoders"
+   ],
+   "related": [
+    "generative-adversarial-networks",
+    "vision-transformers"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "A diffusion model defines a forward process that gradually adds Gaussian noise to data until nothing is left. A network learns to undo it, usually by predicting the noise that was added. New samples come from running the reverse process from random noise.",
+   "why": "Making an image in one step is hard. Removing a little noise is an ordinary prediction problem with a simple loss, and it trains steadily.",
+   "mental": "A sculptor facing a rough block. Each pass removes a little of what does not belong, and a figure slowly appears.",
+   "points": [
+    "Any noise level can be reached in one jump: xₜ = √ᾱₜ × x₀ + √(1 − ᾱₜ) × ε, where ᾱₜ falls from about 1 to about 0.",
+    "The usual loss is the squared error between the true noise ε and the predicted noise.",
+    "The original recipe uses 1,000 steps. Better samplers use far fewer.",
+    "Latent diffusion works on the compressed code of an autoencoder, which is much cheaper than working on pixels.",
+    "Text guidance compares the prediction with and without the prompt, then exaggerates the difference."
+   ],
+   "steps": [
+    "Training picks a clean image and a random noise level",
+    "The forward process mixes noise into the image",
+    "The network guesses which noise was added",
+    "The loss compares the guess with the true noise",
+    "To generate, the sampler starts from pure noise",
+    "The network removes a little noise at each step until an image remains"
+   ],
+   "usage": [
+    "Making images from text",
+    "Audio, video, and molecule design"
+   ],
+   "mistakes": [
+    "Believing training must run every noise step in order. Each training example uses one random step.",
+    "Raising the guidance strength without limit. Images match the prompt more closely but lose variety and look unnatural."
+   ],
+   "interview": [
+    {
+     "q": "Why is sampling slow?",
+     "a": "The network runs once or more per denoising step, and good images need several steps. A GAN needs one pass.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why predict the noise and not the clean image?",
+     "a": "The two are equivalent by the mixing formula, but noise prediction gives a simple target of constant size, which worked well in practice.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let x₀ = 2, ᾱ = 0.64, and ε = −0.5. The noisy value is 0.8 × 2 + 0.6 × (−0.5) = 1.3. If the network predicts ε = −0.5 exactly, we recover (1.3 + 0.3) ÷ 0.8 = 2. If it predicts −0.4, we get (1.3 + 0.24) ÷ 0.8 = 1.925, which is close but not perfect."
+    }
+   ]
+  },
+  {
+   "slug": "activation-functions",
+   "section": "deep-learning",
+   "title": "Activation Functions",
+   "summary": "The small nonlinear step after each neuron that lets a network learn curved patterns.",
+   "level": "intermediate",
+   "prereqs": [
+    "neural-networks",
+    "derivatives"
+   ],
+   "related": [
+    "loss-functions",
+    "dropout",
+    "residual-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "An activation function is applied to the output of each neuron. Without it, stacked layers collapse into one linear layer, however many there are. The shape of the function also decides how well learning signals travel back through the network.",
+   "why": "The choice can decide whether a deep network trains at all. Older functions made signals fade to nothing in the early layers.",
+   "mental": "A row of valves in a pipe. If each valve lets only a quarter of the pressure back, ten valves let almost nothing through.",
+   "points": [
+    "Sigmoid gives 0 to 1, and its slope is at most 0.25. Tanh gives -1 to 1, and its slope is at most 1.",
+    "ReLU is max(0, x). It is cheap, and its slope is 1 for positive inputs, so signals do not shrink there.",
+    "A ReLU neuron that always gets negative input has slope 0 and stops learning. This is called a dead neuron.",
+    "Leaky ReLU keeps a small slope for negative input. GELU and SiLU are smooth relatives used in many large models.",
+    "Use sigmoid for an output that is a probability and softmax for one choice among several.",
+    "Match the starting weights: He initialization suits ReLU, and Xavier suits tanh."
+   ],
+   "steps": [
+    "A neuron adds up its weighted inputs",
+    "The activation bends that sum",
+    "The next layer receives the result",
+    "The output is compared with the target",
+    "The error travels back through each layer",
+    "Each activation multiplies it by its slope",
+    "Healthy slopes let early layers learn"
+   ],
+   "usage": [
+    "Every hidden layer of a neural network",
+    "Choosing output layers for probabilities"
+   ],
+   "mistakes": [
+    "Putting ReLU on the output of a model that must predict negative numbers.",
+    "Stacking linear layers with no activation and expecting more power."
+   ],
+   "interview": [
+    {
+     "q": "Is ReLU a problem because it has no slope at exactly 0?",
+     "a": "No. Exact zeros are rare, and software simply uses a slope of 0 or 1 there.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is tanh often better than sigmoid in hidden layers?",
+     "a": "Its output is centered on zero and its slope is larger, so learning is usually faster.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Ten sigmoid layers can each pass back at most 0.25 of the signal from the activation alone. That is 0.25^10 = 0.00000095, about one millionth. Ten ReLU layers with positive inputs pass 1^10 = 1. The weights matter too, but this difference is why deep networks moved away from sigmoid in hidden layers."
+    }
+   ]
+  },
+  {
+   "slug": "loss-functions",
+   "section": "deep-learning",
+   "title": "Loss Functions",
+   "summary": "The single number that tells a model how wrong it is.",
+   "level": "intermediate",
+   "prereqs": [
+    "neural-networks",
+    "logistic-regression",
+    "information-entropy"
+   ],
+   "related": [
+    "activation-functions",
+    "backpropagation",
+    "multiclass-classification"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "A loss function compares a prediction with the correct answer and returns a number that is small when they agree. Training changes the model to make the average loss smaller. The choice of loss therefore defines what the model really tries to do.",
+   "why": "Two models with the same structure and data can behave very differently because one hates large errors and the other tolerates them.",
+   "mental": "The scoring rule of a sport. Change what counts as a point, and the players change how they play.",
+   "points": [
+    "Mean squared error punishes large errors strongly and pulls the prediction toward the mean.",
+    "Mean absolute error treats errors in proportion and pulls toward the median, so outliers matter less.",
+    "Huber loss is squared for small errors and linear for large ones.",
+    "Cross-entropy for classes is -ln(p), where p is the probability given to the true class.",
+    "With softmax or sigmoid outputs, the cross-entropy gradient for the raw score is simply prediction - target.",
+    "Extra terms can be added, such as a penalty on large weights or a higher weight for a rare class."
+   ],
+   "steps": [
+    "The model makes a prediction",
+    "The loss compares it with the true answer",
+    "The losses of a batch are averaged",
+    "The gradient shows which way each weight should move",
+    "The optimizer changes the weights slightly",
+    "The next batch gives a new loss",
+    "A falling loss shows that learning works"
+   ],
+   "usage": [
+    "Training any supervised model",
+    "Tuning a model toward a business cost"
+   ],
+   "mistakes": [
+    "Using squared error with a sigmoid output for classification. Confident wrong answers get tiny gradients.",
+    "Applying softmax twice, once in the model and once inside the loss function."
+   ],
+   "interview": [
+    {
+     "q": "Why not train on accuracy directly?",
+     "a": "Accuracy changes in jumps, so its slope is zero almost everywhere and gives no direction to improve.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can the loss fall while accuracy stays the same?",
+     "a": "Yes. The model may become more confident in answers that were already right.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The errors on three items are 1, 1, and 10. Squared error is (1 + 1 + 100) / 3 = 34, so the one outlier makes up 98 percent of it. Absolute error is (1 + 1 + 10) / 3 = 4. For classification, giving the true class probability 0.7 costs -ln 0.7 = 0.357. Giving it 0.1 costs 2.303, more than six times as much."
+    }
+   ]
+  },
+  {
+   "slug": "transfer-learning",
+   "section": "deep-learning",
+   "title": "Transfer Learning",
+   "summary": "Starting from a model that already learned a related task instead of from zero.",
+   "level": "intermediate",
+   "prereqs": [
+    "convolutional-networks",
+    "overfitting"
+   ],
+   "related": [
+    "fine-tuning",
+    "semi-supervised-learning",
+    "model-compression"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "Transfer learning reuses a network trained on a large general data set. You keep its early layers, which detect general features, replace the last layer with one for your own classes, and train on your smaller data set.",
+   "why": "Few people have millions of labeled examples or weeks of computing time. With a good starting model, a few hundred examples can be enough.",
+   "mental": "A pianist who learns the organ. Reading music and finger control carry over, and only the new parts need practice.",
+   "points": [
+    "Feature extraction freezes the old layers and trains only the new last layer. It suits very small data sets.",
+    "Fine-tuning also trains some or all old layers with a small learning rate, so old knowledge is adjusted and not erased.",
+    "Early layers learn general things such as edges. Later layers become specific to the old task.",
+    "Inputs must be prepared exactly as in the original training: same size, scaling, and token rules.",
+    "If the two tasks differ too much, the old knowledge can hurt. This is called negative transfer."
+   ],
+   "steps": [
+    "A model is trained on a huge general data set",
+    "You remove its last layer",
+    "You add a new layer for your classes",
+    "The old layers are frozen",
+    "The new layer trains on your examples",
+    "Some old layers are unfrozen",
+    "A small learning rate refines them"
+   ],
+   "usage": [
+    "Image classifiers with small data sets",
+    "Adapting language models to one field"
+   ],
+   "mistakes": [
+    "Fine-tuning with the large learning rate of the original training, which destroys the useful weights.",
+    "Checking near-duplicates of the training photos and reporting them as new examples."
+   ],
+   "interview": [
+    {
+     "q": "Why unfreeze later layers first?",
+     "a": "They are the most specific to the old task, so they need the most change.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does the starting data have to be similar?",
+     "a": "It helps. Even so, edges and textures from ordinary photos often help with medical or satellite images.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A network outputs 2048 features before its last layer. You need 5 plant classes, so the new layer has 2048 x 5 weights + 5 biases = 10,245 numbers to train, while the frozen part has about 23 million. With 400 photos, training 10,245 numbers with some regularization is realistic. Training 23 million from zero is not."
+    }
+   ]
+  },
+  {
+   "slug": "graph-neural-networks",
+   "section": "deep-learning",
+   "title": "Graph Neural Networks",
+   "summary": "Neural networks that learn from things and the links between them.",
+   "level": "advanced",
+   "prereqs": [
+    "neural-networks",
+    "graphs"
+   ],
+   "related": [
+    "transformers",
+    "recommender-systems",
+    "pagerank"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "A graph neural network works on nodes joined by edges, such as people and friendships or atoms and bonds. In each layer, every node collects messages from its neighbors, combines them, and updates its own list of numbers.",
+   "why": "Many data sets are networks, not rows or images. Treating their items as unrelated throws away the most useful information.",
+   "mental": "Neighbors who talk over the fence each evening. After one evening you know your street's news, and after two you know the next street's.",
+   "points": [
+    "One layer does three things: make messages, aggregate them, and update the node.",
+    "The aggregation must ignore order, so it uses a sum, a mean, or a maximum.",
+    "After k layers, a node has information from nodes up to k steps away.",
+    "The same weights are used at every node, so the model works on graphs of any size.",
+    "Attention versions learn how much each neighbor matters.",
+    "Too many layers make all nodes look alike, called oversmoothing. Many models use only 2 to 4 layers."
+   ],
+   "steps": [
+    "Every node starts with its own features",
+    "Each node sends a message along its edges",
+    "A node adds up the messages it receives",
+    "It mixes them with its own features",
+    "A small network produces new features",
+    "The next layer reaches one step farther",
+    "The final features predict a label or a link"
+   ],
+   "complexity": {
+    "time": "O(V + E) messages per layer",
+    "space": "O(V + E)",
+    "tradeoffs": [
+     "More layers reach farther but blur the nodes"
+    ]
+   },
+   "usage": [
+    "Predicting properties of molecules",
+    "Finding fraud rings and recommending contacts"
+   ],
+   "mistakes": [
+    "Feeding the node order in as if it had meaning. Renumbering the nodes must not change the answer.",
+    "Splitting nodes into training and test sets while strong links leak the answers between them."
+   ],
+   "interview": [
+    {
+     "q": "How do you predict something about the whole graph?",
+     "a": "Combine all node features with a sum or a mean and pass the result to a final network.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why can a sum tell apart what a mean cannot?",
+     "a": "One neighbor with value 2 and three neighbors with value 2 have the same mean but different sums.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Node A has value 1, and its neighbors B and C have 3 and 5. A simple layer averages a node with its neighbors, so A becomes (1 + 3 + 5) / 3 = 3. If C is also linked to D with value 9, then C becomes (5 + 1 + 9) / 3 = 5 in the same layer. In the second layer, A uses the new C, so news from D has reached A in two steps."
+    }
+   ]
+  },
+  {
+   "slug": "deep-q-networks",
+   "section": "deep-learning",
+   "title": "Deep Reinforcement Learning: Deep Q-Networks",
+   "summary": "Replacing the table of action values with a neural network that can read raw input.",
+   "level": "advanced",
+   "prereqs": [
+    "q-learning",
+    "neural-networks",
+    "convolutional-networks"
+   ],
+   "related": [
+    "policy-gradients",
+    "game-playing",
+    "backpropagation"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "A deep Q-network takes a state, such as the pixels of a game screen, and outputs one estimated value for each action. It learns from the same target as Q-learning, but two extra ideas, a replay memory and a target network, keep the training from becoming unstable.",
+   "why": "Most real problems have far too many states for a table. A network can give sensible values for states it has never seen before.",
+   "mental": "A player who keeps a box of remembered moves and studies random ones each night, with a teacher whose answer key is updated only once a week.",
+   "points": [
+    "The loss is the squared gap between Q(s,a) and r + gamma x max Q_target(s',b).",
+    "A replay memory stores past steps. Training on random samples from it breaks the link between neighboring steps.",
+    "The target network is a delayed copy, so the goal does not move with every update.",
+    "Taking a maximum of noisy values gives estimates that are too high. Double DQN picks with one network and scores with the other.",
+    "It needs a list of separate actions. For smooth actions, use policy gradient or actor-critic methods."
+   ],
+   "steps": [
+    "The agent sees the screen",
+    "The network scores every action",
+    "The agent picks the best or a random action",
+    "The step is stored in the replay memory",
+    "A random batch is drawn from the memory",
+    "The target network computes the goals",
+    "The main network moves toward the goals",
+    "The copy is refreshed after many steps"
+   ],
+   "usage": [
+    "Learning to play video games",
+    "Research on control from camera input"
+   ],
+   "mistakes": [
+    "Computing the goal with the network being trained, so the goal runs away as the network changes.",
+    "Judging one lucky run. Results vary a lot between random seeds, so repeat the training."
+   ],
+   "interview": [
+    {
+     "q": "Why stack several recent frames as input?",
+     "a": "One still picture does not show speed or direction. A few frames together do.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why may old steps be reused here but not in basic policy gradients?",
+     "a": "Q-learning is off-policy, so its target is valid for steps collected by an older policy.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The reward is 1, and gamma is 0.99. The main network scores the next actions 9 and 10. The target network scores them 9.5 and 8. Plain DQN uses the maximum of the target network: 1 + 0.99 x 9.5 = 10.405. Double DQN lets the main network choose action 2 and uses the target score 8: 1 + 0.99 x 8 = 8.92. The second estimate is less inflated."
+    }
+   ]
+  },
+  {
+   "slug": "model-compression",
+   "section": "deep-learning",
+   "title": "Model Compression: Pruning, Quantization, Distillation",
+   "summary": "Making a trained network smaller and faster while keeping most of its accuracy.",
+   "level": "advanced",
+   "prereqs": [
+    "neural-networks",
+    "floating-point"
+   ],
+   "related": [
+    "llm-serving",
+    "transfer-learning",
+    "microcontrollers"
+   ],
+   "tags": [
+    "core-concept",
+    "deep-learning"
+   ],
+   "what": "Compression reduces the cost of running a trained network. Pruning removes weights that matter little, quantization stores numbers with fewer bits, and distillation trains a small model to copy a large one.",
+   "why": "A phone or sensor has little memory and battery. In a data center, a model that needs half the memory can serve far more users on the same hardware.",
+   "mental": "Packing for a trip. You leave some things at home, fold the rest tighter, or buy a small guidebook that sums up the big one.",
+   "points": [
+    "Quantization maps real numbers to small integers: q = round(x / scale). Multiplying by the scale gives an approximation back.",
+    "Going from 32-bit floats to 8-bit integers cuts the weights to one quarter.",
+    "If accuracy falls too much, train with simulated rounding so that the model learns to tolerate it.",
+    "Unstructured pruning zeroes single weights and needs special support to run faster. Structured pruning removes whole channels and helps everywhere.",
+    "In distillation, the student learns from the teacher's full probabilities, which show which wrong answers are nearly right.",
+    "Always measure size, real speed, and accuracy on the target device."
+   ],
+   "steps": [
+    "A large model is trained first",
+    "The team measures its size and speed",
+    "Weak channels are removed",
+    "The model trains a little more to recover",
+    "The numbers are converted to 8 bits",
+    "Accuracy is checked on the real task",
+    "The small model is sent to the device"
+   ],
+   "usage": [
+    "Speech and camera features on phones",
+    "Cheaper serving of large models"
+   ],
+   "mistakes": [
+    "Counting zeros as speed. A dense matrix routine multiplies zeros at full cost.",
+    "Letting one huge outlier set the scale, so all normal weights share a few integers."
+   ],
+   "interview": [
+    {
+     "q": "Why use a separate scale for each channel?",
+     "a": "Channels have different ranges. A shared scale would waste precision on the small ones.",
+     "level": "advanced"
+    },
+    {
+     "q": "Can the methods be combined?",
+     "a": "Yes. A common order is distill or prune first, train again, and quantize last.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The largest weight in a layer is 2.54, so the scale is 2.54 / 127 = 0.02. The weight 0.755 becomes round(0.755 / 0.02) = round(37.75) = 38 and comes back as 0.76, an error of 0.005. A model with 100 million weights shrinks from 400 MB to 100 MB. No error is larger than half the scale, 0.01, as long as no weight is cut off."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "optimizers",
+   "type": "number",
+   "q": "A weight receives the constant gradient 2 at every step. The update is v ← 0.8v + g and w ← w − 0.1v, with v = 0 at the start. By how much has w decreased in total after 3 steps?",
+   "answer": [
+    1.043,
+    1.053
+   ],
+   "solution": "The velocity is 2, then 0.8 × 2 + 2 = 3.6, then 0.8 × 3.6 + 2 = 4.88. The steps are 0.2, 0.36, and 0.488, which add up to 1.048. Plain gradient descent would have moved only 0.6."
+  },
+  {
+   "topic": "optimizers",
+   "type": "one",
+   "q": "Two weights receive first gradients of 0.01 and 50. Adam uses its usual settings and a tiny ε. How do the sizes of their first updates compare?",
+   "options": [
+    "The second is 5,000 times larger",
+    "The second is about 71 times larger, the square root of the ratio",
+    "They are almost equal",
+    "The first is larger, because small gradients are boosted without limit"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "After bias correction, the first averages are m̂ = g and v̂ = g². The update is η × g ÷ |g|, which has size η whatever the size of g, as long as ε is much smaller than |g|."
+  },
+  {
+   "topic": "dropout",
+   "type": "number",
+   "q": "A layer outputs 3, 5, 2, 6. Inverted dropout with drop probability 0.2 happens to switch off only the third unit. What is the sum of the outputs that the layer passes on?",
+   "answer": [
+    17.49,
+    17.51
+   ],
+   "solution": "The survivors 3, 5, and 6 are divided by 1 − 0.2 = 0.8, which gives 3.75, 6.25, and 7.5. Their sum is 17.5."
+  },
+  {
+   "topic": "dropout",
+   "type": "many",
+   "q": "Which statements about weight initialization and dropout are correct?",
+   "options": [
+    "If all hidden units start with identical weights, they receive identical updates",
+    "He initialization for a ReLU layer with 200 inputs uses a weight variance of 0.01",
+    "Dropout is a remedy for a model that underfits",
+    "Dropout should stay on when a model makes ordinary predictions"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "Identical units compute the same outputs and gradients, so they never differ. He initialization gives 2 ÷ 200 = 0.01. Dropout is turned off for ordinary predictions, and it fights overfitting, so it would make underfitting worse."
+  },
+  {
+   "topic": "batch-normalization",
+   "type": "number",
+   "q": "A feature has the values 1, 3, 5, 7 in a batch. Batch normalization uses the batch variance (divide by 4), ε = 0, γ = 3, and β = 2. What is the output for the value 7?",
+   "answer": [
+    6.004922,
+    6.044922
+   ],
+   "solution": "The mean is 4 and the variance is (9 + 1 + 1 + 9) ÷ 4 = 5. The normalized value is 3 ÷ √5 ≈ 1.342, and 3 × 1.342 + 2 ≈ 6.02."
+  },
+  {
+   "topic": "batch-normalization",
+   "type": "one",
+   "q": "A model gives slightly different predictions for one image depending on which other images are in the same batch. What is the most likely cause?",
+   "options": [
+    "Batch normalization is still running in training mode",
+    "The learning rate is too high",
+    "The skip connections have different shapes",
+    "Layer normalization is averaging over the features"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "In training mode, batch normalization uses the mean and variance of the current batch, so the neighbors of an image affect its result. In evaluation mode, stored averages are used. Layer normalization looks at one example only."
+  },
+  {
+   "topic": "residual-networks",
+   "type": "one",
+   "q": "A residual block computes y = x + F(x). What must F output for the block to pass its input on unchanged?",
+   "options": [
+    "One",
+    "Zero",
+    "The negative of x",
+    "The input x itself"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "With F(x) = 0, y = x. Pushing weights toward zero is easy, so an unneeded block does little harm. A plain layer would have to learn the identity mapping itself."
+  },
+  {
+   "topic": "residual-networks",
+   "type": "number",
+   "q": "A chain has 20 residual blocks with one number each, and F has slope −0.1 in every block. By what factor is the gradient multiplied from the end of the chain to its start?",
+   "answer": [
+    0.119577,
+    0.123577
+   ],
+   "solution": "Each block has slope 1 + (−0.1) = 0.9. Over 20 blocks, the factor is 0.9²⁰ ≈ 0.122. Without the skip connections, its size would be 0.1²⁰, which is practically zero."
+  },
+  {
+   "topic": "recurrent-networks",
+   "type": "number",
+   "q": "A basic recurrent layer computes h = tanh(Wh + Ux + b) with 10 inputs and 20 hidden units. An LSTM of the same sizes has four such weight sets. How many parameters does the LSTM have?",
+   "answer": [
+    2480,
+    2480
+   ],
+   "solution": "One set has 20 × 20 + 20 × 10 + 20 = 620 parameters. Four sets have 4 × 620 = 2480."
+  },
+  {
+   "topic": "recurrent-networks",
+   "type": "many",
+   "q": "Which measures directly help information or gradients survive over many time steps?",
+   "options": [
+    "Adding skip connections across time steps",
+    "Clipping the gradient to a maximum length",
+    "Using an LSTM with a forget gate close to 1",
+    "Replacing tanh with a sigmoid in a basic recurrent layer"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "A forget gate near 1 carries the cell state on almost unchanged, and skip connections shorten the path. Clipping only limits gradients that are too large. A sigmoid has slopes of at most 0.25, so it makes vanishing worse."
+  },
+  {
+   "topic": "autoencoders",
+   "type": "number",
+   "q": "A variational autoencoder encodes an input with μ = 2 and σ = 1 in its single code dimension. What is the KL term against a standard normal distribution, in nats?",
+   "answer": [
+    1.999,
+    2.001
+   ],
+   "solution": "The formula is ½ × (μ² + σ² − 1 − ln σ²) = ½ × (4 + 1 − 1 − 0) = 2."
+  },
+  {
+   "topic": "autoencoders",
+   "type": "one",
+   "q": "You train a plain autoencoder and decode random points from its code space. Most results are meaningless. Why?",
+   "options": [
+    "It needs labels to arrange the code space",
+    "Its codes are always larger than its inputs",
+    "Its decoder has no weights of its own",
+    "Nothing in its loss fills the gaps between the codes of the training data"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The plain loss asks only for good rebuilding of training inputs, so regions between their codes are never trained. The KL term of a variational autoencoder pulls the codes toward one common distribution that can be sampled."
+  },
+  {
+   "topic": "generative-adversarial-networks",
+   "type": "number",
+   "q": "At one point, the density of real data is 0.12 and the generator's density is 0.48. What does the best possible discriminator output there?",
+   "answer": [
+    0.199,
+    0.201
+   ],
+   "solution": "D = 0.12 ÷ (0.12 + 0.48) = 0.2. The generator makes such samples too often, so the discriminator leans toward \"fake\"."
+  },
+  {
+   "topic": "generative-adversarial-networks",
+   "type": "one",
+   "q": "A generator trained on ten digits produces perfect images, but only of the digits 1 and 7. What is this problem called?",
+   "options": [
+    "Teacher forcing",
+    "Vanishing gradients",
+    "Mode collapse",
+    "Loop closure"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The generator covers only two of the ten modes of the data. The discriminator cannot reject any single image, so quality looks fine while variety is lost."
+  },
+  {
+   "topic": "diffusion-models",
+   "type": "number",
+   "q": "A pixel has the clean value x₀ = 5. The noise level is ᾱ = 0.36 and the noise drawn is ε = 0.5. What is the noisy value?",
+   "answer": [
+    3.399,
+    3.401
+   ],
+   "solution": "√0.36 = 0.6 and √(1 − 0.36) = 0.8. The value is 0.6 × 5 + 0.8 × 0.5 = 3 + 0.4 = 3.4."
+  },
+  {
+   "topic": "diffusion-models",
+   "type": "many",
+   "q": "Which statements about diffusion models are correct?",
+   "options": [
+    "The forward process that adds noise has to be learned from data in the standard recipe",
+    "The usual network input includes the noisy image and the noise level",
+    "A training example can use any noise level without simulating the earlier ones",
+    "Sampling normally needs exactly one pass through the network"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "The mixing formula jumps to any noise level at once, and the network is told which level it sees. In the standard recipe, the forward process is fixed. Sampling usually takes several passes, although special fast versions reduce this."
+  },
+  {
+   "topic": "activation-functions",
+   "type": "number",
+   "q": "What is the derivative of the sigmoid at x = 0?",
+   "answer": [
+    0.2499,
+    0.2501
+   ],
+   "solution": "The derivative is s(1 - s). At 0, s = 0.5, so it is 0.5 x 0.5 = 0.25."
+  },
+  {
+   "topic": "activation-functions",
+   "type": "one",
+   "q": "A network has 50 linear layers and no activation functions. What can it represent?",
+   "options": [
+    "Any function",
+    "Only constants",
+    "The same functions as a linear layer",
+    "Only yes or no answers"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A product of matrices is one matrix, so the whole stack is a single linear map."
+  },
+  {
+   "topic": "loss-functions",
+   "type": "number",
+   "q": "A model gives the true class a probability of 0.25. What is the cross-entropy loss, using the natural logarithm?",
+   "answer": [
+    1.381294,
+    1.391294
+   ],
+   "solution": "-ln 0.25 = ln 4 = 1.386."
+  },
+  {
+   "topic": "loss-functions",
+   "type": "one",
+   "q": "House prices contain a few huge typing errors. Which loss is affected least by them?",
+   "options": [
+    "Mean squared error",
+    "Cross-entropy",
+    "Squared error with double weight",
+    "Mean absolute error"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Absolute error grows only in proportion to the error, while squared error lets outliers dominate."
+  },
+  {
+   "topic": "transfer-learning",
+   "type": "number",
+   "q": "A frozen network outputs 512 features. The new last layer has 10 classes, with one bias per class. How many parameters are trained?",
+   "answer": [
+    5130,
+    5130
+   ],
+   "solution": "512 x 10 = 5120 weights plus 10 biases gives 5130."
+  },
+  {
+   "topic": "transfer-learning",
+   "type": "one",
+   "q": "You have 200 labeled images close to the original data. What is the best first step?",
+   "options": [
+    "Freeze the old layers and train a new last layer",
+    "Train all layers from random weights",
+    "Use a very high learning rate on all layers",
+    "Delete the early layers"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "With so few examples, only a small number of weights can be learned reliably, and the old features already fit."
+  },
+  {
+   "topic": "graph-neural-networks",
+   "type": "one",
+   "q": "How many layers does a node need to receive information from a node 3 edges away?",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "9"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each layer passes information along one edge, so three edges need three layers."
+  },
+  {
+   "topic": "graph-neural-networks",
+   "type": "number",
+   "q": "A node with value 4 has neighbors with values 2, 6, and 8. A layer averages the node together with its neighbors. What is the new value?",
+   "answer": [
+    4.999,
+    5.001
+   ],
+   "solution": "(4 + 2 + 6 + 8) / 4 = 20 / 4 = 5."
+  },
+  {
+   "topic": "deep-q-networks",
+   "type": "many",
+   "q": "Which parts were added to make Q-learning stable with a network?",
+   "options": [
+    "Replay memory",
+    "Target network",
+    "A table for every pixel",
+    "A second reward"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "Random samples from memory reduce correlation, and a slow copy keeps the goal steady. A table is what the network replaces."
+  },
+  {
+   "topic": "deep-q-networks",
+   "type": "number",
+   "q": "The reward is 2, gamma is 0.9, and the best target-network value of the next state is 20. What is the DQN target?",
+   "answer": [
+    19.999,
+    20.001
+   ],
+   "solution": "2 + 0.9 x 20 = 20."
+  },
+  {
+   "topic": "model-compression",
+   "type": "number",
+   "q": "A model has 50 million weights. How many MB does it save by going from 32-bit to 8-bit weights? Use 1 MB = 1 million bytes.",
+   "answer": [
+    150,
+    150
+   ],
+   "solution": "It drops from 50 x 4 = 200 MB to 50 x 1 = 50 MB, a saving of 150 MB."
+  },
+  {
+   "topic": "model-compression",
+   "type": "one",
+   "q": "Why does a student model learn more from the teacher's probabilities than from plain labels?",
+   "options": [
+    "They are always correct",
+    "They remove the need for data",
+    "They show how similar the other classes are",
+    "They use fewer bits"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A teacher that says 0.8 cat, 0.19 dog, 0.01 car tells the student that this cat looks a bit like a dog."
+  }
+ ],
+ "links": {
+  "optimizers": [
+   {
+    "title": "Stochastic gradient descent",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Stochastic_gradient_descent"
+   },
+   {
+    "title": "Adam and AdamW",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_optimization/adam.html"
+   },
+   {
+    "title": "Adam: A Method for Stochastic Optimization",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1412.6980"
+   }
+  ],
+  "dropout": [
+   {
+    "title": "Dropout (neural networks)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dropout_(neural_networks)"
+   },
+   {
+    "title": "Dropout",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/dropout.html"
+   },
+   {
+    "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "site": "JMLR",
+    "url": "https://jmlr.org/papers/v15/srivastava14a.html"
+   }
+  ],
+  "batch-normalization": [
+   {
+    "title": "Batch normalization",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Batch_normalization"
+   },
+   {
+    "title": "Normalization Layers",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_convolutional-modern/batch-norm.html"
+   },
+   {
+    "title": "Layer Normalization",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1607.06450"
+   }
+  ],
+  "residual-networks": [
+   {
+    "title": "Residual neural network",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Residual_neural_network"
+   },
+   {
+    "title": "Residual Networks",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_convolutional-modern/resnet.html"
+   },
+   {
+    "title": "Deep Residual Learning for Image Recognition",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1512.03385"
+   }
+  ],
+  "recurrent-networks": [
+   {
+    "title": "Recurrent neural network",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Recurrent_neural_network"
+   },
+   {
+    "title": "RNNs and LSTMs",
+    "site": "Speech and Language Processing",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/14.pdf"
+   },
+   {
+    "title": "Understanding LSTM Networks",
+    "site": "colah.github.io",
+    "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/"
+   }
+  ],
+  "autoencoders": [
+   {
+    "title": "Autoencoder",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Autoencoder"
+   },
+   {
+    "title": "An Introduction to Variational Autoencoders",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1906.02691"
+   }
+  ],
+  "generative-adversarial-networks": [
+   {
+    "title": "Generative adversarial network",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Generative_adversarial_network"
+   },
+   {
+    "title": "Generative Adversarial Networks",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/1406.2661"
+   },
+   {
+    "title": "Generative Adversarial Networks",
+    "site": "Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_generative-adversarial-networks/gan.html"
+   }
+  ],
+  "diffusion-models": [
+   {
+    "title": "Diffusion model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Diffusion_model"
+   },
+   {
+    "title": "Denoising Diffusion Probabilistic Models",
+    "site": "arXiv",
+    "url": "https://arxiv.org/abs/2006.11239"
+   },
+   {
+    "title": "What are Diffusion Models?",
+    "site": "Lil'Log",
+    "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/"
+   }
+  ]
+ }
+}

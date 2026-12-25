@@ -1,0 +1,3191 @@
+{
+ "lessons": [
+  {
+   "slug": "propositional-logic",
+   "section": "discrete-math",
+   "title": "Propositional Logic",
+   "summary": "Statements that are true or false, the connectives that combine them, and the rules for deriving new truths.",
+   "level": "beginner",
+   "prereqs": [],
+   "related": [
+    "first-order-logic",
+    "boolean-algebra"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Propositional logic studies statements with a truth value and the connectives NOT, AND, OR, implies, and if-and-only-if. A formula is a tautology if it is true under every assignment, a contradiction if it is false under every assignment, and satisfiable if at least one assignment makes it true.",
+   "why": "Conditions in code, digital circuits, query filters, and proofs all rest on it. Knowing the equivalences lets you simplify a condition and be certain its meaning has not changed.",
+   "mental": "Think of a formula as a function from switches to a lamp. A tautology is a lamp that stays on however the switches are set.",
+   "points": [
+    "p → q is false only when p is true and q is false, so it is equivalent to ¬p ∨ q.",
+    "The contrapositive ¬q → ¬p is equivalent to p → q. The converse q → p and the inverse ¬p → ¬q are not.",
+    "De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+    "With n variables there are 2ⁿ truth-table rows and 2^(2ⁿ) distinct Boolean functions.",
+    "Modus ponens: from p and p → q, infer q. Resolution: from p ∨ q and ¬p ∨ r, infer q ∨ r.",
+    "An argument is valid exactly when (premises) → (conclusion) is a tautology."
+   ],
+   "steps": [
+    "Is (p → q) ∧ (q → r) → (p → r) a tautology?",
+    "To falsify it, p → r must be false, so p is true and r is false.",
+    "The premise p → q forces q true, and then q → r is false.",
+    "No assignment falsifies the formula, so it is a tautology."
+   ],
+   "usage": [
+    "Simplifying program conditions and SQL filters",
+    "SAT solvers used in verification and scheduling"
+   ],
+   "mistakes": [
+    "Reading p → q as false whenever p is false. It is true in that case.",
+    "Treating a statement and its converse as equivalent."
+   ],
+   "interview": [
+    {
+     "q": "When is an implication false?",
+     "a": "Only when the hypothesis is true and the conclusion is false.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you prove two formulas equivalent?",
+     "a": "Show that their truth tables match, or transform one into the other with known equivalences. Either way, p ↔ q must be a tautology.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "first-order-logic",
+   "section": "discrete-math",
+   "title": "First-Order Logic",
+   "summary": "Logic with predicates and quantifiers, able to talk about all objects or some object in a domain.",
+   "level": "intermediate",
+   "prereqs": [
+    "propositional-logic"
+   ],
+   "related": [
+    "tuple-calculus",
+    "sets-relations"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "First-order logic extends propositional logic with variables over a domain, predicates such as Prime(x), and the quantifiers ∀ (for all) and ∃ (there exists).",
+   "why": "Specifications, database queries, and mathematical definitions are quantified statements. The order and scope of quantifiers change the meaning.",
+   "mental": "∀ is one long AND across the domain, and ∃ is one long OR across it. Most quantifier rules follow from that picture.",
+   "points": [
+    "Negation flips the quantifier: ¬∀x P(x) ≡ ∃x ¬P(x), and ¬∃x P(x) ≡ ∀x ¬P(x).",
+    "\"Every A is B\" is ∀x (A(x) → B(x)). \"Some A is B\" is ∃x (A(x) ∧ B(x)).",
+    "∀ distributes over ∧, and ∃ distributes over ∨. The other two combinations hold in one direction only.",
+    "∃y ∀x P(x, y) implies ∀x ∃y P(x, y), but not the reverse.",
+    "A variable is bound if it lies in the scope of a quantifier for it, and free otherwise."
+   ],
+   "steps": [
+    "First-order logic extends propositional logic with variables over a domain, predicates such as Prime(x), and the quantifiers ∀ (for all) and ∃ (there exists).",
+    "Take P(x, y) to mean \"y is greater than x\" over the integers. ∀x ∃y P(x, y) is true: choose y = x + 1. ∃y ∀x P(x, y) is false, because no single integer exceeds them all.",
+    "Negation flips the quantifier: ¬∀x P(x) ≡ ∃x ¬P(x), and ¬∃x P(x) ≡ ∀x ¬P(x)."
+   ],
+   "usage": [
+    "Formal specifications and program invariants",
+    "The theory behind SQL's EXISTS and NOT EXISTS"
+   ],
+   "mistakes": [
+    "Writing \"some A is B\" with →. That version is true whenever anything in the domain is not an A.",
+    "Swapping ∀ and ∃ as though order did not matter."
+   ],
+   "interview": [
+    {
+     "q": "Negate \"every student passed some exam\".",
+     "a": "There is a student who passed no exam: ∃s ∀e ¬Passed(s, e).",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does ∀x (P(x) ∨ Q(x)) imply ∀x P(x) ∨ ∀x Q(x)?",
+     "a": "No. Over the integers every number is even or odd, yet neither \"all are even\" nor \"all are odd\" is true.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "sets-relations",
+   "section": "discrete-math",
+   "title": "Sets and Relations",
+   "summary": "Collections of distinct objects, and relations that say which pairs of objects are connected.",
+   "level": "beginner",
+   "prereqs": [
+    "propositional-logic"
+   ],
+   "related": [
+    "math-functions",
+    "partial-orders"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A set is an unordered collection of distinct elements. A binary relation on A is a subset of A × A. Relations are classified as reflexive, symmetric, antisymmetric, or transitive.",
+   "why": "Database tables are relations, graphs are relations, and an equivalence relation is the precise version of \"treat these as the same\".",
+   "mental": "Picture a relation as a grid of tick marks. Reflexive means the diagonal is filled. Symmetric means the grid mirrors across it.",
+   "points": [
+    "A set of n elements has 2ⁿ subsets, and |A × B| = |A| · |B|.",
+    "On n elements there are 2^(n²) relations, 2^(n² − n) reflexive ones, and 2^(n(n+1)/2) symmetric ones.",
+    "There are 2ⁿ · 3^(n(n−1)/2) antisymmetric relations.",
+    "An equivalence relation is reflexive, symmetric, and transitive. Its classes partition the set.",
+    "Equivalence relations on n elements are counted by the Bell numbers: 1, 2, 5, 15, 52 for n = 1 to 5.",
+    "Inclusion–exclusion: |A ∪ B| = |A| + |B| − |A ∩ B|."
+   ],
+   "steps": [
+    "On the integers, let a ~ b when a − b is divisible by 3.",
+    "The relation is reflexive (difference 0), symmetric (the sign flips), and transitive (differences add).",
+    "It has three classes: remainders 0, 1, and 2."
+   ],
+   "usage": [
+    "Relational databases",
+    "Grouping items into classes with union–find"
+   ],
+   "mistakes": [
+    "Thinking antisymmetric means \"not symmetric\". Equality is both.",
+    "Assuming symmetric and transitive together imply reflexive. An element related to nothing breaks it."
+   ],
+   "interview": [
+    {
+     "q": "What is an equivalence class?",
+     "a": "The set of all elements related to a given element. Two classes are either identical or disjoint.",
+     "level": "beginner"
+    },
+    {
+     "q": "How many reflexive relations exist on 3 elements?",
+     "a": "The 3 diagonal pairs are forced and the other 6 are free, giving 2⁶ = 64.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "math-functions",
+   "section": "discrete-math",
+   "title": "Functions (Mathematics)",
+   "summary": "Rules that give every input exactly one output, classified as injective, surjective, or bijective.",
+   "level": "beginner",
+   "prereqs": [
+    "sets-relations"
+   ],
+   "related": [
+    "counting",
+    "monoids-groups"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A function f: A → B assigns exactly one element of B to each element of A. It is injective if different inputs give different outputs, surjective if every element of B is hit, and bijective if both hold.",
+   "why": "Hashing, encoding, and encryption are all questions about functions. Whether a mapping can be undone depends on whether it is a bijection.",
+   "mental": "Arrows leave every point of A, one each. Injective means no two arrows land together. Surjective means no landing spot is empty.",
+   "points": [
+    "With |A| = m and |B| = n there are nᵐ functions.",
+    "There are n!/(n − m)! injections when m ≤ n, and none when m > n.",
+    "A bijection exists between finite sets only if they have equal size. There are then n! of them.",
+    "Onto functions are counted by Σ (−1)ⁱ C(n, i)(n − i)ᵐ for i = 0 to n.",
+    "A function has a two-sided inverse exactly when it is bijective.",
+    "If g ∘ f is injective then f is injective. If g ∘ f is surjective then g is surjective."
+   ],
+   "steps": [
+    "A function f: A → B assigns exactly one element of B to each element of A. It is injective if different inputs give different outputs, surjective if every element of B is hit, and bijective if both hold.",
+    "Count onto functions from a 4-element set to a 3-element set: 3⁴ − 3·2⁴ + 3·1⁴ = 81 − 48 + 3 = 36.",
+    "With |A| = m and |B| = n there are nᵐ functions."
+   ],
+   "usage": [
+    "Reversible encodings and permutations in ciphers",
+    "Reasoning about hash collisions"
+   ],
+   "mistakes": [
+    "Confusing the codomain with the range. A function is onto only when the two are equal.",
+    "Reversing the bases: the count of functions is |B|^|A|, not |A|^|B|."
+   ],
+   "interview": [
+    {
+     "q": "Why can't a hash function on arbitrary strings be injective?",
+     "a": "The domain is larger than the fixed-size output range, so by the pigeonhole principle two inputs must collide.",
+     "level": "beginner"
+    },
+    {
+     "q": "When does f have an inverse?",
+     "a": "When it is both one-to-one and onto.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "partial-orders",
+   "section": "discrete-math",
+   "title": "Partial Orders and Lattices",
+   "summary": "Orderings in which some pairs cannot be compared, and the special ones where every pair has a join and a meet.",
+   "level": "intermediate",
+   "prereqs": [
+    "sets-relations"
+   ],
+   "related": [
+    "topological-sort",
+    "boolean-algebra"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A partial order is a reflexive, antisymmetric, transitive relation. A lattice is a partially ordered set in which every pair of elements has a least upper bound (join) and a greatest lower bound (meet).",
+   "why": "Task dependencies, version histories, and subset inclusion are partial orders. Compiler data-flow analysis works on lattices.",
+   "mental": "A Hasse diagram is a family tree with edges only between immediate neighbors. A pair is comparable if one can be reached by going only upward from the other.",
+   "points": [
+    "A total order is a partial order in which every pair is comparable.",
+    "Hasse diagrams omit self-loops and any edge implied by transitivity.",
+    "Maximal means nothing lies above it. Greatest means it lies above everything. A poset can have several maximal elements and no greatest one.",
+    "The divisors of n under divisibility form a lattice with join = lcm and meet = gcd.",
+    "In a distributive lattice each element has at most one complement. A Boolean algebra is a complemented distributive lattice.",
+    "Every finite poset can be extended to a total order, which is what topological sorting does."
+   ],
+   "steps": [
+    "For the divisors of 12, {1, 2, 3, 4, 6, 12}, the join of 4 and 6 is lcm = 12 and the meet is gcd = 2.",
+    "The element 4 and the element 6 are not comparable.",
+    "Because 2 has no complement here, the lattice is not a Boolean algebra."
+   ],
+   "usage": [
+    "Build systems and task scheduling",
+    "Data-flow analysis in compilers"
+   ],
+   "mistakes": [
+    "Using maximal and greatest interchangeably.",
+    "Drawing transitive edges in a Hasse diagram."
+   ],
+   "interview": [
+    {
+     "q": "When is the divisor lattice of n a Boolean algebra?",
+     "a": "Exactly when n is square-free, so that no prime divides it twice.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Is every totally ordered set a lattice?",
+     "a": "Yes. For any pair the larger is the join and the smaller is the meet.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "monoids-groups",
+   "section": "discrete-math",
+   "title": "Monoids and Groups",
+   "summary": "Sets with one operation, ranked by which laws hold: associativity, identity, inverses, commutativity.",
+   "level": "intermediate",
+   "prereqs": [
+    "math-functions"
+   ],
+   "related": [
+    "sets-relations"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A set with a closed associative operation is a semigroup. Adding an identity element makes it a monoid. If every element also has an inverse it is a group, and a commutative group is called abelian.",
+   "why": "String concatenation is a monoid, which is why it can be split and combined in parallel. Modular arithmetic groups underpin public-key cryptography.",
+   "mental": "Climb a ladder: closed, associative, identity, inverse, commutative. Name the highest rung that holds.",
+   "points": [
+    "The identity is unique, and in a group each inverse is unique.",
+    "Lagrange's theorem: the order of a subgroup divides the order of a finite group.",
+    "The order of an element divides the order of the group, so a group of prime order is cyclic.",
+    "A cyclic group of order n has φ(n) generators, and every cyclic group is abelian.",
+    "(ab)⁻¹ = b⁻¹a⁻¹.",
+    "The smallest non-abelian group has 6 elements: the permutations of three objects."
+   ],
+   "steps": [
+    "A set with a closed associative operation is a semigroup.",
+    "{1, 2, 3, 4} under multiplication mod 5 is a group.",
+    "The powers of 2 are 2, 4, 3, 1, so 2 generates it. φ(4) = 2, and the generators are 2 and 3."
+   ],
+   "usage": [
+    "Cryptography over modular groups",
+    "Parallel reduction, which requires an associative operation"
+   ],
+   "mistakes": [
+    "Forgetting to check closure before the other laws.",
+    "Assuming that a subset containing the identity is automatically a subgroup."
+   ],
+   "interview": [
+    {
+     "q": "Are strings under concatenation a group?",
+     "a": "No. They form a monoid with the empty string as identity, but a non-empty string has no inverse.",
+     "level": "intermediate"
+    },
+    {
+     "q": "A group has 15 elements. What subgroup orders are possible?",
+     "a": "Only divisors of 15: 1, 3, 5, and 15.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "graph-theory",
+   "section": "discrete-math",
+   "title": "Graph Theory Basics",
+   "summary": "Vertices, edges, and degrees, with the counting facts that constrain every graph.",
+   "level": "beginner",
+   "prereqs": [
+    "sets-relations"
+   ],
+   "related": [
+    "graphs",
+    "graph-connectivity",
+    "graph-coloring"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A graph is a set of vertices with a set of edges joining pairs of them. In a simple graph there are no self-loops or repeated edges. The degree of a vertex is the number of edges touching it.",
+   "why": "Networks, maps, and dependencies are graphs. Degree arguments often show at once that a proposed structure is impossible.",
+   "mental": "Every edge is a handshake involving two hands, so the total number of hands shaken is always even.",
+   "points": [
+    "Handshaking lemma: the degrees sum to 2E, so the number of odd-degree vertices is even.",
+    "A simple graph has at most n(n − 1)/2 edges. The complete graph Kₙ reaches that limit.",
+    "A tree on n vertices has n − 1 edges and exactly one path between any two vertices.",
+    "A graph is bipartite exactly when it has no odd-length cycle.",
+    "Euler's formula for a connected planar graph: V − E + F = 2. For simple planar graphs with V ≥ 3, E ≤ 3V − 6.",
+    "There are 2^(n(n−1)/2) labeled simple graphs on n vertices."
+   ],
+   "steps": [
+    "A graph is a set of vertices with a set of edges joining pairs of them.",
+    "Can seven people each know exactly three others?",
+    "The degree sum would be 21, which is odd, so no such graph exists."
+   ],
+   "usage": [
+    "Network and circuit layout",
+    "Sanity checks on data models"
+   ],
+   "mistakes": [
+    "Applying E ≤ 3V − 6 as proof that a graph is planar. It is necessary, not sufficient.",
+    "Forgetting that Euler's formula counts the outer face."
+   ],
+   "interview": [
+    {
+     "q": "Why is K₅ not planar?",
+     "a": "It has 5 vertices and 10 edges, but a simple planar graph on 5 vertices has at most 3·5 − 6 = 9.",
+     "level": "beginner"
+    },
+    {
+     "q": "How many edges does a forest with n vertices and k trees have?",
+     "a": "n − k, since each tree has one edge fewer than its vertices.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "graph-connectivity",
+   "section": "discrete-math",
+   "title": "Graph Connectivity",
+   "summary": "Which vertices can reach each other, what breaks the graph apart, and when a single tour covers it.",
+   "level": "intermediate",
+   "prereqs": [
+    "graph-theory"
+   ],
+   "related": [
+    "dfs",
+    "graph-matching"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A graph is connected if a path joins every pair of vertices. A cut vertex or bridge is a single vertex or edge whose removal increases the number of components. An Euler circuit uses each edge once; a Hamiltonian cycle visits each vertex once.",
+   "why": "Cut vertices and bridges are single points of failure in a network.",
+   "mental": "Look for the narrow part of an hourglass. If one vertex or edge carries all traffic between two halves, removing it separates them.",
+   "points": [
+    "Vertex connectivity ≤ edge connectivity ≤ minimum degree.",
+    "An edge is a bridge exactly when it lies on no cycle.",
+    "A connected graph has an Euler circuit exactly when every degree is even, and an Euler path when exactly 0 or 2 degrees are odd.",
+    "Dirac's condition: a simple graph with n ≥ 3 and every degree at least n/2 has a Hamiltonian cycle. This is sufficient, not necessary.",
+    "A simple graph on n vertices with more than (n − 1)(n − 2)/2 edges must be connected.",
+    "A directed graph is strongly connected when each vertex reaches every other along directed edges."
+   ],
+   "steps": [
+    "A graph is connected if a path joins every pair of vertices.",
+    "K₄ has four vertices of degree 3, so it has no Euler path at all.",
+    "K₅ has five vertices of degree 4, so it has an Euler circuit that uses all 10 edges."
+   ],
+   "usage": [
+    "Finding single points of failure",
+    "Route planning for street coverage"
+   ],
+   "mistakes": [
+    "Mixing up Euler (edges) and Hamilton (vertices).",
+    "Assuming a graph with a bridge must have a leaf. Two triangles joined by an edge have none."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference in difficulty between Euler and Hamiltonian circuits?",
+     "a": "An Euler circuit is decided by checking degrees and connectivity in linear time. Deciding whether a Hamiltonian cycle exists is NP-complete.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many components can a graph with n vertices and k edges have at least?",
+     "a": "At least n − k when that is positive, since each edge can merge at most two components.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "graph-matching",
+   "section": "discrete-math",
+   "title": "Matching in Graphs",
+   "summary": "Choosing edges that share no endpoints, as when pairing workers with jobs.",
+   "level": "intermediate",
+   "prereqs": [
+    "graph-theory"
+   ],
+   "related": [
+    "graph-coloring",
+    "greedy-algorithms"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A matching is a set of edges with no common vertex. It is maximal if no edge can be added, maximum if no matching has more edges, and perfect if every vertex is covered.",
+   "why": "Assignment problems, from job allocation to exam seating, are matchings.",
+   "mental": "Dance partners: each person has at most one. An augmenting path is a chain of partner swaps that lets one more couple dance.",
+   "points": [
+    "A perfect matching needs an even number of vertices.",
+    "Hall's theorem: a bipartite graph has a matching covering X exactly when every subset S of X has at least |S| neighbors.",
+    "Berge's theorem: a matching is maximum exactly when there is no augmenting path.",
+    "König's theorem: in a bipartite graph the maximum matching and the minimum vertex cover have equal size.",
+    "K₂ₙ has (2n)!/(2ⁿ n!) perfect matchings, and Kₙ,ₙ has n!.",
+    "Any maximal matching has at least half as many edges as a maximum matching."
+   ],
+   "steps": [
+    "A matching is a set of edges with no common vertex.",
+    "In the path a–b–c–d, choosing only b–c gives a maximal matching of size 1.",
+    "The augmenting path a–b–c–d replaces b–c with a–b and c–d, giving a maximum matching of size 2."
+   ],
+   "usage": [
+    "Assigning workers, slots, or reviewers",
+    "Pairing in switches and schedulers"
+   ],
+   "mistakes": [
+    "Treating maximal as maximum.",
+    "Checking Hall's condition only for single vertices rather than for every subset."
+   ],
+   "interview": [
+    {
+     "q": "How many perfect matchings does K₆ have?",
+     "a": "6!/(2³·3!) = 720/48 = 15.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Three workers can do only the same two jobs. Can all be matched?",
+     "a": "No. The three workers have only two neighbors, which violates Hall's condition.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "graph-coloring",
+   "section": "discrete-math",
+   "title": "Graph Coloring",
+   "summary": "Assigning colors so neighbors differ, using as few colors as possible.",
+   "level": "intermediate",
+   "prereqs": [
+    "graph-theory"
+   ],
+   "related": [
+    "graph-matching",
+    "code-optimization"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A proper vertex coloring gives adjacent vertices different colors. The chromatic number χ(G) is the fewest colors that suffice.",
+   "why": "Any \"these two cannot share\" problem is a coloring problem: exam timetables, radio frequencies, and register allocation.",
+   "mental": "Colors are time slots, and edges are clashes. The chromatic number is the shortest timetable.",
+   "points": [
+    "χ(Kₙ) = n. An even cycle needs 2 colors and an odd cycle needs 3.",
+    "A graph with at least one edge is bipartite exactly when χ = 2.",
+    "χ ≥ the size of the largest clique, and χ ≤ maximum degree + 1.",
+    "Every planar graph can be colored with 4 colors.",
+    "The chromatic polynomial of a tree on n vertices with k colors is k(k − 1)ⁿ⁻¹.",
+    "Greedy coloring depends on vertex order and may use more colors than needed."
+   ],
+   "steps": [
+    "A proper vertex coloring gives adjacent vertices different colors.",
+    "The chromatic number χ(G) is the fewest colors that suffice.",
+    "The wheel made of a 5-cycle plus a hub: the odd cycle needs 3 colors, and the hub touches all of them, so it needs a fourth. χ = 4."
+   ],
+   "usage": [
+    "Register allocation in compilers",
+    "Timetabling and frequency assignment"
+   ],
+   "mistakes": [
+    "Assuming the chromatic number equals the largest clique. A 5-cycle has clique size 2 but needs 3 colors.",
+    "Trusting a greedy coloring to be optimal."
+   ],
+   "interview": [
+    {
+     "q": "How do you test for two-colorability?",
+     "a": "Run BFS or DFS and alternate colors. A conflict reveals an odd cycle, so the graph is not bipartite.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How many ways can a tree of 4 vertices be colored with 3 colors?",
+     "a": "3 · 2³ = 24.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "counting",
+   "section": "discrete-math",
+   "title": "Counting and Combinatorics",
+   "summary": "Permutations, combinations, pigeonhole, and inclusion–exclusion for counting without listing.",
+   "level": "beginner",
+   "prereqs": [
+    "math-functions"
+   ],
+   "related": [
+    "recurrence-relations",
+    "generating-functions"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Combinatorics counts arrangements and selections. The product rule multiplies independent choices, the sum rule adds disjoint cases, and inclusion–exclusion corrects for overlap.",
+   "why": "Complexity analysis, probability, and password strength all begin with counting the possibilities.",
+   "mental": "Ask two questions: does order matter, and is repetition allowed? The four answers lead to four formulas.",
+   "points": [
+    "Ordered without repetition: n!/(n − r)!. Unordered without repetition: C(n, r).",
+    "Ordered with repetition: nʳ. Unordered with repetition: C(n + r − 1, r).",
+    "Arrangements of a multiset: n!/(n₁! n₂! …).",
+    "Derangements: Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂), which gives 0, 1, 2, 9, 44 for n = 1 to 5.",
+    "Pigeonhole: placing n items into k boxes puts at least ⌈n/k⌉ in some box.",
+    "The Catalan number C(2n, n)/(n + 1) counts binary trees with n nodes and balanced strings of n bracket pairs."
+   ],
+   "steps": [
+    "How many solutions does x + y + z = 10 have in non-negative integers?",
+    "Place 2 dividers among 10 stars: C(12, 2) = 66.",
+    "If each variable must be at least 1, first give each one unit, leaving 7: C(9, 2) = 36."
+   ],
+   "usage": [
+    "Estimating search-space size",
+    "Computing probabilities"
+   ],
+   "mistakes": [
+    "Counting ordered arrangements when only the selection matters.",
+    "Subtracting overlaps in inclusion–exclusion but not adding back the triple overlap."
+   ],
+   "interview": [
+    {
+     "q": "How many people guarantee that two share a birth month?",
+     "a": "Thirteen, by the pigeonhole principle.",
+     "level": "beginner"
+    },
+    {
+     "q": "How many distinct arrangements does LEVEL have?",
+     "a": "5!/(2!·2!) = 30.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "recurrence-relations",
+   "section": "discrete-math",
+   "title": "Recurrence Relations",
+   "summary": "Sequences defined by earlier terms, and how to turn them into closed forms.",
+   "level": "intermediate",
+   "prereqs": [
+    "counting"
+   ],
+   "related": [
+    "recurrences",
+    "generating-functions"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A recurrence relation defines each term of a sequence from previous terms plus initial conditions. Linear recurrences with constant coefficients can be solved through their characteristic equation.",
+   "why": "Counting problems and recursive algorithms both produce recurrences. A closed form shows the growth rate at a glance.",
+   "mental": "Guess that each step multiplies by a fixed r. Substituting rⁿ turns the recurrence into a polynomial for r.",
+   "points": [
+    "For aₙ = c₁aₙ₋₁ + c₂aₙ₋₂, solve r² − c₁r − c₂ = 0.",
+    "Distinct roots give aₙ = A·r₁ⁿ + B·r₂ⁿ.",
+    "A double root gives aₙ = (A + Bn)·rⁿ.",
+    "For a non-homogeneous recurrence, add a particular solution shaped like the extra term.",
+    "If the trial solution already solves the homogeneous part, multiply it by n.",
+    "Initial conditions are applied last, to the full solution."
+   ],
+   "steps": [
+    "Solve aₙ = 5aₙ₋₁ − 6aₙ₋₂ with a₀ = 1 and a₁ = 4.",
+    "The roots of r² − 5r + 6 are 2 and 3.",
+    "A + B = 1 and 2A + 3B = 4 give B = 2 and A = −1.",
+    "So aₙ = 2·3ⁿ − 2ⁿ.",
+    "Check: a₂ = 18 − 4 = 14, and 5·4 − 6·1 = 14."
+   ],
+   "usage": [
+    "Analysing recursive algorithms",
+    "Counting strings and tilings"
+   ],
+   "mistakes": [
+    "Fitting initial conditions before adding the particular solution.",
+    "Forgetting the factor n for a repeated root."
+   ],
+   "interview": [
+    {
+     "q": "Count n-bit strings with no two consecutive 1s.",
+     "a": "aₙ = aₙ₋₁ + aₙ₋₂ with a₁ = 2 and a₂ = 3: a string ends in 0 after any valid string, or in 01 after a shorter one.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why does the Tower of Hanoi take 2ⁿ − 1 moves?",
+     "a": "T(n) = 2T(n − 1) + 1 with T(1) = 1, which solves to 2ⁿ − 1.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "generating-functions",
+   "section": "discrete-math",
+   "title": "Generating Functions",
+   "summary": "Packing a whole sequence into the coefficients of one power series.",
+   "level": "advanced",
+   "prereqs": [
+    "counting",
+    "recurrence-relations"
+   ],
+   "related": [
+    "recurrence-relations"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "The ordinary generating function of a₀, a₁, a₂, … is G(x) = Σ aₙxⁿ. Operations on sequences become algebra on series.",
+   "why": "Hard counting problems with constraints become polynomial multiplication, and recurrences become ordinary equations.",
+   "mental": "A clothesline: each xⁿ is a numbered peg, and the coefficient hanging on it is the answer for n.",
+   "points": [
+    "1/(1 − x) = Σ xⁿ and 1/(1 − ax) = Σ aⁿxⁿ.",
+    "1/(1 − x)ᵏ = Σ C(n + k − 1, n) xⁿ, which counts selections with repetition.",
+    "1/(1 − x)² = Σ (n + 1)xⁿ.",
+    "Multiplying two generating functions combines independent choices whose sizes add up.",
+    "Multiplying by x shifts the sequence right by one place.",
+    "To solve a recurrence, form G(x), solve for it, and expand with partial fractions."
+   ],
+   "steps": [
+    "How many ways are there to pick 5 items from three types if at most 2 of the first type are allowed?",
+    "Find the x⁵ coefficient of (1 + x + x²)/(1 − x)².",
+    "The coefficients of 1/(1 − x)² at 5, 4, and 3 are 6, 5, and 4, so the answer is 15."
+   ],
+   "usage": [
+    "Counting under constraints",
+    "Deriving closed forms for recurrences"
+   ],
+   "mistakes": [
+    "Losing the initial terms when multiplying a recurrence by xⁿ and summing.",
+    "Worrying about convergence. The series is used formally, as bookkeeping."
+   ],
+   "interview": [
+    {
+     "q": "What sequence has generating function 1/(1 − 2x)?",
+     "a": "1, 2, 4, 8, …, that is aₙ = 2ⁿ.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is the generating function for choosing any number of items of one type in pairs?",
+     "a": "1 + x² + x⁴ + … = 1/(1 − x²).",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "nested-quantifiers",
+   "section": "discrete-math",
+   "title": "Translating English into Quantifiers",
+   "summary": "Turning everyday sentences into precise statements built from \"for all\" and \"there exists\".",
+   "level": "intermediate",
+   "prereqs": [
+    "first-order-logic"
+   ],
+   "related": [
+    "proof-techniques",
+    "tuple-calculus"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A quantified statement says how many objects in a domain satisfy a condition. Translation picks a domain, names the predicates, and places the quantifiers in the right order. When one quantifier sits inside another, the inner choice may depend on the outer one.",
+   "why": "Requirements, database queries, and program assertions often hide a \"for every\" or a \"some\". Writing them precisely exposes ambiguity before it becomes a bug.",
+   "mental": "Picture a game. An opponent picks a value for each ∀, and you answer with a value for each ∃. The statement is true if you can always win.",
+   "points": [
+    "\"Every A is B\" uses an implication: ∀x (A(x) → B(x)).",
+    "\"Some A is B\" uses AND: ∃x (A(x) ∧ B(x)).",
+    "\"No A is B\" is ∀x (A(x) → ¬B(x)).",
+    "\"At most one\" says that any two matches are the same: ∀x ∀y (P(x) ∧ P(y) → x = y).",
+    "\"Exactly one\" is ∃x (P(x) ∧ ∀y (P(y) → y = x)).",
+    "To negate, flip each quantifier from left to right and then negate the inner condition."
+   ],
+   "steps": [
+    "Use the domain 1, 2, 3 and the sentence \"every number has a partner that makes 4\".",
+    "\"Every number\" becomes ∀x, and \"has a partner\" becomes ∃y.",
+    "The full statement is ∀x ∃y (x + y = 4).",
+    "For x = 1, pick y = 3, because 1 + 3 = 4.",
+    "For x = 2 pick y = 2, and for x = 3 pick y = 1.",
+    "Every x has an answer, so the statement is true.",
+    "Swap the quantifiers and one y must suit all three x values, which is impossible."
+   ],
+   "usage": [
+    "Turning requirements into testable conditions",
+    "Writing NOT EXISTS queries and database constraints"
+   ],
+   "mistakes": [
+    "Writing \"every A is B\" with ∧. That claims everything in the domain is an A.",
+    "Letting the inner choice depend on the outer one when the sentence asks for a single choice that works for all."
+   ],
+   "interview": [
+    {
+     "q": "Negate \"every request gets some reply\".",
+     "a": "Some request gets no reply: ∃x ∀y ¬Reply(y, x).",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you say \"there are at least two admins\"?",
+     "a": "∃x ∃y (Admin(x) ∧ Admin(y) ∧ x ≠ y). Without x ≠ y, one admin could be counted twice.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Translate \"every user has at least one role, and nobody has two different roles\". The first half is ∀u ∃r Has(u, r). The second half is ∀u ∀r ∀s (Has(u, r) ∧ Has(u, s) → r = s). Joined by AND, they say that each user has exactly one role."
+    }
+   ]
+  },
+  {
+   "slug": "proof-techniques",
+   "section": "discrete-math",
+   "title": "Proof Techniques",
+   "summary": "Direct proof, contrapositive, contradiction, cases, and counterexample, and when to use each.",
+   "level": "beginner",
+   "prereqs": [
+    "propositional-logic"
+   ],
+   "related": [
+    "mathematical-induction",
+    "first-order-logic"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A proof is a chain of steps that leads from known facts to a conclusion, with no gaps. Different claims suit different shapes of argument. One counterexample is enough to destroy a \"for all\" claim, but no number of examples can prove one over an infinite domain.",
+   "why": "Tests show that code works on the inputs you tried. A proof shows that an algorithm or protocol works on every input.",
+   "mental": "A proof is a bridge with no missing planks. Direct proof builds from the near bank. Contradiction shows that refusing to cross drops you in the river.",
+   "points": [
+    "Direct proof: assume p, and reason forward to q.",
+    "Contrapositive: prove ¬q → ¬p, which is equivalent to p → q.",
+    "Contradiction: assume the claim is false and derive something impossible.",
+    "Cases: split into situations that cover everything, and prove each one.",
+    "Counterexample: one failing value disproves a universal claim.",
+    "An \"if and only if\" claim needs a proof in both directions."
+   ],
+   "steps": [
+    "Claim: the square of any odd number leaves remainder 1 when divided by 8.",
+    "Test it with 7: the square is 49, and 49 is 6 × 8 + 1.",
+    "Now prove it: write any odd number as 2k + 1.",
+    "Its square is 4k² + 4k + 1, which equals 4k(k + 1) + 1.",
+    "Either k or k + 1 is even, so 4k(k + 1) is a multiple of 8.",
+    "For 7, k is 3, and 4 × 3 × 4 plus 1 is 49.",
+    "The remainder is always 1, so the claim holds for every odd number."
+   ],
+   "usage": [
+    "Correctness arguments for algorithms",
+    "Showing that a problem has no solution, or no faster one"
+   ],
+   "mistakes": [
+    "Proving the converse q → p instead of p → q.",
+    "Assuming the statement you want to prove somewhere inside the argument."
+   ],
+   "interview": [
+    {
+     "q": "When is the contrapositive easier than a direct proof?",
+     "a": "When ¬q gives you something concrete to work with. For \"if n² is even then n is even\", starting from an odd n is easy.",
+     "level": "beginner"
+    },
+    {
+     "q": "How is contradiction different from the contrapositive?",
+     "a": "The contrapositive starts from ¬q and ends at ¬p. Contradiction assumes both p and ¬q, and may end at any impossibility.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Is n² + n + 41 prime for every whole number n ≥ 0? It is prime for every n from 0 to 39. At n = 40 it equals 1600 + 40 + 41 = 1681 = 41 × 41. That single counterexample shows the claim is false, even after 40 successes."
+    }
+   ]
+  },
+  {
+   "slug": "mathematical-induction",
+   "section": "discrete-math",
+   "title": "Mathematical Induction",
+   "summary": "Prove a first case, prove that each case leads to the next, and conclude all of them.",
+   "level": "beginner",
+   "prereqs": [
+    "proof-techniques"
+   ],
+   "related": [
+    "recurrence-relations",
+    "recursion"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Induction proves a statement for every whole number from some starting point. The base case shows that it holds at the start. The inductive step shows that if it holds for k then it holds for k + 1. Strong induction may assume every earlier case instead of only the last one.",
+   "why": "Loops and recursion repeat a step, and so does induction. Loop invariants and the correctness of recursive functions are induction proofs in disguise.",
+   "mental": "Picture an endless row of dominoes. The base case tips the first one. The inductive step guarantees that each falling domino knocks over the next.",
+   "points": [
+    "The base case must be the first value claimed, which need not be 0 or 1.",
+    "The inductive hypothesis is assumed for one arbitrary k, not for all values.",
+    "The step must work for every k from the base case onward.",
+    "Strong induction assumes the claim for all values from the base up to k.",
+    "Structural induction does the same over trees, lists, and grammars.",
+    "If the step reaches back several places, you need several base cases."
+   ],
+   "steps": [
+    "Claim: the sum 1 + 2 + … + n equals n(n + 1)/2.",
+    "Base case: for n = 1 the sum is 1, and 1 × 2 / 2 is 1.",
+    "Assume it holds for n = 4, so the sum is 4 × 5 / 2 = 10.",
+    "Add the next number, 5, and the sum becomes 15.",
+    "The formula for n = 5 gives 5 × 6 / 2 = 15, so they agree.",
+    "In general, k(k + 1)/2 plus k + 1 equals (k + 1)(k + 2)/2.",
+    "Each case leads to the next, so the formula holds for every n."
+   ],
+   "usage": [
+    "Proving loop invariants and recursive functions correct",
+    "Checking a guessed solution to a recurrence"
+   ],
+   "mistakes": [
+    "Skipping the base case. A step alone can \"prove\" false statements.",
+    "Using a step that quietly fails for the smallest k."
+   ],
+   "interview": [
+    {
+     "q": "Why does the coin proof need four base cases?",
+     "a": "The step goes back by 4. Without 12, 13, 14, and 15, some chains of amounts would have no starting point.",
+     "level": "beginner"
+    },
+    {
+     "q": "How does induction relate to a loop invariant?",
+     "a": "The invariant is true before the loop, which is the base case. Each pass preserves it, which is the inductive step.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Show that any amount of 12 cents or more can be paid with 4-cent and 5-cent coins. Base cases: 12 = 4 + 4 + 4, 13 = 4 + 4 + 5, 14 = 4 + 5 + 5, and 15 = 5 + 5 + 5. For any larger amount n, the amount n − 4 is at least 12 and can be paid by strong induction, so add one 4-cent coin. For example, 27 = 23 + 4, and 23 = 4 + 4 + 5 + 5 + 5."
+    }
+   ]
+  },
+  {
+   "slug": "pigeonhole-principle",
+   "section": "discrete-math",
+   "title": "The Pigeonhole Principle",
+   "summary": "More items than boxes means some box holds at least two, with surprisingly strong results.",
+   "level": "beginner",
+   "prereqs": [
+    "math-functions"
+   ],
+   "related": [
+    "counting",
+    "hash-collisions"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "If n items go into k boxes and n is larger than k, some box holds at least two items. The general form says that some box holds at least ⌈n/k⌉ items. The principle proves that something exists without telling you where it is.",
+   "why": "It explains why hash collisions cannot be avoided, why no lossless compressor shrinks every file, and why a small state machine must repeat a state.",
+   "mental": "Thirteen people share a room. There are only twelve months, so at least two of them were born in the same month.",
+   "points": [
+    "Basic form: n > k items in k boxes force two items into one box.",
+    "General form: some box holds at least ⌈n/k⌉ items.",
+    "To guarantee r items in one box, you need k(r − 1) + 1 items.",
+    "The hard part is choosing what counts as an item and what counts as a box.",
+    "Among any n + 1 whole numbers, two leave the same remainder when divided by n."
+   ],
+   "steps": [
+    "A system spreads 100 files over 12 servers in any way it likes.",
+    "The average is 100 / 12, which is about 8.33 files per server.",
+    "Suppose every server held at most 8 files.",
+    "Then the total would be at most 12 × 8 = 96 files.",
+    "But there are 100 files, so that is impossible.",
+    "Therefore some server holds at least 9 files.",
+    "The smallest total that forces a server to hold 9 is 96 + 1 = 97."
+   ],
+   "usage": [
+    "Limits on hashing and lossless compression",
+    "Showing that long inputs repeat a state in a finite automaton"
+   ],
+   "mistakes": [
+    "Rounding down. The guarantee is ⌈n/k⌉, not ⌊n/k⌋.",
+    "Thinking the principle tells you which box is crowded. It only says that one exists."
+   ],
+   "interview": [
+    {
+     "q": "Why must a hash function with 2³² outputs collide on 2³² + 1 inputs?",
+     "a": "There is one more input than there are outputs, so two inputs must share an output.",
+     "level": "beginner"
+    },
+    {
+     "q": "How many people guarantee that three share a birth month?",
+     "a": "12 × 2 + 1 = 25. With 24 people, each month could hold exactly two.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Pick any 51 different numbers from 1 to 100. Group the numbers into 50 pairs of neighbors: (1, 2), (3, 4), up to (99, 100). With 51 numbers and 50 pairs, some pair is fully chosen, so two of your numbers are consecutive. Picking 50 is not enough, because you could take only the even numbers."
+    }
+   ]
+  },
+  {
+   "slug": "inclusion-exclusion",
+   "section": "discrete-math",
+   "title": "Inclusion–Exclusion",
+   "summary": "Count a union by adding the sets, subtracting the overlaps, and adding back what was removed twice.",
+   "level": "intermediate",
+   "prereqs": [
+    "counting",
+    "sets-relations"
+   ],
+   "related": [
+    "pigeonhole-principle",
+    "permutations-combinations"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "When sets overlap, adding their sizes counts shared items more than once. Inclusion–exclusion corrects this by subtracting every pairwise overlap, adding every triple overlap, and continuing with alternating signs.",
+   "why": "Query optimizers, probability estimates, and counts of valid configurations all need \"at least one of these\" without double counting.",
+   "mental": "Three overlapping circles are painted. Regions under two coats are counted twice, so remove one coat. The center was then removed too often, so paint it once more.",
+   "points": [
+    "Two sets: |A ∪ B| = |A| + |B| − |A ∩ B|.",
+    "Three sets: add the singles, subtract the pairs, and add the triple.",
+    "\"None of them\" is the total minus the union.",
+    "With n sets there are 2ⁿ − 1 terms.",
+    "The same formula works for probabilities.",
+    "Stopping after an \"add\" stage gives an upper bound. Stopping after a \"subtract\" stage gives a lower bound."
+   ],
+   "steps": [
+    "Count the numbers from 1 to 100 that are divisible by 2, 3, or 5.",
+    "Multiples of 2, 3, and 5 number 50, 33, and 20, which add to 103.",
+    "Multiples of 6, 10, and 15 were counted twice: 16, 10, and 6, which add to 32.",
+    "Subtract them: 103 − 32 = 71.",
+    "Multiples of 30 were added three times and removed three times, so add 3 back.",
+    "The total is 71 + 3 = 74.",
+    "The other 26 numbers have no factor of 2, 3, or 5."
+   ],
+   "usage": [
+    "Estimating how many rows match an OR condition",
+    "Counting valid passwords and configurations"
+   ],
+   "mistakes": [
+    "Stopping after subtracting the pairs and forgetting to add back the triple.",
+    "Using the product of two divisors for the overlap when they share a factor. Multiples of both 4 and 6 are multiples of 12, not 24."
+   ],
+   "interview": [
+    {
+     "q": "How many terms does the formula have for 4 sets?",
+     "a": "2⁴ − 1 = 15: four singles, six pairs, four triples, and one quadruple.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When does |A ∪ B| = |A| + |B|?",
+     "a": "Exactly when the two finite sets are disjoint.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "How many 4-digit PINs contain at least one 3 and at least one 7? There are 10,000 PINs. Those with no 3 number 9⁴ = 6,561, and the same holds for no 7. Those with neither number 8⁴ = 4,096. The answer is 10,000 − 6,561 − 6,561 + 4,096 = 974."
+    }
+   ]
+  },
+  {
+   "slug": "permutations-combinations",
+   "section": "discrete-math",
+   "title": "Permutations and Combinations",
+   "summary": "Decide whether order matters and whether repeats are allowed, then pick the matching formula.",
+   "level": "beginner",
+   "prereqs": [
+    "counting"
+   ],
+   "related": [
+    "inclusion-exclusion",
+    "generating-functions"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A permutation is an ordered arrangement, and a combination is an unordered selection. Choosing r items from n in order can be done in n!/(n − r)! ways. Ignoring the order divides by r!, which gives C(n, r) = n!/(r!(n − r)!).",
+   "why": "The size of a search space decides whether brute force is possible. Password strength, test coverage, and scheduling all start with this count.",
+   "mental": "A podium is a permutation, because gold and silver differ. A pizza topping list is a combination, because the order you say it in changes nothing.",
+   "points": [
+    "C(n, r) = C(n, n − r), since choosing who is in also chooses who is out.",
+    "Pascal's rule: C(n, r) = C(n − 1, r − 1) + C(n − 1, r).",
+    "Letters with repeats: n!/(a! b! …), dividing by the factorial of each repeat count.",
+    "Seating n people around a round table: (n − 1)! ways if rotations count as the same.",
+    "Putting n identical items into k different boxes: C(n + k − 1, k − 1) ways.",
+    "\"And\" multiplies independent choices, while \"or\" adds separate cases."
+   ],
+   "steps": [
+    "Build a team of four with exactly two testers, from 6 developers and 4 testers.",
+    "Choose 2 of the 6 developers: 6 × 5 / 2 = 15 ways.",
+    "Choose 2 of the 4 testers: 4 × 3 / 2 = 6 ways.",
+    "The choices are independent, so multiply: 15 × 6 = 90 teams.",
+    "Now pick a lead and a deputy from the four members.",
+    "Order matters here, so there are 4 × 3 = 12 ways.",
+    "Altogether there are 90 × 12 = 1080 teams with named roles."
+   ],
+   "usage": [
+    "Estimating brute-force search spaces",
+    "Counting test combinations and schedules"
+   ],
+   "mistakes": [
+    "Using a permutation when the order does not matter, which overcounts by r!.",
+    "Adding when both choices must be made, instead of multiplying."
+   ],
+   "interview": [
+    {
+     "q": "How do you decide between a permutation and a combination?",
+     "a": "Swap two of the chosen items. If the result counts as different, order matters and you need a permutation.",
+     "level": "beginner"
+    },
+    {
+     "q": "How many 3-element subsets does a 10-element set have?",
+     "a": "C(10, 3) = 10 × 9 × 8 / 6 = 120.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "How many ways can the letters of LEVEL be arranged? There are 5 letters, with L twice and E twice. The count is 5!/(2! × 2!) = 120/4 = 30."
+    }
+   ]
+  },
+  {
+   "slug": "modular-arithmetic",
+   "section": "discrete-math",
+   "title": "Modular Arithmetic",
+   "summary": "Arithmetic that keeps only remainders, where numbers wrap around like the hours on a clock.",
+   "level": "beginner",
+   "prereqs": [
+    "sets-relations"
+   ],
+   "related": [
+    "extended-euclid",
+    "monoids-groups"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Two whole numbers are congruent modulo m if they leave the same remainder when divided by m, which means that m divides their difference. Addition, subtraction, and multiplication respect congruence, so you can reduce at any point and get the same final remainder.",
+   "why": "Fixed-width integers wrap around, hash tables map keys to slots, and public-key encryption raises numbers to huge powers. All of these work with remainders.",
+   "mental": "On a 12-hour clock, 5 hours after 10 is 3. The clock forgets how many full turns were made and keeps only the position.",
+   "points": [
+    "a ≡ b (mod m) means that m divides a − b.",
+    "If a ≡ b and c ≡ d (mod m), then a + c ≡ b + d and ac ≡ bd (mod m).",
+    "You may cancel a factor c only when gcd(c, m) = 1.",
+    "a has an inverse modulo m exactly when gcd(a, m) = 1.",
+    "Repeated squaring computes aⁿ mod m with about 2 log₂ n multiplications at most."
+   ],
+   "steps": [
+    "Find the remainder of 7 to the power 13 when divided by 11.",
+    "Square 7 to get 49, which leaves remainder 5.",
+    "Square 5 to get 25, so the fourth power leaves remainder 3.",
+    "Square 3 to get 9, so the eighth power leaves remainder 9.",
+    "Since 13 is 8 + 4 + 1, multiply the remainders 9, 3, and 7.",
+    "The product is 189, and 189 is 17 × 11 + 2.",
+    "The answer is 2, and no number ever grew beyond 189."
+   ],
+   "usage": [
+    "Hash tables, ring buffers, and checksums",
+    "Public-key encryption and digital signatures"
+   ],
+   "mistakes": [
+    "Dividing both sides by a shared factor. From 2 × 3 ≡ 2 × 7 (mod 8) you cannot conclude 3 ≡ 7 (mod 8).",
+    "Expecting the % operator to be non-negative. In C and Java, −17 % 5 is −2."
+   ],
+   "interview": [
+    {
+     "q": "Why reduce after every multiplication?",
+     "a": "The result is the same, and the numbers stay small enough to fit in a machine word.",
+     "level": "beginner"
+    },
+    {
+     "q": "Does 6 have an inverse modulo 9?",
+     "a": "No, because gcd(6, 9) = 3. Every multiple of 6 leaves remainder 0, 3, or 6, never 1.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "What day is it 100 days after a Monday? 100 = 14 × 7 + 2, so only 2 days matter, and the answer is Wednesday. Negative numbers work the same way: −17 = −4 × 5 + 3, so −17 mod 5 is 3."
+    }
+   ]
+  },
+  {
+   "slug": "extended-euclid",
+   "section": "discrete-math",
+   "title": "GCD and the Extended Euclidean Algorithm",
+   "summary": "Find the greatest common divisor by repeated remainders, then write it as a combination of the inputs.",
+   "level": "intermediate",
+   "prereqs": [
+    "modular-arithmetic"
+   ],
+   "related": [
+    "fermat-euler",
+    "number-properties"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Euclid's algorithm uses the fact that gcd(a, b) = gcd(b, a mod b), and it stops when the remainder is 0. The extended version also finds whole numbers x and y with ax + by = gcd(a, b). When the gcd is 1, those numbers give modular inverses.",
+   "why": "Modular inverses are needed to build RSA keys, to divide in modular code, and to combine remainders. The algorithm is fast even for numbers with hundreds of digits.",
+   "mental": "Cut the largest possible squares from a rectangle, then repeat on the leftover strip. The last square that fits exactly has side equal to the gcd.",
+   "points": [
+    "gcd(a, 0) = a ends the process.",
+    "The number of division steps is O(log min(a, b)). Consecutive Fibonacci numbers are the worst case.",
+    "Bézout: the smallest positive value of ax + by is gcd(a, b).",
+    "ax + by = c has whole-number solutions exactly when gcd(a, b) divides c.",
+    "gcd(a, b) × lcm(a, b) = a × b for positive a and b."
+   ],
+   "steps": [
+    "Find the gcd of 84 and 30.",
+    "Divide 84 by 30: the quotient is 2 and the remainder is 24.",
+    "Divide 30 by 24: the quotient is 1 and the remainder is 6.",
+    "Divide 24 by 6: the remainder is 0, so the gcd is 6.",
+    "Work backward: 6 is 30 − 24.",
+    "Replace 24 with 84 − 2 × 30, which gives 6 = 3 × 30 − 84.",
+    "Check it: 90 − 84 is 6."
+   ],
+   "usage": [
+    "Computing the private exponent in RSA",
+    "Reducing fractions and finding common periods"
+   ],
+   "mistakes": [
+    "Taking the last quotient or the final 0 as the gcd. It is the last non-zero remainder.",
+    "Leaving the inverse negative when a value from 0 to m − 1 is expected."
+   ],
+   "interview": [
+    {
+     "q": "Why is gcd(a, b) = gcd(b, a mod b)?",
+     "a": "The remainder is a minus a multiple of b. So any common divisor of a and b also divides the remainder, and the reverse holds too.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When does the extended algorithm give an inverse of a modulo m?",
+     "a": "When gcd(a, m) = 1. Then ax + my = 1, so ax ≡ 1 (mod m).",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the inverse of 7 modulo 26. The divisions are 26 = 3 × 7 + 5, 7 = 5 + 2, and 5 = 2 × 2 + 1. Working backward, 1 = 5 − 2 × 2 = 3 × 5 − 2 × 7 = 3 × 26 − 11 × 7. So the inverse is −11, which is 15 modulo 26. Check: 7 × 15 = 105 = 4 × 26 + 1."
+    }
+   ]
+  },
+  {
+   "slug": "fermat-euler",
+   "section": "discrete-math",
+   "title": "Fermat's and Euler's Theorems",
+   "summary": "Powers repeat in a cycle modulo n, so gigantic exponents shrink to small ones.",
+   "level": "intermediate",
+   "prereqs": [
+    "modular-arithmetic",
+    "extended-euclid"
+   ],
+   "related": [
+    "public-key-cryptography",
+    "monoids-groups"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Euler's totient φ(n) counts the numbers from 1 to n that share no factor with n. Euler's theorem says a^φ(n) ≡ 1 (mod n) whenever gcd(a, n) = 1. When n is a prime p, φ(p) = p − 1, and this is Fermat's little theorem.",
+   "why": "RSA works because raising to the public exponent and then to the private exponent brings the message back. Fast primality tests also build on Fermat's theorem.",
+   "mental": "Walk around a circular track of φ(n) steps. After each full lap you are back at 1, so only the leftover steps matter.",
+   "points": [
+    "φ(p) = p − 1 for a prime p, and φ(pᵏ) = pᵏ − pᵏ⁻¹.",
+    "φ(mn) = φ(m)φ(n) when gcd(m, n) = 1.",
+    "To compute φ(n), multiply n by (1 − 1/p) for each distinct prime p that divides n.",
+    "If gcd(a, n) = 1, exponents of a can be reduced modulo φ(n).",
+    "For a prime p that does not divide a, the inverse of a is a^(p − 2) mod p."
+   ],
+   "steps": [
+    "Find the last digit of 7 to the power 222.",
+    "The last digit is the remainder modulo 10.",
+    "Only 1, 3, 7, and 9 share no factor with 10, so φ(10) is 4.",
+    "Euler's theorem says that 7 to the power 4 leaves remainder 1.",
+    "Divide the exponent by 4: 222 is 55 × 4 + 2.",
+    "Only the leftover 2 matters, so compute 7 squared, which is 49.",
+    "The last digit is 9."
+   ],
+   "usage": [
+    "RSA encryption and signatures",
+    "Fermat and Miller–Rabin primality tests"
+   ],
+   "mistakes": [
+    "Applying Euler's theorem when a and n share a factor.",
+    "Reducing the exponent modulo n instead of modulo φ(n)."
+   ],
+   "interview": [
+    {
+     "q": "What is φ(36)?",
+     "a": "36 = 2² × 3², so φ(36) = 36 × 1/2 × 2/3 = 12.",
+     "level": "intermediate"
+    },
+    {
+     "q": "If aⁿ⁻¹ ≡ 1 (mod n), must n be prime?",
+     "a": "No. Composite numbers such as 341 pass for a = 2, because 2³⁴⁰ ≡ 1 (mod 341) and 341 = 11 × 31.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Try a toy RSA key with primes 3 and 11. Then n = 33 and φ(33) = 2 × 10 = 20. Choose e = 3 and d = 7, because 3 × 7 = 21 ≡ 1 (mod 20). The message 4 encrypts to 4³ = 64 ≡ 31 (mod 33). Decryption gives 31⁷ ≡ (−2)⁷ = −128 ≡ 4 (mod 33), which is the original message."
+    }
+   ]
+  },
+  {
+   "slug": "chinese-remainder",
+   "section": "discrete-math",
+   "title": "The Chinese Remainder Theorem",
+   "summary": "Remainders for coprime moduli pin down one number, up to the product of the moduli.",
+   "level": "advanced",
+   "prereqs": [
+    "extended-euclid"
+   ],
+   "related": [
+    "fermat-euler",
+    "modular-arithmetic"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Suppose the moduli share no common factors in pairs. Then any choice of remainders is satisfied by exactly one number from 0 up to the product of the moduli minus 1. The proof is constructive, so it also tells you how to find that number.",
+   "why": "One big calculation can be split into several small independent ones and recombined. RSA software uses this to decrypt several times faster.",
+   "mental": "Two blinking lights have periods of 3 and 5 seconds. The pair of positions in their cycles tells you exactly where you are in a 15-second cycle.",
+   "points": [
+    "The moduli must be coprime in pairs for a solution to be guaranteed.",
+    "The solution is unique modulo M, the product of the moduli.",
+    "Formula: x = Σ aᵢ Mᵢ yᵢ mod M, where Mᵢ = M/mᵢ and yᵢ is the inverse of Mᵢ modulo mᵢ.",
+    "For two moduli that are not coprime, a solution exists exactly when the remainders agree modulo their gcd.",
+    "Addition and multiplication can be done separately on each remainder."
+   ],
+   "steps": [
+    "Find a number with remainder 2 by 3, remainder 3 by 5, and remainder 2 by 7.",
+    "List numbers with remainder 2 by 3: they are 2, 5, 8, and so on.",
+    "The first of these with remainder 3 by 5 is 8.",
+    "Adding 15 keeps both remainders, so the candidates are 8, 23, 38, and so on.",
+    "Divide by 7: 8 leaves 1, but 23 leaves 2, as required.",
+    "So 23 works, and it is the only answer below 3 × 5 × 7 = 105."
+   ],
+   "usage": [
+    "Faster RSA private-key operations",
+    "Exact arithmetic on large integers, one small modulus at a time"
+   ],
+   "mistakes": [
+    "Assuming that a solution always exists. x ≡ 1 (mod 4) and x ≡ 2 (mod 6) conflict, because one makes x odd and the other makes it even.",
+    "Reporting one number as the only answer. Solutions repeat every M."
+   ],
+   "interview": [
+    {
+     "q": "Why does adding 15 keep the remainders by 3 and by 5?",
+     "a": "15 is a multiple of both, so it adds 0 to each remainder.",
+     "level": "advanced"
+    },
+    {
+     "q": "How does the theorem speed up RSA decryption?",
+     "a": "The work is done modulo each prime, with numbers half as long, and the two results are then combined.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Solve x ≡ 4 (mod 7) and x ≡ 6 (mod 11). Numbers with remainder 6 by 11 are 6, 17, 28, and 39. Their remainders by 7 are 6, 3, 0, and 4. So x = 39, and every solution is 39 plus a multiple of 77."
+    }
+   ]
+  },
+  {
+   "slug": "counting-trees",
+   "section": "discrete-math",
+   "title": "Counting Trees: Cayley and Catalan",
+   "summary": "How many labeled trees and how many binary tree shapes exist for a given number of nodes.",
+   "level": "advanced",
+   "prereqs": [
+    "counting",
+    "graph-theory"
+   ],
+   "related": [
+    "binary-trees",
+    "minimum-spanning-tree"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "Cayley's formula says there are nⁿ⁻² different trees on n labeled vertices. The Catalan number Cₙ = C(2n, n)/(n + 1) counts the shapes of binary trees with n nodes. The two formulas answer different questions, because one counts connections between labels and the other counts shapes with left and right.",
+   "why": "These counts show why trying every spanning tree or every parenthesization is hopeless, and why greedy and dynamic programming methods matter.",
+   "mental": "Cayley counts the ways to wire n named computers into a network with no loops. Catalan counts the shapes a family of left and right children can take.",
+   "points": [
+    "Prüfer codes match each labeled tree with a sequence of n − 2 labels, which proves Cayley's formula.",
+    "A vertex of degree d appears d − 1 times in the Prüfer code.",
+    "The complete graph Kₙ has nⁿ⁻² spanning trees.",
+    "Catalan numbers begin 1, 1, 2, 5, 14, 42, 132 for n = 0 to 6.",
+    "Recurrence: Cₙ is the sum of Cᵢ × Cₙ₋₁₋ᵢ for i = 0 to n − 1, splitting on the size of the left subtree.",
+    "Cₙ also counts balanced strings of n bracket pairs and binary search trees on n keys."
+   ],
+   "steps": [
+    "Take the tree on 1 to 5 with edges 1–3, 2–3, 3–4, and 4–5.",
+    "The smallest leaf is 1, so write down its neighbor 3 and remove 1.",
+    "The smallest leaf is now 2, so write 3 again and remove 2.",
+    "Now 3 is the smallest leaf, so write 4 and remove 3.",
+    "Two vertices remain, so stop with the code 3, 3, 4.",
+    "Every tree on 5 vertices gives its own code of three labels.",
+    "Each label has 5 choices, so there are 5 × 5 × 5 = 125 trees."
+   ],
+   "usage": [
+    "Sizing the search space for query plans and matrix chains",
+    "Generating uniform random trees for testing"
+   ],
+   "mistakes": [
+    "Using Cayley's formula for binary tree shapes, or Catalan numbers for labeled trees.",
+    "Forgetting that a left child and a right child count as different in a binary tree."
+   ],
+   "interview": [
+    {
+     "q": "How many spanning trees does K₄ have?",
+     "a": "4² = 16.",
+     "level": "advanced"
+    },
+    {
+     "q": "How many binary trees have n nodes with n different labels?",
+     "a": "n! × Cₙ, because each shape can be labeled in n! ways. For n = 3 that is 6 × 5 = 30.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "How many binary search trees hold the keys 1, 2, 3, 4? Split on the root. Root 1 gives C₀ × C₃ = 5, root 2 gives C₁ × C₂ = 2, root 3 gives C₂ × C₁ = 2, and root 4 gives C₃ × C₀ = 5. The total is 14, which is C₄."
+    }
+   ]
+  },
+  {
+   "slug": "planar-graphs",
+   "section": "discrete-math",
+   "title": "Planar Graphs and Euler's Formula",
+   "summary": "Graphs that can be drawn without crossing edges, and the formula that limits how many edges they have.",
+   "level": "intermediate",
+   "prereqs": [
+    "graph-theory"
+   ],
+   "related": [
+    "graph-coloring",
+    "counting-trees"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A graph is planar if it can be drawn on a flat surface with no edges crossing. Such a drawing splits the surface into faces, including the unbounded outer one. For every connected planar drawing, vertices minus edges plus faces equals 2.",
+   "why": "Circuit boards, maps, and mesh models are close to planar. Knowing that a layout cannot be planar tells you that an extra layer is needed.",
+   "mental": "Pull a cube open from one face and press it flat on a table. The corners and edges become a planar graph, and the opened face becomes the outside.",
+   "points": [
+    "Euler's formula: V − E + F = 2 for a connected planar graph.",
+    "With c components, V − E + F = 1 + c.",
+    "A simple planar graph with V ≥ 3 has E ≤ 3V − 6.",
+    "With no triangles, the limit tightens to E ≤ 2V − 4.",
+    "Kuratowski: a graph is planar exactly when it contains no subdivision of K₅ or K₃,₃.",
+    "Every simple planar graph has a vertex of degree at most 5."
+   ],
+   "steps": [
+    "A cube has 8 corners, and each corner touches 3 edges.",
+    "The degrees add to 24, so there are 24 / 2 = 12 edges.",
+    "Euler's formula gives 2 − 8 + 12 = 6 faces.",
+    "The general limit is 3 × 8 − 6 = 18 edges, so 12 is allowed.",
+    "A cube has no triangles, so the limit is 2 × 8 − 4 = 12.",
+    "The cube reaches that limit exactly, so its triangle-free planar drawing is full."
+   ],
+   "usage": [
+    "Circuit board and chip layout",
+    "Map coloring and mesh processing"
+   ],
+   "mistakes": [
+    "Forgetting to count the outer face.",
+    "Using E ≤ 3V − 6 to prove planarity. Passing the test does not make a graph planar, and K₃,₃ is an example."
+   ],
+   "interview": [
+    {
+     "q": "Why is K₅ not planar?",
+     "a": "It has 10 edges, but a simple planar graph on 5 vertices has at most 3 × 5 − 6 = 9.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can a graph look tangled and still be planar?",
+     "a": "Yes. K₄ is often drawn with crossing diagonals, but moving one diagonal outside removes the crossing.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Can three houses each be joined to water, gas, and power without crossing lines? This graph is K₃,₃, with V = 6 and E = 9. It has no triangles, so a planar drawing would need E ≤ 2 × 6 − 4 = 8. Since 9 is larger than 8, it is impossible."
+    }
+   ]
+  },
+  {
+   "slug": "euler-hamilton-paths",
+   "section": "discrete-math",
+   "title": "Euler and Hamilton Paths",
+   "summary": "Using every edge once is easy to test. Visiting every vertex once is hard in general.",
+   "level": "intermediate",
+   "prereqs": [
+    "graph-connectivity"
+   ],
+   "related": [
+    "planar-graphs",
+    "dfs"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "An Euler path uses every edge exactly once, and an Euler circuit also returns to its start. A Hamilton path visits every vertex exactly once, and a Hamilton cycle also returns to its start. The first question is settled by checking degrees, while the second is NP-complete.",
+   "why": "Route planning, circuit testing, and genome assembly lead to one of these two questions. Recognizing which one you have tells you whether a fast exact method exists.",
+   "mental": "An Euler route is a street sweeper who must cover every street once. A Hamilton route is a courier who must visit every house once.",
+   "points": [
+    "A connected graph has an Euler circuit exactly when every degree is even.",
+    "It has an Euler path but no circuit exactly when two vertices have odd degree. The path starts at one and ends at the other.",
+    "Hierholzer's algorithm finds an Euler circuit in O(V + E) time.",
+    "No simple complete test is known for Hamilton cycles.",
+    "Dirac: with n ≥ 3 vertices, every degree at least n/2 guarantees a Hamilton cycle.",
+    "Kₙ has (n − 1)!/2 different Hamilton cycles for n ≥ 3."
+   ],
+   "steps": [
+    "Draw a house: square A, B, C, D, with roof point E joined to C and D.",
+    "It has 6 edges: AB, BC, CD, DA, CE, and DE.",
+    "C and D have degree 3, while A, B, and E have degree 2.",
+    "Exactly two degrees are odd, so an Euler path exists between C and D.",
+    "One such path is C, D, E, C, B, A, D, which uses all 6 edges.",
+    "No Euler circuit exists, because two degrees are odd.",
+    "The route A, B, C, E, D, A is a Hamilton cycle that skips edge CD."
+   ],
+   "usage": [
+    "Planning routes for street cleaning, mail, and inspection",
+    "Rebuilding DNA sequences from short fragments"
+   ],
+   "mistakes": [
+    "Mixing up the two. Euler is about edges, and Hamilton is about vertices.",
+    "Reading Dirac's condition backward. A cycle on 10 vertices is Hamiltonian although every degree is only 2."
+   ],
+   "interview": [
+    {
+     "q": "Why must every degree be even in an Euler circuit?",
+     "a": "Each visit to a vertex uses one edge to enter and one to leave, so its edges are used in pairs.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Can a graph have an Euler circuit but no Hamilton cycle?",
+     "a": "Yes. Two triangles that share one vertex have all even degrees, but any closed tour of the vertices passes the shared one twice.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The four land areas of old Königsberg were joined by seven bridges, giving degrees 5, 3, 3, and 3. All four are odd, so no walk could cross each bridge exactly once. Adding one bridge between any two areas makes two degrees even and leaves two odd. Then an Euler path would exist, but still no circuit."
+    }
+   ]
+  },
+  {
+   "slug": "boolean-lattices",
+   "section": "discrete-math",
+   "title": "Boolean Lattices",
+   "summary": "Orders in which every pair has a meet and a join and every element has an opposite.",
+   "level": "advanced",
+   "prereqs": [
+    "partial-orders",
+    "boolean-algebra",
+    "sets-relations"
+   ],
+   "related": [
+    "propositional-logic",
+    "number-properties",
+    "prime-sieve"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A lattice is an ordered set in which any two elements have a smallest element above both, the join, and a largest element below both, the meet. A Boolean lattice is also distributive, has a lowest and a highest element, and gives each element a complement.",
+   "why": "Sets, logic statements, and digital circuits all have this same structure. A fact proved once for Boolean lattices is then true for all of them.",
+   "mental": "Pizza toppings. The empty pizza is at the bottom, the one with everything is on top, and each choice has an opposite with exactly the other toppings.",
+   "points": [
+    "The subsets of a set form the standard example: join is union, meet is intersection, and the complement is everything else.",
+    "Every finite Boolean lattice looks like the subsets of some set, so its size is a power of 2.",
+    "An atom is an element directly above the bottom. With n atoms there are 2^n elements.",
+    "In a distributive lattice, an element has at most one complement.",
+    "The divisors of n form a Boolean lattice under divides exactly when no prime divides n twice. Join is lcm and meet is gcd.",
+    "A quick test: if some element has no complement, or two of them, the lattice is not Boolean."
+   ],
+   "steps": [
+    "Take a set with an order",
+    "Find the join and meet of each pair",
+    "Check for a lowest and highest element",
+    "Check the distributive law",
+    "Look for a complement of every element",
+    "If all checks pass, the lattice is Boolean",
+    "Its atoms then describe every element"
+   ],
+   "usage": [
+    "Simplifying logic circuits",
+    "Reasoning about sets and permissions"
+   ],
+   "mistakes": [
+    "Thinking that every lattice with 2^n elements is Boolean. A chain of four elements is not.",
+    "Mixing up the top element with a complement. The complement depends on the element."
+   ],
+   "interview": [
+    {
+     "q": "Why does a chain of three elements fail?",
+     "a": "The middle element has no complement. Its join with the bottom is itself, and its meet with the top is itself.",
+     "level": "advanced"
+    },
+    {
+     "q": "What do the laws of De Morgan say here?",
+     "a": "The complement of a join is the meet of the complements, and the other way around.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The divisors of 30 are 1, 2, 3, 5, 6, 10, 15, and 30. That is 8 = 2^3 elements with atoms 2, 3, and 5. The complement of 6 is 5, because gcd(6, 5) = 1 and lcm(6, 5) = 30. The divisors of 12 are 1, 2, 3, 4, 6, and 12. For 2, a complement needs gcd 1, so it could only be 1 or 3, but lcm(2, 3) = 6, not 12. So 2 has no complement, and this lattice is not Boolean."
+    }
+   ]
+  },
+  {
+   "slug": "tree-properties",
+   "section": "discrete-math",
+   "title": "Properties of Trees",
+   "summary": "Facts about connected graphs that contain no cycle.",
+   "level": "intermediate",
+   "prereqs": [
+    "graph-theory",
+    "graph-connectivity",
+    "mathematical-induction"
+   ],
+   "related": [
+    "counting-trees",
+    "binary-trees",
+    "minimum-spanning-tree"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "In graph theory, a tree is a connected graph with no cycles. Many other descriptions mean the same thing: there is exactly one path between any two vertices, or the graph is connected with one edge fewer than its number of vertices.",
+   "why": "Trees are the cheapest way to connect things. Their counting rules answer questions about networks, file folders, and tournaments with one line of arithmetic.",
+   "mental": "Roads between villages with no detour possible. Close any road and someone is cut off. Add any road and a loop appears.",
+   "points": [
+    "A tree with n vertices has exactly n - 1 edges. A forest with k trees has n - k edges.",
+    "Any two of these imply the third: connected, no cycles, n - 1 edges.",
+    "Every tree with at least 2 vertices has at least 2 leaves, which are vertices of degree 1.",
+    "The degrees add up to 2(n - 1). So leaves = 2 + the sum of (degree - 2) over all vertices with degree 3 or more.",
+    "A full m-ary tree with i internal vertices has m x i + 1 vertices, and a full binary tree has i + 1 leaves.",
+    "A binary tree of height h, counted in edges, has at most 2^h leaves."
+   ],
+   "steps": [
+    "Start with a single vertex and no edges",
+    "Attach a new vertex with one edge",
+    "The graph stays connected",
+    "No cycle can appear",
+    "Vertices and edges both grow by one",
+    "So edges stay one behind the vertices",
+    "After n vertices there are n - 1 edges"
+   ],
+   "usage": [
+    "Designing networks with the fewest links",
+    "Counting nodes in search and syntax trees"
+   ],
+   "mistakes": [
+    "Assuming that n - 1 edges alone make a tree. A triangle plus a separate vertex has 4 vertices and 3 edges.",
+    "Mixing up a full binary tree, where each vertex has 0 or 2 children, with a complete one, which is filled level by level."
+   ],
+   "interview": [
+    {
+     "q": "How many games does a knockout tournament with 64 players need?",
+     "a": "63. Each game removes one player. In tree terms, 64 leaves need 63 internal vertices.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What happens when you remove an edge from a tree?",
+     "a": "It falls into exactly two trees, because that edge was the only path between its sides.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A tree has two vertices of degree 3, one of degree 4, and all others are leaves. The leaf count is 2 + (3 - 2) + (3 - 2) + (4 - 2) = 6. Check: there are 9 vertices, so there must be 8 edges and a degree sum of 16. Indeed 3 + 3 + 4 + 6 x 1 = 16."
+    }
+   ]
+  },
+  {
+   "slug": "prime-sieve",
+   "section": "discrete-math",
+   "title": "Primes, Factorization, and the Sieve",
+   "summary": "Finding prime numbers quickly and using them to take numbers apart.",
+   "level": "beginner",
+   "prereqs": [
+    "modular-arithmetic",
+    "loops"
+   ],
+   "related": [
+    "rsa-arithmetic",
+    "fermat-euler",
+    "number-properties"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "A prime is a whole number above 1 that can be divided only by 1 and itself. Every whole number above 1 is a product of primes in exactly one way, apart from the order. The sieve of Eratosthenes finds all primes up to a limit by crossing out multiples.",
+   "why": "Primes are the building blocks of whole numbers. They answer questions about divisors, and large ones protect data on the internet.",
+   "mental": "Prime numbers are like chemical elements, and every other number is a molecule built from them in one fixed way.",
+   "points": [
+    "To test n by hand, try the primes up to sqrt(n). A larger factor would come with a smaller partner.",
+    "The sieve can start crossing out at p^2, because smaller multiples were removed by smaller primes.",
+    "If n = p^a q^b, the number of divisors is (a + 1)(b + 1).",
+    "There are infinitely many primes. Near n, about 1 in ln n numbers is prime.",
+    "Fermat's test can be fooled by special numbers. The Miller-Rabin test with random bases misses a composite with chance at most 1/4 per round.",
+    "Testing whether a number is prime is fast. Splitting a huge number into its factors has no known fast method on ordinary computers."
+   ],
+   "steps": [
+    "Write all numbers from 2 to the limit",
+    "Take the smallest number not crossed out",
+    "It is prime, so keep it",
+    "Cross out its multiples from its square on",
+    "Move to the next number not crossed out",
+    "Stop when its square passes the limit",
+    "All numbers left are prime"
+   ],
+   "complexity": {
+    "time": "O(n log log n) for the sieve",
+    "space": "O(n)",
+    "tradeoffs": [
+     "Fast for a whole range but wasteful for one large number"
+    ]
+   },
+   "usage": [
+    "Key generation in cryptography",
+    "Hash functions and number puzzles"
+   ],
+   "mistakes": [
+    "Counting 1 as a prime. Then factorization would no longer be unique.",
+    "Testing divisors all the way up to n instead of sqrt(n)."
+   ],
+   "interview": [
+    {
+     "q": "Why is 2 the only even prime?",
+     "a": "Every other even number can be divided by 2, so it has a factor other than 1 and itself.",
+     "level": "beginner"
+    },
+    {
+     "q": "How do you prove that there are infinitely many primes?",
+     "a": "Multiply any finite list of primes and add 1. The result has a prime factor, and none on the list divides it.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the primes up to 30. Cross out multiples of 2 from 4, of 3 from 9, and of 5 from 25. The next prime is 7, and 49 is above 30, so stop. The remaining numbers are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29: ten primes. For divisors, 360 = 2^3 x 3^2 x 5, so it has 4 x 3 x 2 = 24 of them."
+    }
+   ]
+  },
+  {
+   "slug": "rsa-arithmetic",
+   "section": "discrete-math",
+   "title": "RSA Worked with Small Numbers",
+   "summary": "Following every number through key making, locking, and unlocking.",
+   "level": "intermediate",
+   "prereqs": [
+    "prime-sieve",
+    "extended-euclid",
+    "fermat-euler",
+    "modular-arithmetic"
+   ],
+   "related": [
+    "public-key-cryptography",
+    "digital-signatures",
+    "chinese-remainder"
+   ],
+   "tags": [
+    "core-concept",
+    "discrete-math"
+   ],
+   "what": "RSA is a method for locking a message with a public key so that only the private key opens it. Its math uses powers modulo a product of two primes. This lesson follows the full arithmetic with numbers small enough to check by hand.",
+   "why": "The formulas look strange until you see them work. A small example shows exactly which numbers are public, which are secret, and why unlocking works.",
+   "mental": "A clock with 119 hours. Raising to the power 5 scrambles the hands, and raising to the power 77 puts them back.",
+   "points": [
+    "Choose primes p and q, then n = pq and phi = (p - 1)(q - 1).",
+    "Choose e with gcd(e, phi) = 1. Then d is the inverse of e modulo phi, found with the extended Euclidean algorithm.",
+    "Lock with c = m^e mod n. Unlock with m = c^d mod n. The message number m must be smaller than n.",
+    "It works because ed = 1 + k x phi, and by Euler's theorem m^(k phi) = 1 mod n when gcd(m, n) = 1. The other cases follow from the Chinese remainder theorem.",
+    "Fast powers use repeated squaring, so about 2 log2(d) multiplications are enough.",
+    "Real keys use n with 2048 bits or more and random padding. This plain form is not safe."
+   ],
+   "steps": [
+    "Pick two secret primes",
+    "Multiply them to get the public n",
+    "Compute phi from the primes",
+    "Choose a public exponent e",
+    "Find the secret inverse d",
+    "A sender raises the message to e",
+    "The owner raises the result to d",
+    "The original message appears"
+   ],
+   "complexity": {
+    "time": "O(log d) multiplications",
+    "space": "O(1) numbers of key size",
+    "tradeoffs": [
+     "Larger keys are safer but slower"
+    ]
+   },
+   "usage": [
+    "Understanding digital certificates",
+    "Checking signature code by hand"
+   ],
+   "mistakes": [
+    "Computing d modulo n instead of modulo phi.",
+    "Choosing e that shares a factor with phi, so no inverse exists."
+   ],
+   "interview": [
+    {
+     "q": "Why must phi stay secret?",
+     "a": "Anyone who knows phi and e can compute d just as the owner did. Knowing phi also reveals p and q.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Is encrypting the same message twice a problem?",
+     "a": "In plain RSA, yes. The results are equal, so an attacker can test guesses. Random padding fixes this.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take p = 7 and q = 17, so n = 119 and phi = 6 x 16 = 96. Choose e = 5. Then d = 77, because 5 x 77 = 385 = 4 x 96 + 1. Lock m = 9: 9^2 = 81, 9^4 = 6561 = 16 mod 119, and 9^5 = 16 x 9 = 144 = 25 mod 119. So c = 25. Unlocking 25^77 mod 119 gives 9 again."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "propositional-logic",
+   "type": "one",
+   "q": "A connective p ⊙ q is true exactly when p is false and q is true. Which expression is equivalent to p → q?",
+   "options": [
+    "¬(p ⊙ q)",
+    "(¬p) ⊙ q",
+    "(¬q) ⊙ (¬p)",
+    "¬(q ⊙ p)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "By definition p ⊙ q is ¬p ∧ q. Then q ⊙ p is ¬q ∧ p, which is the only case where p → q fails. Negating it gives q ∨ ¬p, which is p → q. The tempting ¬(p ⊙ q) equals p ∨ ¬q, which is the converse q → p. The answer is ¬(q ⊙ p)."
+  },
+  {
+   "topic": "propositional-logic",
+   "type": "many",
+   "q": "Which of these formulas are tautologies?",
+   "options": [
+    "((p → q) → p) → p",
+    "(p → q) → ((p → ¬q) → ¬p)",
+    "(p → (q → r)) → ((p → q) → r)",
+    "((p ∨ q) → r) → ((p → r) ∧ (q → r))"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "If p is false, ((p → q) → p) is false, so the first formula holds; if p is true it holds at once. If p implies both q and ¬q, then p must be false, so the second holds. If p ∨ q implies r, then each of p and q alone implies r, so the fourth holds. For (p → (q → r)) → ((p → q) → r), take p false and r false: the left side is true and the right side is false, so it is not a tautology."
+  },
+  {
+   "topic": "propositional-logic",
+   "type": "number",
+   "q": "How many of the 16 truth assignments to p, q, r, s make ((p → q) → r) → s true?",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "The formula is false only when s is false and (p → q) → r is true. With r true, that holds for all 4 choices of p and q. With r false, it needs p → q to be false, which is 1 choice. So 5 assignments fail and 16 − 5 = 11 succeed. The answer is 11."
+  },
+  {
+   "topic": "first-order-logic",
+   "type": "one",
+   "q": "Which formula is the negation of ∀x (P(x) → ∃y (Q(y) ∧ R(x, y)))?",
+   "options": [
+    "∃x (P(x) → ∀y (Q(y) → ¬R(x, y)))",
+    "∃x (P(x) ∧ ∀y (¬Q(y) ∧ ¬R(x, y)))",
+    "∃x (P(x) ∧ ∀y (Q(y) → ¬R(x, y)))",
+    "∀x (P(x) ∧ ¬∃y (Q(y) ∧ R(x, y)))"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Negating ∀x gives ∃x, and negating an implication A → B gives A ∧ ¬B. The part ¬∃y (Q(y) ∧ R(x, y)) becomes ∀y (¬Q(y) ∨ ¬R(x, y)), which is ∀y (Q(y) → ¬R(x, y)). Keeping the arrow after P(x) is the common mistake, because a negated implication is a conjunction. The answer is ∃x (P(x) ∧ ∀y (Q(y) → ¬R(x, y)))."
+  },
+  {
+   "topic": "first-order-logic",
+   "type": "many",
+   "q": "Which of these formulas are valid in every non-empty domain?",
+   "options": [
+    "(∀x P(x) → ∀x Q(x)) → ∀x (P(x) → Q(x))",
+    "∀x (P(x) → Q(x)) → (∀x P(x) → ∀x Q(x))",
+    "(∃x P(x) ∧ ∃x Q(x)) → ∃x (P(x) ∧ Q(x))",
+    "∃x (P(x) → Q(x)) ↔ (∀x P(x) → ∃x Q(x))"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "If every P is a Q and everything is P, then everything is Q, so ∀x (P(x) → Q(x)) → (∀x P(x) → ∀x Q(x)) is valid. Rewriting P → Q as ¬P ∨ Q and distributing ∃ over ∨ gives ∃x ¬P(x) ∨ ∃x Q(x), which is ∀x P(x) → ∃x Q(x), so the biconditional is valid. The reverse of the first fact fails when only one element is P and it is not Q. The conjunction of two existentials fails when different elements satisfy P and Q."
+  },
+  {
+   "topic": "first-order-logic",
+   "type": "number",
+   "q": "The domain is {1, 2, 3}. How many binary predicates P make ∀x ∃y P(x, y) true but ∃y ∀x P(x, y) false?",
+   "answer": [
+    174,
+    174
+   ],
+   "solution": "View P as a 3 × 3 table of 0s and 1s. ∀x ∃y P means every row has a 1, giving 7³ = 343 tables. ∃y ∀x P means some column is all 1s; tables with no such column number 7³ = 343, so 512 − 343 = 169 have one. Every table with an all-1 column also has a 1 in every row, so we subtract: 343 − 169 = 174."
+  },
+  {
+   "topic": "sets-relations",
+   "type": "number",
+   "q": "How many relations on a set of 4 elements are reflexive and symmetric but not transitive?",
+   "answer": [
+    49,
+    49
+   ],
+   "solution": "A reflexive symmetric relation is fixed by choosing which of the C(4, 2) = 6 unordered pairs to include, so there are 2⁶ = 64. Those that are also transitive are equivalence relations, and a 4-element set has 15 of them (Bell number). So the count is 64 − 15 = 49."
+  },
+  {
+   "topic": "sets-relations",
+   "type": "many",
+   "q": "R and S are equivalence relations on the same set A. Which of these are always equivalence relations on A?",
+   "options": [
+    "R ∪ S",
+    "R ∩ S",
+    "The composition of R and S",
+    "The inverse of R"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The intersection keeps all three properties because each holds in both relations. The inverse of a symmetric relation is the relation itself. The union can fail transitivity: a R b and b S c do not put (a, c) in either relation. The composition can fail symmetry, for example with classes {1, 2}, {3} for R and {1}, {2, 3} for S. The answer is R ∩ S and the inverse of R."
+  },
+  {
+   "topic": "sets-relations",
+   "type": "number",
+   "q": "How many integers from 1 to 600 are divisible by 4 or by 6, but not by 5?",
+   "answer": [
+    160,
+    160
+   ],
+   "solution": "Divisible by 4: 150. Divisible by 6: 100. Divisible by both means divisible by 12 (not 24): 50. So 150 + 100 − 50 = 200 are divisible by 4 or 6. Among those, the multiples of 5 number 30 + 20 − 10 = 40, using 20, 30 and 60. The answer is 200 − 40 = 160."
+  },
+  {
+   "topic": "math-functions",
+   "type": "number",
+   "q": "How many onto functions f from {1, 2, 3, 4, 5} to {a, b, c} satisfy f(1) = a?",
+   "answer": [
+    50,
+    50
+   ],
+   "solution": "The number of onto functions from 5 elements to 3 is 3⁵ − 3·2⁵ + 3·1 = 243 − 96 + 3 = 150. The three targets play identical roles, so f(1) is a in exactly one third of them. The answer is 150 / 3 = 50."
+  },
+  {
+   "topic": "math-functions",
+   "type": "many",
+   "q": "Let f: A → B and g: B → C be functions such that g ∘ f is a bijection. Which statements must be true?",
+   "options": [
+    "f is injective",
+    "f is surjective",
+    "g is surjective",
+    "If A and B are finite and |A| = |B|, then both f and g are bijections"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "If f(x) = f(y) then g(f(x)) = g(f(y)), so x = y and f is injective. Every element of C is g of something, so g is surjective. f need not be surjective: B can have an extra element that f misses. If |A| = |B| is finite, the injective f is a bijection, and then g = (g ∘ f) ∘ f⁻¹ is one too."
+  },
+  {
+   "topic": "math-functions",
+   "type": "number",
+   "q": "How many functions f from {1, 2, 3, 4} to itself satisfy f(f(x)) = f(x) for every x?",
+   "answer": [
+    41,
+    41
+   ],
+   "solution": "The condition says every element of the image is a fixed point. Choose the k fixed points in C(4, k) ways, then send each of the other 4 − k elements to any of those k points. The total is 4·1³ + 6·2² + 4·3 + 1 = 4 + 24 + 12 + 1. The answer is 41."
+  },
+  {
+   "topic": "partial-orders",
+   "type": "number",
+   "q": "The set {1, 2, 3, 4, 6, 12} is ordered by divisibility. How many total orders extend this partial order?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "1 must come first and 12 must come last. That leaves 2, 3, 4, 6 with the constraints 2 before 4, 2 before 6 and 3 before 6. If 6 is last of the four, 2, 3, 4 can be arranged with 2 before 4 in 3 ways. If 4 is last, then 6 is third and 2, 3 can be in either order, giving 2 ways. The answer is 3 + 2 = 5."
+  },
+  {
+   "topic": "partial-orders",
+   "type": "many",
+   "q": "For which values of n do the positive divisors of n, ordered by divisibility, form a Boolean algebra?",
+   "options": [
+    "30",
+    "36",
+    "45",
+    "110"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "The divisor lattice is always distributive, so only complements matter. Every divisor d has a complement exactly when n has no repeated prime factor. 30 = 2·3·5 and 110 = 2·5·11 qualify. 36 = 2²·3² and 45 = 3²·5 do not; for example, 3 has no complement among the divisors of 45. The answer is 30 and 110."
+  },
+  {
+   "topic": "partial-orders",
+   "type": "one",
+   "q": "The set {2, 3, 4, 6, 9, 12, 18} is ordered by divisibility. Which statement is true?",
+   "options": [
+    "12 and 18 are both greatest elements",
+    "There are two maximal elements and no least element",
+    "4 and 9 have a least upper bound in the set",
+    "The longest chain has 4 elements"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "12 and 18 divide nothing else in the set, so both are maximal, but neither divides the other, so there is no greatest element. 2 and 3 are both minimal, so there is no least element. No element is a multiple of both 4 and 9, since 36 is missing. The longest chains, such as 2, 6, 12, have 3 elements. So the set has two maximal elements and no least element."
+  },
+  {
+   "topic": "monoids-groups",
+   "type": "number",
+   "q": "How many elements of order 6 does the group Z₁₂ × Z₂ have (with componentwise addition)?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "An element has order 6 if 6 times it is zero but neither 2 times nor 3 times it is zero. Elements killed by 6: 6 · 2 = 12. Killed by 2: 2 · 2 = 4. Killed by 3: 3 · 1 = 3. The identity is in both smaller sets, so the count is 12 − 4 − 3 + 1 = 6."
+  },
+  {
+   "topic": "monoids-groups",
+   "type": "many",
+   "q": "Which of these are groups?",
+   "options": [
+    "{1, 3, 5, 7} under multiplication modulo 8",
+    "{1, 2, 3, 4, 5} under multiplication modulo 6",
+    "Real numbers except −1, under a * b = a + b + ab",
+    "Non-zero integers under ordinary multiplication"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Modulo 8, each of 1, 3, 5, 7 is its own inverse and the set is closed. Modulo 6, 2 · 3 = 0 leaves the set, so it is not closed. For a * b = a + b + ab we have 1 + a * b = (1 + a)(1 + b), so the result is never −1, the identity is 0, and the inverse of a is −a/(1 + a). Non-zero integers fail because 2 has no integer inverse. The groups are the set modulo 8 and the operation a + b + ab."
+  },
+  {
+   "topic": "monoids-groups",
+   "type": "one",
+   "q": "In a finite group G, every element x satisfies x² = e. Which statement must be true?",
+   "options": [
+    "G is cyclic",
+    "G is abelian",
+    "G has at most 4 elements",
+    "The order of G is prime"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Every element is its own inverse. So ab = (ab)⁻¹ = b⁻¹a⁻¹ = ba, and G is abelian. The group of 3-bit strings under XOR satisfies the condition with 8 elements, and it is neither cyclic nor of prime order. The answer is that G is abelian."
+  },
+  {
+   "topic": "graph-theory",
+   "type": "number",
+   "q": "A connected planar simple graph has every vertex of degree 4 and every face, including the outer one, bounded by exactly 3 edges. How many vertices does it have?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "The degrees give 2E = 4V, so E = 2V. Each edge borders two faces, so 3F = 2E = 4V and F = 4V/3. Euler’s formula V − 2V + 4V/3 = 2 gives V/3 = 2. The answer is V = 6, which is the octahedron."
+  },
+  {
+   "topic": "graph-theory",
+   "type": "many",
+   "q": "Which of these are degree sequences of some simple graph on 5 vertices?",
+   "options": [
+    "4, 4, 3, 2, 1",
+    "3, 3, 3, 3, 2",
+    "4, 4, 4, 1, 1",
+    "4, 3, 3, 2, 2"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Repeatedly remove the largest degree d and subtract 1 from the next d degrees. 3, 3, 3, 3, 2 becomes 2, 2, 2, 2, which is a 4-cycle. 4, 3, 3, 2, 2 becomes 2, 2, 1, 1, which is a path. In both other sequences two vertices have degree 4, so they are joined to everyone and every vertex has degree at least 2, yet a degree 1 appears. An even sum is necessary but not sufficient. The answer is 3, 3, 3, 3, 2 and 4, 3, 3, 2, 2."
+  },
+  {
+   "topic": "graph-theory",
+   "type": "number",
+   "q": "A tree has 3 vertices of degree 4, 2 vertices of degree 3, and no vertices of degree 2. All other vertices are leaves. How many leaves does it have?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "Let L be the number of leaves. The tree has L + 5 vertices, so it has L + 4 edges and degree sum 2L + 8. The degree sum is also 3·4 + 2·3 + L = L + 18. So 2L + 8 = L + 18 and L = 10."
+  },
+  {
+   "topic": "graph-connectivity",
+   "type": "number",
+   "q": "What is the smallest m such that every simple graph with 10 vertices and m edges must be connected?",
+   "answer": [
+    37,
+    37
+   ],
+   "solution": "The disconnected graph with the most edges is K₉ plus one isolated vertex, which has C(9, 2) = 36 edges. So 36 edges do not force connectivity. With 37 edges no disconnected graph is possible. The answer is 37."
+  },
+  {
+   "topic": "graph-connectivity",
+   "type": "many",
+   "q": "Which of these graphs have an Euler circuit?",
+   "options": [
+    "The complete graph K₇",
+    "The complete bipartite graph K₃,₄",
+    "The complete bipartite graph K₄,₆",
+    "The 4-dimensional hypercube with 16 vertices"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "A connected graph has an Euler circuit exactly when every degree is even. K₇ has all degrees 6, K₄,₆ has degrees 6 and 4, and the 4-dimensional hypercube has all degrees 4. K₃,₄ has four vertices of degree 3, so it fails. The answer is every graph listed except K₃,₄."
+  },
+  {
+   "topic": "graph-connectivity",
+   "type": "number",
+   "q": "A connected simple graph has 12 vertices and 14 edges. What is the largest possible number of bridges?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "The graph has 14 − 12 + 1 = 3 independent cycles, and all of them lie in the non-bridge part. That part needs as few edges as possible while holding 3 independent cycles. K₄ does this with 6 edges on 4 vertices, and 3 or fewer vertices can hold only one cycle. The remaining 14 − 6 = 8 edges attach the other 8 vertices as bridges. The answer is 8."
+  },
+  {
+   "topic": "graph-matching",
+   "type": "number",
+   "q": "One edge is deleted from the complete graph K₆. How many perfect matchings does the remaining graph have?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "K₆ has 6!/(2³ · 3!) = 15 perfect matchings. Those that use the deleted edge pair up the other 4 vertices in 3 ways. So 15 − 3 = 12 remain."
+  },
+  {
+   "topic": "graph-matching",
+   "type": "many",
+   "q": "A bipartite graph has 14 vertices, no isolated vertices, and a maximum matching of 5 edges. Which statements must be true?",
+   "options": [
+    "The minimum vertex cover has 5 vertices",
+    "The maximum independent set has 9 vertices",
+    "The minimum edge cover has 7 edges",
+    "Every maximal matching has at least 3 edges"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "By König’s theorem the minimum vertex cover also has size 5. The complement of a minimum vertex cover is a maximum independent set, so that has 14 − 5 = 9 vertices. The minimum edge cover has 14 − 5 = 9 edges; 7 would need a perfect matching. A maximal matching has at least half of 5 edges, which rounds up to 3. All statements hold except the one about 7 edges."
+  },
+  {
+   "topic": "graph-matching",
+   "type": "number",
+   "q": "A path graph has 10 vertices and 9 edges. What is the smallest number of edges in a maximal matching of this path?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "A matching is maximal when every edge of the graph shares a vertex with a chosen edge. On a path, a chosen edge blocks at most itself and its two neighbors, so it handles at most 3 edges. Therefore at least 9/3 = 3 edges are needed, and choosing the 2nd, 5th and 8th edges works. The answer is 3, although the maximum matching has 5 edges."
+  },
+  {
+   "topic": "graph-coloring",
+   "type": "number",
+   "q": "In how many ways can the vertices of a labelled 5-cycle be properly colored using at most 4 available colors?",
+   "answer": [
+    240,
+    240
+   ],
+   "solution": "The chromatic polynomial of a cycle is (k − 1)ⁿ + (−1)ⁿ(k − 1). For n = 5 and k = 4 this is 3⁵ − 3 = 243 − 3 = 240. Using 4 · 3⁴ = 324 is wrong because it ignores the edge that closes the cycle."
+  },
+  {
+   "topic": "graph-coloring",
+   "type": "number",
+   "q": "What is the chromatic number of the complement of the 7-cycle?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "A color class in the complement is a set of vertices that are pairwise adjacent in the 7-cycle. The cycle has no triangle, so each class has at most 2 vertices. Then at least ⌈7/2⌉ = 4 colors are needed, and pairing neighbors around the cycle uses exactly 4. The largest clique in the complement has only 3 vertices, so the clique bound is not tight here. The answer is 4."
+  },
+  {
+   "topic": "graph-coloring",
+   "type": "many",
+   "q": "Which statements hold for every simple graph G with chromatic number χ?",
+   "options": [
+    "If χ = k, then G has at least k(k − 1)/2 edges",
+    "χ equals the number of vertices in the largest clique",
+    "If every degree is at most d, then d + 1 colors are enough",
+    "If G has no triangle, then χ ≤ 3"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "In an optimal coloring, every pair of color classes must have an edge between them, or they could be merged, so there are at least k(k − 1)/2 edges. Greedy coloring never needs more than d + 1 colors. The 5-cycle has largest clique 2 but χ = 3, so the clique claim fails. Triangle-free graphs can have any chromatic number, so the last claim fails. So only the claims about k(k − 1)/2 edges and d + 1 colors hold."
+  },
+  {
+   "topic": "counting",
+   "type": "number",
+   "q": "How many 8-bit strings contain exactly three 1s with no two 1s next to each other?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "Write down the five 0s first. They create 6 gaps, counting both ends. Put the three 1s in different gaps, which can be done in C(6, 3) = 20 ways. The answer is 20."
+  },
+  {
+   "topic": "counting",
+   "type": "number",
+   "q": "How many integer solutions does x + y + z = 12 have with 0 ≤ x, y, z ≤ 5?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "Without the upper limit there are C(14, 2) = 91 solutions. If one variable is at least 6, subtract 6 from it: C(8, 2) = 28 solutions for each of 3 variables. If two variables are at least 6, both equal 6 and the third is 0, giving 1 solution for each of 3 pairs. So 91 − 84 + 3 = 10."
+  },
+  {
+   "topic": "counting",
+   "type": "number",
+   "q": "Six people each put a hat in a box and take one back at random. In how many outcomes do exactly two people get their own hat?",
+   "answer": [
+    135,
+    135
+   ],
+   "solution": "Choose the two people who get their own hats in C(6, 2) = 15 ways. The other four must all get a wrong hat, which is a derangement of 4 items, D₄ = 9. The answer is 15 · 9 = 135. Using 4! = 24 instead of 9 would also count outcomes with more than two matches."
+  },
+  {
+   "topic": "recurrence-relations",
+   "type": "number",
+   "q": "Let a₀ = 1, a₁ = 6 and aₙ = 4aₙ₋₁ − 4aₙ₋₂ for n ≥ 2. What is a₆?",
+   "answer": [
+    832,
+    832
+   ],
+   "solution": "The characteristic equation r² − 4r + 4 = 0 has the double root 2, so aₙ = (A + Bn)2ⁿ. From a₀ = 1 we get A = 1, and from a₁ = 6 we get 2(1 + B) = 6, so B = 2. Then a₆ = (1 + 12) · 64 = 832."
+  },
+  {
+   "topic": "recurrence-relations",
+   "type": "one",
+   "q": "For aₙ = 5aₙ₋₁ − 6aₙ₋₂ + 3ⁿ, which trial form gives a valid particular solution (C is a constant)?",
+   "options": [
+    "C · 3ⁿ",
+    "C · n² · 3ⁿ",
+    "C · n · 3ⁿ",
+    "C · n + 3ⁿ"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The homogeneous equation r² − 5r + 6 = 0 has roots 2 and 3. Because 3ⁿ already solves the homogeneous part, C · 3ⁿ would give 0 = 3ⁿ. 3 is a simple root, so multiply by n once. Substituting C · n · 3ⁿ gives C = 3, so C · n · 3ⁿ works."
+  },
+  {
+   "topic": "recurrence-relations",
+   "type": "number",
+   "q": "How many strings of length 5 over {0, 1, 2} do not contain two consecutive 0s?",
+   "answer": [
+    164,
+    164
+   ],
+   "solution": "Let aₙ be the count for length n. A valid string ends in 1 or 2 after any valid string of length n − 1, or in 0 preceded by 1 or 2. So aₙ = 2aₙ₋₁ + 2aₙ₋₂ with a₁ = 3 and a₂ = 8. This gives a₃ = 22, a₄ = 60 and a₅ = 164."
+  },
+  {
+   "topic": "generating-functions",
+   "type": "number",
+   "q": "What is the coefficient of x¹⁰ in 1/((1 − x)²(1 − x²))?",
+   "answer": [
+    36,
+    36
+   ],
+   "solution": "1/(1 − x)² has coefficient n + 1 at xⁿ, and 1/(1 − x²) contributes x^(2k) for each k ≥ 0. The coefficient is the sum of (10 − 2k + 1) for k = 0 to 5. That is 11 + 9 + 7 + 5 + 3 + 1 = 36."
+  },
+  {
+   "topic": "generating-functions",
+   "type": "one",
+   "q": "Which function generates the sequence aₙ = n² for n ≥ 0?",
+   "options": [
+    "x/(1 − x)²",
+    "(1 + x)/(1 − x)³",
+    "2x²/(1 − x)³",
+    "x(1 + x)/(1 − x)³"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Start with Σ n xⁿ = x/(1 − x)². Differentiating and multiplying by x turns n into n², and gives x(1 + x)/(1 − x)³. A quick check: its series starts 0 + x + 4x² + 9x³. The version without the leading x is shifted and generates (n + 1)², while 2x²/(1 − x)³ generates n(n − 1)."
+  },
+  {
+   "topic": "generating-functions",
+   "type": "number",
+   "q": "In how many ways can an amount of 20 be paid with unlimited coins of values 1, 5 and 10, if order does not matter?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "This is the coefficient of x²⁰ in 1/((1 − x)(1 − x⁵)(1 − x¹⁰)). The 1-coins fill whatever is left, so count choices of 5s and 10s. With zero 10s there are 5 choices of 5s, with one 10 there are 3, and with two 10s there is 1. The answer is 5 + 3 + 1 = 9."
+  },
+  {
+   "topic": "nested-quantifiers",
+   "type": "one",
+   "q": "B(y, x) means \"server y is a backup of server x\". Which formula says \"every server has a backup other than itself\"?",
+   "options": [
+    "∀x ∃y (B(y, x) ∧ y ≠ x)",
+    "∃y ∀x (B(y, x) ∧ y ≠ x)",
+    "∀x ∃y (B(y, x) → y ≠ x)",
+    "∀x ∀y (B(y, x) → y ≠ x)"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Each server x may have its own backup y, so ∀x comes first and ∃y second. The chosen y must be a backup and must differ from x, so the parts are joined with ∧. With the order swapped, one server would have to back up everything. The version with → under ∃y is true as soon as some y is not a backup of x. The version with ∀y never says that a backup exists."
+  },
+  {
+   "topic": "nested-quantifiers",
+   "type": "number",
+   "q": "The domain is {1, 2, 3, 4, 5, 6}. For how many values of x is the statement ∃y (y ≠ x and x + y is divisible by 4) true?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Look for a partner for each x. 1 pairs with 3, 2 with 6, 3 with 1, 5 with 3, and 6 with 2. For x = 4 the partner must itself be a multiple of 4, and the only one in the domain is 4, which is excluded. So the statement is true for 5 values."
+  },
+  {
+   "topic": "proof-techniques",
+   "type": "one",
+   "q": "You want to prove, for whole numbers a and b: \"if ab is even, then a is even or b is even.\" Which statement is its contrapositive?",
+   "options": [
+    "If a is even or b is even, then ab is even.",
+    "If a and b are both odd, then ab is odd.",
+    "If ab is odd, then a and b are both odd.",
+    "If a is odd or b is odd, then ab is odd."
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The contrapositive of p → q is ¬q → ¬p. Negating \"a is even or b is even\" gives \"both are odd\", and negating \"ab is even\" gives \"ab is odd\". \"If a is even or b is even, then ab is even\" is only the converse, and \"if ab is odd, then a and b are both odd\" is the inverse. The statement that starts \"if a is odd or b is odd\" negates the \"or\" incorrectly."
+  },
+  {
+   "topic": "proof-techniques",
+   "type": "number",
+   "q": "Someone claims that n² + n + 11 is prime for every positive whole number n. What is the smallest n that is a counterexample?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "For n = 1 to 9 the values are 13, 17, 23, 31, 41, 53, 67, 83, and 101, and all of them are prime. At n = 10 the value is 100 + 10 + 11 = 121 = 11 × 11, which is not prime. The smallest counterexample is 10."
+  },
+  {
+   "topic": "mathematical-induction",
+   "type": "number",
+   "q": "A machine gives change using only 5-unit and 7-unit tokens. What is the smallest N such that every whole amount of N or more can be paid exactly?",
+   "answer": [
+    24,
+    24
+   ],
+   "solution": "23 cannot be paid: removing 0, 1, 2, or 3 tokens of 7 leaves 23, 16, 9, or 2, and none is a multiple of 5. Next, 24 = 7 + 7 + 5 + 5, 25 = 5 × 5, 26 = 7 × 3 + 5, 27 = 7 + 5 × 4, and 28 = 7 × 4. These five consecutive amounts are the base cases. Adding a 5-unit token reaches every larger amount, so N = 24."
+  },
+  {
+   "topic": "mathematical-induction",
+   "type": "one",
+   "q": "A faulty proof claims that any n files have the same size. Step: in a group of k + 1 files, the first k have equal sizes and the last k have equal sizes, so all k + 1 do. For which k does this step first fail?",
+   "options": [
+    "k = 2",
+    "k = 3",
+    "k = 1",
+    "It fails only for very large k"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The step needs the first k files and the last k files to share at least one file. For k = 1 the group has 2 files, the first group is {file 1}, and the last group is {file 2}. They share nothing, so no link exists between the two sizes. For k = 2 or more the overlap exists and the step is sound, which is why the flaw is easy to miss."
+  },
+  {
+   "topic": "pigeonhole-principle",
+   "type": "number",
+   "q": "A box holds 10 red, 8 blue, and 3 green cables. Without looking, how many must you take to be certain of having 4 cables of the same color?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "The worst case is to collect as many as possible without 4 of one color: 3 red, 3 blue, and 3 green, which is 9 cables. The green ones are then used up, and the next cable must be red or blue and completes a set of 4. So you need 10."
+  },
+  {
+   "topic": "pigeonhole-principle",
+   "type": "many",
+   "q": "You are given any 13 different whole numbers. Which statements are guaranteed to be true?",
+   "options": [
+    "Two of them differ by a multiple of 12",
+    "Two of them add up to a multiple of 12",
+    "At least 7 of them have the same parity",
+    "At least 3 of them leave the same remainder when divided by 12"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "There are 12 possible remainders by 12, so two of the 13 numbers share one and differ by a multiple of 12. With 2 parities, some parity has at least ⌈13/2⌉ = 7 numbers. The sum claim fails if every number leaves remainder 1, since each pair then adds to a number with remainder 2. Three equal remainders are not forced: 12 remainders used once and one used twice makes 13."
+  },
+  {
+   "topic": "inclusion-exclusion",
+   "type": "number",
+   "q": "How many whole numbers from 1 to 200 are not divisible by any of 2, 3, or 5?",
+   "answer": [
+    54,
+    54
+   ],
+   "solution": "The multiples of 2, 3, and 5 number 100, 66, and 40, which add to 206. The multiples of 6, 10, and 15 number 33, 20, and 13, which add to 66. There are 6 multiples of 30. The union has 206 − 66 + 6 = 146 numbers, so 200 − 146 = 54 remain."
+  },
+  {
+   "topic": "inclusion-exclusion",
+   "type": "one",
+   "q": "In a class of 60 students, 35 know Python, 28 know Java, and 10 know neither. How many know both?",
+   "options": [
+    "3",
+    "23",
+    "10",
+    "13"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "If 10 know neither, then 60 − 10 = 50 know at least one. By inclusion–exclusion, 50 = 35 + 28 − both, so both = 63 − 50 = 13. Forgetting the 10 students who know neither gives the wrong answer 3."
+  },
+  {
+   "topic": "permutations-combinations",
+   "type": "number",
+   "q": "Eight people sit around a round table, and rotations of the same seating count as one. In how many seatings are two particular friends next to each other?",
+   "answer": [
+    1440,
+    1440
+   ],
+   "solution": "Treat the two friends as one block. The block and the other 6 people make 7 units, and 7 units can sit around a table in 6! = 720 ways. The friends can swap places inside the block in 2 ways. The total is 2 × 720 = 1440."
+  },
+  {
+   "topic": "permutations-combinations",
+   "type": "one",
+   "q": "Six identical tasks are assigned to three different servers so that every server gets at least one. How many different assignments of task counts are possible?",
+   "options": [
+    "28",
+    "20",
+    "10",
+    "540"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Give each server one task first, which leaves 3 tasks to spread over 3 servers. Stars and bars gives C(3 + 2, 2) = C(5, 2) = 10. The value 28 = C(8, 2) allows empty servers, and 540 treats the tasks as different."
+  },
+  {
+   "topic": "modular-arithmetic",
+   "type": "number",
+   "q": "What is the remainder when 5 to the power 117 is divided by 13?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "5² = 25 leaves remainder 12, which is the same as −1. So 5⁴ leaves remainder 1, and powers of 5 repeat every 4. Since 117 = 29 × 4 + 1, the answer is the remainder of 5¹, which is 5."
+  },
+  {
+   "topic": "modular-arithmetic",
+   "type": "many",
+   "q": "Whole numbers a and b satisfy a ≡ b (mod 12). Which statements must also be true?",
+   "options": [
+    "a ≡ b (mod 24)",
+    "a² ≡ b² (mod 12)",
+    "If a and b are both even, then a/2 ≡ b/2 (mod 12)",
+    "a ≡ b (mod 4)"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Congruence survives multiplication, so the squares are congruent. If 12 divides a − b, then 4 does too. Congruence modulo 24 fails for a = 12 and b = 0, because 24 does not divide 12. Halving fails for the same pair: the halves are 6 and 0, and 12 does not divide 6."
+  },
+  {
+   "topic": "extended-euclid",
+   "type": "number",
+   "q": "Find the inverse of 17 modulo 43, as a whole number from 1 to 42.",
+   "answer": [
+    38,
+    38
+   ],
+   "solution": "Euclid gives 43 = 2 × 17 + 9, 17 = 9 + 8, and 9 = 8 + 1. Working backward, 1 = 9 − 8 = 2 × 9 − 17 = 2 × 43 − 5 × 17. So the inverse is −5, which is 38 modulo 43. Check: 17 × 38 = 646 = 15 × 43 + 1."
+  },
+  {
+   "topic": "extended-euclid",
+   "type": "one",
+   "q": "For which value of c does 21x + 35y = c have a solution in whole numbers, where x and y may be negative?",
+   "options": [
+    "49",
+    "45",
+    "30",
+    "20"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Solutions exist exactly when gcd(21, 35) = 7 divides c. Of the four values only 49 is a multiple of 7. For example, x = −1 and y = 2 gives −21 + 70 = 49."
+  },
+  {
+   "topic": "fermat-euler",
+   "type": "number",
+   "q": "What number is formed by the last two digits of 3 to the power 2026?",
+   "answer": [
+    29,
+    29
+   ],
+   "solution": "The last two digits are the remainder modulo 100, and φ(100) = 40. Since gcd(3, 100) = 1, the exponent can be reduced modulo 40: 2026 = 50 × 40 + 26. Now 3⁵ = 243 → 43, 3¹⁰ → 43² = 1849 → 49, and 3²⁰ → 49² = 2401 → 1. So 3²⁶ → 3⁶ = 729 → 29."
+  },
+  {
+   "topic": "fermat-euler",
+   "type": "one",
+   "q": "What is φ(360), the count of numbers from 1 to 360 that share no factor with 360?",
+   "options": [
+    "120",
+    "72",
+    "90",
+    "96"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Factor 360 = 2³ × 3² × 5. Then φ(360) = 360 × (1/2) × (2/3) × (4/5) = 96. Leaving out the factor for the prime 5 gives the wrong answer 120."
+  },
+  {
+   "topic": "chinese-remainder",
+   "type": "number",
+   "q": "Find the smallest positive whole number that leaves remainder 3 when divided by 7, remainder 5 when divided by 8, and remainder 4 when divided by 9.",
+   "answer": [
+    157,
+    157
+   ],
+   "solution": "Numbers with remainder 5 by 8 are 5, 13, 21, 29, 37, 45, and so on. The first with remainder 3 by 7 is 45. Adding 56 keeps both remainders: 45, 101, 157. By 9 these leave 0, 2, and 4. So the answer is 157, and it is unique below 7 × 8 × 9 = 504."
+  },
+  {
+   "topic": "chinese-remainder",
+   "type": "one",
+   "q": "The system x ≡ a (mod 6) and x ≡ b (mod 10) has a solution for which pair (a, b)?",
+   "options": [
+    "(2, 5)",
+    "(3, 5)",
+    "(1, 4)",
+    "(4, 7)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The moduli share the factor 2, so a solution exists only if a and b agree modulo 2. Only 3 and 5 have the same parity. The solution is x ≡ 15 (mod 30), since 15 leaves 3 by 6 and 5 by 10."
+  },
+  {
+   "topic": "counting-trees",
+   "type": "number",
+   "q": "How many trees on the labeled vertices 1 to 6 have vertex 1 as a leaf?",
+   "answer": [
+    625,
+    625
+   ],
+   "solution": "In a Prüfer code a vertex appears one time fewer than its degree, so a leaf never appears. The code for 6 vertices has 4 positions, and each can hold any of the other 5 labels. That gives 5⁴ = 625 trees, out of 6⁴ = 1296 in all."
+  },
+  {
+   "topic": "counting-trees",
+   "type": "number",
+   "q": "How many binary search trees contain exactly the keys 1 to 6 and have 3 at the root?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "With 3 at the root, the left subtree holds keys 1 and 2, and the right subtree holds 4, 5, and 6. There are C₂ = 2 shapes on the left and C₃ = 5 on the right. The choices are independent, so there are 2 × 5 = 10 trees."
+  },
+  {
+   "topic": "planar-graphs",
+   "type": "number",
+   "q": "A connected planar graph is drawn without crossings. Every vertex has degree 3, and the drawing has 12 faces, counting the outer one. How many vertices does it have?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "The degrees add to 3V = 2E, so E = 1.5V. Euler's formula gives V − 1.5V + 12 = 2, so 0.5V = 10 and V = 20. The graph then has 30 edges, and 20 − 30 + 12 = 2."
+  },
+  {
+   "topic": "planar-graphs",
+   "type": "many",
+   "q": "Which of these graphs are planar?",
+   "options": [
+    "K₄",
+    "K₅ with one edge removed",
+    "K₃,₃",
+    "K₂,₅"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "K₄ can be drawn by moving one diagonal outside the square. K₅ without one edge has 9 edges, which meets the limit 3 × 5 − 6 = 9: draw a triangle with one of the two unjoined vertices inside and the other outside. K₂,₅ can be drawn with its two hubs at opposite ends and the five others in a column between them. K₃,₃ has 9 edges but no triangles, so it breaks the limit 2 × 6 − 4 = 8."
+  },
+  {
+   "topic": "euler-hamilton-paths",
+   "type": "number",
+   "q": "What is the smallest number of edges that must be removed from the complete graph K₈ so that the remaining graph has an Euler circuit through all 8 vertices?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Every vertex of K₈ has degree 7, which is odd. Each vertex must lose at least one edge, and one edge serves two vertices, so at least 8/2 = 4 edges must go. Removing 4 edges that pair up the vertices leaves every degree at 6 and the graph connected, so 4 is enough."
+  },
+  {
+   "topic": "euler-hamilton-paths",
+   "type": "one",
+   "q": "Which graph has an Euler circuit but no Hamilton cycle?",
+   "options": [
+    "The complete graph K₅",
+    "The complete graph K₄",
+    "A cycle on 6 vertices",
+    "The complete bipartite graph K₂,₄"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "In K₂,₄ the degrees are 4 and 2, all even, so an Euler circuit exists. A Hamilton cycle would have to alternate between the two sides, which is impossible with 2 vertices against 4. K₅ and the 6-cycle have both. K₄ has odd degrees, so it has a Hamilton cycle but no Euler circuit."
+  },
+  {
+   "topic": "boolean-lattices",
+   "type": "number",
+   "q": "How many elements does a Boolean lattice with 5 atoms have?",
+   "answer": [
+    32,
+    32
+   ],
+   "solution": "Each element is a choice of atoms, so there are 2^5 = 32."
+  },
+  {
+   "topic": "boolean-lattices",
+   "type": "one",
+   "q": "For which n do the divisors of n form a Boolean lattice?",
+   "options": [
+    "12",
+    "18",
+    "20",
+    "42"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "42 = 2 x 3 x 7 has no repeated prime. 12 and 20 contain 2 twice, and 18 contains 3 twice."
+  },
+  {
+   "topic": "tree-properties",
+   "type": "number",
+   "q": "A forest has 20 vertices and 4 separate trees. How many edges does it have?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "Each tree has one edge fewer than its vertices, so the forest has 20 - 4 = 16 edges."
+  },
+  {
+   "topic": "tree-properties",
+   "type": "number",
+   "q": "A full binary tree has 15 internal vertices. How many leaves does it have?",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "A full binary tree has one more leaf than internal vertices, so 15 + 1 = 16."
+  },
+  {
+   "topic": "prime-sieve",
+   "type": "number",
+   "q": "How many divisors does 72 have?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "72 = 2^3 x 3^2, so it has (3 + 1)(2 + 1) = 12 divisors."
+  },
+  {
+   "topic": "prime-sieve",
+   "type": "one",
+   "q": "Which is the largest prime you must try in order to decide whether 211 is prime?",
+   "options": [
+    "13",
+    "105",
+    "17",
+    "7"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "sqrt(211) is about 14.5, and the largest prime below that is 13. None of 2, 3, 5, 7, 11, 13 divides 211, so it is prime."
+  },
+  {
+   "topic": "rsa-arithmetic",
+   "type": "number",
+   "q": "RSA uses p = 3 and q = 11 with e = 7. What is d, the smallest positive inverse of e modulo phi?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "phi = 2 x 10 = 20. 7 x 3 = 21 = 1 mod 20, so d = 3."
+  },
+  {
+   "topic": "rsa-arithmetic",
+   "type": "number",
+   "q": "With n = 33 and e = 7, what is the locked form of m = 2?",
+   "answer": [
+    29,
+    29
+   ],
+   "solution": "2^7 = 128, and 128 - 3 x 33 = 29."
+  }
+ ],
+ "links": {
+  "propositional-logic": [
+   {
+    "title": "Propositional logic",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Propositional_logic"
+   },
+   {
+    "title": "Rules of Logic",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-rules.html"
+   }
+  ],
+  "first-order-logic": [
+   {
+    "title": "First-order logic",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/First-order_logic"
+   },
+   {
+    "title": "Classical Logic",
+    "site": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/logic-classical/"
+   }
+  ],
+  "sets-relations": [
+   {
+    "title": "Relation (mathematics)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Relation_(mathematics)"
+   },
+   {
+    "title": "Relations and Graphs",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-relations.html"
+   },
+   {
+    "title": "Discrete Structures",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_intro-structures.html"
+   }
+  ],
+  "math-functions": [
+   {
+    "title": "Function (mathematics)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Function_(mathematics)"
+   },
+   {
+    "title": "Functions",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_intro-functions.html"
+   }
+  ],
+  "partial-orders": [
+   {
+    "title": "Partially ordered set",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Partially_ordered_set"
+   },
+   {
+    "title": "Lecture 11: Relations, Partial Orders, and Scheduling",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/"
+   }
+  ],
+  "monoids-groups": [
+   {
+    "title": "Group (mathematics)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Group_(mathematics)"
+   },
+   {
+    "title": "Groups: Definitions and Examples",
+    "site": "Abstract Algebra: Theory and Applications",
+    "url": "https://judsonbooks.org/aata-files/aata-html/groups-section-defnitions.html"
+   }
+  ],
+  "graph-theory": [
+   {
+    "title": "Graph theory",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Graph_theory"
+   },
+   {
+    "title": "Graph Theory: Problems and Definitions",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-intro.html"
+   },
+   {
+    "title": "Lecture 6: Graph Theory and Coloring",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-6-graph-theory-and-coloring/"
+   }
+  ],
+  "graph-connectivity": [
+   {
+    "title": "Connectivity (graph theory)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Connectivity_(graph_theory)"
+   },
+   {
+    "title": "Euler Trails and Circuits",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html"
+   },
+   {
+    "title": "Finding Connected Components",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/graph/search-for-connected-components.html"
+   }
+  ],
+  "graph-matching": [
+   {
+    "title": "Matching (graph theory)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Matching_(graph_theory)"
+   },
+   {
+    "title": "Matching in Bipartite Graphs",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_matchings.html"
+   },
+   {
+    "title": "Lecture 7: Matching Problems",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-7-matching-problems/"
+   }
+  ],
+  "graph-coloring": [
+   {
+    "title": "Graph coloring",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Graph_coloring"
+   },
+   {
+    "title": "Graph Coloring",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_coloring.html"
+   },
+   {
+    "title": "Lecture 6: Graph Theory and Coloring",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-6-graph-theory-and-coloring/"
+   }
+  ],
+  "counting": [
+   {
+    "title": "Combinatorics",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Combinatorics"
+   },
+   {
+    "title": "Combinations and Permutations",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-combperm.html"
+   },
+   {
+    "title": "Lecture 16: Counting Rules I",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-16-counting-rules-i/"
+   }
+  ],
+  "recurrence-relations": [
+   {
+    "title": "Recurrence relation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Recurrence_relation"
+   },
+   {
+    "title": "Solving Recurrence Relations",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_recurrence.html"
+   },
+   {
+    "title": "Lecture 15: Linear Recurrences",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-15-linear-recurrences/"
+   }
+  ],
+  "generating-functions": [
+   {
+    "title": "Generating function",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Generating_function"
+   },
+   {
+    "title": "Generating Functions",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_addtops-genfun.html"
+   }
+  ],
+  "nested-quantifiers": [
+   {
+    "title": "Quantifier (logic)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Quantifier_(logic)"
+   },
+   {
+    "title": "Rules of Logic",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-rules.html"
+   }
+  ],
+  "proof-techniques": [
+   {
+    "title": "Mathematical proof",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mathematical_proof"
+   },
+   {
+    "title": "Proofs",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html"
+   },
+   {
+    "title": "Lecture 1: Introduction and Proofs",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/"
+   }
+  ],
+  "mathematical-induction": [
+   {
+    "title": "Mathematical induction",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mathematical_induction"
+   },
+   {
+    "title": "Induction",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_seq-induction.html"
+   },
+   {
+    "title": "Lecture 2: Induction",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-2-induction/"
+   }
+  ],
+  "pigeonhole-principle": [
+   {
+    "title": "Pigeonhole principle",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+   },
+   {
+    "title": "Lecture 17: Counting Rules II",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/"
+   }
+  ],
+  "inclusion-exclusion": [
+   {
+    "title": "Inclusion–exclusion principle",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Inclusion%E2%80%93exclusion_principle"
+   },
+   {
+    "title": "The Inclusion-Exclusion Principle",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/combinatorics/inclusion-exclusion.html"
+   },
+   {
+    "title": "Advanced Counting Using PIE",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_advPIE.html"
+   }
+  ],
+  "permutations-combinations": [
+   {
+    "title": "Permutation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Permutation"
+   },
+   {
+    "title": "Combinations and Permutations",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-combperm.html"
+   },
+   {
+    "title": "Binomial Coefficients",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html"
+   }
+  ],
+  "modular-arithmetic": [
+   {
+    "title": "Modular arithmetic",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Modular_arithmetic"
+   },
+   {
+    "title": "Lecture 5: Number Theory II",
+    "site": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-5-number-theory-ii/"
+   },
+   {
+    "title": "Introduction to Number Theory",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_addtops-numbth.html"
+   }
+  ],
+  "extended-euclid": [
+   {
+    "title": "Extended Euclidean algorithm",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Extended_Euclidean_algorithm"
+   },
+   {
+    "title": "Extended Euclidean Algorithm",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html"
+   },
+   {
+    "title": "Euclidean algorithm for computing the greatest common divisor",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html"
+   }
+  ],
+  "fermat-euler": [
+   {
+    "title": "Euler's theorem",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Euler%27s_theorem"
+   },
+   {
+    "title": "Euler's totient function",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/algebra/phi-function.html"
+   }
+  ],
+  "chinese-remainder": [
+   {
+    "title": "Chinese remainder theorem",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"
+   },
+   {
+    "title": "Chinese Remainder Theorem",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/algebra/chinese-remainder-theorem.html"
+   }
+  ],
+  "counting-trees": [
+   {
+    "title": "Cayley's formula",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cayley%27s_formula"
+   },
+   {
+    "title": "Prüfer code",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/graph/pruefer_code.html"
+   },
+   {
+    "title": "Catalan Numbers",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/combinatorics/catalan-numbers.html"
+   }
+  ],
+  "planar-graphs": [
+   {
+    "title": "Planar graph",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Planar_graph"
+   },
+   {
+    "title": "Planar Graphs",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-planar.html"
+   }
+  ],
+  "euler-hamilton-paths": [
+   {
+    "title": "Eulerian path",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eulerian_path"
+   },
+   {
+    "title": "Euler Trails and Circuits",
+    "site": "Discrete Mathematics: An Open Introduction",
+    "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html"
+   },
+   {
+    "title": "Finding the Eulerian path in O(M)",
+    "site": "cp-algorithms",
+    "url": "https://cp-algorithms.com/graph/euler_path.html"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1788 @@
+{
+ "lessons": [
+  {
+   "slug": "distributed-systems",
+   "section": "distributed",
+   "title": "Introduction to Distributed Systems",
+   "summary": "Several computers cooperating over a network that can delay, lose, and reorder everything they say.",
+   "level": "intermediate",
+   "prereqs": [
+    "client-server",
+    "threads"
+   ],
+   "related": [
+    "consistency-models",
+    "consensus"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A distributed system is a set of independent machines that communicate by messages and appear to users as one system. There is no shared memory, no shared clock, and any part can fail while the rest keeps running.",
+   "why": "Any service that must survive a machine failing, or outgrow one machine, is distributed. So is any app with a phone and a server.",
+   "mental": "Planning a dinner with friends who can only send letters, some of which never arrive.",
+   "points": [
+    "A slow machine and a dead machine look the same from outside. A timeout is only a guess.",
+    "Delivery is at most once or at least once. Exactly-once effects come from retries plus idempotent handling.",
+    "The classic fallacies include believing that the network is reliable, that latency is zero, and that it is secure.",
+    "The two generals problem shows that no number of messages over a lossy channel gives both sides certainty."
+   ],
+   "steps": [
+    "A client asks for a payment",
+    "The server pays, but its reply is lost",
+    "The client times out and cannot tell what happened",
+    "It retries with the same request ID",
+    "The server recognizes the ID and does not pay twice"
+   ],
+   "usage": [
+    "Cloud databases",
+    "Multiplayer games and chat"
+   ],
+   "mistakes": [
+    "Retrying at once and for ever, which turns a small fault into an overload.",
+    "Ordering events by the wall clocks of different machines."
+   ],
+   "interview": [
+    {
+     "q": "How do you make retries safe?",
+     "a": "Give each operation a unique ID, record the ones already done, and return the stored result for a repeat. Add exponential backoff with jitter.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is failure detection hard?",
+     "a": "With no upper limit on message delay, you cannot tell a crashed node from a slow one.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "consistency-models",
+   "section": "distributed",
+   "title": "CAP and Consistency Models",
+   "summary": "What readers may see when data lives in several places, and what you give up when the network splits.",
+   "level": "advanced",
+   "prereqs": [
+    "distributed-systems",
+    "replication-db"
+   ],
+   "related": [
+    "consensus",
+    "logical-clocks"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A consistency model is a promise about which values a read may return. The CAP theorem states that during a network partition, a replicated system must give up either linearizable consistency or availability.",
+   "why": "Every replicated database makes this choice. If you do not know which, you will find out during an outage.",
+   "mental": "Two shop branches sharing one stock list when the phone line fails: stop selling, or sell and sort it out later.",
+   "points": [
+    "Linearizable: every read sees the latest completed write, as if there were one copy.",
+    "Eventual: if writes stop, all replicas become equal in the end. Until then, reads may be stale.",
+    "Useful middle grounds include read-your-writes, monotonic reads, and causal consistency.",
+    "With N replicas, reading R and writing W copies makes the sets overlap when R + W > N."
+   ],
+   "steps": [
+    "With N = 3, choose W = 2 and R = 2.",
+    "Then 2 + 2 = 4 > 3, so every read contacts at least one replica that has the latest write.",
+    "With W = 1 and R = 1 the sets may not overlap, and a read can be stale."
+   ],
+   "usage": [
+    "Choosing a database",
+    "Shopping carts and social feeds"
+   ],
+   "mistakes": [
+    "Saying \"pick two of three\". Partitions will happen, so the real choice is between consistency and availability while one lasts.",
+    "Confusing the C in CAP with the C in ACID. They mean different things."
+   ],
+   "interview": [
+    {
+     "q": "What does PACELC add to CAP?",
+     "a": "It adds the normal case: if there is a partition, choose availability or consistency, else choose between latency and consistency.",
+     "level": "advanced"
+    },
+    {
+     "q": "Is eventual consistency fine for a \"like\" counter?",
+     "a": "Usually, because a briefly wrong number harms nobody. It is not fine for \"is this seat still free?\".",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "logical-clocks",
+   "section": "distributed",
+   "title": "Logical Clocks and Ordering",
+   "summary": "Ordering events by cause rather than by unreliable wall clocks.",
+   "level": "advanced",
+   "prereqs": [
+    "distributed-systems"
+   ],
+   "related": [
+    "consistency-models",
+    "distributed-transactions"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A logical clock gives events numbers that respect cause and effect. Lamport clocks use one counter per process, and vector clocks keep a counter for every process, so they can also recognize concurrent events.",
+   "why": "Machine clocks drift and jump. If the last write wins by wall clock, a fast clock can silently delete newer data.",
+   "mental": "Dating letters by which ones you had already read when you wrote, not by the calendar.",
+   "points": [
+    "Event a happened before b if a came earlier in the same process, a is the sending of a message that b receives, or a chain of these links them.",
+    "Lamport rule: add one before each event, and on receipt set the clock to max(own, received) + 1.",
+    "If a happened before b then L(a) < L(b). The reverse does not hold.",
+    "Two vector clocks are concurrent when neither is less than or equal to the other in every position."
+   ],
+   "steps": [
+    "Process A counts an event as 1 and sends a message",
+    "Process B is already at 4 when it arrives",
+    "B takes the larger number and adds one: 5",
+    "B replies with 5",
+    "A jumps from 1 to 6, so effects stay after causes"
+   ],
+   "usage": [
+    "Conflict detection in replicated stores",
+    "Debugging distributed traces"
+   ],
+   "mistakes": [
+    "Concluding from L(a) < L(b) that a caused b.",
+    "Using timestamps from different machines to settle conflicts without knowing their error."
+   ],
+   "interview": [
+    {
+     "q": "Compare the vector clocks [2, 1, 0] and [1, 2, 0].",
+     "a": "Neither dominates, so the events are concurrent and any conflict must be resolved another way.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why not always use vector clocks?",
+     "a": "Their size grows with the number of processes. A Lamport clock is a single number and is enough when you only need one consistent order.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "consensus",
+   "section": "distributed",
+   "title": "Consensus and Raft",
+   "summary": "Getting several machines to agree on one sequence of decisions, even when some of them crash.",
+   "level": "advanced",
+   "prereqs": [
+    "distributed-systems",
+    "consistency-models"
+   ],
+   "related": [
+    "logical-clocks",
+    "distributed-transactions"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "Consensus is the problem of having nodes agree on a value that one of them proposed, and never change it. Raft solves it with an elected leader that replicates an ordered log to a majority of nodes.",
+   "why": "Leader election, configuration stores, and strongly consistent databases all rest on it. Without it, two machines can each believe that they are in charge.",
+   "mental": "A committee that can act only with a majority. Any two majorities share a member, so they cannot decide opposite things.",
+   "points": [
+    "To survive f crashes you need 2f + 1 nodes: 3 nodes survive 1, and 5 survive 2.",
+    "An even number adds no safety. Four nodes need 3 votes and still survive only one failure.",
+    "Each Raft term has at most one leader, and a node votes once per term.",
+    "The FLP result: with even one possible crash, no deterministic algorithm can guarantee both agreement and termination in a fully asynchronous network. Real systems use timeouts."
+   ],
+   "steps": [
+    "Followers stop hearing from the leader",
+    "One becomes a candidate and asks for votes",
+    "A majority elects it for the new term",
+    "The leader sends each command to all followers",
+    "Once a majority has stored it, it is committed"
+   ],
+   "usage": [
+    "etcd, which stores the state of Kubernetes",
+    "Distributed SQL databases"
+   ],
+   "mistakes": [
+    "Running two nodes for safety. If either is lost, there is no majority.",
+    "Stretching a consensus group across the world, so that every write waits for a far-away reply."
+   ],
+   "interview": [
+    {
+     "q": "Why must a leader get a majority?",
+     "a": "Any two majorities overlap in at least one node, which prevents two leaders in the same term and keeps committed entries.",
+     "level": "advanced"
+    },
+    {
+     "q": "How many failures can a 5-node cluster survive?",
+     "a": "Two. The remaining three still form a majority.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "distributed-transactions",
+   "section": "distributed",
+   "title": "Distributed Transactions and Sagas",
+   "summary": "Making a change across several databases happen completely or not at all.",
+   "level": "advanced",
+   "prereqs": [
+    "transactions",
+    "consensus"
+   ],
+   "related": [
+    "microservices",
+    "message-queues"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A distributed transaction spans more than one data store. Two-phase commit gives atomicity by first asking every participant to prepare. A saga runs a series of local transactions and undoes earlier ones with compensating actions if a later one fails.",
+   "why": "Splitting a system into services splits its data. \"Charge the card and reserve the seat\" is no longer one database transaction.",
+   "mental": "Two-phase commit is a wedding: both must say yes before anything is final. A saga is a trip you book piece by piece, canceling the hotel if the flight falls through.",
+   "points": [
+    "In two-phase commit, participants that voted yes hold their locks until they hear the decision, so a failed coordinator can block them.",
+    "A saga does not isolate steps. Others can see the state in between.",
+    "A compensation is a new action, such as a refund. It does not erase history.",
+    "The outbox pattern writes the event in the same local transaction as the data, and a separate process publishes it."
+   ],
+   "steps": [
+    "Order service records the order as pending",
+    "Payment service charges the card",
+    "Stock service finds that the item is gone",
+    "Payment service refunds the card",
+    "Order service marks the order as canceled"
+   ],
+   "usage": [
+    "Order and booking systems",
+    "Moving money between ledgers"
+   ],
+   "mistakes": [
+    "Updating a database and then sending a message as two separate steps. A crash in between loses one of them.",
+    "Writing compensations that cannot safely run twice."
+   ],
+   "interview": [
+    {
+     "q": "Why is two-phase commit called blocking?",
+     "a": "After voting yes, a participant may not decide alone. If the coordinator fails, it must wait while holding locks.",
+     "level": "advanced"
+    },
+    {
+     "q": "When do you prefer a saga?",
+     "a": "When steps take long or cross service boundaries, and the business can accept temporary intermediate states.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "message-queues",
+   "section": "distributed",
+   "title": "Message Queues and Streams",
+   "summary": "Letting services hand work to each other without waiting for each other.",
+   "level": "intermediate",
+   "prereqs": [
+    "distributed-systems",
+    "queue"
+   ],
+   "related": [
+    "event-driven-architecture",
+    "distributed-transactions"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A message queue stores messages from producers until consumers process them. A log-based stream such as Kafka keeps messages in order for a set time, so that several groups of consumers can read them independently.",
+   "why": "A queue absorbs bursts, and lets one side be slow or offline without stopping the other.",
+   "mental": "A restaurant's order rail. Waiters add tickets, cooks take them when they are ready, and nobody stands and waits.",
+   "points": [
+    "Most systems deliver at least once, so consumers must cope with duplicates.",
+    "Kafka keeps order within a partition and not across a whole topic.",
+    "A dead-letter queue collects messages that keep failing, so that they do not block the rest.",
+    "If messages arrive faster than they are handled, the queue grows without limit. It hides overload but does not remove it."
+   ],
+   "steps": [
+    "A producer adds a message and moves on",
+    "The queue stores it safely",
+    "A consumer takes it and does the work",
+    "It confirms only when the work is finished",
+    "If it crashes first, the message is delivered again"
+   ],
+   "usage": [
+    "Sending email and processing images in the background",
+    "Feeding analytics"
+   ],
+   "mistakes": [
+    "Confirming a message before doing the work, which loses it in a crash.",
+    "Not watching the length of the queue or the age of its oldest message."
+   ],
+   "interview": [
+    {
+     "q": "How do you process each payment message only once?",
+     "a": "You cannot rely on delivery alone. Record the message ID in the same transaction as the payment, and skip IDs you have already seen.",
+     "level": "intermediate"
+    },
+    {
+     "q": "When would you choose a log like Kafka over a simple queue?",
+     "a": "When several consumers need the same events, or you want to replay history.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "mapreduce",
+   "section": "distributed",
+   "title": "MapReduce and Data Processing",
+   "summary": "Processing more data than one machine can hold, by moving the work to the data.",
+   "level": "intermediate",
+   "prereqs": [
+    "distributed-systems",
+    "hash-tables"
+   ],
+   "related": [
+    "parallel-computing",
+    "sharding"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "MapReduce splits a job into a map step that turns each record into key–value pairs, a shuffle that groups pairs by key, and a reduce step that combines each group. Engines such as Spark generalize it and keep intermediate data in memory.",
+   "why": "Reading a petabyte from one disk would take months. Thousands of machines reading a piece each can do it in hours.",
+   "mental": "Counting votes: each village counts its own, the totals for each candidate go to one table, and that table adds them up.",
+   "points": [
+    "A failed task is simply run again on another machine, because maps and reduces have no side effects.",
+    "The shuffle is usually the most expensive part, since it moves data across the network.",
+    "A combiner does part of the reducing on the map side, to send less.",
+    "Skew is when one key has far more data than the others, so one worker finishes last."
+   ],
+   "steps": [
+    "The input is split across many machines",
+    "Each one emits a pair for every word it sees",
+    "The shuffle sends equal words to the same machine",
+    "Each reducer adds up its counts",
+    "The results are written out"
+   ],
+   "usage": [
+    "Building search indexes",
+    "Nightly reports over logs"
+   ],
+   "mistakes": [
+    "Collecting all results on one machine, which brings the original problem back.",
+    "Using a cluster for data that fits comfortably on a laptop."
+   ],
+   "interview": [
+    {
+     "q": "Which operations can use a combiner?",
+     "a": "Associative and commutative ones, such as sum, count, and max. An average needs care: combine sums and counts, not averages.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between batch and stream processing?",
+     "a": "Batch works on a complete, bounded set of data. Streaming handles events as they arrive, over windows of time.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "For the lines \"a b a\" and \"b c\", the maps emit (a,1) (b,1) (a,1) and (b,1) (c,1). The shuffle groups them as a:[1,1], b:[1,1], c:[1]. The reducers output a 2, b 2, c 1."
+    }
+   ]
+  },
+  {
+   "slug": "quorum-replication",
+   "section": "distributed",
+   "title": "Replication Strategies and Quorums",
+   "summary": "Keeping copies in step by making reads and writes overlap on at least one replica.",
+   "level": "advanced",
+   "prereqs": [
+    "replication-db",
+    "distributed-systems",
+    "pacelc-tradeoff"
+   ],
+   "related": [
+    "raft-log-replication",
+    "consistent-hashing",
+    "leader-election"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "Data can be copied through one leader, through several leaders, or with no leader at all. In a leaderless system with N copies, a write waits for W replies and a read asks R copies. If R + W is larger than N, the two groups must share at least one copy.",
+   "why": "Machines fail every day in a large system. A quorum lets work continue with some copies down, while a read can still find the newest confirmed write.",
+   "mental": "A club of five where any three members must hear each decision. Ask any three later, and at least one of them was there.",
+   "points": [
+    "With one leader, all writes have one order. Followers may lag, so a read from them can be stale.",
+    "With several leaders, distant sites write locally, but conflicts must be detected and resolved.",
+    "The overlap between a read group and a write group is at least R + W - N copies.",
+    "Writes survive N - W failed copies, and reads survive N - R.",
+    "Versions decide which reply is newest. Read repair then sends the new value to stale copies.",
+    "R + W > N alone does not give full linearizability. Concurrent or partly failed writes can still show odd orders."
+   ],
+   "steps": [
+    "A client sends a write to all N copies",
+    "The write succeeds after W copies confirm",
+    "Slow copies keep the old value for now",
+    "A reader asks for replies from R copies",
+    "At least one reply carries the new version",
+    "The reader returns the highest version",
+    "It sends that version to the stale copies"
+   ],
+   "usage": [
+    "Wide-column and key-value stores",
+    "Configuration stores that must not lose data"
+   ],
+   "mistakes": [
+    "Setting W = 1 and R = 1 with three copies and expecting fresh reads.",
+    "Treating asynchronous followers as a safe backup of the last write. A leader crash can lose writes that were not yet copied."
+   ],
+   "interview": [
+    {
+     "q": "How do you make reads very fast and still safe?",
+     "a": "Set R = 1 and W = N. Every write must then reach all copies, so one failed copy blocks writes.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why use an odd number of copies?",
+     "a": "Going from 3 to 4 raises the majority from 2 to 3 but still tolerates only one failure.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Use N = 5, W = 3, R = 3. A write of version 8 reaches copies 1, 2, and 3. A reader asks copies 3, 4, and 5 and gets versions 8, 7, and 7. It returns version 8 and repairs copies 4 and 5. The overlap is 3 + 3 - 5 = 1 copy, and up to 2 copies can be down for either operation."
+    }
+   ]
+  },
+  {
+   "slug": "pacelc-tradeoff",
+   "section": "distributed",
+   "title": "CAP in Practice and PACELC",
+   "summary": "During a network split choose availability or consistency; otherwise choose latency or consistency.",
+   "level": "intermediate",
+   "prereqs": [
+    "consistency-models",
+    "latency"
+   ],
+   "related": [
+    "quorum-replication",
+    "replication-db",
+    "crdts"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "CAP says that when the network splits a replicated system, it must either refuse some requests or risk answering with stale data. PACELC adds the normal case: else, even with a healthy network, a system trades latency against consistency.",
+   "why": "Splits are rare, but every request pays the price of the normal case. PACELC describes the choice you feel every day, not only the one on a bad day.",
+   "mental": "Two shops share one stock list by phone. If the line is cut, each must stop selling or guess. If it works, each must wait for a call or trust its own list.",
+   "points": [
+    "Read the name as: if Partition, then A or C; Else, L or C.",
+    "A partition cannot be chosen away in a real network, so the true choice in CAP is between A and C while it lasts.",
+    "C in CAP means linearizable: every read sees the latest finished write. It is not the C in ACID.",
+    "A system that waits for a distant replica pays at least one round trip on each write.",
+    "The choice can differ by operation. A bank transfer may wait while a like counter does not."
+   ],
+   "steps": [
+    "A client writes to the nearest replica",
+    "The replica checks whether its peers can be reached",
+    "If the network is split, it refuses or accepts alone",
+    "If the network works, it chooses to wait or not",
+    "Waiting makes later reads fresh everywhere",
+    "Not waiting returns fast but leaves copies behind",
+    "The copies catch up in the background"
+   ],
+   "usage": [
+    "Choosing a database for a worldwide product",
+    "Setting consistency levels for each request"
+   ],
+   "mistakes": [
+    "Saying that a system picks two of three letters forever. The choice applies only while the network is split.",
+    "Calling a single-machine database a CA system. With one copy, there is no partition between replicas to discuss."
+   ],
+   "interview": [
+    {
+     "q": "What does PC/EC mean?",
+     "a": "The system prefers consistency both during a partition and in normal work, and it accepts lower availability and higher latency.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does an available system do after the split heals?",
+     "a": "It must reconcile the writes that each side accepted, for example by merging or by picking a winner.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A local disk write takes 2 ms, and the round trip to a replica on another continent takes 80 ms. A write that waits for the remote copy takes about 2 + 80 + 2 = 84 ms if the steps run one after another. A write that does not wait takes 2 ms, but a remote reader may see old data for at least the 40 ms one-way trip."
+    }
+   ]
+  },
+  {
+   "slug": "failure-detection-gossip",
+   "section": "distributed",
+   "title": "Failure Detection and Gossip",
+   "summary": "Guessing which machines are dead from silence, and spreading the news by random chats.",
+   "level": "advanced",
+   "prereqs": [
+    "distributed-systems",
+    "latency"
+   ],
+   "related": [
+    "leader-election",
+    "consistent-hashing",
+    "quorum-replication"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A failure detector decides that a machine has probably failed when expected messages stop arriving. Gossip is a way to spread information: at regular intervals, each machine contacts a random peer and the two exchange what they know.",
+   "why": "No machine can tell a dead peer from a slow one with certainty. Every large system still needs a shared, fairly accurate list of who is alive.",
+   "mental": "Rumors in a school. Nobody makes an announcement, yet each student tells another, and soon the whole school knows.",
+   "points": [
+    "A heartbeat is a small message that says I am alive. A missing heartbeat raises suspicion, not proof.",
+    "A short timeout finds failures quickly but accuses slow machines. A long timeout is safer but slower.",
+    "If one machine pings all others, load grows with cluster size. In gossip, each machine sends a constant number of messages per round.",
+    "News that doubles its audience each round needs at least log2 n rounds to reach n machines.",
+    "Asking a few others to ping a silent machine rules out a broken link between just two machines.",
+    "An incarnation number lets a wrongly accused machine publish a newer I am alive message."
+   ],
+   "steps": [
+    "A machine pings a random peer",
+    "No answer arrives before the timeout",
+    "It asks a few helpers to ping the peer",
+    "No helper gets an answer either",
+    "The peer is marked as suspected",
+    "The suspicion spreads by gossip",
+    "The peer fails to object in time",
+    "Every machine removes it from its list"
+   ],
+   "usage": [
+    "Membership lists in distributed databases",
+    "Health tracking in service meshes and clusters"
+   ],
+   "mistakes": [
+    "Treating a timeout as proof of death and letting two machines act as the owner of the same data.",
+    "Using one central checker, which becomes a single point of failure."
+   ],
+   "interview": [
+    {
+     "q": "Why does gossip survive lost messages?",
+     "a": "News travels along many random paths, so losing one message only delays it a little.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why can no detector be perfect in an ordinary network?",
+     "a": "Message delay has no guaranteed limit, so silence can mean either death or slowness.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Heartbeats arrive every 1 s, and the timeout is 5 s after the last one. A machine dies right after sending a heartbeat, so it is declared dead about 5 s later. In a cluster of 1024 machines, news that at best doubles each round needs at least 10 rounds. With one round per second, all machines hear within roughly 10 to 20 s."
+    }
+   ]
+  },
+  {
+   "slug": "leader-election",
+   "section": "distributed",
+   "title": "Leader Election",
+   "summary": "Agreeing on exactly one machine to coordinate the others, and replacing it when it fails.",
+   "level": "advanced",
+   "prereqs": [
+    "failure-detection-gossip",
+    "distributed-systems"
+   ],
+   "related": [
+    "raft-log-replication",
+    "consensus",
+    "quorum-replication"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "Leader election is the process by which a group of machines picks one coordinator. The hard part is not picking one, but making sure that an old leader that was only slow does not keep giving orders next to the new one.",
+   "why": "One leader makes ordering simple and avoids conflicts. Two leaders at the same time, called split brain, can corrupt data.",
+   "mental": "A ship needs one captain. If the captain falls silent, the crew votes, and orders signed with the old date are ignored.",
+   "points": [
+    "The bully algorithm lets the highest-numbered live machine win, but it assumes that timeouts are accurate.",
+    "Majority voting is safer. Two majorities of the same group always share a member, and each member votes once per term.",
+    "A group of 2f + 1 machines can elect a leader with up to f machines down.",
+    "A lease is leadership with an expiry time. The holder must renew it or stop acting.",
+    "A fencing token is a number that grows with each new leader. Storage rejects requests with an older number.",
+    "Random waiting times make it unlikely that several candidates start at once and split the vote."
+   ],
+   "steps": [
+    "Followers stop hearing from the leader",
+    "One follower's random timer runs out first",
+    "It raises the term number and votes for itself",
+    "It asks the other machines for votes",
+    "Each machine gives one vote per term",
+    "A majority of votes makes it the leader",
+    "It sends heartbeats to stop other candidates",
+    "Orders with an older term are rejected"
+   ],
+   "usage": [
+    "Choosing the primary copy of a database",
+    "Running a scheduled job on exactly one server"
+   ],
+   "mistakes": [
+    "Relying on a lease without fencing. A long pause can hide the expiry from the old leader.",
+    "Running two or four voters and expecting more safety than one or three."
+   ],
+   "interview": [
+    {
+     "q": "Why can two leaders not win the same term?",
+     "a": "Each needs a majority, any two majorities share a machine, and that machine votes only once per term.",
+     "level": "advanced"
+    },
+    {
+     "q": "What happens to the side of a split with a minority of machines?",
+     "a": "It cannot elect a leader, so it stops accepting writes until the network heals.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Five machines have leader A in term 4. A pauses for 20 s. B times out, starts term 5, and gets votes from B, C, and D, which is 3 of 5. A wakes and sends a write with term 4. The storage has already seen term 5, so it rejects the write, and A steps down."
+    }
+   ]
+  },
+  {
+   "slug": "raft-log-replication",
+   "section": "distributed",
+   "title": "Raft Step by Step: Replicating the Log",
+   "summary": "How a Raft leader copies commands to followers and knows when they are safe.",
+   "level": "advanced",
+   "prereqs": [
+    "consensus",
+    "leader-election"
+   ],
+   "related": [
+    "quorum-replication",
+    "wal",
+    "byzantine-faults"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "Raft keeps the same ordered list of commands, the log, on every server. The leader appends each command, sends it to the followers, and marks it committed when a majority has stored it. Every server then applies committed commands in the same order.",
+   "why": "If all copies start equal and apply the same commands in the same order, they stay equal. That turns a group of unreliable machines into one reliable service.",
+   "mental": "A class copying notes from the board. The teacher moves on when most have copied a line, and a student who missed some goes back to the last matching line.",
+   "points": [
+    "Each entry has an index, which is its place in the log, and the term in which a leader created it.",
+    "An append message names the entry just before the new ones. A follower accepts only if its own log has that index and term.",
+    "On a mismatch the leader steps back and retries, then replaces the follower's conflicting entries.",
+    "An entry from the leader's current term is committed once it is stored on a majority.",
+    "A leader does not commit older-term entries by counting copies. They become committed along with a newer entry of its own term.",
+    "A server refuses to vote for a candidate whose log is less up to date than its own."
+   ],
+   "steps": [
+    "A client sends a command to the leader",
+    "The leader appends it to its own log",
+    "It sends the entry to every follower",
+    "Followers check the previous entry and store the new one",
+    "A majority of servers has stored the entry",
+    "The leader marks it committed and applies it",
+    "The client receives the result",
+    "The next message tells followers to apply it"
+   ],
+   "usage": [
+    "Metadata stores for cluster managers",
+    "Replicated databases"
+   ],
+   "mistakes": [
+    "Telling the client success before a majority has stored the command.",
+    "Letting a restarted server forget its term or its vote. Both must be on disk before it replies."
+   ],
+   "interview": [
+    {
+     "q": "Can a committed entry ever be lost?",
+     "a": "No, while a majority survives with its disks. Any new leader needs votes from a majority, and one of those voters has the entry and refuses a shorter log.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why do servers take snapshots?",
+     "a": "The log would grow forever. A snapshot stores the current state so older entries can be deleted.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Five servers include a leader in term 3. The highest stored indexes are 8, 8, 7, 5, and 4, with the leader first. Index 7 is on three servers, which is a majority. Entry 7 was created in term 3, so the leader commits everything up to index 7. Entry 8 waits, because only two servers have it."
+    }
+   ]
+  },
+  {
+   "slug": "consistent-hashing",
+   "section": "distributed",
+   "title": "Consistent Hashing",
+   "summary": "Placing keys and servers on one ring so that adding a server moves only a few keys.",
+   "level": "intermediate",
+   "prereqs": [
+    "hash-tables",
+    "sharding"
+   ],
+   "related": [
+    "quorum-replication",
+    "load-balancing",
+    "failure-detection-gossip"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "Consistent hashing gives both keys and servers a position on a circle of hash values. A key belongs to the first server found when moving clockwise from the key. Adding or removing one server changes ownership only next to that server.",
+   "why": "With the simple rule hash mod N, changing N moves almost every key. That would empty a cache or flood the network each time a server joins.",
+   "mental": "Lampposts on a round track. Each runner stops at the next post ahead. A new post only takes runners from the stretch just before it.",
+   "points": [
+    "On average, a change from N to N + 1 servers moves about 1 / (N + 1) of the keys.",
+    "One point per server gives very uneven arcs, so each server gets many points, called virtual nodes.",
+    "A stronger server can receive more virtual nodes and so a larger share of keys.",
+    "To keep three copies, store the key on the next three different physical servers along the ring.",
+    "Lookup is a binary search over the sorted server positions."
+   ],
+   "steps": [
+    "The system hashes each server to points on the ring",
+    "A key arrives and is hashed to a position",
+    "A search finds the next server clockwise",
+    "That server stores the key",
+    "A new server joins at its own positions",
+    "It takes only the keys just before those positions",
+    "All other keys stay where they are"
+   ],
+   "complexity": {
+    "time": "O(log V) lookup for V ring points",
+    "space": "O(V)",
+    "tradeoffs": [
+     "More virtual nodes balance better but use more memory"
+    ]
+   },
+   "usage": [
+    "Distributed caches",
+    "Partitioning in key-value stores"
+   ],
+   "mistakes": [
+    "Using one point per server, which can give one server several times the load of another.",
+    "Placing replicas on neighboring virtual nodes that belong to the same physical machine."
+   ],
+   "interview": [
+    {
+     "q": "What happens when a server dies?",
+     "a": "Its arcs pass to the next servers clockwise. With virtual nodes, its load spreads over many servers.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does this method fix one very popular key?",
+     "a": "No. A single hot key still lands on one server. It needs caching or extra copies.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The ring has positions 0 to 99. Servers sit at A = 10, B = 40, and C = 75. Key 50 goes to C, key 30 goes to B, and key 80 wraps around to A. Add server D at 60. It takes only positions 41 to 60 from C, so key 50 moves to D. Everything else stays, and 20 of 100 positions changed owner."
+    }
+   ]
+  },
+  {
+   "slug": "crdts",
+   "section": "distributed",
+   "title": "CRDTs: Data That Merges by Itself",
+   "summary": "Data types built so that copies edited apart always merge to the same result.",
+   "level": "advanced",
+   "prereqs": [
+    "consistency-models",
+    "partial-orders",
+    "logical-clocks"
+   ],
+   "related": [
+    "pacelc-tradeoff",
+    "offline-first",
+    "quorum-replication"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A CRDT, or conflict-free replicated data type, is a data structure whose copies can be changed independently and merged without coordination. The merge rule gives the same result in any order, and merging the same update twice does no harm.",
+   "why": "Phones go offline and data centers lose contact. These types let every copy accept changes at once and still agree later, with no lock and no vote.",
+   "mental": "Several people keep a guest list. Each adds names to a private copy, and joining the lists gives the same set, whichever pair joins first.",
+   "points": [
+    "A state-based merge must be commutative, associative, and idempotent. In math terms, it is a join in a lattice.",
+    "A grow-only counter stores one number per replica. Merge takes the larger number in each place, and the value is the sum.",
+    "A counter that can fall uses two grow-only counters: total increases minus total decreases.",
+    "An observed-remove set tags every add with a unique mark. A remove deletes only the marks it has seen, so a concurrent add wins.",
+    "A last-writer-wins register keeps the value with the newest stamp and silently drops the other one.",
+    "CRDTs cannot protect a global rule such as a balance that never goes below zero. That needs coordination."
+   ],
+   "steps": [
+    "Two copies start with the same state",
+    "The network between them breaks",
+    "Each copy accepts local changes at once",
+    "The network returns",
+    "The copies exchange their states",
+    "Each one applies the merge rule",
+    "Both copies now hold the same value"
+   ],
+   "usage": [
+    "Collaborative editing",
+    "Counters and carts in multi-region stores"
+   ],
+   "mistakes": [
+    "Merging counters by adding the two totals, which counts shared increments twice.",
+    "Believing that no conflict means no surprise. The merged result may be valid data but not what either user meant."
+   ],
+   "interview": [
+    {
+     "q": "Why does taking the maximum work for each replica's number?",
+     "a": "Only that replica raises its own number, so the larger value is always the newer one.",
+     "level": "advanced"
+    },
+    {
+     "q": "What is the hidden cost?",
+     "a": "Extra data. Tags, per-replica counts, and markers of deleted items can grow and need cleanup.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A counter has replicas A, B, and C. One copy holds 3, 0, 2 and another holds 1, 4, 2. The merge takes the maximum in each place: 3, 4, 2. The counter value is 3 + 4 + 2 = 9. Merging again changes nothing, so a repeated message is harmless."
+    }
+   ]
+  },
+  {
+   "slug": "distributed-file-systems",
+   "section": "distributed",
+   "title": "Distributed File Systems",
+   "summary": "One large file space built from the disks of many machines.",
+   "level": "intermediate",
+   "prereqs": [
+    "file-systems",
+    "distributed-systems"
+   ],
+   "related": [
+    "mapreduce",
+    "quorum-replication",
+    "raid"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A distributed file system splits big files into blocks and stores copies of each block on several machines. A metadata service remembers which blocks make up each file and where the copies are. Clients read and write the blocks directly from the storage machines.",
+   "why": "One disk is too small, too slow, and too easy to lose. Spreading blocks gives more space, faster parallel reads, and survival when a machine dies.",
+   "mental": "A library that cuts a huge book into chapters, keeps three copies of each chapter in different buildings, and holds one catalog at the front desk.",
+   "points": [
+    "Large blocks, such as 128 MB, keep the metadata small and favor long sequential reads.",
+    "The metadata server gives out locations only. File data does not pass through it, so it does not slow every transfer.",
+    "Copies are placed on different racks, so one failed switch cannot hide them all.",
+    "Three full copies use 3 times the space. An erasure code with 6 data and 3 check blocks survives 3 losses at 1.5 times.",
+    "Many small files are a poor fit, because each one needs its own metadata.",
+    "Some of these systems allow only appending to files, which makes keeping the copies equal much simpler."
+   ],
+   "steps": [
+    "A client asks the metadata server for a file",
+    "The server returns the block list and locations",
+    "The client reads each block from a nearby machine",
+    "A checksum shows whether the block is damaged",
+    "A storage machine stops sending heartbeats",
+    "The metadata server lists its lost copies",
+    "Other machines copy those blocks again"
+   ],
+   "usage": [
+    "Storage under big data processing",
+    "Shared storage for training data"
+   ],
+   "mistakes": [
+    "Treating the copies as a backup. A mistaken delete removes every copy.",
+    "Storing millions of tiny files, which fills the memory of the metadata server."
+   ],
+   "interview": [
+    {
+     "q": "Why send a computation to the data?",
+     "a": "Moving a small program is much cheaper than moving a large block across the network.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What protects the metadata server itself?",
+     "a": "A log of its changes copied to other machines, plus a standby that can take over.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A file of 1024 MB with 128 MB blocks has 8 blocks. With 3 copies there are 24 stored blocks and 3072 MB in use. A 6 + 3 erasure code stores the same data in 1024 x 9 / 6 = 1536 MB, half as much, but rebuilding one lost block means reading six others."
+    }
+   ]
+  },
+  {
+   "slug": "stream-processing",
+   "section": "distributed",
+   "title": "Stream Processing: Windows and Watermarks",
+   "summary": "Computing results continuously over events that never stop and may arrive late.",
+   "level": "advanced",
+   "prereqs": [
+    "message-queues",
+    "mapreduce"
+   ],
+   "related": [
+    "event-driven-architecture",
+    "logical-clocks",
+    "distributed-transactions"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A stream processor reads an endless flow of events and updates results as they arrive. Because the input never ends, totals are computed over windows, which are limited stretches of time, and a watermark estimates how far the input is complete.",
+   "why": "Fraud alerts, live dashboards, and billing cannot wait for a nightly job. They need correct answers within seconds, even when events come out of order.",
+   "mental": "Counting cars on a road by the time on their tickets, not by when the tickets reach your desk. You wait a little for late tickets, then close the hour.",
+   "points": [
+    "Event time is when something happened. Processing time is when the system saw it. They can differ by minutes.",
+    "Tumbling windows do not overlap. Sliding windows overlap. Session windows close after a quiet gap.",
+    "A watermark of time t says: no more events older than t are expected. It is a guess, not a promise.",
+    "Late events can be dropped, sent aside, or used to correct an earlier result.",
+    "State is saved in checkpoints. After a crash, the job restores the last one and replays the input from that point.",
+    "Exactly-once results need replayable input plus output that is transactional or idempotent."
+   ],
+   "steps": [
+    "An event arrives with the time it happened",
+    "The system places it in the matching window",
+    "The window updates its running total",
+    "Newer events push the watermark forward",
+    "The watermark passes the end of the window",
+    "The system emits the window's result",
+    "A late event is dropped or triggers a correction"
+   ],
+   "usage": [
+    "Fraud detection",
+    "Live metrics and alerts"
+   ],
+   "mistakes": [
+    "Grouping by arrival time, so a network delay moves sales into the wrong hour.",
+    "Setting a very long allowed delay, which keeps many windows in memory and delays every answer."
+   ],
+   "interview": [
+    {
+     "q": "Why not wait until all events have arrived?",
+     "a": "You can never be sure. A phone may come back online after a week, so a cutoff is a business decision.",
+     "level": "advanced"
+    },
+    {
+     "q": "What does backpressure mean?",
+     "a": "A slow step signals the steps before it to send less, so memory does not fill up.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Windows are one minute long, and the watermark is the largest event time seen minus 5 s. Events carry the times 12:00:10, 12:00:58, 12:01:02, then 12:00:59. After 12:01:02 the watermark is 12:00:57, so the 12:00 window is still open and the event 12:00:59 is counted. When 12:01:05 arrives, the watermark reaches 12:01:00 and the window closes with 3 events."
+    }
+   ]
+  },
+  {
+   "slug": "byzantine-faults",
+   "section": "distributed",
+   "title": "Byzantine Faults and Blockchains",
+   "summary": "Reaching agreement when some machines lie, and how blockchains do it among strangers.",
+   "level": "advanced",
+   "prereqs": [
+    "consensus",
+    "digital-signatures",
+    "raft-log-replication"
+   ],
+   "related": [
+    "leader-election",
+    "crdts"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A crash fault means a machine stops. A Byzantine fault means it can do anything: lie, send different answers to different peers, or work with other faulty machines. A blockchain is a shared log whose blocks are linked by hashes and agreed on in spite of such behavior.",
+   "why": "Ordinary consensus trusts every member to follow the rules. When members belong to different owners, or may be hacked, that trust is not enough.",
+   "mental": "Generals around a city who must attack together, while one of them tells some to attack and others to retreat.",
+   "points": [
+    "To tolerate f Byzantine machines, classic protocols need at least 3f + 1 machines and quorums of 2f + 1.",
+    "Two quorums of 2f + 1 share at least f + 1 machines, so at least one shared machine is honest.",
+    "In a hash-linked chain, changing an old block changes its hash and breaks every later link.",
+    "Proof of work makes adding a block costly. Nodes follow the chain with the most work, so finality grows with depth.",
+    "Proof of stake replaces computing power with deposited money that a cheater can lose.",
+    "An open network needs such a cost, because otherwise one person could create thousands of fake voters."
+   ],
+   "steps": [
+    "A user signs a transaction and sends it out",
+    "Nodes check the signature and the balance",
+    "A proposer groups valid transactions into a block",
+    "The block stores the hash of the block before it",
+    "The protocol selects this block for the chain",
+    "Other nodes verify it and build on top",
+    "Each later block makes a rewrite harder"
+   ],
+   "usage": [
+    "Public cryptocurrency networks",
+    "Shared records among companies that do not trust each other"
+   ],
+   "mistakes": [
+    "Using a blockchain when all writers already trust one owner. A normal database is faster and simpler.",
+    "Thinking that a chain proves its data is true. It only shows that the record was not changed afterward."
+   ],
+   "interview": [
+    {
+     "q": "Why is a hash link not enough by itself?",
+     "a": "Anyone could recompute all later hashes. The cost of work, stake, or signatures is what stops them.",
+     "level": "advanced"
+    },
+    {
+     "q": "How many machines tolerate only crashes of f members?",
+     "a": "A majority protocol such as Raft needs 2f + 1.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Four machines tolerate f = 1 liar with quorums of 3. The liar tells A that the value is 5 and tells B that it is 7. Deciding 5 needs 3 votes, and so does deciding 7. Two groups of 3 out of 4 share 2 machines, and at least one of them is honest and votes only once. So both values cannot win."
+    }
+   ]
+  },
+  {
+   "slug": "remote-procedure-calls",
+   "section": "distributed",
+   "title": "Remote Procedure Calls",
+   "summary": "Calling a function on another machine as if it were local, and why it is not.",
+   "level": "intermediate",
+   "prereqs": [
+    "client-server",
+    "functions",
+    "latency"
+   ],
+   "related": [
+    "api-design",
+    "message-passing-mpi",
+    "microservices"
+   ],
+   "tags": [
+    "core-concept",
+    "distributed"
+   ],
+   "what": "A remote procedure call, or RPC, lets a program call a function that runs on another machine. Generated code called a stub packs the arguments into a message, sends it, waits, and unpacks the reply, so the call looks almost like a local one.",
+   "why": "Most services talk to each other this way. Many failures come from forgetting that a network, a second machine, and a second clock hide behind the call.",
+   "mental": "Ordering by phone from a kitchen across town. You speak as if the cook were in the room, but the line can go dead halfway.",
+   "points": [
+    "An interface file defines the methods and message types, and tools generate matching client and server code.",
+    "Turning data into bytes is called marshalling or serialization. Pointers mean nothing on the other side, so values must be copied.",
+    "After a timeout, the client cannot know whether the server did the work.",
+    "Retrying gives at-least-once behavior. A unique request ID lets the server detect a repeat and return the saved answer.",
+    "An idempotent operation, such as set the price to 5, is safe to repeat. Add 5 is not.",
+    "Pass a deadline along with the call so that deeper services stop working on answers nobody is waiting for."
+   ],
+   "steps": [
+    "The program calls the client stub",
+    "The stub packs the arguments into bytes",
+    "The network carries the request to the server",
+    "The server stub unpacks and calls the real function",
+    "The function returns a result",
+    "The server sends the packed result back",
+    "The client stub returns it to the program"
+   ],
+   "usage": [
+    "Calls between microservices",
+    "Network file systems"
+   ],
+   "mistakes": [
+    "Retrying a payment call without a request ID, which can charge a customer twice.",
+    "Retrying at once from thousands of clients. Wait longer after each failure and add a random part."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between RPC and REST?",
+     "a": "RPC is organized around actions with named methods. REST is organized around resources and the standard HTTP methods.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How can you change a message format without breaking old clients?",
+     "a": "Add optional fields with new numbers or names, and never reuse or change the meaning of old ones.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A page needs 20 records. Each call takes 5 ms for the round trip and 0.1 ms of work. Twenty calls in a row take 20 x 5.1 = 102 ms. One batch call takes 5 + 20 x 0.1 = 7 ms. The local version of the same loop would need only 2 ms, which is why chatty interfaces hurt only after they become remote."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "distributed-systems",
+   "type": "one",
+   "q": "A client sends \"add $20 to account 7\" with a unique request ID. The server applies it, but the reply is lost and the client retries. The server may also crash and restart at any moment. Which server design makes the retry safe?",
+   "options": [
+    "Save the ID and result in the same transaction as the update, and return the saved result for a repeat",
+    "Keep the ID in memory once the update has committed, and ignore any later request with that ID",
+    "Save the ID in one transaction and apply the update in the next, and ignore any later repeat",
+    "Compare the clock time of the request with the last update, and reject any request that is older"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The ID and the update must become durable together. If the ID is kept only in memory, a restart forgets it and the money is added twice. If the ID is saved first in its own transaction, a crash in between makes the retry look finished although nothing was added. Clock times from different machines cannot tell a repeat from a new request."
+  },
+  {
+   "topic": "distributed-systems",
+   "type": "number",
+   "q": "Every message on a network is lost with probability 0.1, independently. A client sends a request and waits for a reply, and it makes at most 3 attempts, stopping when a reply arrives. What is the probability that the client never gets a reply even though the server has carried out the request at least once? Give a decimal to 4 places.",
+   "answer": [
+    0.0058,
+    0.0059
+   ],
+   "solution": "One attempt succeeds with probability 0.9 × 0.9 = 0.81, so it gives no reply with probability 0.19. All three fail with probability 0.19³ = 0.006859. In 0.1³ = 0.001 of cases every request was lost, so the server did nothing. The difference is 0.005859, or about 0.0059. In that case the client cannot tell that the work was done."
+  },
+  {
+   "topic": "consistency-models",
+   "type": "many",
+   "q": "A store keeps N = 5 replicas of each item. Which choices of read quorum R and write quorum W guarantee both that every read quorum meets the latest write quorum and that any two write quorums meet?",
+   "options": [
+    "R = 4, W = 2",
+    "R = 2, W = 3",
+    "R = 1, W = 5",
+    "R = 3, W = 3"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "Reads meet writes when R + W > 5, and writes meet each other when 2W > 5, so W must be at least 3. R = 3, W = 3 and R = 1, W = 5 pass both tests. R = 4, W = 2 passes the first test, but two writes can go to separate pairs of replicas. R = 2, W = 3 gives a sum of exactly 5, so the two sets can miss each other."
+  },
+  {
+   "topic": "consistency-models",
+   "type": "one",
+   "q": "A register starts at 0. A client writes 1, and the write completes. After that, client B reads 1. After B has finished, client C reads 0. Once writes stop, every replica soon returns 1. What can be said about the system?",
+   "options": [
+    "It is linearizable, because B and C are different clients",
+    "It is linearizable, because all replicas end with the same value",
+    "It may be eventually consistent, but it is not linearizable",
+    "It is not even eventually consistent, because C read an old value"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A linearizable register behaves like a single copy, so any read that starts after the write has completed must return 1. C broke that rule. Eventual consistency only promises that replicas agree in the end when writes stop, and it permits stale reads until then."
+  },
+  {
+   "topic": "logical-clocks",
+   "type": "number",
+   "q": "Three processes use Lamport clocks that start at 0. P has a local event and then sends m1 to Q. Q has three local events, then receives m1, then sends m2 to R. R has one local event, then receives m2, then sends m3 to P. P then receives m3. What is the timestamp of the last event, the receipt of m3?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "P reaches 1 and sends m1 with 2. Q reaches 3, and on receipt takes max(3, 2) + 1 = 4, then sends m2 with 5. R is at 1, takes max(1, 5) + 1 = 6, and sends m3 with 7. P is at 2, so it takes max(2, 7) + 1 = 8."
+  },
+  {
+   "topic": "logical-clocks",
+   "type": "one",
+   "q": "Event e has the vector clock [2, 3, 1]. Which of these clocks belongs to an event that is concurrent with e?",
+   "options": [
+    "[2, 2, 1]",
+    "[1, 4, 1]",
+    "[3, 3, 1]",
+    "[2, 3, 4]"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Two events are concurrent when neither clock is less than or equal to the other in every position. [1, 4, 1] is smaller than [2, 3, 1] in the first position and larger in the second, so neither dominates. [3, 3, 1] and [2, 3, 4] are at least as large everywhere, so those events come after e. [2, 2, 1] is no larger anywhere, so it comes before e."
+  },
+  {
+   "topic": "consensus",
+   "type": "one",
+   "q": "A Raft cluster has 7 nodes. A network partition puts the current leader and two followers on one side and the other four nodes on the other side. Clients can reach both sides. What happens while the partition lasts?",
+   "options": [
+    "The old leader continues to commit, because the other side cannot remove it from office",
+    "Both sides commit new entries, and the two logs are merged when the partition heals",
+    "Neither side can commit anything until all seven nodes are able to communicate again",
+    "The four nodes can elect a leader and commit; the old leader cannot commit new entries"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A majority of 7 is 4. The side with four nodes can elect a leader for a higher term and commit. The old leader can still append entries to its own log, but it reaches only 3 nodes, so none of these entries is committed. When the network heals, it steps down and its uncommitted entries are replaced. Raft never merges two committed histories."
+  },
+  {
+   "topic": "consensus",
+   "type": "number",
+   "q": "You run a majority-based consensus cluster. It must keep working when one node is taken down for maintenance and, at the same time, any three others crash. What is the smallest number of nodes that is enough?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "A node under maintenance is unavailable just like a crashed one, so the cluster must survive f = 4 missing nodes. That needs 2f + 1 = 9 nodes. With 9, the remaining 5 are a majority. With 8, a majority is also 5 but only 4 would remain."
+  },
+  {
+   "topic": "distributed-transactions",
+   "type": "one",
+   "q": "In two-phase commit, participant P has voted yes and then the coordinator crashes. P can still talk to the other participants. In which case may P safely finish the transaction before the coordinator returns?",
+   "options": [
+    "Every other participant says it voted yes and has heard nothing since",
+    "The timeout of P has passed without any message from the coordinator",
+    "Another participant says it has already received the commit decision",
+    "Most of the participants agree to commit, and only one is unreachable"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "If one participant has received commit, the decision was commit, and P can copy it. If all the reachable ones voted yes but know no decision, the coordinator may have decided either way, so P must wait. That is the blocking problem. A timeout or a majority says nothing about what the coordinator decided, and an unreachable participant may have voted no."
+  },
+  {
+   "topic": "distributed-transactions",
+   "type": "many",
+   "q": "A saga reserves stock, charges a card, and books a courier, each as a local transaction in its own service. Booking the courier fails. Which statements are true?",
+   "options": [
+    "The compensations roll back the databases, so no trace of the charge remains",
+    "Another customer may already have seen the reserved stock as unavailable",
+    "The refund step should be safe to run twice, because it may be retried",
+    "The stock database keeps its rows locked until the courier step ends"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Each step commits locally, so no locks are held between steps, and others can see states in between. A compensation is a new action such as a refund, so both the charge and the refund remain on record. A compensation can be retried after a timeout or a crash, so it has to be idempotent."
+  },
+  {
+   "topic": "message-queues",
+   "type": "number",
+   "q": "A queue is empty when a burst starts. For 10 minutes, 120 messages arrive per second. Four consumers each handle 20 messages per second. After the burst, arrivals drop to 50 per second. How many seconds after the end of the burst is the queue empty again?",
+   "answer": [
+    800,
+    800
+   ],
+   "solution": "The consumers handle 4 × 20 = 80 per second. During the burst the queue grows by 40 per second for 600 seconds, to 24,000 messages. Afterward it shrinks by 80 − 50 = 30 per second, so it takes 24,000 ÷ 30 = 800 seconds. New messages continue to arrive while the backlog drains, so dividing by 80 is wrong."
+  },
+  {
+   "topic": "message-queues",
+   "type": "one",
+   "q": "Events for each bank account must be processed in the order they were produced, but different accounts are independent. You want eight consumers to share the work of one Kafka topic. Which setup does this?",
+   "options": [
+    "Eight partitions, no message key, one consumer group",
+    "Eight partitions, account ID as the message key, one consumer group",
+    "One partition, account ID as the message key, one consumer group",
+    "Eight partitions, account ID as the message key, eight consumer groups"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Order holds only within a partition, so all events of an account must go to the same partition, which the key ensures. Eight partitions let eight consumers of one group work in parallel. With one partition, only one consumer of the group is active. Without a key, events of one account are spread over partitions. With eight groups, every consumer reads every event."
+  },
+  {
+   "topic": "mapreduce",
+   "type": "one",
+   "q": "A job computes an average. Mapper 1 holds the values 2, 4, 6 and mapper 2 holds the value 12. A programmer adds a combiner that outputs the average of the values on each mapper, and the reducer averages what it receives. What is the result?",
+   "options": [
+    "The reducer outputs 6, but the true average is 8",
+    "The reducer outputs 6, which is the true average",
+    "The reducer outputs 8, which is the true average",
+    "The reducer outputs 8, but the true average is 6"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The combiners send 4 and 12, and the reducer computes (4 + 12) ÷ 2 = 8. The true average is (2 + 4 + 6 + 12) ÷ 4 = 6. Averaging averages ignores how many values each one stands for. The combiner should send a sum and a count: (12, 3) and (12, 1) give 24 ÷ 4 = 6."
+  },
+  {
+   "topic": "mapreduce",
+   "type": "number",
+   "q": "A word count runs on two mappers. The first reads \"to be or not to be\" and the second reads \"to do is to be to do\". How many fewer key-value pairs cross the network in the shuffle if a combiner adds up counts on each mapper?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Without a combiner, each word gives one pair: 6 + 7 = 13. With a combiner, each mapper sends one pair per distinct word. The first has to, be, or, not (4), and the second has to, do, is, be (4), which makes 8. The saving is 13 − 8 = 5. A combiner cannot merge equal words that sit on different mappers."
+  },
+  {
+   "topic": "quorum-replication",
+   "type": "number",
+   "q": "Each item has 7 copies, and a write waits for 5 confirmations. What is the smallest number of copies that a read must ask so that it always meets the latest successful write?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "Overlap needs R + 5 > 7, so R must be at least 3."
+  },
+  {
+   "topic": "quorum-replication",
+   "type": "one",
+   "q": "A store uses N = 3, W = 3, R = 1. What happens while one copy is down?",
+   "options": [
+    "Neither reads nor writes work",
+    "Reads work and writes fail",
+    "Writes work and reads fail",
+    "Both work normally"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A read needs one copy, and two are alive. A write needs all three, so it cannot succeed."
+  },
+  {
+   "topic": "pacelc-tradeoff",
+   "type": "one",
+   "q": "During a partition, a store lets both sides accept writes. In normal work it answers before its peers confirm. How is it classified?",
+   "options": [
+    "PC/EC",
+    "PC/EL",
+    "PA/EC",
+    "PA/EL"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "It keeps availability in a partition, so PA. Otherwise it favors low latency, so EL."
+  },
+  {
+   "topic": "pacelc-tradeoff",
+   "type": "one",
+   "q": "Which property does C mean in CAP?",
+   "options": [
+    "Every read sees the latest completed write",
+    "Every table obeys its foreign keys",
+    "All machines have equal clocks",
+    "Data is compressed"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "CAP consistency is linearizability. Rules such as foreign keys belong to the C in ACID."
+  },
+  {
+   "topic": "quorum-replication",
+   "type": "number",
+   "q": "A store has N = 7 copies and W = 5. What is the smallest R that guarantees overlap with every write?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "R + W must exceed N, so R must be more than 2. The smallest value is 3."
+  },
+  {
+   "topic": "quorum-replication",
+   "type": "number",
+   "q": "Three copies are each up with probability 0.9, independently. A write needs W = 2. What is the probability that it succeeds?",
+   "answer": [
+    0.971,
+    0.973
+   ],
+   "solution": "All three up: 0.729. Exactly two up: 3 x 0.81 x 0.1 = 0.243. The total is 0.972."
+  },
+  {
+   "topic": "failure-detection-gossip",
+   "type": "number",
+   "q": "In the best case, the number of machines that know a rumor doubles each round. How many rounds are needed for 256 machines, starting from one?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "2^8 = 256, so at least 8 rounds are needed."
+  },
+  {
+   "topic": "failure-detection-gossip",
+   "type": "one",
+   "q": "What is the main effect of shortening a heartbeat timeout?",
+   "options": [
+    "Fewer false alarms",
+    "Faster detection but more false alarms",
+    "Slower detection",
+    "No machine can fail"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Less silence is needed before an accusation, so slow machines are accused more often."
+  },
+  {
+   "topic": "leader-election",
+   "type": "number",
+   "q": "How many votes are needed to win an election in a cluster of 9 voting machines?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "A majority of 9 is more than 4.5, so 5 votes are needed."
+  },
+  {
+   "topic": "leader-election",
+   "type": "one",
+   "q": "Storage has seen fencing token 34. A request arrives with token 33. What should the storage do?",
+   "options": [
+    "Accept it",
+    "Lower its token to 33",
+    "Reject it",
+    "Elect a new leader"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Token 33 belongs to an older leader. Accepting it could overwrite the work of the new leader."
+  },
+  {
+   "topic": "raft-log-replication",
+   "type": "number",
+   "q": "The highest stored indexes on five servers, leader included, are 12, 10, 9, 9, and 6. All entries belong to the current term. What is the commit index?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "An index is safe when at least 3 of the 5 servers hold it. Indexes up to 9 are on four servers, while 10 is on only two."
+  },
+  {
+   "topic": "raft-log-replication",
+   "type": "one",
+   "q": "A follower receives an append whose previous entry does not match its log. What does it do?",
+   "options": [
+    "Stores the entry anyway",
+    "Becomes the leader",
+    "Deletes its whole log",
+    "Rejects it so the leader tries an earlier entry"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The check keeps logs identical up to each accepted point. The leader steps back until the logs match."
+  },
+  {
+   "topic": "consistent-hashing",
+   "type": "one",
+   "q": "Servers sit at 20, 55, and 90 on a ring of 0 to 99. Which server owns key 95?",
+   "options": [
+    "The one at 20",
+    "The one at 90",
+    "The one at 55",
+    "None"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Moving clockwise from 95 passes 99, wraps to 0, and reaches 20 first."
+  },
+  {
+   "topic": "consistent-hashing",
+   "type": "number",
+   "q": "With hash mod N, N grows from 4 to 5. For evenly spread hashes, what percentage of keys changes server?",
+   "answer": [
+    79.5,
+    80.5
+   ],
+   "solution": "Over a cycle of 20 hashes, h mod 4 equals h mod 5 only for 0, 1, 2, and 3. So 16 of 20 move, which is 80 percent."
+  },
+  {
+   "topic": "crdts",
+   "type": "number",
+   "q": "Grow-only counter copies hold 5, 2, 0 and 4, 2, 6. What is the value after the merge?",
+   "answer": [
+    13,
+    13
+   ],
+   "solution": "The place-by-place maximum is 5, 2, 6, and the sum is 13."
+  },
+  {
+   "topic": "crdts",
+   "type": "many",
+   "q": "Which properties must a state-based merge function have?",
+   "options": [
+    "Commutative",
+    "Associative",
+    "Idempotent",
+    "Invertible"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": "Order, grouping, and repetition must not change the result. Undoing a merge is not required."
+  },
+  {
+   "topic": "distributed-file-systems",
+   "type": "number",
+   "q": "How many block copies are stored for a 1000 MB file with 128 MB blocks and 3 copies of each block?",
+   "answer": [
+    24,
+    24
+   ],
+   "solution": "1000 / 128 = 7.8, so 8 blocks are needed. 8 x 3 = 24 copies."
+  },
+  {
+   "topic": "distributed-file-systems",
+   "type": "one",
+   "q": "Why do clients not read file data through the metadata server?",
+   "options": [
+    "It cannot store names",
+    "It would become a bottleneck",
+    "Blocks are encrypted with its key",
+    "It has no network"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "One machine cannot carry the traffic of the whole cluster. It hands out locations, and the data flows directly."
+  },
+  {
+   "topic": "stream-processing",
+   "type": "number",
+   "q": "Sliding windows are 10 minutes long, and a new one starts every 2 minutes. How many windows contain each event?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Each event falls into length / slide = 10 / 2 = 5 windows."
+  },
+  {
+   "topic": "stream-processing",
+   "type": "one",
+   "q": "The watermark is the largest event time minus 10 s. The largest event time so far is 09:05:04. Which one-minute window can be closed?",
+   "options": [
+    "The one that ends at 09:05:00",
+    "The one that ends at 09:06:00",
+    "The one that ends at 09:04:00",
+    "None that ended before now"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The watermark is 09:04:54. The window ending at 09:04:00 is complete, while the one ending at 09:05:00 is still open."
+  },
+  {
+   "topic": "byzantine-faults",
+   "type": "number",
+   "q": "How many machines does a classic Byzantine protocol need to tolerate 3 faulty machines?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "It needs 3f + 1 = 3 x 3 + 1 = 10 machines."
+  },
+  {
+   "topic": "byzantine-faults",
+   "type": "number",
+   "q": "A valid hash must begin with 16 zero bits. About how many random hashes are tried on average before one is found?",
+   "answer": [
+    65536,
+    65536
+   ],
+   "solution": "Each hash succeeds with probability 1 / 2^16, so the average number of tries is 65536."
+  },
+  {
+   "topic": "remote-procedure-calls",
+   "type": "one",
+   "q": "A client times out waiting for a reply. What does it know for sure?",
+   "options": [
+    "The server did not get the request",
+    "The work was done",
+    "The server has crashed",
+    "Nothing about whether the work was done"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The request, the work, or the reply may each have been lost or delayed. The client sees the same silence in every case."
+  },
+  {
+   "topic": "remote-procedure-calls",
+   "type": "number",
+   "q": "A client makes 12 calls one after another. Each takes 8 ms. How many ms are saved by one batch call that takes 14 ms?",
+   "answer": [
+    82,
+    82
+   ],
+   "solution": "Twelve calls take 96 ms. The saving is 96 - 14 = 82 ms."
+  }
+ ],
+ "links": {
+  "distributed-systems": [
+   {
+    "title": "Distributed computing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Distributed_computing"
+   },
+   {
+    "title": "Distributed Systems",
+    "site": "OSTEP",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/dist-intro.pdf"
+   }
+  ],
+  "consistency-models": [
+   {
+    "title": "CAP theorem",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/CAP_theorem"
+   },
+   {
+    "title": "Consistency Models",
+    "site": "Jepsen",
+    "url": "https://jepsen.io/consistency"
+   }
+  ],
+  "logical-clocks": [
+   {
+    "title": "Lamport timestamp",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lamport_timestamp"
+   },
+   {
+    "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+    "site": "Leslie Lamport",
+    "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
+   }
+  ],
+  "consensus": [
+   {
+    "title": "Raft (algorithm)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Raft_(algorithm)"
+   },
+   {
+    "title": "Raft Consensus Algorithm",
+    "site": "Raft",
+    "url": "https://raft.github.io/"
+   },
+   {
+    "title": "In Search of an Understandable Consensus Algorithm",
+    "site": "Raft",
+    "url": "https://raft.github.io/raft.pdf"
+   }
+  ],
+  "distributed-transactions": [
+   {
+    "title": "Distributed transaction",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Distributed_transaction"
+   },
+   {
+    "title": "Pattern: Saga",
+    "site": "microservices.io",
+    "url": "https://microservices.io/patterns/data/saga.html"
+   },
+   {
+    "title": "Two-Phase Transactions",
+    "site": "PostgreSQL docs",
+    "url": "https://www.postgresql.org/docs/current/two-phase.html"
+   }
+  ],
+  "message-queues": [
+   {
+    "title": "Message queue",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Message_queue"
+   },
+   {
+    "title": "Introduction",
+    "site": "Apache Kafka",
+    "url": "https://kafka.apache.org/intro/"
+   },
+   {
+    "title": "RabbitMQ tutorial - \"Hello world!\"",
+    "site": "RabbitMQ docs",
+    "url": "https://www.rabbitmq.com/tutorials/tutorial-one-python"
+   }
+  ],
+  "mapreduce": [
+   {
+    "title": "MapReduce",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/MapReduce"
+   },
+   {
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "site": "Google Research",
+    "url": "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/"
+   }
+  ],
+  "quorum-replication": [
+   {
+    "title": "Quorum (distributed computing)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Quorum_(distributed_computing)"
+   },
+   {
+    "title": "Dynamo: Amazon’s Highly Available Key-value Store",
+    "site": "All Things Distributed",
+    "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+   }
+  ]
+ }
+}

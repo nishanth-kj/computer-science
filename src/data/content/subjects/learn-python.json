@@ -1,0 +1,1337 @@
+{
+ "lessons": [
+  {
+   "slug": "python-first-program",
+   "section": "learn-python",
+   "title": "Python: First Program and Indentation",
+   "summary": "Write and run a Python file, and see how indentation marks which lines belong together.",
+   "level": "beginner",
+   "prereqs": [
+    "what-is-programming"
+   ],
+   "related": [
+    "python",
+    "python-types-and-names",
+    "js-first-program"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A Python program is a text file of statements that the interpreter runs from top to bottom. A line that ends with a colon opens a block, and the indented lines under it form that block. There are no braces and no required semicolons, so the layout you see is the structure Python sees.",
+   "why": "Every later topic uses blocks. If you can see where a block starts and ends, you can read any Python program and predict which lines repeat.",
+   "mental": "Think of an outline with bullet points. Moving a line to the right makes it part of the bullet above. Moving it back to the left ends that part.",
+   "points": [
+    "Run a file with python followed by its name, or type python alone for an interactive session.",
+    "A block starts after a line ending in a colon, such as if, for, while, def, or class.",
+    "All lines of one block need the same indentation. Four spaces is the usual choice.",
+    "Python rejects a file that mixes tabs and spaces in a way that makes the depth unclear.",
+    "A hash sign starts a comment that runs to the end of the line.",
+    "range(1, 6) gives 1, 2, 3, 4, 5. The stop value is never included."
+   ],
+   "steps": [
+    "The name total starts at zero.",
+    "The loop takes the numbers one to five, one at a time.",
+    "Even numbers go to the first branch, which only prints a message.",
+    "Odd numbers go to the else branch, which adds them to total.",
+    "The indentation ends, so the loop is over after number five.",
+    "The last line prints the total, which is one plus three plus five."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Add the odd numbers from 1 to 5",
+    "code": "# Add the odd numbers from 1 to 5.\ntotal = 0\n\nfor number in range(1, 6):\n    if number % 2 == 0:\n        print(number, \"is even, skip it\")\n    else:\n        total = total + number\n        print(number, \"is odd, total is\", total)\n\nprint(\"Final total:\", total)\n\n# Expected output:\n# 1 is odd, total is 1\n# 2 is even, skip it\n# 3 is odd, total is 4\n# 4 is even, skip it\n# 5 is odd, total is 9\n# Final total: 9"
+   },
+   "usage": [
+    "Small scripts that rename files, clean up data, or call a web service.",
+    "Trying out an idea line by line in the interactive interpreter."
+   ],
+   "mistakes": [
+    "Leaving out the colon at the end of an if or for line. Python reports a SyntaxError.",
+    "Indenting a line that should run once after the loop. It then runs on every pass.",
+    "Expecting range(1, 5) to include 5. It stops at 4."
+   ],
+   "interview": [
+    {
+     "q": "How does Python know where a block ends?",
+     "a": "The block ends at the first line that is indented less than the block. No closing symbol is needed.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between a SyntaxError and an error raised while running?",
+     "a": "A SyntaxError means Python could not parse the file, so none of it runs. A runtime error appears only when the faulty line is reached.",
+     "level": "beginner"
+    },
+    {
+     "q": "Is Python compiled or interpreted?",
+     "a": "The standard interpreter, CPython, first compiles source to bytecode and then runs that bytecode in a virtual machine. The compile step is automatic.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "python-types-and-names",
+   "section": "learn-python",
+   "title": "Python: Types and Names",
+   "summary": "Names point to objects, objects have types, and some objects can change in place.",
+   "level": "beginner",
+   "prereqs": [
+    "python-first-program",
+    "variables"
+   ],
+   "related": [
+    "python-strings",
+    "type-systems",
+    "js-values-types"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "Every value in Python is an object with a type, such as int, float, bool, str, or list. An assignment does not copy a value into a box. It makes a name refer to an object, so two names can refer to the same one. Types belong to objects, not to names, which is why a name can refer to a number now and to a string later.",
+   "why": "Many surprising bugs come from two names sharing one list. The name-and-object picture explains them all, and it also explains how arguments are passed to functions.",
+   "mental": "A name is a luggage tag and an object is a suitcase. Assignment ties a tag to a suitcase. Two tags on one suitcase show the same contents.",
+   "points": [
+    "int has no fixed size limit. float is a binary floating-point number, so 0.1 + 0.2 is not exactly 0.3.",
+    "The / operator always gives a float. The // operator rounds down, so -7 // 2 is -4.",
+    "int, float, bool, str, and tuple objects cannot change. list, dict, and set objects can.",
+    "== compares values. The is operator asks whether two names refer to the same object.",
+    "None is the single object that stands for \"no value\". Test for it with is None.",
+    "bool is a subclass of int, so True + True is 2.",
+    "Zero, empty containers, the empty string, and None count as false in a condition."
+   ],
+   "steps": [
+    "The name a refers to a new list, and b is tied to the same list.",
+    "Appending through b changes that one list, so a shows the new item too.",
+    "The copy method builds a separate list, and c refers to it.",
+    "Appending to c leaves a unchanged.",
+    "The next prints show that a and b are one object, while c is another.",
+    "The numbers show true division, floor division, and the remainder.",
+    "Finally, the same name x refers to an integer, then to a string."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Shared objects and copies",
+    "code": "a = [1, 2]\nb = a             # same object, second name\nb.append(3)\nprint(\"a:\", a)\n\nc = a.copy()      # a separate list\nc.append(4)\nprint(\"a:\", a, \"c:\", c)\nprint(\"a is b:\", a is b)\nprint(\"a is c:\", a is c)\n\nprint(7 / 2, 7 // 2, 7 % 2)\nprint(-7 // 2)\n\nx = 10\nprint(type(x).__name__)\nx = \"ten\"\nprint(type(x).__name__)\n\n# Expected output:\n# a: [1, 2, 3]\n# a: [1, 2, 3] c: [1, 2, 3, 4]\n# a is b: True\n# a is c: False\n# 3.5 3 1\n# -4\n# int\n# str"
+   },
+   "usage": [
+    "Deciding when a function should copy a list before changing it.",
+    "Using None as a marker for a missing setting or an unset result."
+   ],
+   "mistakes": [
+    "Writing b = a to copy a list. That only adds a second name for the same list.",
+    "Comparing numbers or strings with is. It may seem to work for small values and then fail. Use ==.",
+    "Expecting int(\"3.7\") to work. It raises a ValueError. Use int(float(\"3.7\"))."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between == and is?",
+     "a": "== asks whether two objects have equal values. is asks whether both names refer to the same object.",
+     "level": "beginner"
+    },
+    {
+     "q": "Is Python passed by value or by reference?",
+     "a": "Neither term fits well. The function receives a reference to the same object. Changing the object is visible to the caller, but rebinding the parameter name is not.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why is 0.1 + 0.2 == 0.3 false?",
+     "a": "Those decimals have no exact binary form, so each is stored as a close approximation. The rounded sum differs from the stored 0.3. Compare with math.isclose or use decimal.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "python-strings",
+   "section": "learn-python",
+   "title": "Python: Strings and Formatting",
+   "summary": "Index, slice, search, and join text, then print it neatly with f-strings.",
+   "level": "beginner",
+   "prereqs": [
+    "python-types-and-names"
+   ],
+   "related": [
+    "python-lists-tuples",
+    "python-dicts-sets"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A string is an immutable sequence of Unicode characters. You can index and slice it, and its methods return new strings instead of changing the old one. An f-string is a string with an f before the opening quote. Expressions inside its braces are evaluated and inserted, with an optional format after a colon.",
+   "why": "Programs read and write text all day: file names, logs, reports, and web pages. Knowing slices, split, join, and format codes replaces many fragile hand-written loops.",
+   "mental": "A string is a printed strip of characters. You can photocopy any part of the strip, but you cannot erase a letter from the original.",
+   "points": [
+    "Index 0 is the first character, and index -1 is the last.",
+    "s[a:b] starts at a and stops before b. Out-of-range slices are cut short, while an out-of-range index raises an IndexError.",
+    "Methods such as upper, strip, and replace return a new string.",
+    "split turns a string into a list, and sep.join(parts) turns a list of strings back into one string.",
+    "In an f-string, {x:.2f} shows two decimals, {x:>8} aligns right in 8 columns, and {x:,} adds thousands separators.",
+    "{x=} prints both the expression and its value, which helps with debugging.",
+    "str holds text and bytes holds raw bytes. encode and decode convert between them."
+   ],
+   "steps": [
+    "The strip method removes the spaces at both ends of the raw line.",
+    "The split method cuts the clean line into three parts at the commas.",
+    "The first letter of the name is made upper case.",
+    "The quantity and price are converted from text to numbers.",
+    "The formatted line pads the name and shows the total with two decimals.",
+    "The parts are joined again with a new separator.",
+    "The last line prints a slice with a step of minus one, which reverses the name."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Turn a raw line into a neat report",
+    "code": "raw = \"  pencil,12,0.5  \"\n\nname, qty_text, price_text = raw.strip().split(\",\")\ntitle = name[0].upper() + name[1:]\nqty = int(qty_text)\nprice = float(price_text)\n\nprint(f\"[{title:<10}] {qty:>4} x {price:.2f} = {qty * price:.2f}\")\nprint(f\"{qty=}\")\nprint(f\"{1234567.891:,.1f}\")\n\nparts = [title, str(qty), str(price)]\nprint(\" | \".join(parts))\nprint(raw.strip() == raw, len(raw))\nprint(name[::-1])\n\n# Expected output:\n# [Pencil    ]   12 x 0.50 = 6.00\n# qty=12\n# 1,234,567.9\n# Pencil | 12 | 0.5\n# False 17\n# licnep"
+   },
+   "usage": [
+    "Building log lines, reports, and file names from values.",
+    "Cleaning user input before it is checked or stored."
+   ],
+   "mistakes": [
+    "Calling s.upper() without using the result. The original string stays the same.",
+    "Joining a list that contains numbers. join accepts only strings, so convert them first.",
+    "Adding a string and a number with +. Python raises a TypeError instead of converting."
+   ],
+   "interview": [
+    {
+     "q": "Why are Python strings immutable?",
+     "a": "An unchanging value can be hashed safely, used as a dictionary key, and shared by many names with no risk of surprise edits.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use join instead of += in a loop?",
+     "a": "Each += may build a new string and copy the old text, which can cost quadratic time. join builds the result once in linear time.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between str and bytes?",
+     "a": "str is a sequence of Unicode characters. bytes is a sequence of integers from 0 to 255. An encoding such as UTF-8 maps one to the other.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "python-lists-tuples",
+   "section": "learn-python",
+   "title": "Python: Lists, Tuples, and Slicing",
+   "summary": "Ordered collections you can grow, slice, sort, and unpack.",
+   "level": "beginner",
+   "prereqs": [
+    "python-types-and-names",
+    "python-strings"
+   ],
+   "related": [
+    "arrays",
+    "python-comprehensions-generators",
+    "js-arrays"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A list is an ordered, changeable sequence. A tuple is an ordered sequence that cannot be changed after it is made. Both support indexing, slicing, len, in, and loops. A slice s[start:stop:step] builds a new sequence and leaves the original alone.",
+   "why": "Lists are the default container in Python. Choosing between a list and a tuple, and knowing which operations copy, prevents both slow code and shared-data bugs.",
+   "mental": "A list is a row of coat hooks: you can add, remove, and swap coats. A tuple is a framed photo of that row.",
+   "points": [
+    "append adds one item at the end. extend adds every item of another iterable.",
+    "Adding or popping at the end is fast. Inserting or popping at the front moves every other item.",
+    "sort changes the list and returns None. sorted returns a new list.",
+    "A tuple needs a comma: (5,) is a tuple, while (5) is just the number 5.",
+    "Unpacking assigns several names at once: first, *rest = items.",
+    "A slice is a shallow copy. Inner lists are shared, not copied.",
+    "A tuple can hold a list, and that inner list can still change."
+   ],
+   "steps": [
+    "A list of four scores is made and one more score is appended.",
+    "The sorted function returns a new list, highest score first.",
+    "A slice takes the best three scores from that new list.",
+    "The original list still has its old order.",
+    "Unpacking gives the first item its own name and collects the rest.",
+    "The swap line exchanges two names by packing and unpacking a tuple.",
+    "Changing a tuple item raises a TypeError, which is caught and reported."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Slice, sort, unpack, and swap",
+    "code": "scores = [70, 95, 60, 88]\nscores.append(75)\n\nranked = sorted(scores, reverse=True)\nprint(\"top three:\", ranked[:3])\nprint(\"original :\", scores)\n\nfirst, *rest = scores\nprint(first, rest)\n\nx, y = 1, 2\nx, y = y, x\nprint(x, y)\n\npoint = (3, 4)\ntry:\n    point[0] = 9\nexcept TypeError:\n    print(\"a tuple cannot be changed\")\n\n# Expected output:\n# top three: [95, 88, 75]\n# original : [70, 95, 60, 88, 75]\n# 70 [95, 60, 88, 75]\n# 2 1\n# a tuple cannot be changed"
+   },
+   "usage": [
+    "A list for items that arrive over time, such as lines read from a file.",
+    "A tuple for a fixed record, such as a coordinate, or as a dictionary key."
+   ],
+   "mistakes": [
+    "Writing items = items.sort(). sort returns None, so the list is lost.",
+    "Using [[0] * 3] * 2 for a grid. Both rows are the same list object.",
+    "Removing items from a list while looping over it. Some items get skipped. Build a new list instead."
+   ],
+   "interview": [
+    {
+     "q": "When would you choose a tuple over a list?",
+     "a": "When the number of items is fixed and should not change, or when you need a hashable value for a dictionary key or a set.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the cost of insert(0, x) on a list?",
+     "a": "It takes O(n) time, because every existing item moves one place. Use collections.deque for fast work at both ends.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does a shallow copy mean?",
+     "a": "The new outer list is separate, but its items are the same objects. Changing a nested list shows up in both. copy.deepcopy copies the nested objects too.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "python-dicts-sets",
+   "section": "learn-python",
+   "title": "Python: Dictionaries and Sets",
+   "summary": "Look things up by key, count items, and test membership quickly.",
+   "level": "beginner",
+   "prereqs": [
+    "python-lists-tuples"
+   ],
+   "related": [
+    "hash-tables",
+    "python-comprehensions-generators",
+    "js-objects-prototypes"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A dictionary maps unique keys to values. A set is an unordered collection of unique items. Both are built on hashing, so a lookup takes about the same time however many items there are. Keys and set items must be hashable, which rules out lists, dicts, and sets themselves.",
+   "why": "Counting, grouping, removing duplicates, and caching all become short and fast with these two types. Swapping a list search for a set lookup is one of the most common speedups in Python.",
+   "mental": "A dictionary is a cloakroom. You hand over a ticket, the key, and get back your coat, the value, without anyone searching the racks.",
+   "points": [
+    "d[key] raises a KeyError if the key is missing. d.get(key, default) returns the default instead.",
+    "A dictionary keeps insertion order. Changing the value of an existing key does not move it.",
+    "Loop with for key, value in d.items().",
+    "{} is an empty dictionary. Use set() for an empty set.",
+    "Set operators: | is union, & is intersection, - is difference, ^ is items in exactly one set.",
+    "A tuple of hashable items can be a key. A list cannot.",
+    "Equal numbers are the same key: 1, 1.0, and True all name one entry."
+   ],
+   "steps": [
+    "The sentence is split into six words.",
+    "For each word, get returns the count so far, or zero.",
+    "The count goes up by one and is stored under that word.",
+    "Printing the dictionary shows the words in the order they first appeared.",
+    "The max function finds the word with the largest count.",
+    "Two sets of names are compared with intersection and difference.",
+    "Sorting the results gives a fixed order for printing."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Count words and compare groups",
+    "code": "text = \"red blue red green blue red\"\n\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\n\nprint(counts)\nprint(\"most common:\", max(counts, key=counts.get))\nprint(\"pink:\", counts.get(\"pink\", \"not found\"))\n\nmonday = {\"Ana\", \"Ben\", \"Cy\"}\nfriday = {\"Ben\", \"Cy\", \"Dee\"}\nprint(\"both days:\", sorted(monday & friday))\nprint(\"monday only:\", sorted(monday - friday))\nprint(len(monday | friday), \"people in total\")\n\n# Expected output:\n# {'red': 3, 'blue': 2, 'green': 1}\n# most common: red\n# pink: not found\n# both days: ['Ben', 'Cy']\n# monday only: ['Ana']\n# 4 people in total"
+   },
+   "usage": [
+    "Counting words, grouping records by a field, and caching results.",
+    "Removing duplicates and checking whether an ID has been seen before."
+   ],
+   "mistakes": [
+    "Using d[key] for a key that may be missing. Use get, or test with in first.",
+    "Adding or removing keys while looping over the same dictionary. Loop over list(d) instead.",
+    "Relying on the order of a set. Sort it when order matters."
+   ],
+   "interview": [
+    {
+     "q": "Why must dictionary keys be hashable?",
+     "a": "The hash decides where an entry is stored. If a key could change, its hash could change and the entry would no longer be found.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the cost of looking up a key?",
+     "a": "O(1) on average. In the worst case, when many keys collide, it is O(n).",
+     "level": "beginner"
+    },
+    {
+     "q": "What is defaultdict for?",
+     "a": "collections.defaultdict creates a missing value on first use, such as an empty list for grouping. It removes the need for an explicit check.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "python-functions",
+   "section": "learn-python",
+   "title": "Python: Functions and Arguments",
+   "summary": "Define functions, pass arguments by position or name, and avoid the default-value trap.",
+   "level": "beginner",
+   "prereqs": [
+    "python-lists-tuples",
+    "python-dicts-sets",
+    "functions"
+   ],
+   "related": [
+    "python-decorators",
+    "recursion",
+    "js-functions-closures"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A def statement creates a function object and ties it to a name. Parameters can have default values, and callers can pass arguments by position or by keyword. A star collects extra positional arguments into a tuple, and a double star collects extra keyword arguments into a dictionary. A function that ends without a return value returns None.",
+   "why": "Clear parameters make a function hard to misuse. The rules for defaults and scope also explain two of the best-known Python bugs.",
+   "mental": "A function is a form with blank fields. Some fields are already filled in, and you can fill the others in order or by their labels.",
+   "points": [
+    "Default values are evaluated once, when def runs, not at each call.",
+    "Use None as the default for a list or dictionary, and create the real object inside the function.",
+    "Parameters after a lone * must be passed by name. Parameters before a / must be passed by position.",
+    "A name assigned anywhere in a function is local to the whole function, unless declared global or nonlocal.",
+    "Python looks up names in local, enclosing, global, and then built-in scope.",
+    "Functions are objects. You can store them, pass them, and return them."
+   ],
+   "steps": [
+    "The first call fills in the title and leaves the default greeting.",
+    "The second call passes the greeting by name.",
+    "The average function collects three numbers into a tuple and returns their mean.",
+    "The bad version is called twice and both calls share one list.",
+    "The good version is called twice and makes a new list each time.",
+    "The last line passes a function as the sort key."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Arguments, defaults, and functions as values",
+    "code": "def greet(name, *, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\ndef average(*numbers):\n    return sum(numbers) / len(numbers)\n\ndef bad_add(item, bag=[]):        # one list, shared by all calls\n    bag.append(item)\n    return bag\n\ndef good_add(item, bag=None):\n    if bag is None:\n        bag = []\n    bag.append(item)\n    return bag\n\nprint(greet(\"Mia\"))\nprint(greet(\"Mia\", greeting=\"Welcome\"))\nprint(average(4, 8, 9))\nbad_add(\"a\")\nprint(\"bad :\", bad_add(\"b\"))\ngood_add(\"a\")\nprint(\"good:\", good_add(\"b\"))\nprint(sorted([\"kiwi\", \"fig\", \"banana\"], key=len))\n\n# Expected output:\n# Hello, Mia!\n# Welcome, Mia!\n# 7.0\n# bad : ['a', 'b']\n# good: ['b']\n# ['fig', 'kiwi', 'banana']"
+   },
+   "usage": [
+    "Giving a library function sensible defaults that callers can override by name.",
+    "Passing a key function to sorted, min, or max."
+   ],
+   "mistakes": [
+    "Using a list or dictionary as a default value. All calls then share it.",
+    "Calling a function for its result when it only prints. The result is None.",
+    "Assigning to a global name inside a function without global, then reading it first. That raises UnboundLocalError."
+   ],
+   "interview": [
+    {
+     "q": "What happens with a mutable default argument?",
+     "a": "The object is created once when the function is defined. Changes to it carry over to later calls that use the default.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What do *args and **kwargs do?",
+     "a": "In a definition, *args gathers extra positional arguments into a tuple and **kwargs gathers extra keyword arguments into a dictionary. In a call, the stars unpack.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why make a parameter keyword-only?",
+     "a": "It forces the caller to name the argument, which makes calls such as connect(timeout=5) clear, and it lets you reorder parameters safely.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "python-comprehensions-generators",
+   "section": "learn-python",
+   "title": "Python: Comprehensions and Generators",
+   "summary": "Build collections in one expression, or produce values one at a time as they are needed.",
+   "level": "intermediate",
+   "prereqs": [
+    "python-functions",
+    "python-dicts-sets"
+   ],
+   "related": [
+    "python-decorators",
+    "js-iterators-generators"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A comprehension builds a list, set, or dictionary from a loop written inside brackets. A generator produces values lazily: it runs until the next yield, hands over one value, and pauses. A generator expression looks like a list comprehension with round brackets.",
+   "why": "Comprehensions make common loops short and clear. Generators let you process a huge file or an endless sequence with a small, steady amount of memory.",
+   "mental": "A list comprehension bakes the whole tray of cookies. A generator is a cook who bakes one cookie each time you ask.",
+   "points": [
+    "Pattern: [expression for item in iterable if condition]. The condition is optional.",
+    "Curly brackets make a set, or a dictionary when you write key: value.",
+    "Calling a generator function runs none of its body. It returns a generator object.",
+    "next runs the body up to the next yield. When the body ends, StopIteration is raised.",
+    "A for loop calls next for you and stops cleanly at StopIteration.",
+    "A generator can be consumed only once. After that it is empty.",
+    "The loop variable of a comprehension does not leak into the surrounding scope."
+   ],
+   "steps": [
+    "The list comprehension squares the even numbers below seven.",
+    "The dictionary comprehension maps each word to its length.",
+    "Calling countdown makes a generator, but its first print does not run yet.",
+    "The first next call runs the body to the first yield and returns two.",
+    "The for loop resumes the body and receives the remaining value.",
+    "The body ends, so the loop stops.",
+    "The final sum pulls squares from a generator expression, one at a time."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Eager lists and lazy generators",
+    "code": "squares = [n * n for n in range(7) if n % 2 == 0]\nprint(squares)\n\nlengths = {word: len(word) for word in [\"go\", \"rust\", \"python\"]}\nprint(lengths)\n\ndef countdown(n):\n    print(\"generator started\")\n    while n > 0:\n        yield n\n        n -= 1\n    print(\"generator finished\")\n\ngen = countdown(2)\nprint(\"nothing has run yet\")\nprint(\"first:\", next(gen))\nfor value in gen:\n    print(\"loop:\", value)\n\nprint(sum(n * n for n in range(1000)))\n\n# Expected output:\n# [0, 4, 16, 36]\n# {'go': 2, 'rust': 4, 'python': 6}\n# nothing has run yet\n# generator started\n# first: 2\n# loop: 1\n# generator finished\n# 332833500"
+   },
+   "usage": [
+    "Reading a large log file line by line and keeping only the lines that match.",
+    "Turning a list of records into a dictionary keyed by ID."
+   ],
+   "mistakes": [
+    "Looping over the same generator twice. The second loop gets nothing.",
+    "Packing three loops and two conditions into one comprehension. A plain loop is easier to read.",
+    "Calling len on a generator. It has no length, because its items do not exist yet."
+   ],
+   "interview": [
+    {
+     "q": "How does a generator differ from a list?",
+     "a": "A list holds all items in memory at once. A generator computes each item on request and keeps only its paused state.",
+     "level": "beginner"
+    },
+    {
+     "q": "What does yield do?",
+     "a": "It hands one value to the caller and pauses the function, keeping its local variables. The next request continues right after the yield.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does yield from do?",
+     "a": "It passes on every value from another iterable, so a generator can delegate to a sub-generator without writing a loop.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "python-classes",
+   "section": "learn-python",
+   "title": "Python: Classes and Dunder Methods",
+   "summary": "Bundle data with behavior, and make your objects work with operators, len, and print.",
+   "level": "intermediate",
+   "prereqs": [
+    "python-functions",
+    "inheritance"
+   ],
+   "related": [
+    "python-context-managers-errors",
+    "js-this-classes",
+    "ts-classes-modules"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A class statement defines a new type. Calling the class creates an instance and passes it to __init__ as self. Methods with two underscores on each side, called dunder methods, are hooks that Python calls for you. For example, + calls __add__, len calls __len__, and == calls __eq__.",
+   "why": "Classes keep related data and rules in one place. Dunder methods let your own types feel like built-in ones, so other code can use them with no special knowledge.",
+   "mental": "A class is a cookie cutter and each instance is a cookie. Dunder methods are the standard sockets on the cookie that Python tools know how to plug into.",
+   "points": [
+    "An attribute set on self belongs to one instance. An attribute set in the class body is shared by all instances.",
+    "__repr__ gives a developer view of an object. __str__ gives the text for print and falls back to __repr__.",
+    "Defining __eq__ without __hash__ makes instances unhashable.",
+    "super() calls the next class in the method resolution order, usually the parent.",
+    "@property makes a method read like an attribute.",
+    "A leading underscore marks an attribute as internal by convention. Python does not block access.",
+    "@dataclass writes __init__, __repr__, and __eq__ from annotated fields."
+   ],
+   "steps": [
+    "Two vectors are created, and each call runs the initializer.",
+    "The plus sign calls the add method, which returns a new vector.",
+    "Printing the result uses the repr method for its text.",
+    "The equality test compares both coordinates and gives True.",
+    "Reading length runs a method, because it is a property.",
+    "The data class gets its initializer, its text form, and equality for free."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "A small vector type and a data class",
+    "code": "from dataclasses import dataclass\n\nclass Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __repr__(self):\n        return f\"Vector({self.x}, {self.y})\"\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n\n    def __eq__(self, other):\n        if not isinstance(other, Vector):\n            return NotImplemented\n        return (self.x, self.y) == (other.x, other.y)\n\n    @property\n    def length(self):\n        return (self.x ** 2 + self.y ** 2) ** 0.5\n\ntotal = Vector(1, 1) + Vector(2, 3)\nprint(total, total == Vector(3, 4), total.length)\n\n@dataclass\nclass Item:\n    name: str\n    price: float\n\nprint(Item(\"pen\", 1.5), Item(\"pen\", 1.5) == Item(\"pen\", 1.5))\n\n# Expected output:\n# Vector(3, 4) True 5.0\n# Item(name='pen', price=1.5) True"
+   },
+   "usage": [
+    "Modeling things with rules, such as an account that refuses to go below zero.",
+    "Using a data class for plain records passed between functions."
+   ],
+   "mistakes": [
+    "Putting a list in the class body and expecting each instance to get its own. Create it in __init__.",
+    "Forgetting self as the first parameter. The call then fails with a TypeError about arguments."
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between __repr__ and __str__?",
+     "a": "__repr__ is an unambiguous text for developers. __str__ is a readable text for users. If __str__ is missing, Python uses __repr__.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between a class attribute and an instance attribute?",
+     "a": "A class attribute is stored once on the class and seen by all instances. An instance attribute is stored on one object and hides a class attribute with the same name.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the method resolution order?",
+     "a": "It is the order in which Python searches classes for an attribute. It puts a class before its parents and gives one consistent order when there are several parents.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "python-context-managers-errors",
+   "section": "learn-python",
+   "title": "Python: Exceptions and Context Managers",
+   "summary": "Handle errors where you can fix them, and release resources every time with the with statement.",
+   "level": "intermediate",
+   "prereqs": [
+    "python-classes",
+    "error-handling"
+   ],
+   "related": [
+    "js-errors",
+    "python-decorators"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "An exception stops normal flow and moves up through the callers until a matching except clause handles it. The else clause runs if nothing went wrong, and finally runs in every case. A context manager is an object used with the with statement. It runs setup code on entry and cleanup code on exit, even when an exception occurs.",
+   "why": "Files, locks, and connections must be released on every path. Good exception handling also keeps a small problem from being hidden or from stopping the whole program.",
+   "mental": "An exception is an alarm that travels up the building floor by floor until someone answers it. A context manager is a door that always locks behind you.",
+   "points": [
+    "except clauses are checked from top to bottom, and only the first match runs. Put specific types first.",
+    "A clause matches the named class and all its subclasses.",
+    "else holds code that should run only on success and should not be covered by the except clauses.",
+    "raise NewError(...) from old_error keeps the first error as the cause.",
+    "with calls __enter__ at the start and __exit__ at the end of the block.",
+    "contextlib.contextmanager turns a generator with a single yield into a context manager.",
+    "Avoid return inside finally. It can discard an exception, and Python 3.14 and later warn about it."
+   ],
+   "steps": [
+    "The first call parses a good number, so the else clause runs.",
+    "The finally clause prints done in every call.",
+    "The second call gets text that is not a number, so the ValueError handler runs.",
+    "The with statement runs the code before yield, which prints open.",
+    "The block raises an error.",
+    "The generator's finally clause still prints close.",
+    "The outer handler then catches the error and prints its message."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Error paths and guaranteed cleanup",
+    "code": "from contextlib import contextmanager\n\ndef parse(text):\n    try:\n        value = int(text)\n    except ValueError:\n        print(\"not a number:\", text)\n    else:\n        print(\"parsed\", value)\n    finally:\n        print(\"done\")\n\nparse(\"42\")\nparse(\"forty\")\n@contextmanager\ndef resource(name):\n    print(\"open\", name)\n    try:\n        yield name.upper()\n    finally:\n        print(\"close\", name)\ntry:\n    with resource(\"db\") as db:\n        raise RuntimeError(\"lost connection\")\nexcept RuntimeError as error:\n    print(\"caught:\", error)\n\n# Expected output:\n# parsed 42\n# done\n# not a number: forty\n# done\n# open db\n# close db\n# caught: lost connection"
+   },
+   "usage": [
+    "Opening files with with open(...) as f, so they are closed on every path.",
+    "Turning low-level errors into one clear error type at the edge of a library."
+   ],
+   "mistakes": [
+    "Writing a bare except or except Exception: pass. It hides real bugs.",
+    "Listing Exception before ValueError. The later, more specific clause can never run.",
+    "Leaving out try and finally around yield in a contextmanager. The cleanup is then skipped on an error."
+   ],
+   "interview": [
+    {
+     "q": "When does the else clause of a try statement run?",
+     "a": "Only when the try block finishes without an exception, and without leaving early by return, break, or continue.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What can __exit__ do with an exception?",
+     "a": "It receives the exception type, value, and traceback. If it returns a true value, the exception is suppressed. Otherwise it continues upward.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why catch specific exception types?",
+     "a": "You handle only the failures you understand. Other errors stay visible, so real bugs are not silently ignored.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "python-modules-venv",
+   "section": "learn-python",
+   "title": "Python: Modules, Packages, and Virtual Environments",
+   "summary": "Split code into files, import it, and give each project its own set of libraries.",
+   "level": "intermediate",
+   "prereqs": [
+    "python-functions"
+   ],
+   "related": [
+    "js-modules",
+    "ts-classes-modules"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A module is a .py file, and a package is a directory of modules. An import runs the module once, stores it, and gives you a name for it. A virtual environment is a directory with its own Python command and its own installed libraries, so projects do not disturb one another.",
+   "why": "Real programs are too big for one file. Separate environments stop one project's library upgrade from breaking another project.",
+   "mental": "A module is a labeled toolbox. Importing it puts the toolbox on your bench. A virtual environment is a separate workshop with its own shelves.",
+   "points": [
+    "Python runs a module's top-level code only on the first import in a session. Later imports reuse it.",
+    "Python looks for built-in modules first, then in the directories listed in sys.path.",
+    "When a file is run directly, its __name__ is \"__main__\". When imported, it is the module's name.",
+    "A regular package has an __init__.py file, which may be empty.",
+    "Create an environment with python -m venv .venv.",
+    "Activate with source .venv/bin/activate on Linux and macOS, or .venv\\Scripts\\activate on Windows.",
+    "Activation is optional. Do not move or commit an environment. Recreate it from a list of requirements."
+   ],
+   "steps": [
+    "A temporary directory is created and a small module file is written into it.",
+    "The directory is added to the front of the module search path.",
+    "The first import runs the module, so its message is printed.",
+    "The second import finds the stored module and prints nothing.",
+    "Calling area uses a function that lives in the module.",
+    "The name inside the module is shapes, not main.",
+    "The last line compares prefixes to see whether a virtual environment is active."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Write a module, import it twice, inspect it",
+    "code": "import sys\nimport tempfile\nfrom pathlib import Path\n\nsource = '''\nprint(\"shapes is loading\")\ndef area(w, h):\n    return w * h\n'''\n\nwith tempfile.TemporaryDirectory() as folder:\n    Path(folder, \"shapes.py\").write_text(source)\n    sys.path.insert(0, folder)\n\n    import shapes            # runs the file\n    import shapes            # already loaded, nothing runs\n    print(shapes.area(3, 4))\n    print(shapes.__name__, \"shapes\" in sys.modules)\n\nif __name__ == \"__main__\":\n    print(\"this file was run directly\")\n    print(\"in a virtual environment:\", sys.prefix != sys.base_prefix)\n\n# Expected output:\n# shapes is loading\n# 12\n# shapes True\n# this file was run directly\n# in a virtual environment: False"
+   },
+   "usage": [
+    "Keeping command-line code under if __name__ == \"__main__\" so that tests can import the file.",
+    "One environment per project, rebuilt on a server from a requirements file."
+   ],
+   "mistakes": [
+    "Naming your own file random.py or json.py. It hides the standard module of the same name.",
+    "Two modules that import each other at the top level. One may see the other half-loaded.",
+    "Installing libraries into the system Python instead of a project environment."
+   ],
+   "interview": [
+    {
+     "q": "What does if __name__ == \"__main__\" do?",
+     "a": "It runs the code below only when the file is started directly. Importing the file skips that code.",
+     "level": "beginner"
+    },
+    {
+     "q": "What happens when a module is imported twice?",
+     "a": "The second import finds the module in sys.modules and binds the name. The module's code does not run again.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use a virtual environment?",
+     "a": "It isolates a project's libraries and versions. You can test, upgrade, or delete one project without affecting others.",
+     "level": "beginner"
+    }
+   ]
+  },
+  {
+   "slug": "python-decorators",
+   "section": "learn-python",
+   "title": "Python: Decorators",
+   "summary": "Wrap a function with extra behavior by writing one line above it.",
+   "level": "advanced",
+   "prereqs": [
+    "python-functions",
+    "python-classes"
+   ],
+   "related": [
+    "python-comprehensions-generators",
+    "js-functions-closures"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "A decorator is a callable that takes a function and returns a replacement for it. Writing @timer above def work is the same as writing work = timer(work) after it. The replacement is usually an inner function, a closure, that does something before or after calling the original.",
+   "why": "Logging, caching, access checks, and retries are needed in many places. A decorator keeps that code in one spot and leaves each function about its own job.",
+   "mental": "A decorator is a gift wrap. The present inside is unchanged, but everyone who picks it up meets the wrapping first.",
+   "points": [
+    "Decoration happens once, when the function is defined, not at each call.",
+    "The wrapper should accept *args and **kwargs so that it fits any function.",
+    "functools.wraps copies the name and docstring to the wrapper.",
+    "Stacked decorators apply from the bottom up. The top one is the outermost layer.",
+    "A decorator with arguments needs one more level: a function that returns the decorator.",
+    "functools.cache stores results by argument, so a repeated call skips the work.",
+    "Closures keep variables alive. nonlocal lets the wrapper rebind one."
+   ],
+   "steps": [
+    "The line with repeat runs first and returns the real decorator.",
+    "That decorator replaces greet with a wrapper that remembers three.",
+    "Calling greet runs the wrapper, which calls the original three times.",
+    "The name is still greet, because wraps copied it.",
+    "The cached function computes Fibonacci thirty with only thirty-one real calls.",
+    "The counter shows how many times the body ran."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "A decorator with an argument, and a cache",
+    "code": "from functools import cache, wraps\n\ndef repeat(times):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            return [func(*args, **kwargs) for _ in range(times)]\n        return wrapper\n    return decorator\n\n@repeat(3)\ndef greet(name):\n    return \"hi \" + name\n\nprint(greet(\"Lee\"))\nprint(greet.__name__)\n\ncalls = 0\n\n@cache\ndef fib(n):\n    global calls\n    calls += 1\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(30), \"computed with\", calls, \"calls\")\n\n# Expected output:\n# ['hi Lee', 'hi Lee', 'hi Lee']\n# greet\n# 832040 computed with 31 calls"
+   },
+   "usage": [
+    "Registering web routes, as in @app.get(\"/users\").",
+    "Caching pure functions, timing slow ones, and checking permissions."
+   ],
+   "mistakes": [
+    "Forgetting to return the wrapper. The decorated name becomes None.",
+    "Forgetting to return the result of func inside the wrapper. Every call then gives None.",
+    "Using cache on a function whose arguments are lists. Arguments must be hashable."
+   ],
+   "interview": [
+    {
+     "q": "What does @decorator mean exactly?",
+     "a": "It is short for passing the new function to the decorator and binding the result to the same name.",
+     "level": "beginner"
+    },
+    {
+     "q": "Why use functools.wraps?",
+     "a": "Without it, the wrapper hides the original name, docstring, and other details, which hurts debugging and documentation tools.",
+     "level": "intermediate"
+    },
+    {
+     "q": "In which order do two stacked decorators run?",
+     "a": "The lower one wraps the function first, and the upper one wraps that result. At call time the upper wrapper starts first.",
+     "level": "advanced"
+    }
+   ]
+  },
+  {
+   "slug": "python-typing-asyncio",
+   "section": "learn-python",
+   "title": "Python: Type Hints and asyncio",
+   "summary": "Describe types for tools to check, and run many waiting tasks at once on one thread.",
+   "level": "advanced",
+   "prereqs": [
+    "python-modules-venv",
+    "python-context-managers-errors",
+    "python-comprehensions-generators"
+   ],
+   "related": [
+    "js-promises-async",
+    "ts-basic-types"
+   ],
+   "tags": [
+    "core-concept",
+    "learn-python"
+   ],
+   "what": "Type hints note which types a function expects and returns. Tools such as type checkers read them, but Python does not enforce them when the program runs. The asyncio library runs coroutines, which are functions defined with async def that can pause at an await so another one can run.",
+   "why": "Hints catch mistakes before the program runs and make code easier to read. asyncio lets one thread handle thousands of network waits at the same time.",
+   "mental": "Hints are labels on jars: helpful, but the jar does not check its contents. asyncio is one cook who starts a second dish while the first is in the oven.",
+   "points": [
+    "Write def f(x: int) -> str. Use list[int], dict[str, int], and str | None for richer types.",
+    "Python 3.12 added generic syntax such as def first[T](items: list[T]) -> T, and the type statement.",
+    "typing.Protocol describes an object by the methods it has. No inheritance is needed.",
+    "Calling a coroutine function only creates a coroutine object. It runs when awaited or scheduled.",
+    "asyncio.run starts the event loop. gather runs several awaitables and returns results in the order given.",
+    "TaskGroup, from Python 3.11, waits for all its tasks and cancels the rest if one fails.",
+    "time.sleep blocks the whole event loop. Use await asyncio.sleep instead."
+   ],
+   "steps": [
+    "The run function starts an event loop and runs main.",
+    "Gather schedules three fetches, and each one prints its start line.",
+    "Each fetch pauses at its sleep, so the next one can begin.",
+    "The shortest delay ends first, so the finish order differs from the start order.",
+    "Gather returns the lengths in the original order.",
+    "The whole program waits about as long as the longest delay.",
+    "The last call passes a wrong type, and Python runs it anyway."
+   ],
+   "code": {
+    "lang": "python",
+    "title": "Three waits at the same time",
+    "code": "import asyncio\nimport time\n\nasync def fetch(name: str, delay: float) -> int:\n    print(\"start\", name)\n    await asyncio.sleep(delay)\n    print(\"finish\", name)\n    return len(name)\n\nasync def main() -> list[int]:\n    return await asyncio.gather(\n        fetch(\"alpha\", 0.3),\n        fetch(\"be\", 0.1),\n        fetch(\"cat\", 0.2),\n    )\n\nbegan = time.perf_counter()\nprint(asyncio.run(main()))\nprint(\"under 0.5 s:\", time.perf_counter() - began < 0.5)\n\ndef double(x: int) -> int:\n    return x * 2\n\nprint(double(\"ab\"))   # a type checker objects, Python does not\n\n# Expected output:\n# start alpha\n# start be\n# start cat\n# finish be\n# finish cat\n# finish alpha\n# [5, 2, 3]\n# under 0.5 s: True\n# abab"
+   },
+   "usage": [
+    "Web servers and clients that wait on many network calls at once.",
+    "Large codebases where a type checker runs on every change."
+   ],
+   "mistakes": [
+    "Calling a coroutine without await. Its body never runs, and Python warns that it was never awaited.",
+    "Expecting asyncio to speed up heavy calculation. It helps with waiting, not with computing.",
+    "Relying on hints to validate user input. Check the data yourself at run time."
+   ],
+   "interview": [
+    {
+     "q": "Do type hints change how a program runs?",
+     "a": "Not by themselves. The interpreter stores them but does not check values against them. Libraries may choose to read them.",
+     "level": "beginner"
+    },
+    {
+     "q": "How does asyncio differ from threads?",
+     "a": "asyncio switches between coroutines only at await points, on one thread. The operating system can switch threads at almost any moment.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What happens in gather when one task fails?",
+     "a": "By default the first exception goes to the caller, and the other tasks keep running. A TaskGroup cancels them instead.",
+     "level": "advanced"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "python-first-program",
+   "type": "one",
+   "q": "What does this program print?\n\ntotal = 0\nfor n in range(1, 4):\n    total = total + n\ntotal = total * 10\nprint(total)",
+   "options": [
+    "30",
+    "60",
+    "100",
+    "1230"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The multiplication is not indented, so it runs once after the loop. The loop adds 1 + 2 + 3 = 6, and 6 * 10 = 60."
+  },
+  {
+   "topic": "python-first-program",
+   "type": "number",
+   "q": "How many lines does this program print?\n\nfor i in range(3):\n    print(\"start\")\n    if i > 0:\n        print(\"inside\")\nprint(\"end\")",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "\"start\" is printed 3 times, \"inside\" is printed for i = 1 and i = 2, and \"end\" is printed once. That makes 3 + 2 + 1 = 6."
+  },
+  {
+   "topic": "python-types-and-names",
+   "type": "one",
+   "q": "What does this program print?\n\ndef change(items):\n    items.append(3)\n    items = [0]\n\ndata = [1, 2]\nchange(data)\nprint(data)",
+   "options": [
+    "[0]",
+    "[1, 2]",
+    "[1, 2, 3]",
+    "[0, 3]"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The parameter refers to the caller's list, so append changes it. The next line only ties the local name to a new list, which the caller never sees."
+  },
+  {
+   "topic": "python-types-and-names",
+   "type": "one",
+   "q": "What does this program print?\n\nprint(-7 // 2, 7 // 2, 6 / 2)",
+   "options": [
+    "-4 3 3.0",
+    "-3 3 3",
+    "-4 3 3",
+    "-3 3 3.0"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The // operator rounds down toward negative infinity, so -7 // 2 is -4. The / operator always gives a float, so 6 / 2 is 3.0."
+  },
+  {
+   "topic": "python-strings",
+   "type": "one",
+   "q": "What does this program print?\n\ns = \"python\"\ns.upper()\nprint(s[1:4] + s[-1])",
+   "options": [
+    "YTHN",
+    "pytn",
+    "ython",
+    "ythn"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "upper returns a new string that is thrown away, so s is unchanged. The slice 1:4 is \"yth\" and the last character is \"n\"."
+  },
+  {
+   "topic": "python-strings",
+   "type": "one",
+   "q": "What does this program print?\n\nx = 3.14159\nprint(f\"[{x:>7.2f}]\")",
+   "options": [
+    "[3.14   ]",
+    "[   3.14]",
+    "[3.14159]",
+    "[3.14]"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": ".2f keeps two decimals, giving \"3.14\". The code >7 aligns it to the right in a field 7 characters wide, so three spaces come first."
+  },
+  {
+   "topic": "python-lists-tuples",
+   "type": "one",
+   "q": "What does this program print?\n\ngrid = [[0] * 2] * 2\ngrid[0][0] = 5\nprint(grid)",
+   "options": [
+    "[[5, 0], [0, 0]]",
+    "[[5, 5], [0, 0]]",
+    "[[5, 0], [5, 0]]",
+    "[[5, 5], [5, 5]]"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The outer * 2 repeats a reference to one inner list. Both rows are the same object, so the change appears twice."
+  },
+  {
+   "topic": "python-lists-tuples",
+   "type": "one",
+   "q": "What does this program print?\n\na = [1, 2, 3, 4, 5]\nb = a[1:4]\nb[0] = 99\nprint(a[1], b[::-1])",
+   "options": [
+    "2 [4, 3, 99]",
+    "99 [4, 3, 99]",
+    "2 [99, 3, 4]",
+    "99 [5, 4, 3, 99]"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The slice makes a new list [2, 3, 4], so changing b does not affect a. After the change b is [99, 3, 4], which reversed is [4, 3, 99]."
+  },
+  {
+   "topic": "python-dicts-sets",
+   "type": "number",
+   "q": "What number does this program print?\n\nd = {1: \"a\", True: \"b\", 1.0: \"c\", \"1\": \"d\"}\nprint(len(d))",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "1, True, and 1.0 are equal and have equal hashes, so they are one key. The string \"1\" is a different key. The dictionary has 2 entries."
+  },
+  {
+   "topic": "python-dicts-sets",
+   "type": "one",
+   "q": "Why does this program stop with an error?\n\nvisits = {}\nvisits[[\"home\", \"about\"]] = 3\nprint(visits)",
+   "options": [
+    "The dictionary is empty, so a new key cannot be assigned",
+    "A list is not hashable, so it cannot be a dictionary key",
+    "The value 3 must be a string because the key holds strings",
+    "A dictionary key may be at most one word long"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Keys must be hashable, and a list can change, so Python raises a TypeError. The tuple (\"home\", \"about\") would work."
+  },
+  {
+   "topic": "python-functions",
+   "type": "one",
+   "q": "What does this program print?\n\ndef add(x, items=[]):\n    items.append(x)\n    return len(items)\n\nprint(add(1), add(2), add(3, []))",
+   "options": [
+    "1 1 1",
+    "1 2 3",
+    "1 2 1",
+    "1 1 3"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The default list is created once and shared, so the first two calls give 1 and 2. The third call passes its own new list, so it gives 1."
+  },
+  {
+   "topic": "python-functions",
+   "type": "one",
+   "q": "Why does this program stop with an error?\n\ncount = 0\n\ndef step():\n    count = count + 1\n    return count\n\nprint(step())",
+   "options": [
+    "A function cannot read a name defined outside it",
+    "The global name count is a constant and cannot change",
+    "step must take count as a parameter in every case",
+    "The assignment makes count local, so it is read before it has a value"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Assigning to count makes it local in the whole function body. Reading it on the right side then fails with UnboundLocalError. Declare it global, or pass it in and return it."
+  },
+  {
+   "topic": "python-comprehensions-generators",
+   "type": "one",
+   "q": "What does this program print?\n\ngen = (n * 2 for n in [1, 2, 3])\nprint(sum(gen), sum(gen))",
+   "options": [
+    "12 12",
+    "12 0",
+    "6 6",
+    "12 6"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The first sum uses up the generator: 2 + 4 + 6 = 12. Nothing is left for the second sum, so it is 0."
+  },
+  {
+   "topic": "python-comprehensions-generators",
+   "type": "one",
+   "q": "What does this program print?\n\ndef numbers():\n    print(\"A\", end=\" \")\n    yield 1\n    print(\"B\", end=\" \")\n    yield 2\n\ng = numbers()\nprint(\"C\", end=\" \")\nprint(next(g))",
+   "options": [
+    "A C 1",
+    "A B C 1",
+    "C 1",
+    "C A 1"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Calling numbers runs none of its body, so C is printed first. next then runs the body up to the first yield, which prints A and returns 1."
+  },
+  {
+   "topic": "python-classes",
+   "type": "one",
+   "q": "What does this program print?\n\nclass Dog:\n    tricks = []\n\n    def learn(self, trick):\n        self.tricks.append(trick)\n\na, b = Dog(), Dog()\na.learn(\"sit\")\nb.learn(\"roll\")\nprint(a.tricks)",
+   "options": [
+    "['sit', 'roll']",
+    "['sit']",
+    "['roll']",
+    "[]"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "tricks is one list stored on the class. Both dogs append to that same list, so it holds both tricks."
+  },
+  {
+   "topic": "python-classes",
+   "type": "one",
+   "q": "What does this program print?\n\nclass Base:\n    def name(self):\n        return \"base\"\n\n    def show(self):\n        return \"I am \" + self.name()\n\nclass Child(Base):\n    def name(self):\n        return \"child of \" + super().name()\n\nprint(Child().show())",
+   "options": [
+    "I am base",
+    "I am child of child",
+    "I am child of base",
+    "I am child"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "show is inherited, but self is a Child, so self.name() runs the Child version. That version calls the Base version through super()."
+  },
+  {
+   "topic": "python-context-managers-errors",
+   "type": "one",
+   "q": "What does this program print?\n\ndef run(x):\n    try:\n        10 / x\n    except ZeroDivisionError:\n        return \"E\"\n    else:\n        return \"L\"\n    finally:\n        print(\"F\", end=\" \")\n\nprint(run(0), run(2))",
+   "options": [
+    "E F L F",
+    "E L F F",
+    "F E L F",
+    "F F E L"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Both calls finish before the outer print shows anything. Each call prints F on its way out, and then the outer print shows the returned values E and L."
+  },
+  {
+   "topic": "python-context-managers-errors",
+   "type": "one",
+   "q": "What does this program print?\n\ntry:\n    try:\n        {}[\"k\"]\n    except IndexError:\n        print(\"index\")\n    finally:\n        print(\"cleanup\", end=\" \")\nexcept LookupError as e:\n    print(type(e).__name__)",
+   "options": [
+    "index cleanup",
+    "cleanup KeyError",
+    "cleanup LookupError",
+    "KeyError cleanup"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A missing key raises KeyError, which is not an IndexError, so the inner handler is skipped. finally runs, and then the outer clause matches because KeyError is a subclass of LookupError."
+  },
+  {
+   "topic": "python-modules-venv",
+   "type": "many",
+   "q": "The file tools.py contains the lines below. Which statements are true?\n\ndef main():\n    print(\"running\")\n\nif __name__ == \"__main__\":\n    main()",
+   "options": [
+    "Running python tools.py prints running",
+    "Writing import tools in another file prints running",
+    "After import tools, another file can call tools.main()",
+    "Without the last two lines, import tools would fail"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Run directly, __name__ is \"__main__\", so main runs. On import, __name__ is \"tools\", so nothing is printed, but main can still be called. The guard is not required for importing."
+  },
+  {
+   "topic": "python-modules-venv",
+   "type": "one",
+   "q": "What does this program print?\n\nimport math\nimport math as m\nfrom math import sqrt\n\nm.label = \"shared\"\nprint(math is m, math.label, sqrt is math.sqrt)",
+   "options": [
+    "False shared True",
+    "True shared True",
+    "True shared False",
+    "False shared False"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A module is loaded once, so math and m are two names for one object. An attribute set through one name is seen through the other, and sqrt is the same function object."
+  },
+  {
+   "topic": "python-decorators",
+   "type": "one",
+   "q": "What does this program print?\n\ndef star(f):\n    return lambda: \"*\" + f() + \"*\"\n\ndef dash(f):\n    return lambda: \"-\" + f() + \"-\"\n\n@star\n@dash\ndef word():\n    return \"hi\"\n\nprint(word())",
+   "options": [
+    "-*hi*-",
+    "*hi*",
+    "*-hi-*",
+    "-hi-"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The decorator closest to the function applies first, so dash makes \"-hi-\". Then star wraps that result."
+  },
+  {
+   "topic": "python-decorators",
+   "type": "one",
+   "q": "What does this program print?\n\ndef loud(f):\n    print(\"wrap\", end=\" \")\n    def inner():\n        print(\"call\", end=\" \")\n        return f()\n    return inner\n\n@loud\ndef one():\n    return 1\n\nprint(\"start\", end=\" \")\nprint(one() + one())",
+   "options": [
+    "wrap start call call 2",
+    "start wrap call wrap call 2",
+    "start wrap call call 2",
+    "wrap call start call 2"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "loud runs once, when one is defined, so wrap comes first. Each of the two calls then prints call before the sum 2 is printed."
+  },
+  {
+   "topic": "python-typing-asyncio",
+   "type": "one",
+   "q": "What does this program print?\n\nimport asyncio\n\nasync def job(name, delay):\n    await asyncio.sleep(delay)\n    print(name, end=\" \")\n    return name\n\nasync def main():\n    print(await asyncio.gather(job(\"A\", 0.2), job(\"B\", 0.05)))\n\nasyncio.run(main())",
+   "options": [
+    "A B ['A', 'B']",
+    "B A ['A', 'B']",
+    "B A ['B', 'A']",
+    "A B ['B', 'A']"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Both jobs wait at the same time, so B, with the shorter delay, prints first. gather returns results in the order of its arguments, not the finish order."
+  },
+  {
+   "topic": "python-typing-asyncio",
+   "type": "one",
+   "q": "What does this program print?\n\ndef join(a: int, b: int) -> int:\n    return a + b\n\nprint(join(\"4\", \"2\"))",
+   "options": [
+    "6",
+    "Nothing, because Python raises a TypeError",
+    "Nothing, because Python raises a SyntaxError",
+    "42"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Hints are not enforced when the program runs. Adding two strings joins them, so the result is the text 42. A type checker would report the call."
+  }
+ ],
+ "links": {
+  "python-first-program": [
+   {
+    "title": "An Informal Introduction to Python",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/introduction.html"
+   },
+   {
+    "title": "Lexical analysis: line structure and indentation",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/reference/lexical_analysis.html"
+   }
+  ],
+  "python-types-and-names": [
+   {
+    "title": "Data model: objects, values and types",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/reference/datamodel.html"
+   },
+   {
+    "title": "An Informal Introduction to Python",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/introduction.html"
+   }
+  ],
+  "python-strings": [
+   {
+    "title": "Input and Output: fancier output formatting",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+   },
+   {
+    "title": "string: format specification mini-language",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/library/string.html"
+   }
+  ],
+  "python-lists-tuples": [
+   {
+    "title": "Data Structures",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html"
+   }
+  ],
+  "python-dicts-sets": [
+   {
+    "title": "Data Structures: sets and dictionaries",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html"
+   }
+  ],
+  "python-functions": [
+   {
+    "title": "More Control Flow Tools: defining functions",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html"
+   }
+  ],
+  "python-comprehensions-generators": [
+   {
+    "title": "Functional Programming HOWTO: generators",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/howto/functional.html"
+   },
+   {
+    "title": "Data Structures: list comprehensions",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html"
+   }
+  ],
+  "python-classes": [
+   {
+    "title": "Classes",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/classes.html"
+   },
+   {
+    "title": "dataclasses: Data Classes",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/library/dataclasses.html"
+   }
+  ],
+  "python-context-managers-errors": [
+   {
+    "title": "Errors and Exceptions",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/errors.html"
+   },
+   {
+    "title": "contextlib: utilities for with-statement contexts",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/library/contextlib.html"
+   }
+  ],
+  "python-modules-venv": [
+   {
+    "title": "Modules",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/tutorial/modules.html"
+   },
+   {
+    "title": "venv: creation of virtual environments",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/library/venv.html"
+   }
+  ],
+  "python-decorators": [
+   {
+    "title": "functools: higher-order functions",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/library/functools.html"
+   },
+   {
+    "title": "Compound statements: function definitions",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/reference/compound_stmts.html"
+   }
+  ],
+  "python-typing-asyncio": [
+   {
+    "title": "typing: support for type hints",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/library/typing.html"
+   },
+   {
+    "title": "Coroutines and Tasks",
+    "site": "Python documentation",
+    "url": "https://docs.python.org/3/library/asyncio-task.html"
+   }
+  ]
+ }
+}

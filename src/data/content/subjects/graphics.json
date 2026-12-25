@@ -1,0 +1,1849 @@
+{
+ "lessons": [
+  {
+   "slug": "graphics-pipeline",
+   "section": "graphics",
+   "title": "The Graphics Pipeline",
+   "summary": "How triangles in a 3D world become colored pixels on your screen, 60 times a second.",
+   "level": "intermediate",
+   "prereqs": [
+    "matrices"
+   ],
+   "related": [
+    "transformations-3d",
+    "ray-tracing",
+    "gpu-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "The rasterization pipeline transforms the corners of triangles to screen positions, finds the pixels each triangle covers, and computes a color for each. The programmable parts are called shaders.",
+   "why": "Every game and 3D interface runs on it. Knowing its stages tells you what makes a scene slow.",
+   "mental": "Drawing a stage set: place the objects, choose where the camera stands, trace the outlines, then color them in.",
+   "points": [
+    "A vertex shader runs once per corner. A fragment shader runs once for each covered pixel.",
+    "The depth buffer stores the distance of the nearest surface for every pixel, so closer things hide farther ones.",
+    "Texture coordinates are interpolated across a triangle, with a correction for perspective.",
+    "Double buffering draws on a hidden image and swaps it in when finished, which avoids flicker."
+   ],
+   "steps": [
+    "A model arrives as a list of triangles",
+    "The vertex shader places each corner on screen",
+    "The rasterizer finds the covered pixels",
+    "The fragment shader colors each one",
+    "The depth test keeps only the nearest"
+   ],
+   "usage": [
+    "Games and simulators",
+    "Maps, medical viewers, and user interfaces"
+   ],
+   "mistakes": [
+    "Drawing transparent objects in any order. They must usually be drawn from back to front.",
+    "Sending every object as its own draw call and overloading the CPU."
+   ],
+   "interview": [
+    {
+     "q": "How does the depth buffer solve visibility?",
+     "a": "Each new fragment is compared with the stored depth for its pixel and replaces it only if it is nearer.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What does it mean to be fill-rate limited?",
+     "a": "The GPU spends its time on pixels. Lowering the resolution speeds it up, while using fewer triangles does not.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "transformations-3d",
+   "section": "graphics",
+   "title": "Transformations and Homogeneous Coordinates",
+   "summary": "Moving, turning, and resizing objects with matrices, and why 3D graphics uses four numbers per point.",
+   "level": "intermediate",
+   "prereqs": [
+    "matrices",
+    "linear-equations"
+   ],
+   "related": [
+    "graphics-pipeline"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "Graphics represents movement, rotation, scaling, and projection as matrices that multiply points. Homogeneous coordinates add a fourth component w, so that movement and perspective also become matrix multiplications.",
+   "why": "A chain of transformations collapses into one matrix. The GPU then applies that single matrix to millions of points.",
+   "mental": "Stage directions: \"turn left, then step forward\" does not end in the same place as \"step forward, then turn left\".",
+   "points": [
+    "A point is (x, y, z, 1), and a direction is (x, y, z, 0), so moving does not affect directions.",
+    "Matrix multiplication is not commutative. With column vectors, the matrix on the right acts first.",
+    "The usual chain is model → world → view → clip space. Dividing by w then gives perspective.",
+    "Quaternions store rotations in four numbers, interpolate smoothly, and avoid gimbal lock."
+   ],
+   "steps": [
+    "Start with the model around its own center",
+    "Scale it",
+    "Rotate it",
+    "Move it to its place in the world",
+    "See it through the camera"
+   ],
+   "usage": [
+    "Animation and robotics",
+    "Augmented reality"
+   ],
+   "mistakes": [
+    "Moving before rotating, so that an object swings around the origin when it should spin in place.",
+    "Transforming normals with the model matrix when scaling is uneven. Use the inverse transpose."
+   ],
+   "interview": [
+    {
+     "q": "Why can a 3 × 3 matrix not represent movement?",
+     "a": "It always maps the origin to itself. The fourth coordinate makes a shift possible.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is gimbal lock?",
+     "a": "With three rotation angles, two axes can line up and one degree of freedom is lost. Quaternions avoid it.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Rotate the point (1, 0) by 90° and then move it by (2, 0). The rotation gives (0, 1) and the move gives (2, 1). In the other order, the move gives (3, 0) and the rotation gives (0, 3)."
+    }
+   ]
+  },
+  {
+   "slug": "ray-tracing",
+   "section": "graphics",
+   "title": "Ray Tracing",
+   "summary": "Following light backwards from the eye, to get shadows, mirrors, and glass that look real.",
+   "level": "intermediate",
+   "prereqs": [
+    "transformations-3d",
+    "recursion"
+   ],
+   "related": [
+    "graphics-pipeline",
+    "gpu-computing"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "Ray tracing shoots a ray through each pixel, finds the first surface it hits, and works out the light arriving there by sending further rays. Path tracing follows many random paths and averages them.",
+   "why": "Reflections and soft shadows are awkward tricks in rasterization. Here they follow from the method itself.",
+   "mental": "Pulling a thread from your eye through the window to the first thing it touches, and from there to the lamp.",
+   "points": [
+    "A shadow ray goes from the surface to the light. If something blocks it, the point is in shadow.",
+    "A bounding volume hierarchy puts boxes around groups of objects, so that a ray typically tests about log n of them and not all n.",
+    "The noise in path tracing falls with the square root of the number of samples: four times the rays for half the noise.",
+    "The angle of reflection equals the angle of incidence, measured from the surface normal."
+   ],
+   "steps": [
+    "A ray leaves the eye through one pixel",
+    "It hits a shiny ball",
+    "A shadow ray checks whether the lamp is visible",
+    "A second ray bounces off toward the floor",
+    "The colors are combined into the pixel"
+   ],
+   "usage": [
+    "Animated films and architecture",
+    "Reflections in recent games"
+   ],
+   "mistakes": [
+    "Starting a bounced ray exactly on the surface, so that it hits the same surface again. Offset it slightly.",
+    "Testing every triangle for every ray."
+   ],
+   "interview": [
+    {
+     "q": "Why is ray tracing slower than rasterization?",
+     "a": "Rays go in all directions and touch scattered parts of memory, and each pixel may need many of them.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you halve the noise of a path-traced image?",
+     "a": "Use four times as many samples per pixel, or apply a denoiser.",
+     "level": "intermediate"
+    }
+   ]
+  },
+  {
+   "slug": "image-processing",
+   "section": "graphics",
+   "title": "Image Processing",
+   "summary": "Treating a picture as a grid of numbers, and changing it with simple arithmetic.",
+   "level": "beginner",
+   "prereqs": [
+    "arrays",
+    "matrices"
+   ],
+   "related": [
+    "convolutional-networks"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A digital image is a grid of pixels, each holding one or more numbers for brightness or color. Image processing applies operations to that grid, such as adjusting contrast, blurring, sharpening, and finding edges.",
+   "why": "Every phone photo goes through dozens of these steps. They also prepare images for recognition.",
+   "mental": "A spreadsheet of brightness values. A blur replaces each cell with the average of its neighbors.",
+   "points": [
+    "An 8-bit channel holds values from 0 to 255. RGB uses three channels.",
+    "A filter, or kernel, computes each output pixel as a weighted sum of its neighborhood.",
+    "A median filter removes isolated specks better than an average, and keeps edges sharper.",
+    "Edge detectors such as Sobel estimate how fast brightness changes. JPEG discards detail that eyes barely notice, and PNG loses nothing."
+   ],
+   "steps": [
+    "The image is a grid of numbers",
+    "A small window covers one neighborhood",
+    "The numbers under it are combined into one",
+    "The window slides to the next pixel",
+    "The new grid is the filtered image"
+   ],
+   "usage": [
+    "Phone cameras and photo editors",
+    "Medical and satellite images"
+   ],
+   "mistakes": [
+    "Saving a photo as JPEG again and again, which loses more each time.",
+    "Shrinking an image without blurring it first, which creates false patterns called aliasing."
+   ],
+   "interview": [
+    {
+     "q": "How large is an uncompressed 1920 × 1080 RGB image?",
+     "a": "1920 × 1080 × 3 = 6,220,800 bytes, or about 6.2 MB.",
+     "level": "beginner"
+    },
+    {
+     "q": "When would you choose PNG over JPEG?",
+     "a": "For screenshots, logos, and text, where edges must stay exact, or when you need transparency.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A neighborhood is 10, 10, 10, 10, 200, 10, 10, 10, 10, with a bright speck in the middle. The average is 280 ÷ 9 ≈ 31, so the speck is smeared. The median is 10, so it disappears."
+    }
+   ]
+  },
+  {
+   "slug": "rasterization-clipping",
+   "section": "graphics",
+   "title": "Rasterization, Lines, and Clipping",
+   "summary": "Turning exact shapes into pixels, and cutting off what lies outside the view.",
+   "level": "intermediate",
+   "prereqs": [
+    "graphics-pipeline"
+   ],
+   "related": [
+    "transformations-3d",
+    "ray-tracing",
+    "shading-models"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "Rasterization decides which pixels a line or triangle covers. Clipping removes the parts outside the visible area before that. Both are done for millions of shapes in each frame, so the methods use very simple arithmetic.",
+   "why": "Jagged edges, gaps between triangles, and flicker all begin here. The same ideas are used in fonts, maps, and printers.",
+   "mental": "Coloring a drawing on squared paper, where each square is either filled or not, after trimming the paper to the frame.",
+   "points": [
+    "Bresenham's line method uses only whole-number additions and comparisons to choose the next pixel.",
+    "A point is inside a triangle if it lies on the same side of all three edges.",
+    "A shared-edge rule gives each border pixel to exactly one triangle.",
+    "Cohen-Sutherland gives each end of a line a 4-bit code: left, right, below, above.",
+    "If both codes are 0, accept the line. If their AND is not 0, reject it. Otherwise cut at a border and test again.",
+    "Anti-aliasing takes several samples for each pixel and blends them."
+   ],
+   "steps": [
+    "The line arrives with its two end points",
+    "The clipper gives each end a 4-bit code",
+    "The clipper sees one end outside on the right",
+    "The clipper moves that end to the right border",
+    "The rasterizer starts at the left end",
+    "The rasterizer steps one pixel right and updates its error",
+    "The rasterizer moves up when the error passes the limit"
+   ],
+   "usage": [
+    "Drawing every frame of a game",
+    "Maps, fonts, and printing"
+   ],
+   "mistakes": [
+    "Rejecting a line only because both ends are outside. It may still cross the window.",
+    "Handling only flat lines. Steep lines need the roles of x and y swapped."
+   ],
+   "interview": [
+    {
+     "q": "The window is 0 to 10 in both directions. What can you say about a line from (−2, 5) to (−1, 12)?",
+     "a": "Both ends are left of the window, so the AND of their codes is not 0 and the line is rejected at once.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What causes the staircase look, and what reduces it?",
+     "a": "One sample per pixel cannot show partial cover. Several samples, or a blend by covered area, soften the edge.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Draw a line from (0, 0) to (5, 2) with Bresenham. Here dx = 5, dy = 2, and the first decision value is 2 × 2 − 5 = −1. If the value is negative, add 4 and stay level. Otherwise go up one and add 4 − 10 = −6. The values are −1, 3, −3, 1, −5, and the pixels are (0,0), (1,0), (2,1), (3,1), (4,2), (5,2)."
+    }
+   ]
+  },
+  {
+   "slug": "shading-models",
+   "section": "graphics",
+   "title": "Lighting and Shading Models",
+   "summary": "Simple formulas that turn light direction, surface direction, and view into brightness.",
+   "level": "intermediate",
+   "prereqs": [
+    "graphics-pipeline",
+    "orthogonality-projections"
+   ],
+   "related": [
+    "shader-programming",
+    "physically-based-rendering",
+    "texture-mapping"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A lighting model computes how bright a surface point looks. The classic Phong model adds three parts: ambient light that is the same everywhere, diffuse light that depends on the angle to the light, and a specular highlight that depends on the viewer.",
+   "why": "Shading is what makes a flat picture look solid. Without it, a ball looks like a plain disk.",
+   "mental": "Hold a sheet of paper under a lamp. Facing the lamp it is bright. Tilt it away and the same light spreads thinner.",
+   "points": [
+    "The normal is a unit vector that points straight out of the surface.",
+    "Diffuse strength follows Lambert's law: max(0, N dot L), the cosine of the angle between the normal and the light.",
+    "Phong's highlight is (R dot V)^n, where R is the mirrored light direction, V points to the viewer, and n is the shininess.",
+    "Blinn-Phong uses the half vector between light and viewer, which is cheaper and more stable at low angles.",
+    "Flat shading uses one color per triangle, Gouraud blends corner colors, and Phong shading blends normals and lights every pixel.",
+    "Light from a small lamp fades with the square of the distance."
+   ],
+   "steps": [
+    "The surface point supplies its position and normal",
+    "The code finds the direction to the light",
+    "It takes the cosine between normal and light",
+    "A negative cosine becomes zero",
+    "It mirrors the light and compares it with the viewer",
+    "The three parts are added",
+    "The sum multiplies the light and surface colors"
+   ],
+   "usage": [
+    "Real-time 3D graphics",
+    "Previews in modeling tools"
+   ],
+   "mistakes": [
+    "Using vectors that do not have length 1, which makes surfaces too bright or too dark.",
+    "Forgetting to stop negative cosines at zero, so light seems to be taken away from the back side."
+   ],
+   "interview": [
+    {
+     "q": "Why does higher shininess give a smaller highlight?",
+     "a": "A number below 1 raised to a high power falls quickly, so only directions very close to the mirror direction stay bright.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does this model create shadows?",
+     "a": "No. It looks only at one point. Shadows need a separate test for objects between the point and the light.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Ambient is 0.1, the diffuse factor is 0.7, and the specular factor is 0.5 with shininess 10. The light is 60 degrees from the normal, so N dot L = 0.5 and diffuse is 0.35. The mirrored ray is near the viewer with R dot V = 0.9, and 0.9^10 = 0.349, so specular is 0.174. The brightness is 0.1 + 0.35 + 0.174 = 0.624."
+    }
+   ]
+  },
+  {
+   "slug": "curves-surfaces",
+   "section": "graphics",
+   "title": "Curves, Meshes, and Animation",
+   "summary": "Describing smooth shapes with a few points, and moving them over time.",
+   "level": "intermediate",
+   "prereqs": [
+    "transformations-3d"
+   ],
+   "related": [
+    "shading-models",
+    "interpolation",
+    "rasterization-clipping"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A Bézier curve is drawn from a few control points. It starts at the first, ends at the last, and is pulled toward the others. A mesh describes a surface with many small triangles, and animation blends between key positions along such curves.",
+   "why": "Letters on your screen, car bodies, and the smooth motion of a menu are all built from curves with a handful of points.",
+   "mental": "A thin metal strip pinned at both ends and pulled by magnets that it never quite touches.",
+   "points": [
+    "A cubic Bézier curve has 4 control points: B(t) = (1−t)³P₀ + 3(1−t)²tP₁ + 3(1−t)t²P₂ + t³P₃.",
+    "The curve stays inside the convex hull of its control points.",
+    "Two pieces join smoothly in direction if the shared point lies on the line between its two neighbors.",
+    "In a B-spline, moving one control point changes only a nearby part.",
+    "A mesh stores corners once and triangles as lists of corner numbers.",
+    "Easing changes the speed along a path. Skeletons move a mesh by blending the motion of nearby bones."
+   ],
+   "steps": [
+    "The program takes four control points and a value t",
+    "The program finds the point at t on each of three segments",
+    "The program joins these points with two new segments",
+    "The program finds the point at t on both",
+    "The program finds the point at t on the last segment",
+    "That point lies on the curve",
+    "The program repeats this for many values of t"
+   ],
+   "usage": [
+    "Fonts and drawing programs",
+    "Interface motion and film characters"
+   ],
+   "mistakes": [
+    "Expecting the curve to pass through its middle control points.",
+    "Turning objects by blending three angles separately. Quaternions give an even turn."
+   ],
+   "interview": [
+    {
+     "q": "Which way does a cubic Bézier curve leave its first point?",
+     "a": "Along the line from the first control point to the second.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why use triangles for meshes?",
+     "a": "Three points always lie in one plane, and hardware is built to fill triangles quickly.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Control points are (0, 0), (0, 4), (4, 4), and (4, 0), with t = 0.5. The first middle points are (0, 2), (2, 4), and (4, 2). The next are (1, 3) and (3, 3). The last is (2, 3), which is on the curve. The curve reaches a height of 3 although the control points reach 4."
+    }
+   ]
+  },
+  {
+   "slug": "rasterization",
+   "section": "graphics",
+   "title": "Rasterization: Turning Triangles into Pixels",
+   "summary": "Deciding which pixels a line or triangle covers, and what value each pixel gets.",
+   "level": "intermediate",
+   "prereqs": [
+    "graphics-pipeline",
+    "matrices"
+   ],
+   "related": [
+    "depth-buffer",
+    "shader-programming",
+    "ray-tracing"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "Rasterization converts shapes described by corner points into a grid of pixels. For each triangle, the hardware tests which pixel centers lie inside it and blends the corner values, such as color or depth, across the covered pixels.",
+   "why": "A screen is only a grid of dots. This step runs millions of times per frame in every game and interface, so its speed sets what can be drawn in real time.",
+   "mental": "Laying a paper triangle on graph paper and coloring each square whose center dot is covered.",
+   "points": [
+    "An edge function tells on which side of a line a point lies. A point inside the triangle is on the same side of all three edges.",
+    "The three edge values divided by their sum are barycentric weights. They add to 1 and blend the corner values.",
+    "Values seen in perspective must be blended after dividing by depth, or textures bend.",
+    "A shared edge belongs to just one triangle by a fixed tie rule, so no pixel is drawn twice or missed.",
+    "Bresenham's algorithm draws a line with integer additions only, by tracking an error term.",
+    "Jagged edges are aliasing. Testing several sample points in each pixel and averaging makes them smoother."
+   ],
+   "steps": [
+    "The corners arrive as screen positions",
+    "The hardware finds the box around the triangle",
+    "It tests each pixel center in the box",
+    "Three edge values with matching signs mean inside",
+    "The edge values become blending weights",
+    "The corner values are mixed for that pixel",
+    "The pixel moves on to shading"
+   ],
+   "complexity": {
+    "time": "O(pixels in the bounding box)",
+    "space": "O(1) per triangle",
+    "tradeoffs": [
+     "Very thin triangles waste many tests"
+    ]
+   },
+   "usage": [
+    "Real-time game rendering",
+    "Drawing fonts and vector shapes"
+   ],
+   "mistakes": [
+    "Giving weight to the wrong corner. The value of an edge belongs to the corner opposite it.",
+    "Testing the pixel corner instead of the pixel center, which shifts shapes by half a pixel."
+   ],
+   "interview": [
+    {
+     "q": "Why do GPUs use triangles?",
+     "a": "Three points always lie in one plane, a triangle is always convex, and blending its corner values has one clear answer.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Does more samples per pixel fix every kind of shimmer?",
+     "a": "No. It smooths edges. Shimmer inside a texture needs filtering of the texture.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The corners are A(0,0), B(4,0), and C(0,4), and the pixel center is (1.5, 1.5). The edge values are 6 for AB, 4 for BC, and 6 for CA. All are positive, so the pixel is inside. The sum is 16, so the weights are A = 4/16 = 0.25, B = 6/16 = 0.375, and C = 6/16 = 0.375. If A is black (0) and B and C have brightness 200, the pixel gets 150."
+    }
+   ]
+  },
+  {
+   "slug": "transforms-clipping-2d",
+   "section": "graphics",
+   "title": "2D Transforms and Clipping",
+   "summary": "Moving, turning, and scaling flat shapes, then cutting off what falls outside the window.",
+   "level": "beginner",
+   "prereqs": [
+    "matrices",
+    "graphics-pipeline"
+   ],
+   "related": [
+    "transformations-3d",
+    "projection-viewing",
+    "rasterization"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A 2D transform changes point positions: translation moves them, scaling resizes them, and rotation turns them around the origin. Clipping removes the parts of lines and shapes that lie outside the visible rectangle, so only useful parts are drawn.",
+   "why": "Every drawing program, map, and interface does both steps. Doing them in the wrong order puts shapes in the wrong place.",
+   "mental": "Moving a photo behind a picture frame. You may turn and slide the photo, and the frame hides everything past its edge.",
+   "points": [
+    "Rotation by angle t sends (x, y) to (x cos t - y sin t, x sin t + y cos t).",
+    "To turn around another point, move that point to the origin, rotate, and move back.",
+    "Adding a third coordinate of 1 lets one 3 x 3 matrix hold a move as well, so many steps multiply into one matrix.",
+    "Order matters. Rotate then move is not the same as move then rotate.",
+    "Cohen-Sutherland clipping gives each endpoint a 4-bit code: left, right, below, above.",
+    "If both codes are 0, keep the line. If the codes share a 1 bit, drop it. Otherwise cut at one edge and test again."
+   ],
+   "steps": [
+    "The program multiplies its transforms into one matrix",
+    "Each point is multiplied by the matrix",
+    "Each line end gets a region code",
+    "A shared outside bit rejects the line",
+    "Two zero codes accept the line",
+    "Otherwise the line is cut at one window edge",
+    "The shorter line is tested again"
+   ],
+   "usage": [
+    "Drawing and design tools",
+    "Map viewers that pan and zoom"
+   ],
+   "mistakes": [
+    "Rotating around the origin when the shape should turn around its own center.",
+    "Dropping a line because both ends are outside. The middle may still cross the window."
+   ],
+   "interview": [
+    {
+     "q": "In matrix products with column vectors, which transform acts first?",
+     "a": "The one nearest the vector, on the right. The product T R v rotates first and then moves.",
+     "level": "beginner"
+    },
+    {
+     "q": "How is a polygon clipped?",
+     "a": "Sutherland-Hodgman clips it against one window edge at a time and adds new corners where edges cross.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Rotate (5, 1) by 90 degrees around (2, 1). Move the center to the origin: (3, 0). Rotate: (0, 3). Move back: (2, 4). Now clip the line from (-5, 5) to (15, 10) to a window from 0 to 10 in both directions. The slope is 5 / 20 = 0.25, so the line enters at (0, 6.25) and leaves at (10, 8.75)."
+    }
+   ]
+  },
+  {
+   "slug": "projection-viewing",
+   "section": "graphics",
+   "title": "Cameras, Viewing, and Projection",
+   "summary": "Moving a 3D world in front of a virtual camera and flattening it onto the screen.",
+   "level": "intermediate",
+   "prereqs": [
+    "transformations-3d"
+   ],
+   "related": [
+    "depth-buffer",
+    "camera-geometry",
+    "transforms-clipping-2d"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "The view transform rewrites every point relative to the camera. Projection then maps those 3D points to a flat image. Perspective projection makes distant things smaller, while orthographic projection keeps sizes equal at all distances.",
+   "why": "Without projection there is no picture. The field of view and the near and far limits also decide whether a scene looks natural and whether depth is precise enough.",
+   "mental": "Looking at a street through a window and tracing it on the glass with a pen. Far houses make small marks.",
+   "points": [
+    "The camera is defined by its position, the direction it looks, and an up direction.",
+    "Perspective divides x and y by the distance from the camera, so doubling the distance halves the size.",
+    "With vertical field of view v, the scale factor is 1 / tan(v / 2). A wide view makes objects smaller.",
+    "The view frustum is the visible volume, a cut-off pyramid between the near and far planes.",
+    "A 4 x 4 matrix cannot divide, so it stores the distance in w, and the hardware divides by w afterward.",
+    "Parallel lines that go into the distance meet at a vanishing point only in perspective."
+   ],
+   "steps": [
+    "Model points are placed in the world",
+    "The view matrix puts the camera at the origin",
+    "The projection matrix scales x and y",
+    "It copies the distance into w",
+    "Parts outside the frustum are clipped",
+    "The hardware divides by w",
+    "The result is scaled to screen pixels"
+   ],
+   "usage": [
+    "Virtual cameras in games and films",
+    "Computer-aided design views"
+   ],
+   "mistakes": [
+    "Setting the near plane extremely close to zero, which ruins depth precision far away.",
+    "Skipping clipping before the divide, so points behind the camera appear flipped on the screen."
+   ],
+   "interview": [
+    {
+     "q": "When is orthographic projection better?",
+     "a": "In engineering drawings and flat games, where equal lengths should look equal at any distance.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why keep the depth after projecting?",
+     "a": "The hidden-surface step needs it to decide which object is in front.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The camera looks along the negative z axis with a 90-degree field of view, so the scale factor is 1 / tan(45) = 1. The point (2, 1, -4) is at distance 4 and lands at (2/4, 1/4) = (0.5, 0.25). Move it to z = -8, and it lands at (0.25, 0.125). Twice as far looks half as big."
+    }
+   ]
+  },
+  {
+   "slug": "texture-mapping",
+   "section": "graphics",
+   "title": "Textures and Filtering",
+   "summary": "Wrapping images around surfaces and sampling them without blur or shimmer.",
+   "level": "intermediate",
+   "prereqs": [
+    "graphics-pipeline",
+    "interpolation"
+   ],
+   "related": [
+    "shading-models",
+    "shader-programming",
+    "image-processing"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A texture is an image, or any table of values, that is looked up while drawing a surface. Each corner stores texture coordinates called u and v, usually from 0 to 1. The lookup blends nearby picture elements, called texels, to get a value for each pixel.",
+   "why": "Textures add detail without extra geometry. A brick wall can be two triangles and a picture instead of thousands of tiny bricks.",
+   "mental": "Printed wrapping paper on a box. The marks on the paper tell you which spot touches each corner.",
+   "points": [
+    "Nearest sampling takes the closest texel and looks blocky. Bilinear sampling blends the four closest texels.",
+    "Mipmaps are smaller and smaller copies of the texture. A distant surface uses a small copy, which stops shimmer.",
+    "A full mipmap chain adds only about one third more memory: 1/4 + 1/16 + and so on.",
+    "Anisotropic filtering takes more samples along the stretched direction, so floors seen at an angle stay sharp.",
+    "Wrap modes decide what happens outside 0 to 1: repeat, mirror, or stretch the edge.",
+    "Textures can also store normals, roughness, or height, not only color."
+   ],
+   "steps": [
+    "Each corner carries its u and v values",
+    "The rasterizer blends u and v for the pixel",
+    "The hardware measures how fast u and v change",
+    "It picks the mipmap level that fits",
+    "It reads the four nearest texels",
+    "It blends them by distance",
+    "The shader uses the blended value"
+   ],
+   "usage": [
+    "Surface detail in games",
+    "Image display with zoom"
+   ],
+   "mistakes": [
+    "Blending u and v directly on the screen without perspective correction, which makes tiles swim.",
+    "Filtering a normal map as if it held colors. The blended normals must be scaled back to length 1."
+   ],
+   "interview": [
+    {
+     "q": "Why does a far checkerboard shimmer without mipmaps?",
+     "a": "One pixel covers many squares but reads only one or a few texels, so tiny camera moves flip its color.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is a texture atlas?",
+     "a": "One large image that holds many small ones, so objects can share it and be drawn together.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Four neighboring texels hold 10 and 20 in the top row and 30 and 40 in the bottom row. The sample point is 0.25 of the way across and 0.5 of the way down. The top blend is 10 + 0.25 x 10 = 12.5. The bottom blend is 30 + 0.25 x 10 = 32.5. Halfway between them is 22.5."
+    }
+   ]
+  },
+  {
+   "slug": "depth-buffer",
+   "section": "graphics",
+   "title": "Hidden Surfaces and the Depth Buffer",
+   "summary": "Keeping, for every pixel, the distance of the closest thing drawn so far.",
+   "level": "intermediate",
+   "prereqs": [
+    "rasterization",
+    "projection-viewing"
+   ],
+   "related": [
+    "ray-tracing",
+    "physically-based-rendering",
+    "shader-programming"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "The hidden-surface problem asks which objects are visible and which are covered. A depth buffer, or z-buffer, stores one depth for each pixel. A new fragment is drawn only if it is closer than the stored depth, and it then replaces that depth.",
+   "why": "Objects can now be drawn in any order and still overlap correctly, even when they pass through each other. Sorting whole objects cannot promise that.",
+   "mental": "A row of spots, each with a note of the nearest thing seen there. A newcomer takes the spot only by standing nearer.",
+   "points": [
+    "Memory is one depth value per pixel, commonly 24 or 32 bits, no matter how complex the scene is.",
+    "The painter's algorithm draws from back to front. It fails when objects overlap in a cycle.",
+    "Back-face culling skips triangles that face away, which is about half of a closed object.",
+    "Depth after perspective is not evenly spread. Most precision is close to the near plane.",
+    "Two surfaces at almost equal depth flicker, which is called z-fighting. A larger near distance or a small offset helps.",
+    "See-through objects are drawn after solid ones, from back to front, because blending depends on order."
+   ],
+   "steps": [
+    "The buffer is filled with the farthest value",
+    "A triangle produces a fragment for a pixel",
+    "Its depth is compared with the stored depth",
+    "A farther fragment is thrown away",
+    "A closer fragment writes its color and depth",
+    "The next triangle repeats the test",
+    "The nearest surface remains in every pixel"
+   ],
+   "complexity": {
+    "time": "O(fragments)",
+    "space": "O(pixels)",
+    "tradeoffs": [
+     "Simple and exact for solid objects, but see-through ones need sorting"
+    ]
+   },
+   "usage": [
+    "Every real-time 3D engine",
+    "Shadow maps"
+   ],
+   "mistakes": [
+    "Drawing glass before the objects behind it. The glass writes its depth, and the later objects vanish.",
+    "Forgetting to clear the depth buffer at the start of each frame."
+   ],
+   "interview": [
+    {
+     "q": "Why draw solid objects from front to back if any order is correct?",
+     "a": "Closer objects fill the buffer first, so later hidden pixels fail the test before costly shading.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do shadow maps reuse this idea?",
+     "a": "The scene is drawn from the light to store depths. A point farther from the light than the stored depth is in shadow.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One pixel starts at depth 1.0. A red fragment arrives at 0.6, passes, and is stored. A blue one at 0.8 is farther and is discarded. A green one at 0.3 passes and replaces red. The pixel ends green with depth 0.3. In the order green, blue, red, the result is the same."
+    }
+   ]
+  },
+  {
+   "slug": "bezier-splines",
+   "section": "graphics",
+   "title": "Bezier Curves and Splines",
+   "summary": "Smooth curves shaped by a few control points.",
+   "level": "intermediate",
+   "prereqs": [
+    "interpolation",
+    "transforms-clipping-2d"
+   ],
+   "related": [
+    "computer-animation",
+    "rasterization",
+    "derivatives"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A Bezier curve is defined by control points. It starts at the first point, ends at the last, and is pulled toward the ones between them without usually touching them. A spline joins several such pieces into one long smooth curve.",
+   "why": "Fonts, logos, car bodies, and motion paths all need smooth shapes that people can adjust by dragging a few points.",
+   "mental": "A flexible wire held at both ends, with magnets nearby that pull it sideways.",
+   "points": [
+    "A cubic curve has four points: P(t) = (1-t)^3 P0 + 3(1-t)^2 t P1 + 3(1-t) t^2 P2 + t^3 P3 for t from 0 to 1.",
+    "The weights are never negative and add to 1, so the curve stays inside the convex hull of its points.",
+    "At the start, the curve points from P0 toward P1. At the end, it arrives from P2 toward P3.",
+    "De Casteljau's method finds a point by repeated blending of neighbors, and it also splits the curve in two.",
+    "Two pieces join smoothly if the last handle, the joint, and the next handle lie on one line.",
+    "B-splines give local control: moving one point changes only nearby pieces. NURBS add weights and can draw exact circles."
+   ],
+   "steps": [
+    "The designer places four control points",
+    "The program picks a value t between 0 and 1",
+    "It blends each pair of neighbors by t",
+    "Four points become three, then two, then one",
+    "The last point lies on the curve",
+    "Repeating for many t values gives short lines",
+    "The lines together look smooth"
+   ],
+   "usage": [
+    "Fonts and vector graphics",
+    "Motion paths and easing curves"
+   ],
+   "mistakes": [
+    "Expecting the curve to pass through the middle control points.",
+    "Assuming equal steps of t give equal distances along the curve. Speed varies along it."
+   ],
+   "interview": [
+    {
+     "q": "Why not use one high-degree curve for a long shape?",
+     "a": "Every point would affect the whole curve, and it becomes hard to control. Short joined pieces stay local.",
+     "level": "intermediate"
+    },
+    {
+     "q": "How do you transform a Bezier curve?",
+     "a": "Transform its control points. For moves, rotations, and scaling, the curve follows exactly.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The points are (0,0), (0,4), (4,4), and (4,0) with t = 0.5. The midpoints are (0,2), (2,4), and (4,2). Their midpoints are (1,3) and (3,3). The last midpoint is (2,3), so the curve passes through (2,3). The formula agrees: x = (3 x 4 + 4) / 8 = 2 and y = (12 + 12) / 8 = 3."
+    }
+   ]
+  },
+  {
+   "slug": "color-spaces",
+   "section": "graphics",
+   "title": "Color Science and Color Spaces",
+   "summary": "Describing colors with numbers in a way that matches eyes, screens, and light.",
+   "level": "beginner",
+   "prereqs": [
+    "image-processing",
+    "number-systems"
+   ],
+   "related": [
+    "shading-models",
+    "texture-mapping",
+    "physically-based-rendering"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A color space is a system that maps numbers to colors. Human eyes have three kinds of cone cells for color, so three numbers are usually enough. Screens mix red, green, and blue light, while other spaces separate brightness from hue or match human perception better.",
+   "why": "Mixing or averaging colors with the wrong numbers gives dark edges and muddy blends. Knowing which space you are in fixes many graphics bugs.",
+   "mental": "Three dimmer switches for three colored lamps on one wall. Every setting of the switches paints one color.",
+   "points": [
+    "RGB adds light. All three at full power give white. Ink works the other way: it removes light, so printers use CMYK.",
+    "sRGB values are not proportional to light. They are gamma encoded to spend more codes on dark tones, where eyes are sensitive.",
+    "Convert to linear values before adding, averaging, or lighting. Convert back for display.",
+    "Brightness is about 0.2126 R + 0.7152 G + 0.0722 B in linear sRGB, because eyes respond most to green light.",
+    "HSV describes hue, saturation, and value. It is handy for color pickers but does not match perceived brightness.",
+    "A gamut is the set of colors a device can show. Colors outside it must be clipped or mapped to near ones."
+   ],
+   "steps": [
+    "Light from the scene reaches the camera",
+    "Three filters record red, green, and blue amounts",
+    "The amounts are encoded with a gamma curve",
+    "The program decodes them to linear light",
+    "It blends or lights the linear values",
+    "The result is encoded again",
+    "The screen decodes it and emits light"
+   ],
+   "usage": [
+    "Image editing and photo processing",
+    "Correct lighting in 3D engines"
+   ],
+   "mistakes": [
+    "Blending sRGB codes directly, which darkens soft edges.",
+    "Turning color to gray with a plain average, which makes blue look too bright and green too dark."
+   ],
+   "interview": [
+    {
+     "q": "Why can two different light mixtures look the same?",
+     "a": "The eye reports only three cone signals. Any mixtures that cause the same three signals look equal.",
+     "level": "beginner"
+    },
+    {
+     "q": "What is the difference between additive and subtractive mixing?",
+     "a": "Additive mixing starts from dark and adds light. Subtractive mixing starts from white and absorbs light.",
+     "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Average black (0) and white (255). The simple average of the codes is 128, but that code emits only about 22 percent of white's light. The correct linear average is 0.5. Encoding with the sRGB formula gives 1.055 x 0.5^(1/2.4) - 0.055 = 0.735, which is code 188."
+    }
+   ]
+  },
+  {
+   "slug": "computer-animation",
+   "section": "graphics",
+   "title": "Computer Animation: Keyframes and Skeletons",
+   "summary": "Creating motion from a few key poses, a skeleton, or the laws of physics.",
+   "level": "intermediate",
+   "prereqs": [
+    "bezier-splines",
+    "transformations-3d"
+   ],
+   "related": [
+    "collision-detection",
+    "robot-kinematics",
+    "shader-programming"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "Animation shows a series of still images fast enough to look like motion. In keyframe animation, an artist sets important poses and the computer fills in the frames between them. A skeleton of joints moves a character's skin, and simulation handles cloth, water, and falling objects.",
+   "why": "Drawing every frame by hand is slow. At 24 frames per second, one minute already needs 1440 images.",
+   "mental": "A flip book where you draw only every tenth page and a careful assistant draws the pages between.",
+   "points": [
+    "Linear blending between keys gives constant speed and sudden starts. Easing curves start and stop gently.",
+    "Rotations are usually blended as quaternions. Blending three angles can take strange paths and lose a direction, called gimbal lock.",
+    "In a skeleton, each joint is stored relative to its parent, so moving a shoulder carries the whole arm.",
+    "Skinning moves each skin point by a weighted mix of nearby joints. The weights add to 1.",
+    "Inverse kinematics finds joint angles that put a hand or foot at a wanted place.",
+    "Motion capture records real people. Physics simulation steps forces forward in time."
+   ],
+   "steps": [
+    "The artist sets poses at chosen times",
+    "The program finds the keys around the current time",
+    "It computes how far between them it is",
+    "An easing curve adjusts that fraction",
+    "The joints are blended to that fraction",
+    "Parent joints pass their motion to children",
+    "The skin follows the joints",
+    "The frame is drawn"
+   ],
+   "usage": [
+    "Films and games",
+    "Interface transitions"
+   ],
+   "mistakes": [
+    "Tying movement to the frame count, so animation runs faster on a faster machine.",
+    "Placing too many keys, which makes motion shaky and hard to change."
+   ],
+   "interview": [
+    {
+     "q": "Why does linear skinning pinch at a twisted elbow?",
+     "a": "A mix of two rotation matrices is not a rotation, so the skin shrinks toward the joint.",
+     "level": "intermediate"
+    },
+    {
+     "q": "What is the difference between forward and inverse kinematics?",
+     "a": "Forward starts with joint angles and finds the hand. Inverse starts with the hand position and finds the angles.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A door is at 10 degrees at time 2 s and at 50 degrees at time 6 s. At time 3 s the fraction is (3 - 2) / (6 - 2) = 0.25. Linear blending gives 10 + 0.25 x 40 = 20 degrees. With the smoothstep easing 3u^2 - 2u^3, the fraction becomes 0.15625 and the angle is 16.25 degrees, since the door is still gathering speed."
+    }
+   ]
+  },
+  {
+   "slug": "shader-programming",
+   "section": "graphics",
+   "title": "Shaders: Small Programs on the GPU",
+   "summary": "Short programs that run once for every vertex or pixel, thousands at a time.",
+   "level": "intermediate",
+   "prereqs": [
+    "graphics-pipeline",
+    "gpu-computing",
+    "rasterization"
+   ],
+   "related": [
+    "shading-models",
+    "texture-mapping",
+    "physically-based-rendering"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A shader is a program that runs on the graphics processor. A vertex shader places each corner of a shape. A fragment shader computes the color of each covered pixel. Compute shaders do general work with no drawing at all.",
+   "why": "Older graphics chips offered only fixed effects. Shaders let programmers create any look, from cartoon outlines to realistic skin.",
+   "mental": "One instruction card given to a stadium full of people. Each person follows the same card but knows a different seat number.",
+   "points": [
+    "Each run sees only its own inputs. A fragment normally cannot read the color of the pixel next to it in the same pass.",
+    "Uniforms are the same for a whole draw call, attributes belong to a vertex, and varyings are blended across the triangle.",
+    "Fragment shaders run far more often than vertex shaders, so move work to the vertex stage when quality allows.",
+    "Fragments run in groups that move together. If a branch splits a group, both sides cost time.",
+    "Effects that need neighbors, such as blur, render to a texture first and read that texture in a second pass."
+   ],
+   "steps": [
+    "The program uploads vertices and textures",
+    "It sets the uniforms for this draw call",
+    "The vertex shader runs for each corner",
+    "The rasterizer finds the covered pixels",
+    "It blends the corner outputs",
+    "The fragment shader runs for each fragment",
+    "Passing fragments reach the image"
+   ],
+   "usage": [
+    "Materials and effects in games",
+    "Image filters and video effects"
+   ],
+   "mistakes": [
+    "Putting heavy computations that are equal for all pixels in the fragment shader instead of a uniform.",
+    "Debugging blindly. Output a value as a color to see it on the screen."
+   ],
+   "interview": [
+    {
+     "q": "What is overdraw?",
+     "a": "The same pixel is shaded several times because objects cover each other. Drawing near solid objects first reduces it.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Why must a normal be scaled to length 1 again in the fragment shader?",
+     "a": "Blending two unit vectors gives a shorter vector, so lighting between corners would be too dark.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A full-screen effect at 1920 x 1080 and 60 frames per second runs the fragment shader 1920 x 1080 x 60 = 124,416,000 times per second. If each run costs 100 operations, that is about 12.4 billion operations per second. A vertex shader for the two triangles runs only 6 times per frame."
+    }
+   ]
+  },
+  {
+   "slug": "physically-based-rendering",
+   "section": "graphics",
+   "title": "Physically Based Rendering",
+   "summary": "Materials that obey the physics of light, so they look right under any lighting.",
+   "level": "advanced",
+   "prereqs": [
+    "shading-models",
+    "ray-tracing",
+    "integration"
+   ],
+   "related": [
+    "color-spaces",
+    "shader-programming",
+    "texture-mapping"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "Physically based rendering, or PBR, describes surfaces with measurable properties such as base color, metalness, and roughness. Its formulas follow real optics: a surface never reflects more light than it receives, and every surface becomes more mirror-like at a grazing angle.",
+   "why": "Older materials had to be adjusted by hand for each scene. A PBR material made once looks believable at noon, at night, and indoors.",
+   "mental": "A rough road and a calm lake are both flat. Tiny bumps on the road scatter the light, and the smooth lake returns one clear image.",
+   "points": [
+    "The rendering equation says: outgoing light = emitted light + the sum over all directions of incoming light x reflectance x cosine.",
+    "The BRDF is the reflectance function. It tells how much light from one direction leaves in another.",
+    "Energy conservation: total reflected light cannot be more than the light that arrives.",
+    "Microfacet models treat a surface as tiny mirrors. Roughness sets how much their directions vary.",
+    "Schlick's formula for the Fresnel effect: F = F0 + (1 - F0)(1 - cos t)^5. Most nonmetals have F0 near 0.04.",
+    "Metals have almost no diffuse part, and their highlights are tinted."
+   ],
+   "steps": [
+    "Light arrives at a surface point",
+    "The Fresnel term splits it into two parts",
+    "One part reflects at the surface",
+    "Roughness spreads that reflection",
+    "In a nonmetal, the rest enters and scatters",
+    "It leaves as colored diffuse light",
+    "Both parts are summed over all lights"
+   ],
+   "usage": [
+    "Game engines and film rendering",
+    "Product and building previews"
+   ],
+   "mistakes": [
+    "Painting shadows or highlights into the base color texture. The lighting then counts them twice.",
+    "Giving a metal a strong diffuse color."
+   ],
+   "interview": [
+    {
+     "q": "Why does a wet road shine near the horizon?",
+     "a": "You see it at a grazing angle, where the Fresnel effect makes the reflection strong.",
+     "level": "advanced"
+    },
+    {
+     "q": "Why do film renderers need many rays per pixel?",
+     "a": "They estimate the sum over all directions with random samples, and few samples leave visible noise.",
+     "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Glass with refractive index 1.5 has F0 = ((1.5 - 1) / (1.5 + 1))^2 = 0.04. Looking at 60 degrees from the normal, cos = 0.5, so F = 0.04 + 0.96 x 0.5^5 = 0.04 + 0.03 = 0.07. Straight on it reflects 4 percent, at 60 degrees 7 percent, and at a grazing angle close to 100 percent."
+    }
+   ]
+  },
+  {
+   "slug": "collision-detection",
+   "section": "graphics",
+   "title": "Game Loops and Collision Detection",
+   "summary": "Updating a game world in steady steps and finding out which objects touch.",
+   "level": "intermediate",
+   "prereqs": [
+    "loops",
+    "transforms-clipping-2d"
+   ],
+   "related": [
+    "computer-animation",
+    "real-time-scheduling",
+    "motion-planning"
+   ],
+   "tags": [
+    "core-concept",
+    "graphics"
+   ],
+   "what": "A game loop repeats three jobs: read input, update the world, and draw a frame. Collision detection is the part of the update that finds overlapping objects, usually with a fast rough test first and an exact test only for the pairs that remain.",
+   "why": "Without a steady loop, a game runs at different speeds on different machines. Without collision tests, characters fall through the floor.",
+   "mental": "A guard who first checks which people are in the same room, and only then looks at who is bumping into whom.",
+   "points": [
+    "Use a fixed time step for physics, such as 1/60 s, and draw as often as the screen allows.",
+    "An accumulator stores real time that has passed. The loop runs physics steps until less than one step remains.",
+    "Two axis-aligned boxes overlap only if they overlap on the x axis and on the y axis.",
+    "Two circles touch if the distance between centers is at most the sum of the radii. Compare squares to avoid a square root.",
+    "The broad phase uses a grid, a tree, or sorting to skip far pairs. The narrow phase tests exact shapes.",
+    "Fast objects can jump through walls between steps, called tunneling. Testing the swept path fixes it."
+   ],
+   "steps": [
+    "The loop measures the time since the last frame",
+    "It adds that time to an accumulator",
+    "While a full step is stored, physics moves forward",
+    "The broad phase lists nearby pairs",
+    "The narrow phase tests each pair exactly",
+    "Overlapping objects are pushed apart",
+    "The frame is drawn from the new positions"
+   ],
+   "complexity": {
+    "time": "O(n^2) for all pairs, near O(n) with a grid when objects are spread out",
+    "space": "O(n)",
+    "tradeoffs": [
+     "Grids fail when all objects crowd into one cell"
+    ]
+   },
+   "usage": [
+    "Video games",
+    "Robot and vehicle simulators"
+   ],
+   "mistakes": [
+    "Forgetting to multiply speed by the time step, so movement depends on the frame rate.",
+    "Testing every pair of objects exactly, which grows with the square of the count."
+   ],
+   "interview": [
+    {
+     "q": "What goes wrong if a physics step takes longer than the time it simulates?",
+     "a": "The loop falls further behind each frame. Games limit the number of steps per frame to break this spiral.",
+     "level": "intermediate"
+    },
+    {
+     "q": "Do the circles at (0,0) and (3,4), each with radius 2, touch?",
+     "a": "No. The distance is 5, and the radii add up to only 4.",
+     "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A bullet flies at 600 m/s with steps of 1/60 s, so it moves 10 m per step. A wall is 0.5 m thick. The bullet can be 3 m in front in one step and 6.5 m behind in the next, with no overlap ever seen. A swept test checks the line between both positions and finds the hit."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "topic": "graphics-pipeline",
+   "type": "one",
+   "q": "A scene takes 20 ms per frame on the GPU. Drawing it at half the width and half the height cuts this to 6 ms. Using half as many triangles at full size leaves it at 20 ms. Which change is most likely to help at full size?",
+   "options": [
+    "A simpler vertex shader",
+    "A smaller number of draw calls",
+    "Models with fewer corners",
+    "A simpler fragment shader"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The time follows the number of pixels and not the number of triangles, so the scene is fill-rate limited. The work per pixel is done in the fragment shader, so simplifying it helps. The vertex shader and the number of corners concern triangles, and draw calls mostly cost CPU time."
+  },
+  {
+   "topic": "graphics-pipeline",
+   "type": "number",
+   "q": "For one pixel, five opaque fragments arrive with the depths 0.8, 0.5, 0.6, 0.3, and 0.4, in this order. The depth buffer is cleared to 1.0, and a smaller depth is nearer. How many times is the color of the pixel written?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "0.8 is nearer than 1.0 and is written. 0.5 is written. 0.6 is behind 0.5 and is rejected. 0.3 is written. 0.4 is rejected. That makes 3 writes, and the pixel ends with the color of the fragment at 0.3. Drawing from front to back would need only 1 write."
+  },
+  {
+   "topic": "transformations-3d",
+   "type": "one",
+   "q": "With column vectors, a 2D point is multiplied by M = T · R · S. S scales by 2, R rotates 90° counterclockwise about the origin, and T moves by (3, 1). Where does M send the point (1, 2)?",
+   "options": [
+    "(7, −1)",
+    "(−1, 3)",
+    "(−6, 8)",
+    "(2, 4)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The matrix on the right acts first. Scaling gives (2, 4). A counterclockwise turn of 90° sends (x, y) to (−y, x), which gives (−4, 2). Moving by (3, 1) gives (−1, 3). Reading the product from left to right, with the move first, would give (−6, 8)."
+  },
+  {
+   "topic": "transformations-3d",
+   "type": "many",
+   "q": "Which homogeneous coordinates stand for the same 3D point as (2, 3, 1, 1)?",
+   "options": [
+    "(−2, −3, −1, −1)",
+    "(4, 6, 2, 2)",
+    "(4, 6, 2, 1)",
+    "(2, 3, 1, 0)"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "To get the 3D point, divide the first three numbers by the fourth. (4, 6, 2, 2) and (−2, −3, −1, −1) both give (2, 3, 1). With a fourth number of 0, (2, 3, 1, 0) is a direction, which moving does not affect. (4, 6, 2, 1) is the point (4, 6, 2). All nonzero multiples of a homogeneous vector mean the same point."
+  },
+  {
+   "topic": "ray-tracing",
+   "type": "number",
+   "q": "A ray starts at the origin and travels in the direction (0, 0, 1). A sphere has its center at (3, 0, 10) and a radius of 5. At what distance from the origin does the ray first hit the sphere?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "A point on the ray is (0, 0, t). It lies on the sphere when 3² + (t − 10)² = 5², so (t − 10)² = 16 and t = 6 or t = 14. The ray enters at 6 and leaves at 14, so the first hit is at 6. The smallest positive solution is the visible one."
+  },
+  {
+   "topic": "ray-tracing",
+   "type": "one",
+   "q": "A path-traced image with 64 samples per pixel has a noise level of 8%. You want 2%. How many samples per pixel do you need?",
+   "options": [
+    "4,096",
+    "128",
+    "1,024",
+    "256"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Noise falls with the square root of the number of samples. To divide it by 4, you need 4² = 16 times as many samples: 64 × 16 = 1,024. With 256 samples the noise would only halve, to 4%. This is why denoisers are popular."
+  },
+  {
+   "topic": "image-processing",
+   "type": "number",
+   "q": "An edge filter multiplies each pixel of a 3 × 3 neighborhood by the weight at the same place and adds the results. The weights are −1, 0, 1 in the top row, −2, 0, 2 in the middle, and −1, 0, 1 in the bottom row. The pixels are 10, 10, 90, then 10, 10, 90, then 20, 20, 100. What is the result?",
+   "answer": [
+    320,
+    320
+   ],
+   "solution": "The top row gives −10 + 90 = 80, the middle row gives −20 + 180 = 160, and the bottom row gives −20 + 100 = 80. The sum is 320, a strong response to the vertical edge. The bottom row is brighter as a whole, but this does not matter, because the weights sum to 0 and only differences count."
+  },
+  {
+   "topic": "image-processing",
+   "type": "one",
+   "q": "An image consists of vertical stripes that are one pixel wide and alternate between black and white. You shrink it to half its width by keeping every second column, without blurring first. What do you see?",
+   "options": [
+    "One solid color, either black or white",
+    "Black and white stripes, half as dense",
+    "An even gray, halfway between the two",
+    "Black and white stripes, one pixel wide"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Every second column has the same color, so only black or only white columns are kept. This is aliasing: detail that is too fine for the new size turns into a false pattern. Blurring first would average neighboring columns and give the even gray that the stripes would look like from a distance."
+  },
+  {
+   "topic": "rasterization-clipping",
+   "type": "one",
+   "q": "In Cohen-Sutherland clipping, the codes of a line's two ends are 0001 and 0100. What does the method conclude at this point?",
+   "options": [
+    "The line is completely visible",
+    "The line is completely outside",
+    "The line is a single point",
+    "Nothing certain yet, so it cuts at a border and tests again"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The codes are not both 0, so the line is not accepted. Their AND is 0, so it is not rejected either."
+  },
+  {
+   "topic": "rasterization-clipping",
+   "type": "number",
+   "q": "Bresenham's method draws a line from (0, 0) to (8, 3). With both ends included, how many pixels does it set?",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "The line is flat, so there is one pixel in each column from 0 to 8. That gives 9 pixels."
+  },
+  {
+   "topic": "shading-models",
+   "type": "number",
+   "q": "A surface has ambient brightness 0.1 and diffuse strength 0.6. The angle between its direction and the light is 60 degrees, and there is no highlight. What is the brightness?",
+   "answer": [
+    0.399,
+    0.401
+   ],
+   "solution": "cos 60° = 0.5. The brightness is 0.1 + 0.6 × 0.5 = 0.4."
+  },
+  {
+   "topic": "shading-models",
+   "type": "one",
+   "q": "Which method computes light for every pixel from smoothly blended surface directions?",
+   "options": [
+    "Phong shading",
+    "Flat shading",
+    "Gouraud shading",
+    "Depth buffering"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Phong shading blends the directions and then lights each pixel. Gouraud lights the corners and blends the colors."
+  },
+  {
+   "topic": "curves-surfaces",
+   "type": "number",
+   "q": "A cubic Bézier curve has control points (0, 0), (2, 6), (6, 6), and (8, 0). What is its height, the y value, at t = 0.5?",
+   "answer": [
+    4.5,
+    4.5
+   ],
+   "solution": "The weights at t = 0.5 are 1/8, 3/8, 3/8, and 1/8. The height is 3/8 × 6 + 3/8 × 6 = 4.5."
+  },
+  {
+   "topic": "curves-surfaces",
+   "type": "one",
+   "q": "Which statement holds for every Bézier curve?",
+   "options": [
+    "It passes through all its control points",
+    "It stays inside the convex hull of its control points",
+    "It is always a part of a circle",
+    "It never crosses itself"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each point of the curve is a weighted average of the control points with weights that are not negative and add up to 1."
+  },
+  {
+   "topic": "rasterization",
+   "type": "number",
+   "q": "A pixel has barycentric weights 0.2, 0.3, and 0.5. The corner brightness values are 10, 20, and 40. What is the blended brightness?",
+   "answer": [
+    27.999,
+    28.001
+   ],
+   "solution": "0.2 x 10 + 0.3 x 20 + 0.5 x 40 = 2 + 6 + 20 = 28."
+  },
+  {
+   "topic": "rasterization",
+   "type": "one",
+   "q": "The three edge values of a pixel are 5, -2, and 9. Where is the pixel?",
+   "options": [
+    "Outside the triangle",
+    "Inside the triangle",
+    "On an edge",
+    "At a corner"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The signs differ, so the point is on the wrong side of one edge and lies outside."
+  },
+  {
+   "topic": "transforms-clipping-2d",
+   "type": "one",
+   "q": "Both ends of a line have region codes with the left bit set. What should the algorithm do?",
+   "options": [
+    "Keep the whole line",
+    "Drop the line",
+    "Cut it at the right edge",
+    "Rotate it"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Both ends are left of the window, so every point between them is too."
+  },
+  {
+   "topic": "transforms-clipping-2d",
+   "type": "number",
+   "q": "A line runs from (2, 3) to (12, 8). The right window edge is x = 10. What is y where the line is cut?",
+   "answer": [
+    6.999,
+    7.001
+   ],
+   "solution": "The slope is 5 / 10 = 0.5. From x = 2 to x = 10 the rise is 8 x 0.5 = 4, so y = 7."
+  },
+  {
+   "topic": "projection-viewing",
+   "type": "number",
+   "q": "A screen is 1080 pixels high with a vertical field of view of 90 degrees. How many pixels high is a 2 m object 10 m away, facing the camera?",
+   "answer": [
+    107.5,
+    108.5
+   ],
+   "solution": "The visible height at 10 m is 2 x 10 x tan(45) = 20 m. The object fills 2 / 20 of it, and 0.1 x 1080 = 108 pixels."
+  },
+  {
+   "topic": "projection-viewing",
+   "type": "one",
+   "q": "What does moving from perspective to orthographic projection remove?",
+   "options": [
+    "All depth information",
+    "The camera's position",
+    "The shrinking of distant objects",
+    "Color"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Orthographic projection does not divide by distance, so size no longer depends on it. Depth can still be stored."
+  },
+  {
+   "topic": "shading-models",
+   "type": "number",
+   "q": "The angle between the normal and the light is 60 degrees. The diffuse factor is 0.8. What is the diffuse part?",
+   "answer": [
+    0.399,
+    0.401
+   ],
+   "solution": "cos 60 = 0.5, and 0.8 x 0.5 = 0.4."
+  },
+  {
+   "topic": "shading-models",
+   "type": "one",
+   "q": "Which method can show a small highlight in the middle of a large triangle?",
+   "options": [
+    "Flat shading",
+    "Gouraud shading",
+    "None of them",
+    "Phong shading"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Phong shading lights every pixel with its own normal. Gouraud lights only the corners, so a highlight in the middle is missed."
+  },
+  {
+   "topic": "texture-mapping",
+   "type": "number",
+   "q": "A texture without mipmaps uses 12 MB. About how many MB does it use with a full mipmap chain?",
+   "answer": [
+    15.9,
+    16.1
+   ],
+   "solution": "The chain adds 1/4 + 1/16 + ..., which is 1/3. So 12 x 4/3 = 16 MB."
+  },
+  {
+   "topic": "texture-mapping",
+   "type": "one",
+   "q": "A floor seen at a low angle looks blurred in the distance although mipmaps are on. What helps most?",
+   "options": [
+    "Anisotropic filtering",
+    "Nearest sampling",
+    "A smaller texture",
+    "A wider field of view"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The pixel covers a long thin area of the texture. Anisotropic filtering samples along that shape instead of using one small, blurred level."
+  },
+  {
+   "topic": "depth-buffer",
+   "type": "number",
+   "q": "A 1920 x 1080 depth buffer uses 4 bytes per pixel. How many bytes is that?",
+   "answer": [
+    8294400,
+    8294400
+   ],
+   "solution": "1920 x 1080 = 2,073,600 pixels. Four bytes each gives 8,294,400 bytes."
+  },
+  {
+   "topic": "depth-buffer",
+   "type": "one",
+   "q": "Fragments reach a pixel with depths 0.7, 0.4, 0.5, 0.2, and 0.9. Smaller is closer. How many of them are written?",
+   "options": [
+    "5",
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "0.7 beats the empty value, 0.4 beats 0.7, 0.5 fails, 0.2 beats 0.4, and 0.9 fails. Three are written."
+  },
+  {
+   "topic": "bezier-splines",
+   "type": "number",
+   "q": "A cubic Bezier curve has x control values 0, 2, 6, and 8. What is x at t = 0.5?",
+   "answer": [
+    3.999,
+    4.001
+   ],
+   "solution": "The weights are 1/8, 3/8, 3/8, and 1/8. So x = (0 + 6 + 18 + 8) / 8 = 4."
+  },
+  {
+   "topic": "bezier-splines",
+   "type": "one",
+   "q": "Which statement about a Bezier curve is always true?",
+   "options": [
+    "It passes through all control points",
+    "It has constant speed in t",
+    "It stays inside the convex hull of its control points",
+    "It is a circle arc"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The weights are nonnegative and add to 1, so each curve point is a weighted average of the control points."
+  },
+  {
+   "topic": "color-spaces",
+   "type": "number",
+   "q": "Using brightness = 0.2126 R + 0.7152 G + 0.0722 B, what is the brightness of the linear color (0.5, 1, 0)?",
+   "answer": [
+    0.8205,
+    0.8225
+   ],
+   "solution": "0.2126 x 0.5 = 0.1063, plus 0.7152, plus 0 gives 0.8215."
+  },
+  {
+   "topic": "color-spaces",
+   "type": "many",
+   "q": "Which steps should be done on linear light values?",
+   "options": [
+    "Averaging pixels when shrinking an image",
+    "Adding the light of two lamps",
+    "Storing 8-bit codes with few visible steps in dark areas",
+    "Computing diffuse shading"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "Averages and sums of light are correct only on linear values. Gamma-encoded codes suit 8-bit storage."
+  },
+  {
+   "topic": "computer-animation",
+   "type": "number",
+   "q": "A value is 100 at time 0 s and 200 at time 5 s. With linear blending, what is it at time 2 s?",
+   "answer": [
+    139.999,
+    140.001
+   ],
+   "solution": "The fraction is 2 / 5 = 0.4, so the value is 100 + 0.4 x 100 = 140."
+  },
+  {
+   "topic": "computer-animation",
+   "type": "one",
+   "q": "Why are quaternions often used to blend rotations?",
+   "options": [
+    "They need no computation",
+    "They store color as well",
+    "They work only in 2D",
+    "They give a smooth path with no gimbal lock"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Spherical blending of unit quaternions turns steadily around one axis. Blended angle triples can wobble or lose a degree of freedom."
+  },
+  {
+   "topic": "shader-programming",
+   "type": "number",
+   "q": "A fragment shader covers a 1280 x 720 screen once per frame at 30 frames per second. How many million runs per second is that?",
+   "answer": [
+    27.638,
+    27.658
+   ],
+   "solution": "1280 x 720 = 921,600 fragments. Times 30 gives 27,648,000, which is 27.648 million."
+  },
+  {
+   "topic": "shader-programming",
+   "type": "one",
+   "q": "Which value belongs in a uniform?",
+   "options": [
+    "The current time, equal for all pixels",
+    "The position of each vertex",
+    "The blended color of each fragment",
+    "The depth of each pixel"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "A uniform holds one value for the whole draw call. The others change from vertex to vertex or pixel to pixel."
+  },
+  {
+   "topic": "physically-based-rendering",
+   "type": "number",
+   "q": "Use Schlick's formula with F0 = 0.04 and cos t = 0. What is the reflectance F?",
+   "answer": [
+    0.999,
+    1.001
+   ],
+   "solution": "(1 - 0)^5 = 1, so F = 0.04 + 0.96 = 1. A grazing view reflects all the light."
+  },
+  {
+   "topic": "physically-based-rendering",
+   "type": "one",
+   "q": "A material reflects 70 percent as diffuse and 50 percent as specular light. What is wrong?",
+   "options": [
+    "It is too dark",
+    "It reflects more light than it receives",
+    "It must be a metal",
+    "Nothing is wrong"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The parts add to 120 percent, which breaks energy conservation."
+  },
+  {
+   "topic": "collision-detection",
+   "type": "number",
+   "q": "How many pairs must be checked if 1000 objects are all tested against each other once?",
+   "answer": [
+    499500,
+    499500
+   ],
+   "solution": "n(n - 1) / 2 = 1000 x 999 / 2 = 499,500 pairs."
+  },
+  {
+   "topic": "collision-detection",
+   "type": "one",
+   "q": "Box A covers x from 0 to 4 and y from 0 to 4. Box B covers x from 3 to 6 and y from 5 to 7. Do they overlap?",
+   "options": [
+    "Yes, because they overlap on the x axis",
+    "Yes, on both axes",
+    "No, because they are apart on the y axis",
+    "No, because they are apart on the x axis"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The x ranges overlap from 3 to 4. The y ranges 0 to 4 and 5 to 7 do not, and both axes are needed."
+  }
+ ],
+ "links": {
+  "graphics-pipeline": [
+   {
+    "title": "Graphics pipeline",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Graphics_pipeline"
+   },
+   {
+    "title": "Hello Triangle",
+    "site": "LearnOpenGL",
+    "url": "https://learnopengl.com/Getting-started/Hello-Triangle"
+   }
+  ],
+  "transformations-3d": [
+   {
+    "title": "Transformation matrix",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Transformation_matrix"
+   },
+   {
+    "title": "Transformations",
+    "site": "LearnOpenGL",
+    "url": "https://learnopengl.com/Getting-started/Transformations"
+   },
+   {
+    "title": "Matrix math for the web",
+    "site": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Matrix_math_for_the_web"
+   }
+  ],
+  "ray-tracing": [
+   {
+    "title": "Ray tracing (graphics)",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ray_tracing_(graphics)"
+   },
+   {
+    "title": "Ray Tracing in One Weekend",
+    "site": "Ray Tracing in One Weekend",
+    "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html"
+   },
+   {
+    "title": "Photorealistic Rendering and the Ray-Tracing Algorithm",
+    "site": "Physically Based Rendering",
+    "url": "https://pbr-book.org/4ed/Introduction/Photorealistic_Rendering_and_the_Ray-Tracing_Algorithm"
+   }
+  ],
+  "image-processing": [
+   {
+    "title": "Digital image processing",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Digital_image_processing"
+   },
+   {
+    "title": "Smoothing Images",
+    "site": "OpenCV docs",
+    "url": "https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html"
+   },
+   {
+    "title": "Image Kernels explained visually",
+    "site": "Setosa",
+    "url": "https://setosa.io/ev/image-kernels/"
+   }
+  ],
+  "rasterization-clipping": [
+   {
+    "title": "Rasterisation",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rasterisation"
+   },
+   {
+    "title": "An Overview of the Rasterization Algorithm",
+    "site": "Scratchapixel",
+    "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm.html"
+   }
+  ],
+  "shading-models": [
+   {
+    "title": "Phong reflection model",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Phong_reflection_model"
+   },
+   {
+    "title": "Basic Lighting",
+    "site": "LearnOpenGL",
+    "url": "https://learnopengl.com/Lighting/Basic-Lighting"
+   },
+   {
+    "title": "Physically based rendering theory",
+    "site": "LearnOpenGL",
+    "url": "https://learnopengl.com/PBR/Theory"
+   }
+  ],
+  "curves-surfaces": [
+   {
+    "title": "Bézier curve",
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+   },
+   {
+    "title": "A Primer on Bézier Curves",
+    "site": "Pomax",
+    "url": "https://pomax.github.io/bezierinfo/"
+   }
+  ]
+ }
+}

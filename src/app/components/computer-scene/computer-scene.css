@@ -1,0 +1,134 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.part {
+  fill: var(--surface);
+  stroke: var(--fg);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wires {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 2.5;
+}
+
+/* A short dash slides along each wire */
+.data {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.data path {
+  stroke-dasharray: 14 400;
+  stroke-dashoffset: 14;
+  animation: flow 4.8s linear infinite;
+}
+
+.data--2 {
+  animation-delay: 1.2s !important;
+}
+
+.data--3 {
+  animation-delay: 2.4s !important;
+}
+
+.data--4 {
+  animation-delay: 3.6s !important;
+}
+
+.code {
+  fill: var(--fg);
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: type 4.8s steps(12) infinite;
+}
+
+.core {
+  fill: var(--fg);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beat 1.2s ease-in-out infinite;
+}
+
+.cell {
+  fill: var(--fg);
+  opacity: 0.2;
+  animation: store 3.2s infinite;
+}
+
+.arm {
+  transform-origin: 492px 130px;
+  animation: seek 2.4s ease-in-out infinite;
+}
+
+.names {
+  fill: var(--fg);
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.names .names--side {
+  text-anchor: start;
+}
+
+@keyframes flow {
+  0% {
+    stroke-dashoffset: 14;
+  }
+  25%,
+  100% {
+    stroke-dashoffset: -170;
+  }
+}
+
+@keyframes type {
+  0% {
+    transform: scaleX(0);
+  }
+  12%,
+  92% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(0.72);
+  }
+}
+
+@keyframes store {
+  30%,
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes seek {
+  50% {
+    transform: rotate(70deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code {
+    transform: none;
+  }
+}
