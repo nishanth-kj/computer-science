@@ -12,7 +12,7 @@ import { I18n } from "@/lib/i18n";
     .badge {
       display: inline-flex;
       align-items: center;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       padding: 0.15rem 0.5rem;
       font-size: 11px;
       font-weight: 500;

@@ -15,7 +15,7 @@
     "id": "languages-in-depth",
     "title": "Languages in Depth",
     "icon": "terminal",
-    "blurb": "C, C++, Rust, Java, Python, JavaScript, and TypeScript, each taught from its official documentation.",
+    "blurb": "C, C++, Rust, Java, Python, JavaScript, and TypeScript, from the ground up.",
     "sections": [
       "learn-c",
       "learn-cpp",

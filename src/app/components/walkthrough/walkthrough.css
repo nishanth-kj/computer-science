@@ -6,7 +6,7 @@
 .player {
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
@@ -39,7 +39,7 @@
   gap: 0.6rem;
   padding: 0.9rem;
   border: 1.5px solid var(--border-strong);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--muted);
   font-size: 0.875rem;
@@ -254,7 +254,7 @@
   gap: 0.5rem;
   height: 2.5rem;
   padding: 0 1.1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: var(--primary);
   color: var(--primary-fg);
   font-size: 0.9375rem;
@@ -289,7 +289,7 @@
   place-items: center;
   min-width: 2.25rem;
   height: 2.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   color: var(--fg);
 }
 

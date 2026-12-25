@@ -48,6 +48,7 @@ export const routes: Routes = [
       { path: "", component: Home, title: "CS — Learn computer science in depth" },
       { path: "library/:slug", redirectTo: toTopicPage },
       { path: "topics/:slug", redirectTo: toTopicPage },
+      { path: "paths/:slug", redirectTo: "/" },
       { path: "os/signals", redirectTo: "os/os-signals" },
       { path: "dbms/aggregation", redirectTo: "dbms/dbms-aggregation" },
       ...catalogRoutes,

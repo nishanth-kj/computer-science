@@ -59,7 +59,7 @@ li {
   width: 3.5rem;
   height: 3.5rem;
   border: 3px solid var(--fg);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   background: var(--bg);
   color: var(--fg);
   transform: translate(-50%, -50%);
@@ -81,7 +81,7 @@ li:nth-child(even) .stop__sign {
   width: min(27rem, calc(50% - 5.25rem));
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--border-strong);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   text-align: left;
   transform: translateY(-50%);
