@@ -65,7 +65,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "variables"
+   "next": "variables",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Task: find the change for a bill of 37 dollars paid with a 50 dollar note, using pieces of 10, 5, 2 and 1."
+    },
+    {
+     "type": "p",
+     "text": "50 − 37 = 13. One 10 leaves 3. No 5 fits. One 2 leaves 1. One 1 leaves 0. That is 3 pieces."
+    },
+    {
+     "type": "p",
+     "text": "The rule: for each value from largest to smallest, take left / value pieces and keep left % value. The program computes 13 / 10 = 1 and 13 % 10 = 3, then 3 / 5 = 0 with 3 left, then 3 / 2 = 1 with 1 left, then 1 / 1 = 1 with 0 left. That is 3 pieces, as by hand."
+    },
+    {
+     "type": "p",
+     "text": "Solving one case yourself first gives both the rule and the test."
+    }
+   ]
   },
   {
    "slug": "variables",
@@ -133,7 +156,34 @@
      "level": "beginner"
     }
    ],
-   "next": "data-types"
+   "next": "data-types",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Exchange x = 7 and y = 4."
+    },
+    {
+     "type": "p",
+     "text": "Wrong attempt: x = y, then y = x. After the first line x = 4 and the old 7 is lost. Both hold 4."
+    },
+    {
+     "type": "p",
+     "text": "Correct with a third variable: t = x stores 7. x = y makes x = 4. y = t makes y = 7."
+    },
+    {
+     "type": "p",
+     "text": "Now add scope. In C, write int x = 1; { int x = 9; x = x + 1; } and print x afterward. The inner x is a second variable. It goes from 9 to 10 and disappears at the closing brace. The print shows 1."
+    },
+    {
+     "type": "p",
+     "text": "The first trace shows that assignment overwrites. The second shows that equal names can mean different variables."
+    }
+   ]
   },
   {
    "slug": "data-types",
@@ -243,6 +293,27 @@
        "Missing key"
       ]
      ]
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Store 200 in an 8-bit unsigned type and add 100. The true sum is 300. Eight bits hold only 0 to 255, so the stored result is 300 − 256 = 44."
+    },
+    {
+     "type": "p",
+     "text": "Now read the bit pattern of 200, which is 11001000, as a signed 8-bit number. The top bit counts as −128 and the rest is 64 + 8 = 72, so the value is −128 + 72 = −56."
+    },
+    {
+     "type": "p",
+     "text": "Division depends on the type too. In C, 7 / 2 is 3, because both sides are integers. 7 / 2.0 is 3.5. (double)(7 / 2) is 3.0, because the division was done before the conversion."
+    },
+    {
+     "type": "p",
+     "text": "The same bits and the same digits give different results. The type decides which one you get."
     }
    ],
    "next": "conditionals"
@@ -313,7 +384,30 @@
      "level": "beginner"
     }
    ],
-   "next": "loops"
+   "next": "loops",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A shop gives 20% off from 100 dollars, 10% off from 50 dollars, and nothing below that."
+    },
+    {
+     "type": "p",
+     "text": "Test total ≥ 100 first, then total ≥ 50. For 120, the first test is true, and the price is 120 × 0.8 = 96. For 50, the first test is false and the second is true, so the price is 45. For 49.99, both fail and the price stays 49.99."
+    },
+    {
+     "type": "p",
+     "text": "Now swap the first two tests. For 120, the test total ≥ 50 is true at once, and the price is 108. The 20% branch can never run, because every total of at least 100 is also at least 50."
+    },
+    {
+     "type": "p",
+     "text": "So the strictest condition must come first."
+    }
+   ]
   },
   {
    "slug": "loops",
@@ -391,7 +485,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "functions"
+   "next": "functions",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the greatest common divisor of 48 and 18 with: while b is not 0, set (a, b) to (b, a mod b)."
+    },
+    {
+     "type": "p",
+     "text": "Start: a = 48, b = 18. Pass 1: 48 mod 18 = 12, so a = 18, b = 12. Pass 2: 18 mod 12 = 6, so a = 12, b = 6. Pass 3: 12 mod 6 = 0, so a = 6, b = 0. The condition fails and the answer is 6."
+    },
+    {
+     "type": "p",
+     "text": "The loop invariant is: gcd(a, b) does not change. It is 6 for (48, 18), (18, 12), (12, 6) and (6, 0)."
+    },
+    {
+     "type": "p",
+     "text": "The loop must end, because b is never negative and gets smaller in each pass. Those two facts, an invariant and progress, prove that the loop is correct."
+    }
+   ]
   },
   {
    "slug": "functions",
@@ -460,7 +577,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "recursion"
+   "next": "recursion",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take this C code: int sq(int x) { x = x * x; return x; } and int g(int a, int b) { return sq(a) + sq(b); }. Call g(3, 4)."
+    },
+    {
+     "type": "p",
+     "text": "g gets a frame with a = 3 and b = 4. It calls sq(3), which gets its own frame with x = 3. x becomes 9, 9 is returned, and the frame is removed. a in g is still 3, because sq changed only its copy. Then sq(4) returns 16 in the same way. g returns 9 + 16 = 25."
+    },
+    {
+     "type": "p",
+     "text": "Count the frames, assuming no inlining: three calls were made in total, but at most two of their frames existed at the same time, g and one sq."
+    },
+    {
+     "type": "p",
+     "text": "Parameters are private copies."
+    }
+   ]
   },
   {
    "slug": "recursion",
@@ -538,7 +678,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "stack-and-heap"
+   "next": "stack-and-heap",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compute power(2, 10) with: if n = 0 return 1; h = power(x, n / 2); return h × h if n is even, and h × h × x if n is odd."
+    },
+    {
+     "type": "p",
+     "text": "The calls go down with n = 10, 5, 2, 1, 0. The base case returns 1."
+    },
+    {
+     "type": "p",
+     "text": "On the way back: n = 1 is odd: 1 × 1 × 2 = 2. n = 2: 2 × 2 = 4. n = 5 is odd: 4 × 4 × 2 = 32. n = 10: 32 × 32 = 1024."
+    },
+    {
+     "type": "p",
+     "text": "There were 5 calls. A version that calls power(x, n − 1) would need 11 calls."
+    },
+    {
+     "type": "p",
+     "text": "If the code calls power(x, n / 2) twice instead of storing h, there are 31 calls."
+    }
+   ]
   },
   {
    "slug": "stack-and-heap",
@@ -609,7 +776,30 @@
     }
    ],
    "viz": "memory-map",
-   "next": "pointers"
+   "next": "pointers",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Suppose the frame of f(n) takes 48 bytes and the stack has 8 MiB, which is 8,388,608 bytes. A recursion that calls f(n − 1) down to 0 can go about 8,388,608 / 48 ≈ 174,762 calls deep. f(1,000,000) would overflow the stack, although each frame is tiny."
+    },
+    {
+     "type": "p",
+     "text": "Now follow the heap. p = malloc(100) reserves 100 bytes. q = p copies the address, so there is still one block. free(p) releases it. Now both p and q are dangling, and reading q[0] is an error."
+    },
+    {
+     "type": "p",
+     "text": "If the function returned without free and without passing p on, the 100 bytes would stay reserved: a leak. Calling it 10,000 times would lose about 1 MB."
+    },
+    {
+     "type": "p",
+     "text": "Frames clean up themselves. Heap blocks need exactly one free."
+    }
+   ]
   },
   {
    "slug": "pointers",
@@ -681,7 +871,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "error-handling"
+   "next": "error-handling",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let int a[4] = {10, 20, 30, 40} start at address 1000, with 4-byte ints, and let p = a + 1."
+    },
+    {
+     "type": "p",
+     "text": "p holds 1000 + 1 × 4 = 1004, so *p is 20. Now compare three expressions, each starting from this state. *p + 1 is 20 + 1 = 21. *(p + 1) reads address 1008 and gives 30. *p++ gives 20 and then moves p to 1008, because ++ belongs to p and not to *p. (*p)++ gives 20 and changes a[1] to 21, while p stays at 1004."
+    },
+    {
+     "type": "p",
+     "text": "The difference (a + 3) − p is 2. The addresses differ by 8 bytes, but pointer subtraction counts elements."
+    },
+    {
+     "type": "p",
+     "text": "So pointer arithmetic is scaled by the element size, and brackets decide what changes."
+    }
+   ]
   },
   {
    "slug": "error-handling",
@@ -751,7 +964,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "testing-debugging"
+   "next": "testing-debugging",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A program reads the ages 34, abc, −5 and 28 and wants the average."
+    },
+    {
+     "type": "p",
+     "text": "The function parse_age checks each text. 34 is fine. abc raises an error: not a number. −5 is a number, but it fails the range check from 0 to 150 and raises another error. 28 is fine."
+    },
+    {
+     "type": "p",
+     "text": "The caller catches these two kinds of errors for each line, writes the line number and the reason to a log, and goes on. It ends with 2 good values and 2 rejected lines. The average is (34 + 28) / 2 = 31."
+    },
+    {
+     "type": "p",
+     "text": "If the errors were silently replaced by 0, the result would be (34 + 0 + 0 + 28) / 4 = 15.5. It looks normal and is wrong."
+    }
+   ]
   },
   {
    "slug": "testing-debugging",
@@ -820,7 +1056,34 @@
      "level": "beginner"
     }
    ],
-   "next": "compiled-vs-interpreted"
+   "next": "compiled-vs-interpreted",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A function should return the median of a list. It sorts the list and returns s[n // 2], where // is division without a remainder."
+    },
+    {
+     "type": "p",
+     "text": "Test [3, 1, 2]: sorted 1, 2, 3, index 1, result 2. Pass. Test [7]: index 0, result 7. Pass. Test [4, 1, 3, 2]: sorted 1, 2, 3, 4, index 2, result 3. Expected (2 + 3) / 2 = 2.5. Fail."
+    },
+    {
+     "type": "p",
+     "text": "Hypothesis: only lists with an even length are wrong. Check with [1, 3]: result 3, expected 2."
+    },
+    {
+     "type": "p",
+     "text": "Fix: for even n return (s[n // 2 − 1] + s[n // 2]) / 2. Now [4, 1, 3, 2] gives 2.5. Keep this test."
+    },
+    {
+     "type": "p",
+     "text": "The first two tests passed because both had odd lengths. Test one case from each group of inputs."
+    }
+   ]
   },
   {
    "slug": "bit-manipulation",
@@ -2413,6 +2676,315 @@
     2
    ],
    "solution": "The match starts at the first a. The greedy .* takes as much as it can, up to the last b, which gives aabcab."
+  },
+  {
+   "topic": "recursion",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nint f(int n) {\n    static int c = 0;\n    if (n <= 0) return c;\n    c += n;\n    int r = f(n - 1);\n    return r + c;\n}\n\nint main(void) {\n    printf(\"%d\", f(4));\n    return 0;\n}",
+   "answer": [
+    50,
+    50
+   ],
+   "solution": "The static variable c is shared by every call and is set to 0 only once. Going down, c becomes 4, 7, 9, 10. The call f(0) returns c = 10. Coming back up, c is already 10 in all four waiting calls, because they share one variable. Each of them adds 10 to r. The result is 10 + 4 × 10 = 50. The trap is to add the old values 4, 7, 9 and 10, which would treat c as a separate local variable in each call."
+  },
+  {
+   "topic": "pointers",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nint main(void) {\n    int a[] = {3, 6, 9, 12, 15, 18};\n    int *p = a + 1;\n    int **q = &p;\n    *q += 2;\n    *p += 4;\n    int x = *--(*q);\n    p[2] -= x;\n    printf(\"%d\", x + p[1] + a[4] + (int)(p - a));\n    return 0;\n}",
+   "answer": [
+    33,
+    33
+   ],
+   "solution": "q holds the address of p, so changing *q changes p itself. p starts at a[1], and *q += 2 moves it to a[3]. *p += 4 turns a[3] from 12 into 16. --(*q) moves p back to a[2], so x = 9. p[2] is a[4], which becomes 15 − 9 = 6. The sum is x + p[1] + a[4] + (p − a) = 9 + 16 + 6 + 2 = 33. Pointer subtraction counts elements, not bytes, so p − a is 2."
+  },
+  {
+   "topic": "recursion",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nint g(int *a, int n) {\n    if (n == 1) return a[0];\n    int r = g(a + 1, n - 1);\n    return a[0] > r ? a[0] - r : a[0] + r;\n}\n\nint main(void) {\n    int a[] = {40, 3, 9, 4, 6};\n    printf(\"%d\", g(a, 5));\n    return 0;\n}",
+   "answer": [
+    18,
+    18
+   ],
+   "solution": "Each call passes the rest of the array, so the work is done from the right end to the left. The last element gives 6. For 4: 4 > 6 is false, so 4 + 6 = 10. For 9: 9 > 10 is false, so 19. For 3: 3 > 19 is false, so 22. For 40: 40 > 22 is true, so 40 − 22 = 18. The program prints 18."
+  },
+  {
+   "topic": "functions",
+   "type": "number",
+   "q": "How many times in total is f called when main calls f(9) once? Count that first call too.\n\nint f(int n) {\n    if (n < 3) return 1;\n    return f(n - 1) + f(n - 3);\n}",
+   "answer": [
+    37,
+    37
+   ],
+   "solution": "Let C(n) be the number of calls started by f(n), including itself. For n < 3, C(n) = 1. Otherwise C(n) = 1 + C(n − 1) + C(n − 3). So C(3) = 1 + 1 + 1 = 3, C(4) = 1 + 3 + 1 = 5, C(5) = 1 + 5 + 1 = 7, C(6) = 1 + 7 + 3 = 11, C(7) = 1 + 11 + 5 = 17, C(8) = 1 + 17 + 7 = 25, and C(9) = 1 + 25 + 11 = 37. Do not confuse this with the returned value: each base call returns 1, so f(9) returns only the number of base calls, 19."
+  },
+  {
+   "topic": "pointers",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nint main(void) {\n    int m[3][3];\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 3; j++)\n            m[i][j] = i * i + 2 * j;\n    int (*r)[3] = m + 1;\n    int s = r[0][2] * r[-1][1] + *(*(r + 1) + 1) - **r;\n    s += (int)(sizeof(*r) / sizeof(**r));\n    printf(\"%d\", s);\n    return 0;\n}",
+   "answer": [
+    18,
+    18
+   ],
+   "solution": "The rows of m are {0, 2, 4}, {1, 3, 5} and {4, 6, 8}. r points to a whole row of 3 ints, and it starts at row 1. So r[0][2] = m[1][2] = 5, r[−1][1] = m[0][1] = 2, *(*(r + 1) + 1) = m[2][1] = 6, and **r = m[1][0] = 1. That gives 5 × 2 + 6 − 1 = 15. *r is an array of 3 ints and **r is one int, so the size ratio is 3. The program prints 15 + 3 = 18."
+  },
+  {
+   "topic": "modules-and-scope",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nint n = 2;\n\nint h(int k) {\n    static int n = 1;\n    n += k;\n    return n;\n}\n\nint g(void) {\n    n = n * 3;\n    return h(n);\n}\n\nint main(void) {\n    int t = g();\n    {\n        int n = 4;\n        t += h(n);\n        t += g();\n    }\n    printf(\"%d\", t + n);\n    return 0;\n}",
+   "answer": [
+    65,
+    65
+   ],
+   "solution": "There are three variables called n: the global one, the static one inside h, and the one in main's inner block. First g(): global n = 6, and h(6) makes the static n = 7, so t = 7. In the block, h(4) makes the static n = 11, so t = 18. Then g() uses the global n, because C looks names up by where the code is written: global n = 18, and h(18) makes the static n = 29, so t = 47. After the block, n in main means the global one, 18. The output is 47 + 18 = 65."
+  },
+  {
+   "topic": "strings-basics",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[20] = \"stack\";\n    char *p = s + 2;\n    p[1] = '\\0';\n    strcat(s, \"queue\");\n    printf(\"%d\", (int)strlen(s) * 10 + (p[2] - 'a') + (int)sizeof(s));\n    return 0;\n}",
+   "answer": [
+    120,
+    120
+   ],
+   "solution": "p points to s[2], the letter a. p[1] is s[3], so the string is cut to \"sta\". strcat then writes from s[3] on, which gives \"staqueue\" with 8 characters. p[2] is s[4], which is now u, and u − a = 20. sizeof(s) is the size of the whole array, 20, and does not depend on the text. The total is 80 + 20 + 20 = 120."
+  },
+  {
+   "topic": "loops",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nint main(void) {\n    int s = 0;\n    for (int i = 1; i <= 6; i++) {\n        for (int j = i; j > 0; j -= 2) {\n            if ((i + j) % 3 == 0) continue;\n            if (i * j > 20) break;\n            s += j;\n        }\n    }\n    printf(\"%d\", s);\n    return 0;\n}",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "continue skips to j −= 2, while break leaves only the inner loop. i = 1: j = 1 is added, s = 1. i = 2: j = 2 is added, s = 3. i = 3: j = 3 is skipped (sum 6), j = 1 is added, s = 4. i = 4: j = 4 is added (product 16), s = 8, and j = 2 is skipped (sum 6). i = 5: j = 5 has product 25, so break. i = 6: j = 6 is skipped (sum 12), then j = 4 has product 24, so break. The program prints 8."
+  },
+  {
+   "topic": "parameter-passing",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nstruct S { int v[3]; int *p; };\n\nvoid f(struct S s) {\n    s.v[0] = 10;\n    s.p[1] += 5;\n    s.p = s.v;\n    s.p[2] = 50;\n}\n\nint main(void) {\n    struct S s = {{1, 2, 3}, NULL};\n    s.p = s.v;\n    f(s);\n    f(s);\n    printf(\"%d\", s.v[0] * s.v[1] + s.p[2]);\n    return 0;\n}",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "A struct is passed by value, so f gets a copy of the array v and a copy of the pointer p. s.v[0] = 10 changes only the copy. The copied pointer still points to main's array, so s.p[1] += 5 changes main's v[1]. After s.p = s.v the pointer refers to the copy, so writing 50 does not reach main. After two calls main has v = {1, 12, 3}, and its own p still points to its own v. The output is 1 × 12 + 3 = 15."
+  },
+  {
+   "topic": "bit-manipulation",
+   "type": "number",
+   "q": "What number does this C program print?\n\n#include <stdio.h>\nint main(void) {\n    unsigned x = 44;\n    int c = 0;\n    while (x) {\n        unsigned low = x & -x;\n        c = 3 * c + (int)(low % 5);\n        x &= x - 1;\n    }\n    printf(\"%d\", c);\n    return 0;\n}",
+   "answer": [
+    47,
+    47
+   ],
+   "solution": "x & −x keeps only the lowest 1 bit, and x & (x − 1) removes that bit. 44 is 101100 in binary, so low is 4, then 8, then 32. First pass: c = 0 + 4 = 4. Second pass: 8 % 5 = 3, so c = 12 + 3 = 15. Third pass: 32 % 5 = 2, so c = 45 + 2 = 47. Then x is 0 and the loop ends."
+  },
+  {
+   "topic": "stack-and-heap",
+   "type": "number",
+   "q": "Assume every malloc succeeds. What number does this C program print?\n\n#include <stdio.h>\n#include <stdlib.h>\nstruct node { int val; struct node *next; };\n\nint main(void) {\n    struct node *head = NULL;\n    for (int i = 1; i <= 6; i++) {\n        struct node *t = malloc(sizeof *t);\n        t->val = i;\n        t->next = head;\n        head = t;\n    }\n    for (struct node *p = head; p && p->next; p = p->next) {\n        struct node *t = p->next;\n        p->val += t->val;\n        p->next = t->next;\n        free(t);\n    }\n    int s = 0;\n    for (struct node *p = head; p; p = p->next)\n        s = s * 2 + p->val;\n    printf(\"%d\", s);\n    return 0;\n}",
+   "answer": [
+    61,
+    61
+   ],
+   "solution": "Each new node goes to the front, so the list is 6, 5, 4, 3, 2, 1. The second loop adds the next node's value to the current one, removes that next node, and moves on. This joins the pairs 6 + 5 = 11, 4 + 3 = 7 and 2 + 1 = 3. The final loop computes 0 × 2 + 11 = 11, then 11 × 2 + 7 = 29, then 29 × 2 + 3 = 61. t->next is read before free(t), so no freed memory is used."
+  },
+  {
+   "topic": "operators-expressions",
+   "type": "number",
+   "q": "What number does this C program print? The answer may be negative.\n\n#include <stdio.h>\nint main(void) {\n    int a = 7, b = -3;\n    int r = a / b * 10 + a % b - (a > 5 > 1) + (a & 6 == 6);\n    printf(\"%d\", r);\n    return 0;\n}",
+   "answer": [
+    -18,
+    -18
+   ],
+   "solution": "Integer division in C cuts toward zero, so 7 / −3 = −2, and 7 % −3 = 7 − (−2)(−3) = 1. a > 5 > 1 is grouped as (a > 5) > 1, which is 1 > 1, or 0. == binds more tightly than &, so a & 6 == 6 means a & (6 == 6), which is 7 & 1 = 1. The result is −2 × 10 + 1 − 0 + 1 = −18."
+  },
+  {
+   "topic": "pointers",
+   "type": "many",
+   "q": "int a[3][4] = {{4, 9, 1, 7}, {3, 8, 6, 2}, {5, 0, 11, 10}};\n\nWhich expressions have the value of a[1][2]?",
+   "options": [
+    "*(*(a + 1) + 2)",
+    "**(a + 1) + 2",
+    "*(a[1] + 2)",
+    "(*(a + 1))[2]"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "a[1][2] is 6. By definition x[i] means *(x + i). So a[1] is *(a + 1), and a[1][2] is *(*(a + 1) + 2). Writing only one of the two steps with brackets gives *(a[1] + 2) and (*(a + 1))[2], so these three are the same. **(a + 1) + 2 is different: it reads a[1][0] = 3 first and then adds 2 to the value, which gives 5."
+  },
+  {
+   "topic": "modules-and-scope",
+   "type": "many",
+   "q": "This code is in one C file. main first calls f(3).\n\nint total;\n\nvoid f(int n) {\n    static int depth;\n    int here = ++depth;\n    if (n > 0) f(n - 1);\n    total += here * depth;\n    depth--;\n}\n\nWhich statements are true?",
+   "options": [
+    "After f(3), total is 30.",
+    "A second call f(3) adds 30 to total again.",
+    "During the deepest call, four separate variables named depth exist.",
+    "During the deepest call, four separate variables named here exist."
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "total and depth have static storage, so both start at 0. The four active calls get here = 1, 2, 3, 4. When the deepest call adds, depth is 4: 4 × 4 = 16. It then lowers depth to 3, so the next call adds 3 × 3 = 9, then 4, then 1. The total is 30. depth is back at 0 afterward, so a second call adds 30 again. here is an automatic variable, so each of the four frames has its own copy. depth is static, so there is only one, and the third statement is false."
+  },
+  {
+   "topic": "recursion",
+   "type": "many",
+   "q": "Assume the stack is unlimited. Which calls end and return a value?\n\nint f(int n) {\n    if (n == 0) return 0;\n    if (n % 2 == 0) return f(n / 2);\n    return f(n - 3);\n}",
+   "options": [
+    "f(10)",
+    "f(15)",
+    "f(14)",
+    "f(18)"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Halving an even number and subtracting 3 both keep the answer to the question 'is n divisible by 3?' unchanged. Only 0 stops the recursion, and 0 is divisible by 3. So a number that is not divisible by 3 can never reach it. f(15) goes 15, 12, 6, 3, 0. f(18) goes 18, 9, 6, 3, 0. f(10) goes 10, 5, 2, 1, −2, −1, −4, −2 and then repeats. f(14) goes 14, 7, 4, 2, 1 and falls into the same cycle."
+  },
+  {
+   "topic": "c-memory-layout",
+   "type": "many",
+   "q": "Each line is the body of a separate C function. Which ones have behavior that is fully defined by the C language?",
+   "options": [
+    "int a[5]; int *p = a + 5; *p = 0;",
+    "char s[] = \"cat\"; s[0] = 'b';",
+    "char *s = \"cat\"; s[0] = 'b';",
+    "int a[5]; int *p = a + 5; int n = (int)(p - a);"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "char s[] = \"cat\" makes a new array and copies the letters into it, so it may be changed. A pointer to one place past the end of an array may be formed, compared and subtracted, so p − a is 5. It may not be dereferenced, because no element is there, so the first line is undefined. char *s = \"cat\" points at the string literal itself, and changing a string literal is undefined, even if the program seems to run."
+  },
+  {
+   "topic": "recursion",
+   "type": "many",
+   "q": "The four bodies below belong to int s(int *a, int n). Which ones return a[0] + ... + a[n-1] for every array and every n ≥ 1? Ignore overflow.",
+   "options": [
+    "if (n == 1) return *a;\nreturn s(a, n/2) + s(a + n/2, n/2);",
+    "if (n == 0) return 0;\nreturn a[n-1] + s(a, n-1);",
+    "if (n == 1) return *a;\nreturn *a + s(a + 1, n-1);",
+    "if (n == 1) return *a;\nreturn s(a, n/2) + s(a + n/2, n - n/2);"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "The second body adds the last element to the sum of the first n − 1. The third adds the first element to the sum of the rest. The fourth splits into n/2 and n − n/2 elements, which always make n together, and both parts are at least 1 when n ≥ 2. The first body uses n/2 twice. For odd n, integer division loses one element: with n = 3 it adds a[0] and a[1] and never reads a[2]."
+  },
+  {
+   "topic": "data-types",
+   "type": "many",
+   "q": "Assume 8-bit char and 32-bit int. Which C expressions have the value 1?",
+   "options": [
+    "-1 < 1u",
+    "(unsigned char)255 + 1 > 255",
+    "(signed char)-1 < (unsigned char)1",
+    "5 / 2 * 2.0 == 5.0"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Types smaller than int are promoted to int before arithmetic. So the second expression is 256 > 255, with no wraparound, and the third is −1 < 1 on ints. Both are 1. In the first expression an int meets an unsigned int, so −1 is converted to unsigned and becomes 4294967295, which is not less than 1. In the last one, 5 / 2 is integer division and gives 2, and 2 × 2.0 = 4.0 is not 5.0."
+  },
+  {
+   "topic": "recursion",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\nvoid p(const char *s) {\n    if (*s == '\\0') return;\n    if (s[1] != '\\0') p(s + 2);\n    putchar(*s);\n}\n\nint main(void) {\n    p(\"POINTER\");\n    return 0;\n}",
+   "options": [
+    "PITR",
+    "RETNIOP",
+    "TIP",
+    "RTIP"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Each call moves two characters ahead and prints only after the inner call returns. The calls start at P, I, T and R. At R the next character is the end mark, so there is no further call and R is printed first. Then T, I and P are printed as the calls return: RTIP. PITR would need printing before the recursive call. RETNIOP would need steps of one character. TIP forgets that the last call still prints its own letter."
+  },
+  {
+   "topic": "parameter-passing",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\nvoid sw(int **x, int **y) {\n    int *t = *x; *x = *y; *y = t;\n}\n\nvoid s2(int *x, int *y) {\n    int *t = x; x = y; y = t;\n    *x += 1;\n}\n\nint main(void) {\n    int a = 1, b = 2;\n    int *p = &a, *q = &b;\n    sw(&p, &q);\n    s2(p, q);\n    *p *= 5;\n    printf(\"%d %d %d %d\", a, b, *p, *q);\n    return 0;\n}",
+   "options": [
+    "10 2 10 2",
+    "2 10 10 2",
+    "1 15 15 1",
+    "5 3 5 3"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "sw receives the addresses of p and q, so it really exchanges them: p points to b and q to a. s2 receives copies of the pointers. Its exchange is local, so inside it x points to a, and *x += 1 makes a = 2. Back in main p still points to b, so *p *= 5 makes b = 10. The output is a = 2, b = 10, *p = 10, *q = 2. 5 3 5 3 assumes sw changed nothing that main can see, 1 15 15 1 misses the exchange inside s2, and 10 2 10 2 makes both errors."
+  },
+  {
+   "topic": "strings-basics",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\nint main(void) {\n    const char *w[] = {\"red\", \"green\", \"blue\", \"pink\"};\n    const char **p = w + 1;\n    printf(\"%c\", *(*p + 2));\n    ++p;\n    printf(\"%c\", *++*p);\n    printf(\"%s\", w[2] + 1);\n    printf(\"%c\", p[1][3]);\n    return 0;\n}",
+   "options": [
+    "elluek",
+    "erluek",
+    "eluek",
+    "ebuek"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "p starts at w[1], so *(*p + 2) is the third letter of green: e. ++p moves to w[2]. In *++*p the pointer stored in w[2] is itself moved one letter ahead, to \"lue\", and its first letter l is printed. w[2] has really changed, so w[2] + 1 is \"ue\". p[1] is w[3], and its fourth letter is k. Together: e, l, ue, k gives eluek. elluek forgets that w[2] was changed. The other two read the wrong letter in the second printf."
+  },
+  {
+   "topic": "algorithms-pseudocode",
+   "type": "one",
+   "q": "The array a has n ≥ 1 elements. What does f return?\n\nint f(const int *a, int n) {\n    int i = 0, j = n - 1;\n    while (i < j) {\n        if (a[i] < a[j]) i++;\n        else j--;\n    }\n    return i;\n}",
+   "options": [
+    "The index of the first largest element",
+    "The index of the last largest element",
+    "The index of the first smallest element",
+    "The index of the middle element"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Each pass drops the end that cannot be the answer. If a[i] < a[j], position i is not a largest element, so i moves on. Otherwise a[j] is not greater than a[i], so j can be dropped. Once i stands on the first largest element, a[i] < a[j] is never true again, so i stays there and j comes down to it. j can never pass that element before i reaches it, because then a[i] < a[j] holds and i moves. Example: for 2, 7, 7, 1 the result is 1. The last largest index would be 2, the first smallest 3, and the middle depends only on n."
+  },
+  {
+   "topic": "operators-expressions",
+   "type": "one",
+   "q": "What does this C program print?\n\n#include <stdio.h>\n#define SQ(x) x * x\n#define ADD(x, y) (x) + (y)\n\nint main(void) {\n    printf(\"%d\", SQ(2 + 3) * ADD(1, 2));\n    return 0;\n}",
+   "options": [
+    "75",
+    "27",
+    "13",
+    "33"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "A macro is replaced as text, before any calculation. SQ(2 + 3) becomes 2 + 3 * 2 + 3, and ADD(1, 2) becomes (1) + (2). The whole expression is 2 + 3 * 2 + 3 * (1) + (2). Multiplication comes first: 2 + 6 + 3 + 2 = 13. The value 75 is what real functions would give. 27 treats SQ as a function and only ADD as text: 25 × 1 + 2. 33 does the opposite: 11 × 3. To be safe, parenthesize each parameter and the whole macro body."
+  },
+  {
+   "topic": "c-memory-layout",
+   "type": "one",
+   "q": "Pointers take 8 bytes. What does this C program print?\n\n#include <stdio.h>\n#include <string.h>\nsize_t f(char t[6]) { return sizeof t; }\n\nint main(void) {\n    char s[] = \"hello\";\n    char *p = s;\n    printf(\"%zu %zu %zu %zu\", sizeof s, sizeof p, f(s), strlen(p + 2));\n    return 0;\n}",
+   "options": [
+    "5 8 6 3",
+    "6 8 8 3",
+    "6 6 6 4",
+    "6 8 6 3"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "s is an array of 6 chars: five letters and the end mark, so sizeof s is 6. p is a pointer, so its size is 8. A parameter written char t[6] is really a pointer char *t, so sizeof t is also 8. strlen(p + 2) counts l, l, o and stops at the end mark: 3. The options with 6 in third place treat the parameter as a real array. 5 forgets the end mark, and 6 in second place takes p for the array it points to."
   }
  ],
  "links": {
@@ -2836,5 +3408,67 @@
     "url": "https://docs.python.org/3/howto/regex.html"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Two's complement range",
+   "text": "n bits hold −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For unsigned numbers the range is 0 to 2ⁿ − 1. There is one more negative value than positive ones, so −(−2ⁿ⁻¹) does not fit. In C, signed overflow is undefined, but unsigned results wrap modulo 2ⁿ."
+  },
+  {
+   "title": "Array indexing in C",
+   "text": "a[i] = *(a + i), and the address is base + i × sizeof(element). It applies to every pointer and array. The trap: a + 1 moves by one element, not by one byte."
+  },
+  {
+   "title": "Row-major address",
+   "text": "For int m[R][C], address of m[i][j] = base + (i × C + j) × size. C is the number of columns. The number of rows R is not used, which is why a function parameter needs the column count but not the row count."
+  },
+  {
+   "title": "Pointer difference",
+   "text": "p − q = (address of p − address of q) / sizeof(element), for two pointers into the same array. The result is a number of elements. Subtracting pointers into different arrays is undefined."
+  },
+  {
+   "title": "Reading ++ with *",
+   "text": "*p++ means *(p++): use the value, then move the pointer. (*p)++ changes the value. *++p moves first and then reads. ++*p adds 1 to the value first. The result of a postfix ++ is the old value."
+  },
+  {
+   "title": "Division and remainder in C",
+   "text": "a = (a / b) × b + a % b, for b ≠ 0. Integer division cuts toward zero, so the remainder has the sign of a: −7 / 2 = −3 and −7 % 2 = −1. Do not test for odd numbers with a % 2 == 1."
+  },
+  {
+   "title": "Precedence traps",
+   "text": "From strong to weak: postfix, unary, * / %, + −, shifts, < >, == !=, &, ^, |, &&, ||, ?:, =. The bit operators & ^ | are weaker than ==, so x & 1 == 0 means x & (1 == 0)."
+  },
+  {
+   "title": "Short-circuit rule",
+   "text": "a && b does not evaluate b if a is 0. a || b does not evaluate b if a is not 0. Side effects in b, such as i++, then do not happen. The result is always 0 or 1."
+  },
+  {
+   "title": "Static versus automatic variables",
+   "text": "A static local is set up once, starts at 0 by default, and is shared by all calls, also recursive ones. An automatic local is new in each call and has no defined value until you set it."
+  },
+  {
+   "title": "Arrays as parameters",
+   "text": "A parameter written int a[10] is really int *a. Inside the function, sizeof a is the size of a pointer. Changes to a[i] reach the caller, but assigning to a does not."
+  },
+  {
+   "title": "Pass by value",
+   "text": "C copies every argument. To change a caller's variable x, pass &x and write *p. To change a caller's pointer, pass a pointer to that pointer. Structs are copied with the arrays inside them."
+  },
+  {
+   "title": "Calls in a two-branch recursion",
+   "text": "For f(n) = f(n − 1) + f(n − 2) with base cases n = 0 and n = 1, the number of calls is C(n) = 1 + C(n − 1) + C(n − 2) = 2F(n + 1) − 1, where F(1) = F(2) = 1. The depth of the stack is only n for n ≥ 1."
+  },
+  {
+   "title": "String size and length",
+   "text": "char s[] = \"abc\" has sizeof 4 and strlen 3, because of the end mark '\\0'. For char *p, sizeof p is the pointer size. A string literal may not be changed, while an array copy may."
+  },
+  {
+   "title": "Low-bit tricks",
+   "text": "For unsigned x: x & (x − 1) clears the lowest 1 bit, and x & −x keeps only that bit. x is a power of 2 exactly when x ≠ 0 and x & (x − 1) = 0. Do not forget the check for 0."
+  },
+  {
+   "title": "Struct size with alignment",
+   "text": "Each member starts at a multiple of its own alignment, and the total size is rounded up to a multiple of the largest alignment. So {char, int, char} usually takes 12 bytes and {int, char, char} takes 8."
+  }
+ ]
 }

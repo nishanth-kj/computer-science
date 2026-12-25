@@ -54,6 +54,33 @@
      "a": "Remove unreachable states, then repeatedly split groups of states that behave differently. The remaining groups become the states.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Build a DFA for the strings over {a, b} that end in ab."
+    },
+    {
+     "type": "p",
+     "text": "Let the state be the useful end of the input so far. State 0: nothing. State 1: ends in a. State 2: ends in ab, accepting."
+    },
+    {
+     "type": "p",
+     "text": "Moves: 0 on a → 1, 0 on b → 0. 1 on a → 1, 1 on b → 2. 2 on a → 1, 2 on b → 0."
+    },
+    {
+     "type": "p",
+     "text": "Run aabab: 0 → 1 → 1 → 2 → 1 → 2. State 2 accepts. Run abb: 0 → 1 → 2 → 0, rejected."
+    },
+    {
+     "type": "p",
+     "text": "Note the move 1 on a → 1. After aa the last a can still start ab, so the machine must not fall back to state 0."
+    }
    ]
   },
   {
@@ -105,6 +132,29 @@
      "q": "Which subsets are accepting in the constructed DFA?",
      "a": "Every subset that contains at least one accepting NFA state.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "An NFA for strings that end in ab: q0 loops on a and b, q0 goes to q1 on a, and q1 goes to q2 on b. q2 accepts."
+    },
+    {
+     "type": "p",
+     "text": "Run abab by keeping the set of all possible states. Start: {q0}. Read a: {q0, q1}. Read b: q0 stays, and q1 goes to q2: {q0, q2}. Read a: q0 gives q0 and q1, and q2 has no move and dies: {q0, q1}. Read b: {q0, q2}. The set contains q2, so accept."
+    },
+    {
+     "type": "p",
+     "text": "The path that guessed too early ended after ab, but another path succeeded. One successful path is enough."
+    },
+    {
+     "type": "p",
+     "text": "Only 3 different sets appeared: {q0}, {q0, q1}, {q0, q2}. They are the states of the equivalent DFA, far fewer than the limit 2³ = 8."
     }
    ]
   },
@@ -161,6 +211,29 @@
      "a": "No. The first includes ab, and the second does not.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Turn this DFA into a regular expression. State P is the start and accepts. P goes to P on b and to Q on a. Q goes to Q on b and to P on a."
+    },
+    {
+     "type": "p",
+     "text": "Let each state stand for the strings accepted from it. P = bP + aQ + ε. Q = bQ + aP."
+    },
+    {
+     "type": "p",
+     "text": "Arden's rule says: X = rX + s has the solution X = r*s if r does not contain ε. For Q: Q = b*aP. Put this into P: P = bP + ab*aP + ε = (b + ab*a)P + ε. So P = (b + ab*a)*."
+    },
+    {
+     "type": "p",
+     "text": "Test it: abba is a·bb·a, one round, accepted. ab has one a, so it is rejected."
+    }
    ]
   },
   {
@@ -216,6 +289,29 @@
      "a": "Look for a cycle that is reachable from the start and can reach an accepting state.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "L₁ is the set of strings with an even number of a's. L₂ is the set of strings that end in b. Build a DFA for L₁ ∩ L₂."
+    },
+    {
+     "type": "p",
+     "text": "L₁ needs 2 states: E (even) and O (odd). L₂ needs 2 states: N (does not end in b) and B (ends in b). A product state is a pair. Start at (E, N), and accept only in (E, B)."
+    },
+    {
+     "type": "p",
+     "text": "Run aab: (E, N) → a → (O, N) → a → (E, N) → b → (E, B). Accept. Run ab: (O, N), then (O, B)."
+    },
+    {
+     "type": "p",
+     "text": "For the union, use the same 4 states and accept in (E, N), (E, B) and (O, B). One product handles every Boolean combination, and only the accepting set changes."
+    }
    ]
   },
   {
@@ -268,6 +364,29 @@
      "q": "How else can you prove a language non-regular?",
      "a": "With Myhill–Nerode, by exhibiting infinitely many strings that suffixes can tell apart.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Show that L = {aᵏ : k is a square number} is not regular."
+    },
+    {
+     "type": "p",
+     "text": "Suppose it is, with pumping length p. Choose w = a^(p²), which is in L and is long enough. Any split w = xyz with |xy| ≤ p and |y| ≥ 1 has y = aᵐ with 1 ≤ m ≤ p."
+    },
+    {
+     "type": "p",
+     "text": "Pump once: xy²z has length p² + m. This lies strictly between two neighboring squares: p² < p² + m ≤ p² + p < p² + 2p + 1 = (p + 1)². So it is not a square, and xy²z is not in L. This contradicts the lemma."
+    },
+    {
+     "type": "p",
+     "text": "The argument covers every possible m. Showing it for one chosen split would prove nothing."
     }
    ]
   },
@@ -322,6 +441,29 @@
      "q": "Can you always decide whether a grammar is ambiguous?",
      "a": "No. Ambiguity of context-free grammars is undecidable.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Remove the useless rules from S → AB | a, A → aA | ε, B → bB, C → c."
+    },
+    {
+     "type": "p",
+     "text": "First ask which variables can produce a terminal string. S can (a), A can (ε), C can (c). Remove B and every rule with B: S → a, A → aA | ε, C → c."
+    },
+    {
+     "type": "p",
+     "text": "Then ask which variables can be reached from S. S → a uses no variable, so A and C cannot be reached. Remove them. The grammar is just S → a, and the language is {a}."
+    },
+    {
+     "type": "p",
+     "text": "The order matters. Checking reachability first keeps A and B, because S → AB mentions both, and removes only C. Then removing B leaves A behind, which is now useless."
     }
    ]
   },
@@ -378,6 +520,29 @@
      "a": "A Turing machine: the stacks represent the tape to the left and right of the head.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Recognize the strings w c wᴿ over {a, b}, where wᴿ is w read backward and c marks the middle."
+    },
+    {
+     "type": "p",
+     "text": "In state 1 push each letter. On c go to state 2. In state 2 pop one letter for each letter read, and they must be equal. Accept if only the bottom sign Z is left at the end."
+    },
+    {
+     "type": "p",
+     "text": "Run abcba: push a, push b (stack from the top: b a Z). Read c. Read b: the top is b, pop. Read a: the top is a, pop. The stack is Z, so accept. Run abcab: after c read a, but the top is b, so reject."
+    },
+    {
+     "type": "p",
+     "text": "This PDA is deterministic. Without the middle mark, the machine must guess where the middle is, and no deterministic PDA can do it."
+    }
    ]
   },
   {
@@ -432,6 +597,29 @@
      "q": "How do you test a grammar for emptiness?",
      "a": "Mark the variables that can derive a terminal string, and check whether the start symbol is marked.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Show that L = {aⁿbⁿcⁿ : n ≥ 0} is not context-free with the pumping lemma for context-free languages."
+    },
+    {
+     "type": "p",
+     "text": "Suppose p is the pumping length, and take w = aᵖbᵖcᵖ. The lemma gives w = uvxyz with |vxy| ≤ p and |vy| ≥ 1, and uvⁱxyⁱz stays in L."
+    },
+    {
+     "type": "p",
+     "text": "The piece vxy has at most p letters. To hold both a's and c's, it would have to span all p b's and at least 2 more letters. So it misses a's or c's completely."
+    },
+    {
+     "type": "p",
+     "text": "Take i = 2. At least one kind of letter grows, and the kind that is missing stays at p. The three numbers are no longer equal, so the string is not in L. This is a contradiction."
     }
    ]
   },
@@ -488,6 +676,29 @@
      "a": "Yes. Run both machines one after the other and accept if both accept.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Decide whether a string of 1s has even length. The states are E (start) and O."
+    },
+    {
+     "type": "p",
+     "text": "Rules: E on 1: write a blank, move right, go to O. O on 1: write a blank, move right, go to E. E on a blank: accept. O on a blank: reject."
+    },
+    {
+     "type": "p",
+     "text": "Run 1111. The configurations are E1111, O111, E11, O1, E and then a blank under the head: accept after 5 steps. Run 111: E, O, E, O, blank: reject."
+    },
+    {
+     "type": "p",
+     "text": "This machine only moves right and never uses what it writes, so it does no more than a DFA could. The power comes from moving back and reading marks."
+    }
    ]
   },
   {
@@ -543,6 +754,29 @@
      "a": "Yes. Simulate it for 1000 steps and see.",
      "level": "advanced"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Show that the question 'does program Q ever print hello?' is undecidable, by a reduction from the halting problem."
+    },
+    {
+     "type": "p",
+     "text": "Take any program P with input x. Build a new program Q: run P on x with all its output hidden, then print hello."
+    },
+    {
+     "type": "p",
+     "text": "If P halts on x, Q reaches its last line and prints hello. If P runs forever, Q never prints it. So a checker for hello would answer the halting problem: build Q and ask about it. No program can solve the halting problem, so the checker cannot exist."
+    },
+    {
+     "type": "p",
+     "text": "Compare a question with a limit: 'does Q print hello within 1,000 steps?' Just run Q for 1,000 steps and look. That is decidable."
+    }
    ]
   },
   {
@@ -596,6 +830,37 @@
      "q": "What does each level add?",
      "a": "Memory: finite, then a stack, then a bounded tape, then an unbounded tape.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Place four languages in the hierarchy."
+    },
+    {
+     "type": "p",
+     "text": "1. {aⁿbᵐ : n + m is even}. Only a parity and the order must be remembered, so it is regular: type 3."
+    },
+    {
+     "type": "p",
+     "text": "2. {aⁿb²ⁿ}. An unlimited count is needed, so it is not regular. S → aSbb | ε generates it: type 2."
+    },
+    {
+     "type": "p",
+     "text": "3. {ww}, a word written twice. A stack returns letters in the wrong order, so it is not context-free. A machine that uses only the tape cells of its input can compare the halves: type 1."
+    },
+    {
+     "type": "p",
+     "text": "4. {⟨M, x⟩ : M accepts x}. Simulation recognizes it, but no machine can always say no: type 0 and not decidable."
+    },
+    {
+     "type": "p",
+     "text": "To place a language, ask what must be remembered and in which order it is needed."
     }
    ]
   },
@@ -2023,6 +2288,313 @@
     1024
    ],
    "solution": "n qubits need 2^n amplitudes: 2^10 = 1,024."
+  },
+  {
+   "topic": "finite-automata",
+   "type": "number",
+   "q": "L is the set of all strings over {0, 1} that contain 101 as a substring and have even length. How many states does the minimal complete DFA for L have?",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "To find 101, a DFA needs 4 states of progress: nothing useful, 1 seen, 10 seen, and 101 found. The last one is never left. Even length needs 2 states. The product has 4 × 2 = 8 states, and all can be reached. No two of them can be merged. Two states with different parity are told apart by a string that finishes the pattern in both and leaves only one with even length. Two states with the same parity but different progress are told apart by the shortest string that completes the pattern from the one that is further along, with one extra symbol if the parity needs it. So the minimal DFA has 8 states."
+  },
+  {
+   "topic": "nfa",
+   "type": "number",
+   "q": "An NFA over {a, b} has the states q0 (start), q1 and q2 (accepting). Its moves are:\n\nq0 on a: {q0, q1}    q0 on b: {q0}\nq1 on a: {q2}        q1 on b: {q2}\nq2 on a: none        q2 on b: {q1}\n\nThe subset construction makes a DFA. How many states of that DFA can be reached from its start state?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Start with {q0}. On a it goes to {q0, q1}, on b it stays in {q0}. {q0, q1} on a goes to {q0, q1, q2}, and on b to {q0, q2}. {q0, q1, q2} on a gives {q0, q1, q2}, and on b gives {q0, q2, q1}, the same set. {q0, q2} on a gives {q0, q1}, and on b gives {q0, q1}. No new sets appear, so there are 4 reachable states: {q0}, {q0, q1}, {q0, q2} and {q0, q1, q2}. The limit of 2³ = 8 is only an upper bound. The empty set is not reached, because q0 has a move to itself on both symbols."
+  },
+  {
+   "topic": "regular-expressions",
+   "type": "number",
+   "q": "How many strings of length 8 over {a, b} are described by the regular expression (a + ba)*(b + ε)? Here + means union.",
+   "answer": [
+    55,
+    55
+   ],
+   "solution": "In (a + ba)* every b is followed by an a. The part (b + ε) allows one more b at the very end. So the expression describes exactly the strings without bb. Let N(n) be the number of such strings of length n. A string that ends in a has any valid string of length n − 1 before it. A string that ends in b must end in ab, with any valid string of length n − 2 before it. So N(n) = N(n − 1) + N(n − 2), with N(0) = 1 and N(1) = 2. The values are 1, 2, 3, 5, 8, 13, 21, 34, 55, so N(8) = 55."
+  },
+  {
+   "topic": "finite-automata",
+   "type": "number",
+   "q": "A complete DFA over {a, b} has exactly two states, p and q, and p is the start state. Each of the four moves can go to either state, and any set of states can be accepting. How many of these DFAs accept no string at all?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "There are 2⁴ = 16 ways to choose the moves and 4 ways to choose the accepting set, so 64 DFAs in total. If p is accepting, the empty string is accepted, so p must not accept. If no state is accepting, the language is empty for all 16 choices of moves. If only q is accepting, the language is empty exactly when q cannot be reached. Then both moves from p must stay in p, which fixes 2 moves. The 2 moves from q are free: 4 DFAs. The total is 16 + 4 = 20."
+  },
+  {
+   "topic": "regular-language-properties",
+   "type": "number",
+   "q": "L = {aⁿbᵐ : n, m ≥ 0 and n + m is even}. Two strings x and y are equivalent if, for every string z, xz and yz are both in L or both outside L. How many equivalence classes are there over the alphabet {a, b}?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "By the Myhill–Nerode theorem the classes match the states of the minimal DFA. While only a's have been read, either symbol may still follow, and only the parity of the length matters: 2 classes. After the first b, no a may follow, and the parity still matters: 2 more classes. Once an a follows a b, the string can never be repaired: 1 dead class. The class 'only a's, even' differs from 'a b was read, even', because adding aa keeps the first one in L but not the second. The total is 2 + 2 + 1 = 5."
+  },
+  {
+   "topic": "context-free-grammars",
+   "type": "number",
+   "q": "The grammar S → S S | a S | a is ambiguous. How many different parse trees does it have for the string aaaa?",
+   "answer": [
+    22,
+    22
+   ],
+   "solution": "Let t(n) be the number of parse trees for a string of n a's. The first step is either S → a S, which leaves n − 1 a's, or S → S S, which splits the string into lengths i and n − i. So t(1) = 1 and t(n) = t(n − 1) + Σ t(i) × t(n − i) for i = 1 to n − 1. t(2) = 1 + 1 = 2. t(3) = 2 + (1 × 2 + 2 × 1) = 6. t(4) = 6 + (1 × 6 + 2 × 2 + 6 × 1) = 6 + 16 = 22."
+  },
+  {
+   "topic": "context-free-grammars",
+   "type": "number",
+   "q": "How many different strings of length exactly 8 does the grammar S → a S b | b S a | S S | ε generate?",
+   "answer": [
+    70,
+    70
+   ],
+   "solution": "Every rule adds one a together with one b, so every generated string has equally many a's and b's. The reverse also holds. Take a nonempty string with equal numbers and look at the running value (a's − b's). If it returns to 0 before the end, the string splits into two shorter ones, and S → S S applies. If not, the first and last symbols are different, and S → a S b or S → b S a applies to the shorter middle part. So the grammar generates exactly the strings with equal numbers. For length 8 choose 4 of 8 places for the a's: 8! / (4! × 4!) = 70. Ambiguity does not matter, because strings are counted and not trees."
+  },
+  {
+   "topic": "pushdown-automata",
+   "type": "number",
+   "q": "A nondeterministic PDA first reads a's and then b's. For each a it pushes either one X or two X's, as it likes. For each b it pops one X. It accepts when the input is used up and no X is left. How many strings of length at most 12 does it accept? Count the empty string.",
+   "answer": [
+    19,
+    19
+   ],
+   "solution": "With i a's the stack can hold any number of X's from i to 2i. So the language is {aⁱbʲ : i ≤ j ≤ 2i}. Count the strings with i + j ≤ 12. i = 0: 1 string, the empty one. i = 1: j = 1 to 2, 2 strings. i = 2: j = 2 to 4, 3 strings. i = 3: j = 3 to 6, 4 strings. i = 4: j = 4 to 8, 5 strings. i = 5: j = 5 to 7 because of the length limit, 3 strings. i = 6: j = 6 only, 1 string. The total is 1 + 2 + 3 + 4 + 5 + 3 + 1 = 19."
+  },
+  {
+   "topic": "turing-machines",
+   "type": "number",
+   "q": "A Turing machine adds 1 to a binary number. Its rules are:\n\nState R: on 0 or 1, leave the symbol and move right. On a blank, leave it, move left and go to state C.\nState C: on 1, write 0, move left and stay in C. On 0 or a blank, write 1, move left and halt.\n\nIt starts in state R on the leftmost digit of 10111. Each use of a rule is one step. How many steps does it take before it halts?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "In state R the machine passes over the 5 digits: 5 steps. On the blank after them it turns around: 1 step. In state C it changes the three 1s at the right end to 0: 3 steps. Then it finds the 0, writes 1 and halts: 1 step. The total is 5 + 1 + 3 + 1 = 10. The tape now holds 11000, which is 24 = 23 + 1. In general the time is n + 2 plus the number of 1s at the right end."
+  },
+  {
+   "topic": "dfa-minimization",
+   "type": "number",
+   "q": "A DFA over {a, b} has the start state P and the accepting states S, T and V. Its moves are:\n\nstate   on a   on b\nP       Q      R\nQ       S      R\nR       Q      T\nS       S      T\nT       Q      V\nU       S      P\nV       Q      V\n\nHow many states does the minimal complete DFA have?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "First remove states that cannot be reached. No move leads to U, so U goes. The rest are P, Q, R (not accepting) and S, T, V (accepting). Split by the next moves. On a, Q goes to an accepting state, but P and R do not. On b, R goes to an accepting state, but P does not. So P, Q and R are all different. On a, S goes to S (accepting), but T and V go to Q. So S is separate. T and V have the same moves: a leads to Q, and b leads to V. They are equivalent and merge. The classes are {P}, {Q}, {R}, {S} and {T, V}: 5 states."
+  },
+  {
+   "topic": "reductions",
+   "type": "number",
+   "q": "The usual reduction from 3SAT to Independent Set makes one vertex for each literal in each clause. It joins the three vertices of the same clause, and it joins every pair of vertices that stand for a variable and its negation. How many edges does the graph have for this formula?\n\n(x ∨ y ∨ z) ∧ (¬x ∨ y ∨ ¬z) ∧ (x ∨ ¬y ∨ z) ∧ (¬x ∨ ¬y ∨ ¬z)",
+   "answer": [
+    24,
+    24
+   ],
+   "solution": "There are 4 clauses with 3 literals each, so the graph has 12 vertices. Each clause is a triangle: 4 × 3 = 12 edges. Now count the conflict edges. x appears twice and ¬x twice, which gives 2 × 2 = 4 pairs. y appears twice and ¬y twice: 4 pairs. z appears twice and ¬z twice: 4 pairs. No clause holds a variable together with its negation, so no edge is counted twice. The total is 12 + 12 = 24. The formula can be satisfied exactly when the graph has an independent set of size 4, one vertex per clause."
+  },
+  {
+   "topic": "finite-automata",
+   "type": "number",
+   "q": "How many binary strings of length exactly 10 start with 1, end with 1 and have a value divisible by 3?",
+   "answer": [
+    86,
+    86
+   ],
+   "solution": "A string of length 10 that starts with 1 has a value from 512 to 1023. It ends with 1 exactly when the value is odd. So the values are odd multiples of 3, which are the numbers that leave remainder 3 when divided by 6. The smallest one from 512 on is 513 = 6 × 85 + 3. The largest one up to 1023 is 1023 = 6 × 170 + 3. The count is 170 − 85 + 1 = 86."
+  },
+  {
+   "topic": "regular-expressions",
+   "type": "many",
+   "q": "R and S are any regular expressions, and + means union. Which equalities are always true?",
+   "options": [
+    "(R + S)* = R* + S*",
+    "(RS)*R = R(SR)*",
+    "(R + S)* = (R*S*)*",
+    "(R*S)* = ε + (R + S)*S"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "(RS)*R and R(SR)* both describe R, RSR, RSRSR and so on: only the grouping changes. (R*S*)* can produce any mix of pieces from R and S, because each round may take one piece of either kind, so it equals (R + S)*. (R*S)* is either empty or a mix of pieces that ends with a piece of S, which is ε + (R + S)*S. The first equality is false. With R = a and S = b, the string ab is on the left side, but R* + S* has only strings of a's and strings of b's."
+  },
+  {
+   "topic": "regular-language-properties",
+   "type": "many",
+   "q": "Which of these languages are regular?",
+   "options": [
+    "{aⁱbʲ : i and j leave the same remainder when divided by 3}",
+    "{aⁱbʲ : i ≠ j}",
+    "{aᵏ : k = 2ⁱ for some i ≥ 0}",
+    "The strings over {a, b} with as many substrings ab as substrings ba"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "For the first language a DFA has to remember only the remainder of i and then of j, which is a finite amount. For the last one, the changes ab and ba must alternate, so their numbers are equal exactly when the string is empty or starts and ends with the same letter. A small DFA checks that. {aⁱbʲ : i ≠ j} is not regular: if it were, a*b* without it, which is {aⁿbⁿ}, would be regular too. {aᵏ : k is a power of 2} is not regular, because the lengths in a regular language over one letter must repeat with a fixed period from some point on, but the gaps between powers of 2 keep growing."
+  },
+  {
+   "topic": "context-free-properties",
+   "type": "many",
+   "q": "Which of these languages are context-free? All exponents are at least 0.",
+   "options": [
+    "{aⁿbᵐcⁿdᵐ}",
+    "{aⁱbʲcᵏ : j = i + k}",
+    "{aⁿbᵐcᵐdⁿ}",
+    "{aⁱbʲcᵏ : i ≤ j ≤ k}"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "A stack handles pairs that are nested or that follow one another. If j = i + k, the string is aⁱbⁱ followed by bᵏcᵏ, and S → XY with X → aXb | ε and Y → bYc | ε generates it. aⁿbᵐcᵐdⁿ is nested: the b's and c's match inside the a's and d's. aⁿbᵐcⁿdᵐ has crossing pairs. When the c's arrive, the b's lie on top of the a's, and the pumping lemma for context-free languages proves that no grammar exists. For i ≤ j ≤ k, take aᵖbᵖcᵖ. The pumped pieces cannot contain both a's and c's. If they contain an a, pumping up gives more a's than c's. If they contain no a, pumping down leaves too few b's or too few c's."
+  },
+  {
+   "topic": "undecidability",
+   "type": "many",
+   "q": "Which problems are decidable?",
+   "options": [
+    "Do two given context-free grammars generate a common string?",
+    "Do two given DFAs accept the same language?",
+    "Does a given Turing machine halt when started on a blank tape?",
+    "Does a given context-free grammar generate at least one string of length exactly 50?"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "For two DFAs, build the product automaton for the strings accepted by exactly one of them and test whether an accepting state can be reached. For the grammar, there are finitely many strings of length 50, and membership of each can be decided with the CYK algorithm. The common-string problem for two grammars is undecidable: the Post correspondence problem reduces to it, because one grammar can produce the upper row of matches and the other the lower row. Halting on a blank tape is undecidable too, because a machine can first write a fixed input on the tape and then simulate any other machine on it."
+  },
+  {
+   "topic": "pushdown-automata",
+   "type": "many",
+   "q": "A deterministic context-free language is accepted by a deterministic PDA with final states. Under which operations is this class closed?",
+   "options": [
+    "Union of two such languages",
+    "Complement",
+    "Intersection with a regular language",
+    "Intersection of two such languages"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "A deterministic PDA has at most one run on each input. After making sure that it always reads the whole input, accepting and rejecting can be exchanged, so the class is closed under complement. For intersection with a regular language, a DFA runs in the finite control next to the PDA. The other two fail. {aⁿbⁿcᵐ} and {aᵐbⁿcⁿ} are deterministic, but their intersection is {aⁿbⁿcⁿ}, which is not even context-free. If the class were closed under union, then De Morgan's law together with complement would give closure under intersection, which has just been ruled out."
+  },
+  {
+   "topic": "undecidability",
+   "type": "many",
+   "q": "⟨M⟩ is the description of a Turing machine M. Which sets are recursively enumerable, that is, recognized by some Turing machine?",
+   "options": [
+    "{⟨M⟩ : M accepts at least 10 different strings}",
+    "{⟨M⟩ : M accepts no string}",
+    "{⟨M⟩ : M halts on every input}",
+    "{⟨M⟩ : M visits some state twice on the empty input}"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "For the first set, run M on all strings in turns, one more step each time, and accept when 10 of them have been accepted. For the last set, simulate M on the empty input for as many steps as it has states. If it is still running, some state must have repeated, and otherwise the short run shows the answer. So this set is even decidable. The set of machines with an empty language is the complement of a recognizable set that is not decidable, so it cannot be recognizable. Halting on every input would need infinitely many checks, and it is known that neither this set nor its complement is recognizable."
+  },
+  {
+   "topic": "context-free-grammars",
+   "type": "one",
+   "q": "Which language does the grammar S → a S b | a S b b | ε generate?",
+   "options": [
+    "{aⁿb²ⁿ : n ≥ 0}",
+    "{aⁿbᵐ : m ≥ n ≥ 0}",
+    "{aⁿbᵐ : 0 ≤ n ≤ m ≤ 2n}",
+    "{aⁿbᵐ : 0 < n < m < 2n}"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Each use of a rule adds one a, and either one b or two b's. After n such steps there are n a's. If k of the steps used two b's, there are n + k b's, and k can be any number from 0 to n. So m takes every value from n to 2n. The first language would need two b's in every step. The second has no upper limit and contains b, but here every b needs an a. The last one leaves out ε, ab and abb, which the grammar can produce."
+  },
+  {
+   "topic": "regular-expressions",
+   "type": "one",
+   "q": "Someone claims that (b*ab*ab*)* describes all strings over {a, b} with an even number of a's. Which string shows that the claim is false?",
+   "options": [
+    "abab",
+    "bb",
+    "baab",
+    "aabb"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Each round of the star must read exactly two a's. Zero rounds give only the empty string. So a nonempty string without any a cannot be produced, although 0 is an even number. bb is such a string. The strings abab, baab and aabb each have two a's and are read in one round: a·b·a·b, b·a·a·b and a·a·bb. A correct expression is b*(ab*ab*)*, or (b + ab*a)*."
+  },
+  {
+   "topic": "pumping-lemma",
+   "type": "one",
+   "q": "Let L = {aⁿbⁿ : n ≥ 0}, a language that is not regular. Which of these languages is regular?",
+   "options": [
+    "L*, the strings made of pieces from L",
+    "The complement of L over {a, b}",
+    "L ∪ b*",
+    "L{a, b}*, a string from L followed by any string"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "n = 0 is allowed, so L contains ε. Then L{a, b}* contains every string, because ε can be followed by anything. It equals {a, b}*, which is regular. The complement of L is not regular, since regular languages are closed under complement and L would then be regular. L* ∩ a*b* = L, because a string of the form a*b* made of pieces aⁿbⁿ can have only one nonempty piece. So L* is not regular. If L ∪ b* were regular, removing the regular language bb* would leave L regular, because L contains no nonempty string of b's only."
+  },
+  {
+   "topic": "undecidability",
+   "type": "one",
+   "q": "A language A is recursively enumerable. A is also mapping reducible to its own complement. What follows?",
+   "options": [
+    "A is decidable",
+    "A is undecidable",
+    "The complement of A is not recursively enumerable",
+    "A is regular"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Suppose f reduces A to its complement: x is in A exactly when f(x) is not in A. The same f also reduces the complement of A to A: x is not in A exactly when f(x) is in A. A is recursively enumerable, and this property passes backward along a reduction, so the complement of A is recursively enumerable too. If a language and its complement are both recursively enumerable, run both machines side by side: one of them must accept. So A is decidable. This rules out the second and third options. Regularity does not follow: {aⁿbⁿ} is decidable, not regular, and can be reduced to its complement."
+  },
+  {
+   "topic": "chomsky-hierarchy",
+   "type": "one",
+   "q": "L = {aⁿbᵐcᵏ : n, m, k ≥ 0, and n = m or m = k}. Which description of L is correct?",
+   "options": [
+    "Regular",
+    "Deterministic context-free, but not regular",
+    "Context-free, but not deterministic context-free",
+    "Context-sensitive, but not context-free"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "L is the union of {aⁿbⁿcᵏ} and {aⁿbᵐcᵐ}. Both are context-free, and the class is closed under union, so L is context-free. A PDA simply guesses which equality it will check. L is not deterministic. If it were, its complement would be context-free. The complement intersected with a*b*c* is {aⁿbᵐcᵏ : n ≠ m and m ≠ k}, which would then be context-free too. Ogden's lemma, a stronger form of the pumping lemma, shows that it is not. L is not regular, because L ∩ aa*bb* = {aⁿbⁿ : n ≥ 1}. Being ambiguous in every grammar is another known property of L, and no deterministic language has it."
+  },
+  {
+   "topic": "np-completeness",
+   "type": "one",
+   "q": "Assume P ≠ NP. Which problem can be solved in polynomial time?",
+   "options": [
+    "Given a graph, can its vertices be colored with 3 colors so that neighbors differ?",
+    "Given a graph, does it have 5 vertices that are all joined to one another?",
+    "Given a graph and a number k, does it have k vertices that are all joined to one another?",
+    "Given a graph, does it have a cycle that visits every vertex exactly once?"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "When the size 5 is fixed, there are at most n⁵ groups of 5 vertices, and each needs only 10 edge checks. O(n⁵) is slow but polynomial. When k is part of the input, the same method needs about nᵏ groups, and k can grow with n. That is the Clique problem, which is NP-complete. Coloring with 3 colors is NP-complete, although 2 colors are easy. The cycle through every vertex is the Hamiltonian cycle problem, also NP-complete. A problem that is hard in general can be easy when one number is a constant."
   }
  ],
  "links": {
@@ -2190,5 +2762,71 @@
     "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-16-complexity-p-np-np-completeness-reductions/"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Subset construction bound",
+   "text": "An NFA with n states has an equivalent DFA with at most 2ⁿ states, counting the empty set. The bound can be reached. Often only a few subsets can be reached, so build them from the start set and do not count all of them."
+  },
+  {
+   "title": "Product construction",
+   "text": "DFAs with m and n states give a DFA with at most m × n states for union, intersection or difference. Only the accepting pairs differ. The product may still have states that can be merged or never reached."
+  },
+  {
+   "title": "Myhill–Nerode theorem",
+   "text": "L is regular exactly when the relation 'no suffix tells x and y apart' has finitely many classes. Their number is the size of the minimal complete DFA. The dead state is one of the classes if it exists."
+  },
+  {
+   "title": "Common minimal DFA sizes",
+   "text": "The n-th symbol from the end is 1: 2ⁿ states. Contains a fixed word of length n: n + 1. Length divisible by n: n. Exactly one word of length n: n + 2, counting the dead state. These are complete DFAs over an alphabet of two symbols."
+  },
+  {
+   "title": "Pumping lemma, regular",
+   "text": "If L is regular, some p exists so that each w in L with |w| ≥ p can be split as xyz with |xy| ≤ p, |y| ≥ 1 and xyⁱz in L for all i ≥ 0. It can prove only that L is not regular. Some non-regular languages also pass it."
+  },
+  {
+   "title": "Pumping lemma, context-free",
+   "text": "If L is context-free, some p exists so that each w in L with |w| ≥ p can be split as uvxyz with |vxy| ≤ p, |vy| ≥ 1 and uvⁱxyⁱz in L for all i ≥ 0. The part vxy may be anywhere, unlike in the regular lemma."
+  },
+  {
+   "title": "Closure of regular languages",
+   "text": "Closed under union, intersection, complement, difference, concatenation, star, reversal, homomorphism and inverse homomorphism, and quotient. Not closed under infinite union. A subset of a regular language need not be regular."
+  },
+  {
+   "title": "Closure of context-free languages",
+   "text": "Closed under union, concatenation, star, reversal, homomorphism, and intersection with a regular language. Not closed under intersection or complement. The deterministic ones are closed under complement, but not under union, intersection, concatenation or reversal."
+  },
+  {
+   "title": "Chomsky normal form",
+   "text": "Rules are A → BC, A → a, and S → ε if needed. A string of length n ≥ 1 takes exactly 2n − 1 derivation steps. A parse tree whose longest path has k variables gives at most 2ᵏ⁻¹ symbols. CYK decides membership in O(n³)."
+  },
+  {
+   "title": "Regular expression laws",
+   "text": "(R*)* = R*. (R + S)* = (R*S*)* = (R* + S)*. (RS)*R = R(SR)*. ∅* = ε. R∅ = ∅ and Rε = R. The trap: (R + S)* is not R* + S*, and (RS)* is not R*S*."
+  },
+  {
+   "title": "Arden's rule",
+   "text": "The equation X = RX + S has the solution X = R*S. The solution is unique if R does not contain ε. For X = XR + S, the solution is X = SR*. It turns the state equations of an automaton into a regular expression."
+  },
+  {
+   "title": "Decidable and recognizable",
+   "text": "L is decidable exactly when L and its complement are both recursively enumerable. So if L is recognizable but not decidable, its complement is not recognizable. Decidable languages are closed under complement, but recognizable ones are not."
+  },
+  {
+   "title": "Reductions",
+   "text": "If A ≤ₘ B and B is decidable, A is decidable. If A is undecidable, so is B. The same holds for 'recognizable'. The trap is the direction: reducing A to a hard B says nothing about how hard A is."
+  },
+  {
+   "title": "Rice's theorem",
+   "text": "Every nontrivial property of the language L(M) of a Turing machine is undecidable. Nontrivial means that some recognizable languages have it and some do not. It does not cover questions about the machine itself, such as its number of states or steps."
+  },
+  {
+   "title": "Decidability table",
+   "text": "For DFAs, all usual questions are decidable. For CFGs, membership, emptiness and finiteness are decidable. Equivalence, 'generates every string', ambiguity and empty intersection are not. For Turing machines, membership, halting and emptiness are all undecidable."
+  },
+  {
+   "title": "Machine power",
+   "text": "DFA = NFA. Deterministic PDA < PDA. A PDA with two stacks = a Turing machine. Deterministic = nondeterministic = multitape Turing machine in what they can compute, though not necessarily in time."
+  }
+ ]
 }

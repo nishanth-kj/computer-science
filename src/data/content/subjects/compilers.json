@@ -53,6 +53,29 @@
      "a": "Semantic analysis, during type checking.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Follow the statement float r; r = 2 * p + 1, where p is declared as float."
+    },
+    {
+     "type": "p",
+     "text": "The lexer turns the assignment into id(r) = num(2) * id(p) + num(1)."
+    },
+    {
+     "type": "p",
+     "text": "The parser builds the tree. The semantic phase looks up p and r in the symbol table and finds float. It changes the integers 2 and 1 into 2.0 and 1.0. The intermediate code is t1 = 2.0 * p; t2 = t1 + 1.0; r = t2. The optimizer drops the copy: r = t1 + 1.0."
+    },
+    {
+     "type": "p",
+     "text": "Now put in errors. 2p@ fails in the lexer or parser, r = * p fails in the parser, and an undeclared q fails in the semantic phase."
+    }
    ]
   },
   {
@@ -107,6 +130,29 @@
      "q": "Why separate the lexer from the parser?",
      "a": "Tokens are regular and can be matched quickly by a DFA, and the grammar becomes simpler.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Tokenize if8 >= 10.5e with these rules, in this order: the keyword if, identifier (a letter, then letters or digits), >=, >, and number (digits, optionally a point and digits)."
+    },
+    {
+     "type": "p",
+     "text": "At i: the keyword matches 2 letters, and the identifier matches 3. The longest match wins: identifier if8, not the keyword. After the space, > matches 1 character and >= matches 2, so take >=. Then the number matches 10.5 and stops at e. The identifier rule then takes e."
+    },
+    {
+     "type": "p",
+     "text": "The tokens are id(if8), >=, num(10.5), id(e). The lexer does not complain that a number is followed directly by a name. The parser will find that error."
+    },
+    {
+     "type": "p",
+     "text": "For the text if alone, both rules match 2 letters. Then the first rule in the list wins, and it is a keyword."
     }
    ]
   },
@@ -163,6 +209,29 @@
      "a": "No. Some context-free languages are not deterministic. General methods such as CYK or Earley handle them in up to cubic time.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Parse id * id with E → E + T | T, T → T * F | F, F → id."
+    },
+    {
+     "type": "p",
+     "text": "Top-down, a leftmost derivation expands the first variable each time: E ⇒ T ⇒ T * F ⇒ F * F ⇒ id * F ⇒ id * id. That is 5 steps."
+    },
+    {
+     "type": "p",
+     "text": "Bottom-up, the parser goes from the input back to E: id * id, F * id, T * id, T * F, T, E. Backward: E ⇒ T ⇒ T * F ⇒ T * id ⇒ F * id ⇒ id * id, a rightmost derivation."
+    },
+    {
+     "type": "p",
+     "text": "Both orders give the same parse tree, because the grammar is not ambiguous. The bottom-up parser must not reduce the first T to E when it sees *."
+    }
    ]
   },
   {
@@ -215,6 +284,33 @@
      "q": "Is the dangling-else grammar LL(1)?",
      "a": "No, since it is ambiguous. Parsers resolve it by attaching else to the nearest if.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Make the grammar E → E + T | T, T → id fit for LL(1), and parse id + id."
+    },
+    {
+     "type": "p",
+     "text": "E is left-recursive, so a top-down parser would expand E forever. Rewrite it: E → T R, R → + T R | ε."
+    },
+    {
+     "type": "p",
+     "text": "The table: E on id: T R. T on id: id. R on +: + T R. R on $: ε, because FOLLOW(R) = {$}."
+    },
+    {
+     "type": "p",
+     "text": "The stack is written with the top on the left. E $ with input id: becomes T R $, then id R $. Match id. R with +: + T R $. Match +. T with id: id R $. Match id. R with $: ε."
+    },
+    {
+     "type": "p",
+     "text": "Five rule steps were used: E, T, R, T, R."
     }
    ]
   },
@@ -270,6 +366,25 @@
      "a": "It handles most programming-language grammars with tables as small as those of SLR(1).",
      "level": "advanced"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Parse id + id with the grammar E → E + T | T, T → id."
+    },
+    {
+     "type": "p",
+     "text": "Shift id. Reduce T → id. Reduce E → T, since the next symbol is +. Shift +. Shift id. Reduce T → id: the stack is E + T. Now two rules have a right side at the top: E → T and E → E + T. Reduce E → E + T. The next symbol is $, so accept."
+    },
+    {
+     "type": "p",
+     "text": "How does it know which T it has? The state on top of the stack records the history. After E + the parser is in a state that contains E → E + · T, and reading T leads to E → E + T · only."
+    }
    ]
   },
   {
@@ -323,6 +438,25 @@
      "a": "Each reduction has all the children's values on the stack, ready to compute the parent's.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compute the value of the binary number 1011 with synthesized attributes. Rules: N → N₁ D { N.val = 2 × N₁.val + D.val }, N → D { N.val = D.val }, D → 0 { 0 }, D → 1 { 1 }."
+    },
+    {
+     "type": "p",
+     "text": "The tree is left-recursive, so the values rise from the left. First digit: N.val = 1. Second digit 0: 2 × 1 + 0 = 2. Third digit 1: 2 × 2 + 1 = 5. Fourth digit 1: 2 × 5 + 1 = 11."
+    },
+    {
+     "type": "p",
+     "text": "With N → D N₁ the rule 2 × N₁.val + D.val would read the digits from the wrong side: 1011 would give 1 + 2 × (0 + 2 × (1 + 2 × 1)) = 13."
+    }
    ]
   },
   {
@@ -375,6 +509,29 @@
      "q": "How do you address a[i] in three-address code?",
      "a": "Compute the offset t1 = i * width, then t2 = a[t1].",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Translate while (i < 10 && a[i] != 0) i = i + 1; with 4-byte array elements."
+    },
+    {
+     "type": "p",
+     "text": "L1: if i < 10 goto L2\ngoto L4\nL2: t1 = i * 4\nt2 = a[t1]\nif t2 != 0 goto L3\ngoto L4\nL3: i = i + 1\ngoto L1\nL4:"
+    },
+    {
+     "type": "p",
+     "text": "The && became jumps, not an operation. If i is 10, the code goes straight to L4 and never reads a[10]. That is short-circuit evaluation."
+    },
+    {
+     "type": "p",
+     "text": "When the first goto is written, the address of L4 is not yet known. The compiler leaves a hole and keeps a list of the holes. When L4 is reached, it fills them in. This is called backpatching, and here it fills 2 holes for L4."
     }
    ]
   },
@@ -431,6 +588,25 @@
      "a": "When two parameters name the same variable, or when the variable is also accessed directly during the call.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Trace the stack for fact(3), where fact(n) returns 1 if n ≤ 1 and n * fact(n − 1) otherwise. Suppose each activation record takes 32 bytes: parameter, return address, saved frame pointer, temporary and padding."
+    },
+    {
+     "type": "p",
+     "text": "main calls fact(3): one record with n = 3. It calls fact(2), and that calls fact(1). Now three records exist (96 bytes), with n = 3, 2, 1. fact(1) returns 1 and its record is removed. The record of fact(2) still holds n = 2, so it computes 2 × 1 = 2. fact(3) computes 3 × 2 = 6."
+    },
+    {
+     "type": "p",
+     "text": "If n were kept at one fixed address, the call with n = 1 would overwrite the other two values, and the result would be 1 × 1 × 1 = 1."
+    }
    ]
   },
   {
@@ -484,6 +660,33 @@
      "q": "What does constant folding do with x = 3 * 4?",
      "a": "It replaces it with x = 12 at compile time.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Improve this loop: for (i = 0; i < 100; i++) { x = n * 8; s = s + x + a[i]; } with 4-byte elements."
+    },
+    {
+     "type": "p",
+     "text": "The code does n * 8 and a hidden i * 4 in each pass: 200 multiplications."
+    },
+    {
+     "type": "p",
+     "text": "n does not change, so x = n * 8 moves in front of the loop: 1 multiplication instead of 100. The address needs i * 4, which grows by 4 each time. Replace it with t = 0 before the loop and t = t + 4 inside: 0 multiplications."
+    },
+    {
+     "type": "p",
+     "text": "Now i is used only for the test. Replace i < 100 by t < 400 and remove i."
+    },
+    {
+     "type": "p",
+     "text": "The result has 1 multiplication instead of 200. Each step made the next one possible."
     }
    ]
   },
@@ -540,6 +743,29 @@
      "q": "Why is the analysis conservative?",
      "a": "It considers all paths in the flow graph, including some that never execute, so it may miss an optimization but will not allow a wrong one.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Reaching definitions for a small loop. B1: d1: i = 0, then go to B2. B2: d2: i = i + 1, then go to B2 or B3. B3: print i."
+    },
+    {
+     "type": "p",
+     "text": "B1 creates d1 and kills d2. B2 creates d2 and kills d1. Use OUT = GEN ∪ (IN − KILL), and IN = the union over the blocks before. Start with all OUT sets empty."
+    },
+    {
+     "type": "p",
+     "text": "Round 1: OUT(B1) = {d1}. IN(B2) = {d1}, OUT(B2) = {d2}. IN(B3) = {d2}. Round 2: IN(B2) = OUT(B1) ∪ OUT(B2) = {d1, d2}, OUT(B2) = {d2}. Round 3: nothing changes, so stop."
+    },
+    {
+     "type": "p",
+     "text": "The use of i in B2 can get its value from d1 or d2, so i must not be replaced by the constant 0 there. In B3 only d2 arrives."
     }
    ]
   },
@@ -2004,6 +2230,315 @@
     2
    ],
    "solution": "The guard checks the assumption. When it fails, deoptimization continues in the slower code that handles every type."
+  },
+  {
+   "topic": "lexical-analysis",
+   "type": "number",
+   "q": "A C lexer uses the longest-match rule and drops spaces. How many tokens does this line contain?\n\nfor (i = 0; i <= n && a[i] != '\\n'; i += 2) x = - y--;",
+   "answer": [
+    27,
+    27
+   ],
+   "solution": "Count in groups. for ( gives 2. i = 0 ; gives 4, so 6. i <= n && gives 4, because <= and && are single tokens: 10. a [ i ] gives 4: 14. != '\\n' ; gives 3, because a character constant is one token even with an escape inside: 17. i += 2 ) gives 4: 21. x = - y -- ; gives 6, because the first − stands alone after the space and −− is one token: 27."
+  },
+  {
+   "topic": "ll-parsing",
+   "type": "number",
+   "q": "An LL(1) parsing table is built for this grammar with start symbol S:\n\nS → A B e\nA → a A | ε\nB → b B | c S | ε\n\nHow many cells of the table are not empty? Error cells count as empty.",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "A rule is placed under each terminal of FIRST of its right side. If the right side can become empty, it is also placed under FOLLOW of the left side. FIRST(A B e) = {a, b, c, e}, because A and B can vanish: 4 cells for S. A → a A goes under a. A → ε goes under FOLLOW(A) = FIRST(B e) = {b, c, e}: 4 cells for A. B → b B goes under b, B → c S under c, and B → ε under FOLLOW(B) = {e}: 3 cells for B. No cell has two rules, so the grammar is LL(1), and 4 + 4 + 3 = 11 cells are filled."
+  },
+  {
+   "topic": "lr-parsing",
+   "type": "number",
+   "q": "The grammar S → ( L ) | x, L → L , S | S is augmented with S′ → S. How many states does its LR(0) automaton have? Do not count the error state.",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "State 0 starts with S′ → ·S and adds the rules of S. From it: on S to state 1 (S′ → S·), on ( to state 2 (S → (·L) with the rules of L and S), on x to state 3 (S → x·). From state 2: on L to state 4 (S → (L·) and L → L·,S), on S to state 5 (L → S·), on ( back to 2, on x to 3. From state 4: on ) to state 6 (S → (L)·), on the comma to state 7 (L → L,·S with the rules of S). From state 7: on S to state 8 (L → L,S·), on ( to 2, on x to 3. These are the states 0 to 8, so there are 9."
+  },
+  {
+   "topic": "lr-parsing",
+   "type": "number",
+   "q": "A bottom-up parser uses the grammar S → ( L ) | x, L → L , S | S. How many reductions does it make while it accepts the input (x,(x,x),x)? Do not count the final step with S′ → S.",
+   "answer": [
+    11,
+    11
+   ],
+   "solution": "Each reduction uses one rule, so count the rules in the parse tree. S → x is used once per x: 4 times. S → ( L ) is used once per pair of brackets: 2 times. L → S starts each list: 2 times. L → L , S is used once per comma: the outer list has 2 commas and the inner list has 1, so 3 times. The total is 4 + 2 + 2 + 3 = 11. The number does not depend on the kind of LR parser, because every one of them builds the same tree."
+  },
+  {
+   "topic": "syntax-directed-translation",
+   "type": "number",
+   "q": "d is an inherited attribute and val is a synthesized attribute in this definition:\n\nS → x         S.val = S.d\nS → ( L )     L.d = S.d + 1;  S.val = 2 × L.val\nL → L₁ , S    L₁.d = L.d;  S.d = L.d;  L.val = L₁.val + S.val\nL → S         S.d = L.d;  L.val = S.val\n\nAt the root, S.d = 0. What is S.val at the root for the input (x,(x,(x,x)),x)?",
+   "answer": [
+    60,
+    60
+   ],
+   "solution": "d is the number of open brackets around a symbol, and it is passed down. val is passed up. The innermost list has two x's at depth 3, so its L.val is 3 + 3 = 6 and its S.val is 2 × 6 = 12. The middle list has one x at depth 2 and that S: 2 + 12 = 14, so its S.val is 28. The outer list has x at depth 1, the middle S and x at depth 1: 1 + 28 + 1 = 30. The root doubles it: S.val = 2 × 30 = 60."
+  },
+  {
+   "topic": "register-allocation",
+   "type": "number",
+   "q": "All arithmetic works on registers only. Each variable must be loaded from memory into a register before use, and a result may be put into a register that held an operand. No value is stored back to memory, no algebraic laws are used, and the operands of an operator may be evaluated in either order. What is the smallest number of registers for this expression?\n\n((a + b) * (c − d)) − (e / ((f + g) * (h − k)))",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Use the Sethi–Ullman numbers. A leaf needs 1 register. For an operator whose sides need p and q registers, the need is the larger of the two if they differ, because the harder side is done first and leaves 1 result. If they are equal, it is p + 1. a + b and c − d need 2 each, so their product needs 3. f + g and h − k need 2 each, so that product needs 3. e needs 1, so e / (...) needs max(1, 3) = 3. The final subtraction has 3 on both sides, so it needs 3 + 1 = 4."
+  },
+  {
+   "topic": "intermediate-code",
+   "type": "number",
+   "q": "The array A has the declaration int A[5][8][6], with all indexes starting at 0 and int taking 4 bytes. It is stored in row-major order from address 1000. What address does the compiler compute for A[3][4][5]?",
+   "answer": [
+    1692,
+    1692
+   ],
+   "solution": "In row-major order the last index changes fastest. The position is ((i × 8) + j) × 6 + k. With i = 3 and j = 4: 3 × 8 + 4 = 28. Then 28 × 6 + 5 = 173 elements come before A[3][4][5]. The address is 1000 + 173 × 4 = 1692. The first size, 5, is not used in the formula. It matters only for checking the bounds and for reserving memory."
+  },
+  {
+   "topic": "data-flow-analysis",
+   "type": "number",
+   "q": "A flow graph has these blocks:\n\nB1: a = 1; b = 2; n = read()      (next: B2)\nB2: if a > n goto B4              (next: B3, B4)\nB3: c = a * b; b = b + c; a = a + 1; d = c   (next: B2)\nB4: return b\n\nNo variable is live after B4. Let |IN(B)| be the number of variables that are live at the start of block B. What is |IN(B1)| + |IN(B2)| + |IN(B3)| + |IN(B4)|?",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "Work backward with IN = USE ∪ (OUT − DEF). B4 uses b: IN = {b}. B3 uses a and b before it sets them, and c is set before it is read, so USE(B3) = {a, b}. OUT(B3) = IN(B2). B2 uses a and n, and OUT(B2) = IN(B3) ∪ IN(B4). The equations settle at IN(B2) = {a, b, n} and IN(B3) = {a, b, n}, because n is still needed in the next test. d is never read. B1 sets a, b and n, so IN(B1) is empty. The sum is 0 + 3 + 3 + 1 = 7."
+  },
+  {
+   "topic": "control-flow-graphs",
+   "type": "number",
+   "q": "A flow graph with entry node 1 has the edges 1→2, 2→3, 2→4, 3→5, 4→5, 5→2, 5→6, 6→1 and 6→7. Node d dominates node n if every path from the entry to n passes through d. Each node dominates itself. How many ordered pairs (d, n) are there such that d dominates n?",
+   "answer": [
+    21,
+    21
+   ],
+   "solution": "List the dominators of each node. Node 1: {1}. Node 2: {1, 2}. Node 3: {1, 2, 3}. Node 4: {1, 2, 4}. Node 5 can be reached through 3 or through 4, so neither of them dominates it: {1, 2, 5}. Node 6: {1, 2, 5, 6}. Node 7: {1, 2, 5, 6, 7}. The number of pairs is 1 + 2 + 3 + 3 + 3 + 4 + 5 = 21. The edges 5→2 and 6→1 are back edges, because their targets dominate their sources."
+  },
+  {
+   "topic": "runtime-environments",
+   "type": "number",
+   "q": "A language has nested procedures and static scoping. Main declares x and contains P. P contains Q and R. R contains S. A frame's access link points to the newest frame of the procedure that directly contains it. S calls Q, and then Q reads x. How many access links are followed in total to find the frame that Q's own access link must point to, starting from the frame of S, and then to reach x from the frame of Q?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Give each procedure a depth: Main 0, P 1, Q and R 2, S 3. Q is contained in P, so Q's access link must point to the frame of P. From S, one link leads to R and a second one leads to P: 2 links. This matches the rule 'depth of the caller − depth of the called procedure + 1' = 3 − 2 + 1 = 2. When Q reads x, it follows one link to P and one to Main: 2 links, the difference of the depths 2 − 0. The total is 4. The control link from Q to its caller S plays no part in finding x."
+  },
+  {
+   "topic": "code-optimization",
+   "type": "number",
+   "q": "This code runs with x, y and the array b unchanged inside the loops, and b does not overlap a:\n\nfor (i = 0; i < 50; i++)\n    for (j = 0; j < 20; j++)\n        a[i][j] = x * y + i * 4 + b[j];\n\nThe compiler moves each multiplication out of every loop in which its value does not change, and it makes no other change. Ignore the hidden multiplications for array addresses. By how many does the number of executed multiplications fall?",
+   "answer": [
+    1949,
+    1949
+   ],
+   "solution": "Before the change, both multiplications run in every pass of the inner loop: 50 × 20 × 2 = 2000. x * y does not depend on i or j, so it moves in front of both loops and runs once. i * 4 depends on i but not on j, so it moves out of the inner loop only, and it runs once per pass of the outer loop: 50 times. After the change there are 1 + 50 = 51 multiplications. The number falls by 2000 − 51 = 1949. Strength reduction could also remove the 50, but the question allows only code motion."
+  },
+  {
+   "topic": "first-follow-sets",
+   "type": "number",
+   "q": "The start symbol of this grammar is S, and $ marks the end of the input:\n\nS → A B C | d\nA → a A | ε\nB → b S | ε\nC → c | ε\n\nWhat is |FOLLOW(S)| + |FOLLOW(A)| + |FOLLOW(B)| + |FOLLOW(C)|? Count $ where it belongs to a set.",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "FOLLOW(S) contains $, and through B → b S it contains FOLLOW(B). In S → A B C, B is followed by C, so FOLLOW(B) contains c. C can vanish, so FOLLOW(B) also contains FOLLOW(S). Together FOLLOW(S) = FOLLOW(B) = {c, $}. C stands at the end of S, so FOLLOW(C) = FOLLOW(S) = {c, $}. A is followed by B C, whose FIRST set gives b and c, and both can vanish, so FOLLOW(S) is added: FOLLOW(A) = {b, c, $}. The sum is 2 + 3 + 2 + 2 = 9. ε never belongs to a FOLLOW set."
+  },
+  {
+   "topic": "parsing",
+   "type": "many",
+   "q": "This grammar has the start symbol S:\n\nS → X Y z\nX → x X | Y\nY → y | ε\n\nWhich statements are true?",
+   "options": [
+    "FOLLOW(Y) = {z}",
+    "FIRST(S) contains z",
+    "The grammar is LL(1)",
+    "FOLLOW(X) = {y, z}"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "X can become Y, which can become ε, so X and Y can both vanish and z can be the first symbol of S. X is followed by Y z, so FOLLOW(X) = {y, z}. Y at the end of X → Y inherits FOLLOW(X), so FOLLOW(Y) = {y, z} and not just {z}. For Y with lookahead y, both rules apply: Y → y because of FIRST, and Y → ε because y is in FOLLOW(Y). So the grammar is not LL(1). It is even ambiguous: in the input yz, the y can come from X or from the Y after it."
+  },
+  {
+   "topic": "code-optimization",
+   "type": "many",
+   "q": "All variables are integers, nothing overflows, and a, b and n do not change in this loop:\n\ni = 0;\ndo {\n    t1 = a * b;\n    t2 = i * 4;\n    t3 = t1 + 5;\n    t4 = t3 - i;\n    s = s + t2 + t4;\n    i = i + 1;\n} while (i < n);\n\nWhich statements are loop-invariant, so that they can be moved in front of the loop?",
+   "options": [
+    "t1 = a * b",
+    "t4 = t3 - i",
+    "t3 = t1 + 5",
+    "t2 = i * 4"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "A statement is loop-invariant if its operands are constants, are set only outside the loop, or come from another invariant statement. a and b never change, so t1 = a * b is invariant. t3 = t1 + 5 uses t1, which is now known to be invariant, and a constant, so it is invariant too. Both t2 and t4 read i, which grows in each pass. t2 is an induction variable, so strength reduction can turn it into t2 = t2 + 4, but it must stay in the loop. The loop body runs at least once, so moving t1 and t3 is safe."
+  },
+  {
+   "topic": "runtime-environments",
+   "type": "many",
+   "q": "A language frees each activation record as soon as its procedure returns. Which data cannot be kept in the activation record of the procedure that creates it?",
+   "options": [
+    "An array whose size is known only at the call and that is not used after the return",
+    "An object to which the procedure returns a pointer",
+    "The parameters of a recursive procedure",
+    "The local variables of a procedure that returns an inner function that still uses them"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The question is whether the data must live longer than the call. An object reached through a returned pointer is used after the frame is gone, so it must be on the heap. The same holds for local variables that are captured by a returned inner function. Recursion is no problem: each call gets its own frame, and the parameters are not needed after the return. An array whose size is known at the time of the call can be placed at the end of the frame, with its start address kept at a fixed position, because it dies together with the frame."
+  },
+  {
+   "topic": "data-flow-analysis",
+   "type": "many",
+   "q": "Each line names an analysis, the direction in which facts flow, and the way facts from several paths are combined. Which lines are correct?",
+   "options": [
+    "Live variables: forward, union",
+    "Available expressions: forward, intersection",
+    "Reaching definitions: forward, union",
+    "Very busy expressions: backward, intersection"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "A definition reaches a point if some path carries it there, so facts flow forward and are joined by union. An expression is available only if every path from the entry has computed it and not changed its operands: forward with intersection. An expression is very busy if every path from the point on will compute it before its operands change: backward with intersection. A variable is live if some later path reads it before it is written. That is a fact about the future, so the analysis runs backward, with union, and the first line has the wrong direction."
+  },
+  {
+   "topic": "intermediate-code",
+   "type": "many",
+   "q": "Common subexpressions are shared when a DAG is built for this basic block:\n\na = b + c\nd = b + c\nb = a - d\ne = b + c\nf = a - d\n\nNo algebraic laws are used. Which statements are true?",
+   "options": [
+    "a and d are attached to the same node.",
+    "e is attached to the same node as a.",
+    "b and f are attached to the same node after the block.",
+    "The DAG has exactly 3 operator nodes."
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "The first line makes the node b₀ + c₀, where b₀ and c₀ are the values at the start. The second line has the same operator and the same children, so d joins a. The third line makes the node a − d and attaches b to it. From now on b means a new value. So e = b + c has a different left child and needs a new node: it is not the node of a, although the text is the same. The last line, a − d, has the same operator and children as the third, so f joins b. The operator nodes are b₀ + c₀, a − d, and the new b + c: 3 in all."
+  },
+  {
+   "topic": "slr-lalr-conflicts",
+   "type": "many",
+   "q": "Which statements are true for every context-free grammar?",
+   "options": [
+    "If it is LL(1), then it is LR(1).",
+    "If it is LR(1), then it is LALR(1).",
+    "If it is SLR(1), then it is LALR(1).",
+    "Its LALR(1) automaton has as many states as its LR(0) automaton."
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "An LL(1) parser must choose a rule after seeing one symbol of its right side, while an LR(1) parser may wait until it has seen the whole right side, so LR(1) can handle every LL(1) grammar. SLR uses all of FOLLOW as the lookahead for a reduction. LALR uses only the lookaheads that belong to the state, which is a subset of FOLLOW, so it has a conflict only where SLR has one too. LALR joins the LR(1) states with the same LR(0) core, so the number of states is the same as in the LR(0) automaton. The second statement is false: joining states can put two reductions with the same lookahead into one state, a reduce–reduce conflict that the LR(1) automaton does not have."
+  },
+  {
+   "topic": "runtime-environments",
+   "type": "one",
+   "q": "A language uses dynamic scoping: a name refers to the newest active declaration. What does this program print?\n\nx = 5; y = 1;                        // global\nprocedure f() { x = x + y; print x; }\nprocedure g() { local y = 10; f(); print x; }\nprocedure h() { local x = 2; g(); print x; }\n\nh(); print x;",
+   "options": [
+    "6 6 2 6",
+    "12 12 2 5",
+    "12 12 12 5",
+    "3 3 3 5"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "h makes a local x = 2 and calls g. g makes a local y = 10 and calls f. In f, the newest active x is the one in h, and the newest active y is the one in g. So x = 2 + 10 = 12, stored in the x of h, and 12 is printed. g prints x, again the one in h: 12. h prints its x: 12. After h returns, its x is gone and the global x is still 5. The output is 12 12 12 5. 6 6 2 6 is the result with static scoping. 12 12 2 5 forgets that f changed the x of h. 3 3 3 5 uses the global y."
+  },
+  {
+   "topic": "runtime-environments",
+   "type": "one",
+   "q": "Array indexes start at 0. The procedure uses call by name, so each parameter is replaced by the text of the argument:\n\nprocedure p(u, v) { u = u + 1; v = v * 2; }\n\ni = 1; a = [5, 6, 7];\np(i, a[i]);\n\nWhat is the array a after the call?",
+   "options": [
+    "[5, 12, 7]",
+    "[5, 6, 14]",
+    "[5, 6, 7]",
+    "[10, 6, 7]"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "With call by name the body becomes i = i + 1; a[i] = a[i] * 2. The first statement makes i = 2. Only then is a[i] worked out, so it means a[2]. a[2] becomes 14, and the array is [5, 6, 14]. With call by reference, the address of a[i] is fixed when the call starts, at i = 1, and the result would be [5, 12, 7]. With call by value the array would not change: [5, 6, 7]. [10, 6, 7] would need the index 0."
+  },
+  {
+   "topic": "lr-parsing",
+   "type": "one",
+   "q": "Consider this grammar with start symbol S:\n\nS → A a | B b\nA → x\nB → x\n\nWhich description fits it best?",
+   "options": [
+    "It is LR(0).",
+    "It is LALR(1), but not SLR(1).",
+    "It is ambiguous.",
+    "It is SLR(1), but not LR(0)."
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "After the parser shifts x, one state holds the items A → x· and B → x·. An LR(0) parser reduces without looking at the next symbol, so it has a reduce–reduce conflict. SLR(1) reduces only if the next symbol is in FOLLOW of the left side. FOLLOW(A) = {a} and FOLLOW(B) = {b} have nothing in common, so the conflict disappears and the grammar is SLR(1). That rules out the second option. The grammar generates only xa and xb, each with one parse tree, so it is not ambiguous."
+  },
+  {
+   "topic": "syntax-directed-translation",
+   "type": "one",
+   "q": "In this grammar @ means subtraction and # means exact division:\n\nE → T @ E | T\nT → T # F | F\nF → num\n\nThe value is computed along the parse tree. What is the value of 20 @ 12 # 3 # 2 @ 5?",
+   "options": [
+    "13",
+    "23",
+    "17",
+    "7"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The sign # is below @ in the grammar, so it binds more tightly. T → T # F is left-recursive, so # groups from the left: (12 # 3) # 2 = 4 / 2 = 2. E → T @ E is right-recursive, so @ groups from the right: 20 @ (2 @ 5) = 20 − (2 − 5) = 20 + 3 = 23. The value 13 is 20 − 2 − 5, with @ grouped from the left as in normal arithmetic. The value 17 is 20 − (8 − 5), with # grouped from the right. The value 7 makes both mistakes: 20 − 8 − 5."
+  },
+  {
+   "topic": "code-optimization",
+   "type": "one",
+   "q": "All values are integers and nothing overflows. Only a comes from outside the block:\n\nx = 4\ny = x * 2\nif y > 7 then z = y + a else z = a\nw = z - x\nu = w * y\nreturn w * 1\n\nThe compiler repeats constant propagation, constant folding, algebraic simplification and dead-code removal until nothing changes. What is left?",
+   "options": [
+    "t = a - 4; return t",
+    "t = a + 8; return t",
+    "t = a + 4; return t",
+    "return a"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "x = 4 is put in everywhere, and 4 * 2 is folded, so y = 8. The test 8 > 7 is always true, so only z = 8 + a is kept, and the else part is removed as unreachable. Then w = 8 + a − 4, which simplifies to a + 4. u is never read, so its statement is dead. w * 1 is w. What is left is t = a + 4; return t. a − 4 comes from taking the else part, and a + 8 forgets to subtract x. return a would need both the else part and x = 0."
+  },
+  {
+   "topic": "lexical-analysis",
+   "type": "one",
+   "q": "A lexer has three token rules and uses the longest match at each position:\n\nT1: ab\nT2: ababc\nT3: c\n\nWhich tokens does it produce for the input abababc?",
+   "options": [
+    "T1 T1 T1 T3",
+    "T2 T1",
+    "T1 T2 T3",
+    "T1 T2"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "At position 0 the lexer reads a, b, a, b and hopes for c to complete T2, but the next letter is a. So it goes back to the last accepting point, after ab, and gives T1. At position 2 the rest is ababc. Both T1 and T2 match there, and the longest match is T2, which uses the rest of the input. The result is T1 T2. T1 T1 T1 T3 always takes the short match. T2 T1 needs ababc at the start of the input. T1 T2 T3 needs one more c at the end."
   }
  ],
  "links": {
@@ -2144,5 +2679,75 @@
     "url": "https://man7.org/linux/man-pages/man8/ld.so.8.html"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "FIRST",
+   "text": "FIRST(α) is the set of terminals that can begin a string derived from α, with ε if α can vanish. For X → Y₁Y₂..., add FIRST(Y₁) without ε, and go on to Y₂ only if Y₁ can vanish. ε is added only if all of them can."
+  },
+  {
+   "title": "FOLLOW",
+   "text": "$ is in FOLLOW(S). For A → αBβ, add FIRST(β) without ε to FOLLOW(B). If β is empty or can vanish, add FOLLOW(A) too. FOLLOW never contains ε. Repeat until nothing changes."
+  },
+  {
+   "title": "LL(1) condition",
+   "text": "For any two rules A → α | β: FIRST(α) and FIRST(β) have nothing in common, and if one of them can vanish, FIRST of the other has nothing in common with FOLLOW(A). A left-recursive or ambiguous grammar is never LL(1), if it has no useless symbols."
+  },
+  {
+   "title": "Removing left recursion",
+   "text": "A → Aα | β becomes A → βA′, A′ → αA′ | ε. The language stays the same, but the tree now leans to the right. So a translation must be adapted to keep left-to-right grouping."
+  },
+  {
+   "title": "LR parser power",
+   "text": "For grammars: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1), and LL(1) ⊂ LR(1). Each inclusion is strict. No ambiguous grammar is in any of these classes. An LL(1) grammar need not be SLR(1) or LALR(1)."
+  },
+  {
+   "title": "LR table sizes",
+   "text": "The LR(0), SLR(1) and LALR(1) automata of a grammar have the same number of states. The canonical LR(1) automaton has at least as many. Error cells and state 0 count only as the question says."
+  },
+  {
+   "title": "LALR merging",
+   "text": "Joining LR(1) states with the same core can create reduce–reduce conflicts but never new shift–reduce conflicts. The reason is that a shift depends only on the core, so the conflict would already be in one of the LR(1) states."
+  },
+  {
+   "title": "Work of a bottom-up parse",
+   "text": "For an input of n tokens there are exactly n shifts. The number of reductions is the number of inner nodes of the parse tree. If every right side has at least two symbols, this is at most n − 1."
+  },
+  {
+   "title": "Attribute rules",
+   "text": "Synthesized attributes come from the children, inherited ones from the parent or siblings. S-attributed: only synthesized. L-attributed: an inherited attribute uses only the parent's inherited attributes and siblings to the left. Every S-attributed definition is L-attributed."
+  },
+  {
+   "title": "Array address",
+   "text": "For A[l₁..u₁][l₂..u₂] in row-major order: base + ((i − l₁) × n₂ + (j − l₂)) × w, with n₂ = u₂ − l₂ + 1 and element size w. In column-major order, exchange the roles of i and j and use n₁."
+  },
+  {
+   "title": "Sethi–Ullman number",
+   "text": "A leaf needs 1 register. A node whose children need p and q needs max(p, q) if p ≠ q, and p + 1 if p = q. This is for load–store machines with no sharing of subexpressions. If a right operand may be read from memory, right leaves count 0."
+  },
+  {
+   "title": "Data-flow table",
+   "text": "Reaching definitions: forward, union. Available expressions: forward, intersection. Live variables: backward, union. Very busy expressions: backward, intersection. With union start from empty sets. With intersection start from full sets, except at the border."
+  },
+  {
+   "title": "Transfer functions",
+   "text": "Forward: OUT = GEN ∪ (IN − KILL). Liveness: IN = USE ∪ (OUT − DEF), where USE holds only variables that are read before any write in the block. A variable that is written first and read later is not in USE."
+  },
+  {
+   "title": "Leaders and basic blocks",
+   "text": "Leaders are the first statement, every target of a jump, and every statement right after a jump. Each leader starts a block that ends before the next leader. The number of blocks equals the number of leaders, so count each leader once."
+  },
+  {
+   "title": "Dominators and natural loops",
+   "text": "d dominates n if every path from the entry to n passes through d. An edge n → d is a back edge if d dominates n. Its natural loop is d and all nodes that reach n without passing through d."
+  },
+  {
+   "title": "Activation records",
+   "text": "The control link points to the caller's frame, and the access link points to the frame of the procedure that contains this one. A variable declared in a procedure at depth m and used in one at depth n needs n − m access links. Recursion needs a stack, not static storage."
+  },
+  {
+   "title": "Parameter passing",
+   "text": "By value: a copy. By reference: the address, fixed at the call. By value-result: a copy that is written back at the return. By name: the argument's text, worked out at each use. The results differ when names overlap, as in f(a, a) or f(i, a[i])."
+  }
+ ]
 }

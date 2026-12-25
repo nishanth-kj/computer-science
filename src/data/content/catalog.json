@@ -6,7 +6,7 @@
    "title": "What is Programming?",
    "summary": "Writing precise instructions a machine can execute, and choosing the data those instructions work on.",
    "level": "beginner",
-   "minutes": 7
+   "minutes": 8
   },
   {
    "slug": "variables",
@@ -14,7 +14,7 @@
    "title": "Variables",
    "summary": "A name bound to a value in memory. Assignment rebinds or overwrites; scope decides where the name is visible.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "data-types",
@@ -22,7 +22,7 @@
    "title": "Data Types",
    "summary": "The kind of value: integers, floats, booleans, text, and collections. The type decides the operations, the memory, and the pitfalls.",
    "level": "beginner",
-   "minutes": 17
+   "minutes": 21
   },
   {
    "slug": "conditionals",
@@ -30,7 +30,7 @@
    "title": "Conditionals",
    "summary": "Branching: run one path or another based on a Boolean expression. The first decision a program can make.",
    "level": "beginner",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "loops",
@@ -38,7 +38,7 @@
    "title": "Loops",
    "summary": "Repeat work while a condition holds or for each item in a collection. The source of both power and infinite loops.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "functions",
@@ -46,7 +46,7 @@
    "title": "Functions",
    "summary": "A named, reusable computation with inputs (parameters) and an output (return value). The unit of abstraction and of testing.",
    "level": "beginner",
-   "minutes": 13
+   "minutes": 17
   },
   {
    "slug": "recursion",
@@ -54,7 +54,7 @@
    "title": "Recursion",
    "summary": "A function that solves a problem by calling itself on a smaller piece. It needs a base case and progress toward it.",
    "level": "intermediate",
-   "minutes": 16
+   "minutes": 32
   },
   {
    "slug": "stack-and-heap",
@@ -62,7 +62,7 @@
    "title": "Stack and Heap",
    "summary": "Where a running program keeps its data: the fast, automatic call stack and the flexible, longer-lived heap.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 17
   },
   {
    "slug": "pointers",
@@ -70,7 +70,7 @@
    "title": "Pointers and References",
    "summary": "A value that is a memory address. Pointers let code share, modify, and link data without copying it.",
    "level": "intermediate",
-   "minutes": 16
+   "minutes": 26
   },
   {
    "slug": "error-handling",
@@ -78,7 +78,7 @@
    "title": "Error Handling",
    "summary": "Deciding what a program does when something goes wrong: raise, return, retry, or stop — and always clean up.",
    "level": "intermediate",
-   "minutes": 7
+   "minutes": 8
   },
   {
    "slug": "testing-debugging",
@@ -86,7 +86,7 @@
    "title": "Testing and Debugging",
    "summary": "Checking behavior against expectations, and finding why it differs. Reproduce, hypothesize, observe, fix, lock in with a test.",
    "level": "intermediate",
-   "minutes": 7
+   "minutes": 8
   },
   {
    "slug": "bit-manipulation",
@@ -94,7 +94,7 @@
    "title": "Bit Manipulation",
    "summary": "Reading and changing single bits inside a number.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "c-memory-layout",
@@ -102,7 +102,7 @@
    "title": "Memory Layout and Pointer Arithmetic in C",
    "summary": "Where each variable lives, how structures are padded, and what adding to a pointer means.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "character-encoding",
@@ -118,7 +118,7 @@
    "title": "Algorithms and Pseudocode",
    "summary": "Planning a solution as clear steps before writing it in any real language.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "operators-expressions",
@@ -126,7 +126,7 @@
    "title": "Operators and Expressions",
    "summary": "How a program combines values with symbols such as +, <, and AND, and in which order it does so.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "strings-basics",
@@ -134,7 +134,7 @@
    "title": "Strings",
    "summary": "Storing and working with text as a sequence of characters.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "modules-and-scope",
@@ -142,7 +142,7 @@
    "title": "Modules and Scope",
    "summary": "Deciding where a name can be seen, and splitting a program into files with clear borders.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "parameter-passing",
@@ -150,7 +150,7 @@
    "title": "Parameter Passing",
    "summary": "What a function really receives when you call it: a copy, a reference, or a copy of a reference.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "file-input-output",
@@ -526,7 +526,7 @@
    "title": "Big-O and Complexity",
    "summary": "How an algorithm's cost grows with input size, ignoring constants. The language for comparing solutions before you run them.",
    "level": "beginner",
-   "minutes": 15
+   "minutes": 19
   },
   {
    "slug": "arrays",
@@ -534,7 +534,7 @@
    "title": "Arrays",
    "summary": "A contiguous block of same-sized elements. Constant-time indexing, cache-friendly scans, and costly middle inserts.",
    "level": "beginner",
-   "minutes": 13
+   "minutes": 17
   },
   {
    "slug": "linked-lists",
@@ -542,7 +542,7 @@
    "title": "Linked Lists",
    "summary": "Nodes that each hold a value and a pointer to the next. Cheap splicing, no random access.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "stack-ds",
@@ -550,7 +550,7 @@
    "title": "Stacks",
    "summary": "Last in, first out. Push and pop at one end in constant time — the structure behind calls, undo, and depth-first search.",
    "level": "beginner",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "queue",
@@ -558,7 +558,7 @@
    "title": "Queues",
    "summary": "First in, first out. Enqueue at the back and dequeue at the front — the shape of fairness, buffers, and breadth-first search.",
    "level": "beginner",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "hash-tables",
@@ -566,7 +566,7 @@
    "title": "Hash Tables",
    "summary": "Turn a key into an array index with a hash function. Average constant-time lookup, insert, and delete.",
    "level": "intermediate",
-   "minutes": 17
+   "minutes": 18
   },
   {
    "slug": "sorting",
@@ -574,7 +574,7 @@
    "title": "Sorting",
    "summary": "Arrange items in order. Comparison sorts cannot beat O(n log n); merge sort and quicksort get there by dividing the problem.",
    "level": "intermediate",
-   "minutes": 18
+   "minutes": 22
   },
   {
    "slug": "binary-search",
@@ -582,7 +582,7 @@
    "title": "Binary Search",
    "summary": "Halve a sorted search space each step. O(log n) lookups — and a template for searching on any monotonic condition.",
    "level": "intermediate",
-   "minutes": 17
+   "minutes": 18
   },
   {
    "slug": "bst",
@@ -590,7 +590,7 @@
    "title": "Binary Search Trees",
    "summary": "A tree where left descendants are smaller and right descendants are larger. Ordered data with O(log n) operations — when balanced.",
    "level": "intermediate",
-   "minutes": 17
+   "minutes": 24
   },
   {
    "slug": "heaps",
@@ -598,7 +598,7 @@
    "title": "Heaps and Priority Queues",
    "summary": "A tree stored in an array where every parent is smaller (min-heap) than its children. Constant-time min and logarithmic push/pop.",
    "level": "intermediate",
-   "minutes": 17
+   "minutes": 24
   },
   {
    "slug": "tries",
@@ -606,7 +606,7 @@
    "title": "Tries",
    "summary": "A tree keyed by characters or bits that shares prefixes. Prefix search and longest-prefix match in time proportional to the key length.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "graphs",
@@ -614,7 +614,7 @@
    "title": "Graphs",
    "summary": "Vertices connected by edges. The general model for networks, maps, dependencies, and relationships.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "bfs",
@@ -622,7 +622,7 @@
    "title": "Breadth-First Search",
    "summary": "Explore a graph level by level using a queue. Finds shortest paths in unweighted graphs.",
    "level": "intermediate",
-   "minutes": 16
+   "minutes": 20
   },
   {
    "slug": "dfs",
@@ -630,7 +630,7 @@
    "title": "Depth-First Search",
    "summary": "Follow one path as far as it goes, then backtrack. The basis for cycle detection, topological sort, and exhaustive search.",
    "level": "intermediate",
-   "minutes": 16
+   "minutes": 20
   },
   {
    "slug": "dijkstra",
@@ -638,7 +638,7 @@
    "title": "Dijkstra's Algorithm",
    "summary": "Shortest paths from one vertex in a graph with non-negative weights, by repeatedly settling the closest unsettled vertex.",
    "level": "advanced",
-   "minutes": 17
+   "minutes": 24
   },
   {
    "slug": "dynamic-programming",
@@ -646,7 +646,7 @@
    "title": "Dynamic Programming",
    "summary": "Solve a problem by combining solutions to overlapping subproblems, computed once each. Recursion plus a table.",
    "level": "advanced",
-   "minutes": 17
+   "minutes": 21
   },
   {
    "slug": "asymptotic-notation",
@@ -654,7 +654,7 @@
    "title": "Asymptotic Notation",
    "summary": "O, Ω, and Θ stated precisely, with the growth order of common functions.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "recurrences",
@@ -662,7 +662,7 @@
    "title": "Recurrences and the Master Theorem",
    "summary": "Turning a recursive algorithm into an equation for its running time, and solving it.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "divide-and-conquer",
@@ -670,7 +670,7 @@
    "title": "Divide and Conquer",
    "summary": "Split a problem into independent parts, solve each one, and combine the answers.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "merge-sort",
@@ -694,7 +694,7 @@
    "title": "Counting, Radix, and Bucket Sort",
    "summary": "Sorting without comparisons, and so beating the n log n barrier when the keys allow it.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "binary-trees",
@@ -702,7 +702,7 @@
    "title": "Binary Trees and Traversals",
    "summary": "Trees with at most two children per node, and the orders for visiting them.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "avl-trees",
@@ -710,7 +710,7 @@
    "title": "AVL Trees",
    "summary": "Binary search trees that rebalance themselves with rotations.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "expression-notation",
@@ -718,7 +718,7 @@
    "title": "Infix, Prefix, and Postfix",
    "summary": "Three ways to write an expression, and the stack algorithms for converting and evaluating them.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "hash-collisions",
@@ -726,7 +726,7 @@
    "title": "Collision Resolution in Hashing",
    "summary": "What to do when two keys land in the same slot: chain them or probe for another.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "greedy-algorithms",
@@ -734,7 +734,7 @@
    "title": "Greedy Algorithms",
    "summary": "Take the best-looking option now and never revisit it, when that can be proved safe.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "huffman-coding",
@@ -742,7 +742,7 @@
    "title": "Huffman Coding",
    "summary": "Shorter codes for frequent symbols, built by repeatedly joining the two rarest.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "minimum-spanning-tree",
@@ -750,7 +750,7 @@
    "title": "Minimum Spanning Trees",
    "summary": "The cheapest set of edges that connects every vertex, found by Kruskal or Prim.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "bellman-ford",
@@ -766,7 +766,7 @@
    "title": "Floyd–Warshall Algorithm",
    "summary": "Shortest paths between all pairs, with three nested loops.",
    "level": "intermediate",
-   "minutes": 10
+   "minutes": 14
   },
   {
    "slug": "topological-sort",
@@ -774,7 +774,7 @@
    "title": "Topological Sort",
    "summary": "Ordering tasks so that every dependency comes before what needs it.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "knapsack",
@@ -782,7 +782,7 @@
    "title": "0/1 Knapsack",
    "summary": "Choosing whole items for the greatest value within a weight limit.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "lcs",
@@ -790,7 +790,7 @@
    "title": "Longest Common Subsequence and Matrix Chains",
    "summary": "Two classic table-filling problems: aligning sequences, and choosing the best order of multiplication.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "strongly-connected-components",
@@ -798,7 +798,7 @@
    "title": "Strongly Connected Components",
    "summary": "The groups of vertices in a directed graph that can all reach one another.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "red-black-trees",
@@ -1958,7 +1958,7 @@
    "title": "Finite Automata",
    "summary": "Machines with a fixed number of states and no other memory.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "nfa",
@@ -1966,7 +1966,7 @@
    "title": "Nondeterministic Finite Automata",
    "summary": "Automata that may follow several paths at once, yet are no more powerful than DFAs.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "regular-expressions",
@@ -1974,7 +1974,7 @@
    "title": "Regular Expressions",
    "summary": "An algebra of union, concatenation, and star that describes exactly the regular languages.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "regular-language-properties",
@@ -1982,7 +1982,7 @@
    "title": "Closure Properties of Regular Languages",
    "summary": "Which operations keep a language regular, and which questions about it can always be answered.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "pumping-lemma",
@@ -1990,7 +1990,7 @@
    "title": "Pumping Lemma",
    "summary": "Long strings in a regular language must contain a repeatable piece, a fact used to prove non-regularity.",
    "level": "advanced",
-   "minutes": 15
+   "minutes": 18
   },
   {
    "slug": "context-free-grammars",
@@ -1998,7 +1998,7 @@
    "title": "Context-Free Grammars",
    "summary": "Rewriting rules that can describe nesting, such as brackets and programming-language syntax.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "pushdown-automata",
@@ -2006,7 +2006,7 @@
    "title": "Pushdown Automata",
    "summary": "A finite automaton with a stack, which is exactly what context-free languages need.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "context-free-properties",
@@ -2014,7 +2014,7 @@
    "title": "Properties of Context-Free Languages",
    "summary": "What context-free languages are closed under, and where the closure fails.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "turing-machines",
@@ -2022,7 +2022,7 @@
    "title": "Turing Machines",
    "summary": "A finite control with an unlimited tape: the standard definition of what can be computed.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "undecidability",
@@ -2030,7 +2030,7 @@
    "title": "Undecidability",
    "summary": "Problems no algorithm can solve for every input, beginning with the halting problem.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "chomsky-hierarchy",
@@ -2038,7 +2038,7 @@
    "title": "Chomsky Hierarchy",
    "summary": "Four nested families of languages, each matched with a grammar type and a machine.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "np-completeness",
@@ -2046,7 +2046,7 @@
    "title": "P, NP, and NP-Completeness",
    "summary": "Which problems can be solved quickly, and which can only be checked quickly as far as we know.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "regex-to-automaton",
@@ -2062,7 +2062,7 @@
    "title": "DFA Minimization",
    "summary": "Shrinking a finite machine to the fewest states without changing what it accepts.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "cfg-normal-forms",
@@ -2086,7 +2086,7 @@
    "title": "Reductions Between Problems",
    "summary": "Proving that a problem is hard by showing that it could solve another hard problem.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "rices-theorem",
@@ -2126,7 +2126,7 @@
    "title": "Phases of a Compiler",
    "summary": "The pipeline from source text to machine code, one representation at a time.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "lexical-analysis",
@@ -2134,7 +2134,7 @@
    "title": "Lexical Analysis",
    "summary": "Grouping characters into tokens such as identifiers, numbers, and operators.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "parsing",
@@ -2142,7 +2142,7 @@
    "title": "Parsing Overview",
    "summary": "Checking that tokens follow the grammar, and recovering the tree that shows how.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "ll-parsing",
@@ -2150,7 +2150,7 @@
    "title": "LL(1) Parsing",
    "summary": "Predict the production from one token of lookahead.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "lr-parsing",
@@ -2158,7 +2158,7 @@
    "title": "LR Parsing",
    "summary": "Shift tokens onto a stack and reduce when the top matches a production.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "syntax-directed-translation",
@@ -2166,7 +2166,7 @@
    "title": "Syntax-Directed Translation",
    "summary": "Attaching rules to grammar productions so that parsing computes something useful.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "intermediate-code",
@@ -2174,7 +2174,7 @@
    "title": "Intermediate Code Generation",
    "summary": "A machine-independent form between the syntax tree and the final code.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "runtime-environments",
@@ -2182,7 +2182,7 @@
    "title": "Runtime Environments",
    "summary": "How storage is organized while a program runs: static data, stack, and heap.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 27
   },
   {
    "slug": "code-optimization",
@@ -2190,7 +2190,7 @@
    "title": "Code Optimization",
    "summary": "Transformations that make code faster or smaller without changing what it does.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "data-flow-analysis",
@@ -2198,7 +2198,7 @@
    "title": "Data-Flow Analysis",
    "summary": "Working out facts about variables at each point of a program, by iterating over its flow graph.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "linking-loading",
@@ -2230,7 +2230,7 @@
    "title": "FIRST and FOLLOW Sets",
    "summary": "Working out which token can start a rule, and which can come right after it.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "slr-lalr-conflicts",
@@ -2238,7 +2238,7 @@
    "title": "SLR, LALR, and Parser Conflicts",
    "summary": "Why a bottom-up parser may be unsure what to do, and how better lookahead or rules settle it.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "parser-error-recovery",
@@ -2254,7 +2254,7 @@
    "title": "Control-Flow Graphs and Loops",
    "summary": "Drawing a program as blocks and arrows, so that the compiler can see its branches and loops.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "ssa-form",
@@ -2278,7 +2278,7 @@
    "title": "Register Allocation",
    "summary": "Deciding which values stay in the processor's few fast registers and which go to memory.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "jit-compilation",
@@ -7282,17 +7282,17 @@
   }
  ],
  "questions": {
-  "fundamentals": 47,
+  "fundamentals": 71,
   "languages": 31,
   "oop": 38,
-  "dsa": 145,
+  "dsa": 169,
   "discrete-math": 97,
   "engineering-math": 114,
   "digital-logic": 74,
   "architecture": 83,
   "embedded": 12,
-  "theory": 51,
-  "compilers": 51,
+  "theory": 75,
+  "compilers": 75,
   "os": 127,
   "linux": 14,
   "dbms": 132,
