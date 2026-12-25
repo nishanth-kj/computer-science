@@ -58,7 +58,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "kernel"
+   "next": "kernel",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A user runs a program that prints a 6,000-byte report from disk. Count what the operating system does, assuming 4 KB disk blocks and an empty file cache."
+    },
+    {
+     "type": "p",
+     "text": "First, the shell asks the kernel to create a process and load the program. The program calls open(), and the kernel checks that this user may read the file. The file covers 6,000 ÷ 4,096 = 1.46 blocks, so the kernel must fetch 2 blocks."
+    },
+    {
+     "type": "p",
+     "text": "A disk read may take 5 ms. On a CPU that runs 2 billion instructions per second, that is 10 million instructions. The kernel therefore blocks the program and gives the CPU to another process."
+    },
+    {
+     "type": "p",
+     "text": "The program contained no disk code, no permission code, and no scheduling code. The operating system supplied all three."
+    }
+   ]
   },
   {
    "slug": "kernel",
@@ -121,7 +144,30 @@
      "level": "advanced"
     }
    ],
-   "next": "system-calls"
+   "next": "system-calls",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compare two kernel designs for one file read. Each crossing between user and kernel mode costs 0.2 µs, and the file system code needs 3 µs."
+    },
+    {
+     "type": "p",
+     "text": "In a monolithic kernel, the file system runs inside the kernel. The program enters once and returns once. The cost is 2 × 0.2 + 3 = 3.4 µs."
+    },
+    {
+     "type": "p",
+     "text": "In a microkernel, the file system is a user process. The request goes program → kernel → file server, and the reply goes file server → kernel → program. That makes 4 crossings, plus two process switches of of 1 µs each. The cost is 4 × 0.2 + 2 × 1 + 3 = 5.8 µs."
+    },
+    {
+     "type": "p",
+     "text": "The microkernel is slower here, but a crash in the file server does not stop the kernel."
+    }
+   ]
   },
   {
    "slug": "system-calls",
@@ -184,7 +230,30 @@
      "level": "advanced"
     }
    ],
-   "next": "user-mode"
+   "next": "user-mode",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A program must write 100,000 bytes to a file. Each system call costs 0.5 µs of overhead, whatever its size."
+    },
+    {
+     "type": "p",
+     "text": "If the program calls write() once per byte, it makes 100,000 calls. The overhead is 100,000 × 0.5 µs = 50 ms."
+    },
+    {
+     "type": "p",
+     "text": "With a 4,096-byte library buffer, bytes first collect in user memory. The library calls write() only when the buffer fills, and once more at the end. 100,000 ÷ 4,096 = 24.4, so it needs 25 calls. The overhead is 25 × 0.5 = 12.5 µs."
+    },
+    {
+     "type": "p",
+     "text": "The overhead falls by a factor of 4,000 while the file contents stay the same. The price is that up to 4,095 bytes can wait in user memory, and they are lost if the program crashes before flushing."
+    }
+   ]
   },
   {
    "slug": "user-mode",
@@ -241,7 +310,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "kernel-mode"
+   "next": "kernel-mode",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A user program runs three instructions in turn."
+    },
+    {
+     "type": "p",
+     "text": "1. It adds two registers. This is an ordinary instruction, so the CPU just runs it."
+    },
+    {
+     "type": "p",
+     "text": "2. It reads address 0x5000. The page table marks this page as valid but not in memory. The CPU raises a page fault, and the kernel loads the page. The kernel then returns to the same instruction, which now succeeds."
+    },
+    {
+     "type": "p",
+     "text": "3. It tries to turn off interrupts. This instruction is privileged. The CPU refuses to run it and raises an exception. The kernel sees that no repair is possible and ends the process."
+    },
+    {
+     "type": "p",
+     "text": "Two of the three instructions entered the kernel without a system call. Only the last one was an error, which shows that a fault and a crash are different things."
+    }
+   ]
   },
   {
    "slug": "kernel-mode",
@@ -298,7 +394,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "processes"
+   "next": "processes",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Follow the CPU's mode bit while a program calls getpid(). Take 1 to mean user mode and 0 to mean kernel mode."
+    },
+    {
+     "type": "p",
+     "text": "The program puts the call number in a register while the bit is 1. It then executes the trap instruction. In one indivisible step, the hardware sets the bit to 0, saves the return address, and jumps to an address that the kernel fixed at boot."
+    },
+    {
+     "type": "p",
+     "text": "The handler checks the call number, looks up the process ID, and puts it in the return register. The return instruction restores the saved address and sets the bit back to 1."
+    },
+    {
+     "type": "p",
+     "text": "The key point is that the program chose when to enter but not where. Without that rule, protection would be worthless."
+    }
+   ]
   },
   {
    "slug": "processes",
@@ -351,6 +470,31 @@
     {
      "type": "viz",
      "id": "process-states"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A process uses 200 MB of memory in 4 KB pages, and it calls fork(). How much memory is copied?"
+    },
+    {
+     "type": "p",
+     "text": "The process has 200 MB ÷ 4 KB = 51,200 pages."
+    },
+    {
+     "type": "p",
+     "text": "With copy-on-write, the kernel copies only the page tables and marks the writable pages read-only. At 8 bytes per entry, the last-level tables take 51,200 × 8 = 409,600 bytes, or 400 KB."
+    },
+    {
+     "type": "p",
+     "text": "The child then writes to 30 different pages. Each first write faults, and the kernel copies one page. That adds 30 × 4 KB = 120 KB."
+    },
+    {
+     "type": "p",
+     "text": "The total is about 520 KB instead of 200 MB. If the child calls exec() at once, even most of those page copies never happen."
     }
    ],
    "viz": "process-states",
@@ -426,7 +570,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "process-states"
+   "next": "process-states",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A job needs 12 ms of setup that must run alone, followed by 48 ms of work that splits evenly. The machine has 4 cores."
+    },
+    {
+     "type": "p",
+     "text": "With one thread, the job takes 12 + 48 = 60 ms."
+    },
+    {
+     "type": "p",
+     "text": "With 4 threads, the setup still takes 12 ms, and the rest takes 48 ÷ 4 = 12 ms. The total is 24 ms, and the speedup is 60 ÷ 24 = 2.5."
+    },
+    {
+     "type": "p",
+     "text": "With 8 threads on the same 4 cores, only 4 can run at a time. The parallel part still takes 12 ms, so there is no gain."
+    },
+    {
+     "type": "p",
+     "text": "With endless cores, the time could never drop below the 12 ms setup, so the speedup could never pass 60 ÷ 12 = 5. The serial part sets the limit."
+    }
+   ]
   },
   {
    "slug": "process-states",
@@ -485,7 +656,34 @@
     }
    ],
    "viz": "process-states",
-   "next": "context-switching"
+   "next": "context-switching",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One CPU has two processes. P1 needs 3 ms of CPU, then 4 ms of disk, then 2 ms of CPU. P2 needs 6 ms of CPU. P1 has higher priority and can interrupt P2."
+    },
+    {
+     "type": "p",
+     "text": "From 0 to 3, P1 is running and P2 is ready. At 3, P1 asks for the disk and becomes blocked. P2 becomes running."
+    },
+    {
+     "type": "p",
+     "text": "At 7, the disk finishes. P1 moves from blocked to ready, not straight to running. The scheduler moves P2 back to ready and runs P1."
+    },
+    {
+     "type": "p",
+     "text": "At 9, P1 terminates. P2 has done 4 ms and needs 2 more, so it finishes at 11."
+    },
+    {
+     "type": "p",
+     "text": "P2 went from running to ready because it lost the CPU. P1 went from running to blocked because it could not use the CPU."
+    }
+   ]
   },
   {
    "slug": "context-switching",
@@ -542,7 +740,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "cpu-scheduling"
+   "next": "cpu-scheduling",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A scheduler gives each process a 5 ms time slice, and a switch costs 0.1 ms directly. After a switch, the new process also runs slowly for a while, because the caches hold another process's data. Assume that this costs another 0.4 ms."
+    },
+    {
+     "type": "p",
+     "text": "One cycle is 5 ms of slice plus 0.1 ms of switching. Inside the slice, only 5 − 0.4 = 4.6 ms is useful work. The efficiency is 4.6 ÷ 5.1 = 90.2%."
+    },
+    {
+     "type": "p",
+     "text": "If we counted only the direct cost, we would get 5 ÷ 5.1 = 98.0%."
+    },
+    {
+     "type": "p",
+     "text": "With a 1 ms slice, the efficiency falls to 0.6 ÷ 1.1 = 54.5%. The hidden cache cost is four times the direct cost, so it is the main reason that very short slices hurt."
+    }
+   ]
   },
   {
    "slug": "cpu-scheduling",
@@ -598,6 +819,31 @@
     {
      "type": "viz",
      "id": "cpu-scheduler"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Three jobs arrive together with bursts P1 = 8, P2 = 2, and P3 = 5 ms. Compare two policies."
+    },
+    {
+     "type": "p",
+     "text": "First-come, first-served runs P1, P2, P3. They finish at 8, 10, and 15. Waiting time is finish minus burst: 0, 8, and 10. The average is 6 ms."
+    },
+    {
+     "type": "p",
+     "text": "Shortest job first runs P2, P3, P1. They finish at 2, 7, and 15. The waits are P1 = 7, P2 = 0, and P3 = 2. The average is 3 ms."
+    },
+    {
+     "type": "p",
+     "text": "Both schedules end at 15 ms, so throughput and CPU use are the same. Only the order changed, and the average wait was cut in half."
+    },
+    {
+     "type": "p",
+     "text": "This shows why you must name the metric before you call a scheduler good."
     }
    ],
    "viz": "cpu-scheduler",
@@ -669,7 +915,30 @@
     }
    ],
    "viz": "cpu-scheduler",
-   "next": "sjf"
+   "next": "sjf",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Jobs arrive as follows: P1 at 0 needs 4 ms, P2 at 2 needs 3 ms, and P3 at 10 needs 5 ms. The scheduler takes them in arrival order."
+    },
+    {
+     "type": "p",
+     "text": "P1 runs from 0 to 4. P2 has been waiting since 2, and it runs from 4 to 7. Nothing is ready at 7, so the CPU stays idle until 10. P3 then runs from 10 to 15."
+    },
+    {
+     "type": "p",
+     "text": "Waiting time is start minus arrival. P1 waits 0, P2 waits 4 − 2 = 2, and P3 waits 10 − 10 = 0. The average is 0.67 ms."
+    },
+    {
+     "type": "p",
+     "text": "The CPU was busy for 12 of 15 ms, which is 80%. If you simply added the bursts, you would start P3 at 7, before it had arrived."
+    }
+   ]
   },
   {
    "slug": "sjf",
@@ -728,7 +997,30 @@
     }
    ],
    "viz": "cpu-scheduler",
-   "next": "round-robin"
+   "next": "round-robin",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Jobs: P1 arrives at 0 and needs 7 ms. P2 arrives at 1 and needs 4 ms. P3 arrives at 2 and needs 1 ms. Running jobs are not interrupted."
+    },
+    {
+     "type": "p",
+     "text": "At time 0, only P1 is present, so it runs from 0 to 7. At 7, both P2 and P3 are ready. P3 is shorter and runs from 7 to 8. P2 runs from 8 to 12."
+    },
+    {
+     "type": "p",
+     "text": "The waits are P1 = 0, P2 = 8 − 1 = 7, and P3 = 7 − 2 = 5. The average is 4 ms."
+    },
+    {
+     "type": "p",
+     "text": "If the CPU stayed idle until 2, P3 could run 2–3, P2 3–7, and P1 7–14. The average wait would be 3 ms. Shortest job first is optimal only among the jobs already present."
+    }
+   ]
   },
   {
    "slug": "round-robin",
@@ -779,6 +1071,27 @@
     {
      "type": "viz",
      "id": "cpu-scheduler"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "P1 needs 5 ms, P2 needs 3 ms, and P3 needs 1 ms. All arrive at time 0, and the time slice is 2 ms."
+    },
+    {
+     "type": "p",
+     "text": "P1 runs 0–2 and has 3 left. P2 runs 2–4 and has 1 left. P3 runs 4–5 and finishes early, so the next process starts at once. P1 runs 5–7 and has 1 left. P2 runs 7–8 and finishes. P1 runs 8–9 and finishes."
+    },
+    {
+     "type": "p",
+     "text": "The finish times are P1 = 9, P2 = 8, and P3 = 5. The waits are 4, 5, and 4, so the average is 4.33 ms."
+    },
+    {
+     "type": "p",
+     "text": "The first responses come at 0, 2, and 4 ms. Round robin is chosen for quick response, not for the shortest wait."
     }
    ],
    "viz": "cpu-scheduler",
@@ -853,7 +1166,30 @@
      "level": "advanced"
     }
    ],
-   "next": "synchronization"
+   "next": "synchronization",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A long job L has priority number 20, where a smaller number is better. New short jobs with priority 10 keep arriving, so L never runs."
+    },
+    {
+     "type": "p",
+     "text": "Now add aging: every 5 seconds of waiting lowers a job's number by 1. L needs to drop from 20 to 9 to beat a fresh job at 10. That is 11 steps, so L waits 11 × 5 = 55 seconds and then runs ahead of any new arrival."
+    },
+    {
+     "type": "p",
+     "text": "At 50 seconds, L reaches 10 and ties with new jobs. If ties go to the job that has waited longest, L runs at 50 seconds instead."
+    },
+    {
+     "type": "p",
+     "text": "Without aging, the wait has no limit. With aging, we can compute a worst case. The system still favors urgent jobs, but nobody starves."
+    }
+   ]
   },
   {
    "slug": "synchronization",
@@ -916,7 +1252,30 @@
      "level": "advanced"
     }
    ],
-   "next": "race-conditions"
+   "next": "race-conditions",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Thread A prepares a message, and thread B must print it. They share a flag called ready, which starts false, plus a lock and a condition variable."
+    },
+    {
+     "type": "p",
+     "text": "Suppose B checks ready without the lock and sees false. Before B goes to sleep, A sets ready to true and signals. Nobody is sleeping yet, so the signal has no effect. B then sleeps forever. This is a lost wake-up."
+    },
+    {
+     "type": "p",
+     "text": "Now both threads use the lock. B holds it while checking, and wait() releases the lock and sleeps as one step. A cannot set the flag between those two actions. If A goes first, B sees true and never sleeps. If B goes first, it is already asleep when A signals."
+    },
+    {
+     "type": "p",
+     "text": "Both orders now work."
+    }
+   ]
   },
   {
    "slug": "race-conditions",
@@ -975,7 +1334,30 @@
     }
    ],
    "viz": "sync-race-demo",
-   "next": "critical-sections"
+   "next": "critical-sections",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two threads each run balance = balance − 50, starting from 100. The line becomes three machine steps: load, subtract, and store."
+    },
+    {
+     "type": "p",
+     "text": "A bad order is this. T1 loads 100. T2 loads 100. T1 subtracts and stores 50. T2 subtracts and stores 50. Two withdrawals took place, but the balance is 50 instead of 0."
+    },
+    {
+     "type": "p",
+     "text": "How likely is it? The two threads have 3 steps each, so there are 20 possible orders. The answer is correct only if one thread stores before the other one loads. That happens in just 2 orders: all of T1 first, or all of T2 first."
+    },
+    {
+     "type": "p",
+     "text": "So 18 of the 20 orders are wrong. In practice, threads rarely overlap, so a test may pass thousands of times and still hide the bug."
+    }
+   ]
   },
   {
    "slug": "critical-sections",
@@ -1034,7 +1416,30 @@
     }
    ],
    "viz": "sync-race-demo",
-   "next": "mutex"
+   "next": "mutex",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two threads try to protect a section with a shared variable, lock, that starts at 0. Each runs: while (lock == 1) wait; lock = 1; enter; lock = 0."
+    },
+    {
+     "type": "p",
+     "text": "T1 reads lock and sees 0. Before T1 writes, the scheduler switches to T2. T2 also reads 0, writes 1, and enters. T1 resumes after its test, writes 1, and enters too. Both are inside, so mutual exclusion fails."
+    },
+    {
+     "type": "p",
+     "text": "The fix is an atomic test-and-set, which reads the old value and writes 1 in one step. T1 gets the old value 0 and enters. T2 gets the old value 1 and waits. No switch can fall between the read and the write."
+    },
+    {
+     "type": "p",
+     "text": "The variable meant to protect the data was itself a shared variable with a race."
+    }
+   ]
   },
   {
    "slug": "mutex",
@@ -1097,6 +1502,29 @@
     "A unlocks the mutex",
     "The system wakes B, which takes the lock",
     "B sees A's new value and adds its own"
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A program has 8 threads. Each request does 9 ms of private work, then holds one mutex for 1 ms. Each thread has its own core."
+    },
+    {
+     "type": "p",
+     "text": "One thread alone finishes a request every 10 ms, or 100 per second. Eight threads could reach 800 per second if they never collided."
+    },
+    {
+     "type": "p",
+     "text": "The mutex sets a separate limit. Only one thread can hold it, and each request needs it for 1 ms, so at most 1,000 requests can pass per second. Since 800 is below 1,000, the lock is not yet the limit."
+    },
+    {
+     "type": "p",
+     "text": "Now move a 3 ms disk write inside the lock. The hold time becomes 4 ms, and the limit falls to 250 per second. Adding threads cannot help. This is why slow work should stay outside the lock."
+    }
    ]
   },
   {
@@ -1156,7 +1584,34 @@
     }
    ],
    "viz": "sync-race-demo",
-   "next": "monitors"
+   "next": "monitors",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A counting semaphore guards 3 printers, so it starts at 3. A process calls wait before printing and signal afterward. In this version, the value may go negative."
+    },
+    {
+     "type": "p",
+     "text": "Five processes call wait in turn. The value goes 2, 1, 0, −1, −2. The first three continue. The last two sleep. A value of −2 means that two processes are asleep."
+    },
+    {
+     "type": "p",
+     "text": "One process finishes and signals. The value becomes −1, and one sleeper wakes. It does not call wait again, because its wait has already been counted."
+    },
+    {
+     "type": "p",
+     "text": "After all five finish, there have been 5 waits and 5 signals. The value is 3 − 5 + 5 = 3 again."
+    },
+    {
+     "type": "p",
+     "text": "If one process forgot to signal, the value would end at 2, and one printer would be lost forever."
+    }
+   ]
   },
   {
    "slug": "monitors",
@@ -1214,7 +1669,34 @@
     }
    ],
    "viz": "sync-race-demo",
-   "next": "deadlocks"
+   "next": "deadlocks",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A monitor guards a buffer that holds one item. Consumers C1 and C2 both wait on the condition notEmpty. Signals here only make a thread ready. They do not hand over the monitor."
+    },
+    {
+     "type": "p",
+     "text": "A producer adds one item and signals once. C1 becomes ready. Before C1 gets the monitor back, a new consumer C3 enters, sees one item, takes it, and leaves."
+    },
+    {
+     "type": "p",
+     "text": "Now C1 runs. If its code said \"if (count == 0) wait\", it would skip the test and remove an item from an empty buffer. The count would become −1."
+    },
+    {
+     "type": "p",
+     "text": "With \"while (count == 0) wait\", C1 tests again, sees 0, and goes back to sleep."
+    },
+    {
+     "type": "p",
+     "text": "A wake-up is only a hint that the condition was true. The loop turns that hint into a check."
+    }
+   ]
   },
   {
    "slug": "deadlocks",
@@ -1280,6 +1762,27 @@
     {
      "type": "viz",
      "id": "deadlock-simulator"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Three transfers run at once. T1 locks account A and then wants B. T2 locks B and then wants C. T3 locks C and then wants A."
+    },
+    {
+     "type": "p",
+     "text": "Suppose each gets its first lock. T1 waits for T2, T2 waits for T3, and T3 waits for T1. All four conditions hold: the locks are exclusive, each thread holds one lock while waiting, no lock can be taken away, and the waits form a circle."
+    },
+    {
+     "type": "p",
+     "text": "Now require locks in alphabetical order. T1 and T2 already obey. T3 must lock A before C. If T1 holds A, T3 waits while holding nothing. T2 can then lock C and finish. T1 gets B and finishes, and T3 goes last."
+    },
+    {
+     "type": "p",
+     "text": "One changed line broke the circle, and a deadlock needs all four conditions."
     }
    ],
    "viz": "deadlock-simulator",
@@ -1340,7 +1843,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "deadlock-avoidance"
+   "next": "deadlock-avoidance",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A program needs a scanner for 2 minutes, then a printer for 8 minutes. We prevent deadlock by breaking hold-and-wait: each job must ask for everything at the start."
+    },
+    {
+     "type": "p",
+     "text": "The job holds both devices for the full 10 minutes. The scanner is idle for 8 of them, so it is used only 20% of the time that it is held. If 5 such jobs are waiting, they take 5 × 10 = 50 minutes."
+    },
+    {
+     "type": "p",
+     "text": "With lock ordering instead, each job takes the scanner first and the printer second, and it releases the scanner when done. While job 1 prints, job 2 scans. The printer is the bottleneck, and the last job ends at 2 + 5 × 8 = 42 minutes."
+    },
+    {
+     "type": "p",
+     "text": "Ordering avoids holding idle devices."
+    }
+   ]
   },
   {
    "slug": "deadlock-avoidance",
@@ -1397,7 +1923,30 @@
      "level": "advanced"
     }
    ],
-   "next": "bankers-algorithm"
+   "next": "bankers-algorithm",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A system has 10 tapes. P1 may need up to 8 and holds 4. P2 may need up to 5 and holds 2. P3 may need up to 7 and holds 2. So 2 tapes are free."
+    },
+    {
+     "type": "p",
+     "text": "P1 needs 4 more, P2 needs 3 more, and P3 needs 5 more. With 2 free, nobody can be sure to finish, so this state is unsafe."
+    },
+    {
+     "type": "p",
+     "text": "Step back one move, to when P3 held only 1. Then 3 were free. P2 could finish and return 2, making 5. P1 needs 4, so it finishes and returns 4, making 9. P3 needs 6 and finishes. That state was safe."
+    },
+    {
+     "type": "p",
+     "text": "So P3's last request should have been refused. Unsafe does not mean deadlocked: P1 might return a tape early."
+    }
+   ]
   },
   {
    "slug": "bankers-algorithm",
@@ -1456,7 +2005,34 @@
     }
    ],
    "viz": "deadlock-simulator",
-   "next": "memory-management"
+   "next": "memory-management",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "There are two resource types, A and B, and 3 units of A and 2 of B are free. P1 holds (2, 1) with maximum (5, 3). P2 holds (1, 1) with maximum (3, 2). P3 holds (2, 0) with maximum (4, 4)."
+    },
+    {
+     "type": "p",
+     "text": "Need is maximum minus held: P1 (3, 2), P2 (2, 1), and P3 (2, 4)."
+    },
+    {
+     "type": "p",
+     "text": "P1 asks for (1, 1). This is within its need and what is free, so pretend to grant it. Free becomes (2, 1), and P1 now needs (2, 1)."
+    },
+    {
+     "type": "p",
+     "text": "Test for safety. P1 fits, finishes, and returns (3, 2), so free is (5, 3). P2 fits and returns (1, 1), giving (6, 4). P3 needs (2, 4) and fits."
+    },
+    {
+     "type": "p",
+     "text": "A full order exists: P1, P2, P3. The request is granted."
+    }
+   ]
   },
   {
    "slug": "memory-management",
@@ -1514,7 +2090,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "paging"
+   "next": "paging",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A process maps a 40 MB file and a 60 MB heap. It touches 5 MB of the file and 8 MB of the heap. Pages are 4 KB."
+    },
+    {
+     "type": "p",
+     "text": "Its virtual size is 100 MB. With demand paging, a page gets a frame only when it is first touched. The memory really used is 13 MB."
+    },
+    {
+     "type": "p",
+     "text": "Each first touch causes one page fault. That is 13 MB ÷ 4 KB = 3,328 faults."
+    },
+    {
+     "type": "p",
+     "text": "Suppose a heap page needs only a zeroed frame and costs 1 µs, while a file page needs a disk read of 100 µs. The 2,048 heap faults cost about 2 ms, and the 1,280 file faults cost 128 ms."
+    },
+    {
+     "type": "p",
+     "text": "Virtual size and memory in use are different numbers."
+    }
+   ]
   },
   {
    "slug": "paging",
@@ -1567,6 +2170,27 @@
     {
      "type": "viz",
      "id": "paging-simulator"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Pages are 4 KB, so the offset takes 12 bits. A process reads virtual address 20,500. Its page table maps page 5 to frame 9."
+    },
+    {
+     "type": "p",
+     "text": "The page number is 20,500 ÷ 4,096, rounded down, which is 5. The offset is 20,500 − 5 × 4,096 = 20. The physical address is 9 × 4,096 + 20 = 36,884."
+    },
+    {
+     "type": "p",
+     "text": "Now the process reads 8 bytes starting at virtual address 24,572. The page number is again 5, and the offset is 4,092. Only 4 bytes are left in this page. The other 4 come from page 6, which may sit in a frame far away."
+    },
+    {
+     "type": "p",
+     "text": "So one read can need two translations. Neighboring virtual addresses are neighbors in physical memory only within a single page."
     }
    ],
    "viz": "paging-simulator",
@@ -1636,7 +2260,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "virtual-memory"
+   "next": "virtual-memory",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A process has a code segment with base 4,000 and limit 1,200, and a data segment with base 9,000 and limit 500. The limit is the segment's length in bytes."
+    },
+    {
+     "type": "p",
+     "text": "The program reads (code, 1,199). The offset is below 1,200, so the address is 4,000 + 1,199 = 5,199. This is the last legal byte."
+    },
+    {
+     "type": "p",
+     "text": "It then reads (data, 500). Valid offsets are 0 to 499, so the hardware raises a protection fault. It never computes 9,500, which may belong to another process."
+    },
+    {
+     "type": "p",
+     "text": "Now the data segment must grow to 900 bytes. If another segment starts at 9,600, there is no room in place. The system must move the data segment and change its base. The program's own addresses (data, offset) stay the same."
+    }
+   ]
   },
   {
    "slug": "virtual-memory",
@@ -1688,6 +2335,31 @@
     {
      "type": "viz",
      "id": "paging-simulator"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A memory access takes 100 ns. A page fault takes 8 ms, which is 8,000,000 ns. We want demand paging to slow the program down by at most 10%."
+    },
+    {
+     "type": "p",
+     "text": "The average access may then take 110 ns. If p is the fault rate, the average is 100 × (1 − p) + 8,000,000 × p. This is very close to 100 + 8,000,000 p."
+    },
+    {
+     "type": "p",
+     "text": "Setting it to 110 gives p = 10 ÷ 8,000,000, or 1 fault in 800,000 accesses."
+    },
+    {
+     "type": "p",
+     "text": "If the fault rate rises to just 1 in 1,000, the average becomes about 8,100 ns. The program runs 81 times slower."
+    },
+    {
+     "type": "p",
+     "text": "Paging works only because programs reuse the same pages many times. Without that locality, no disk is fast enough."
     }
    ],
    "viz": "paging-simulator",
@@ -1758,7 +2430,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "tlb"
+   "next": "tlb",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A system has 32-bit addresses, 4 KB pages, and 4-byte entries. A process uses 8 MB at the bottom of its address space and 4 MB at the top."
+    },
+    {
+     "type": "p",
+     "text": "A single-level table needs an entry for every page: 2²⁰ entries × 4 bytes = 4 MB, no matter how little the process uses."
+    },
+    {
+     "type": "p",
+     "text": "With two levels, each table fits in one page and holds 1,024 entries. One second-level table covers 1,024 × 4 KB = 4 MB. The process needs 2 tables for the bottom part and 1 for the top. With the root table, that makes 4 pages, or 16 KB."
+    },
+    {
+     "type": "p",
+     "text": "The saving is a factor of 256. The unused middle needs no tables. The cost is one more memory read when the TLB misses."
+    }
+   ]
   },
   {
    "slug": "tlb",
@@ -1816,7 +2511,34 @@
     }
    ],
    "viz": "paging-simulator",
-   "next": "page-replacement"
+   "next": "page-replacement",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A TLB has 64 entries, and pages are 4 KB. The TLB can cover 64 × 4 KB = 256 KB at one time. This is called its reach."
+    },
+    {
+     "type": "p",
+     "text": "A program loops over a 1 MB array again and again, reading one 8-byte value after another. The array has 256 pages. With LRU replacement, each page causes a miss on every pass."
+    },
+    {
+     "type": "p",
+     "text": "Each page holds 512 values, so the miss rate is 1 in 512. That is harmless."
+    },
+    {
+     "type": "p",
+     "text": "Now the program reads just one value per page. Every access goes to a new page, so every access misses."
+    },
+    {
+     "type": "p",
+     "text": "With 2 MB pages, one entry covers the whole array, and the misses vanish."
+    }
+   ]
   },
   {
    "slug": "page-replacement",
@@ -1875,7 +2597,34 @@
     }
    ],
    "viz": "page-replacement",
-   "next": "lru"
+   "next": "lru",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Memory has 3 frames, holding pages A, B, and C. Page D is needed, so one page must leave. A was loaded first, B was used longest ago, and C has been changed since it was loaded."
+    },
+    {
+     "type": "p",
+     "text": "The coming references are B, A, D, C."
+    },
+    {
+     "type": "p",
+     "text": "FIFO evicts A, because it is the oldest. The next reference, B, hits, but then A faults. LRU evicts B, and the very next reference faults. The optimal policy evicts C, because its next use is the farthest away."
+    },
+    {
+     "type": "p",
+     "text": "There is a catch. C is dirty, so evicting it needs a disk write before the read of D. If each transfer takes 5 ms, this eviction costs 10 ms, while a clean victim costs 5 ms."
+    },
+    {
+     "type": "p",
+     "text": "Real systems therefore often prefer a clean victim."
+    }
+   ]
   },
   {
    "slug": "lru",
@@ -1933,7 +2682,34 @@
     }
    ],
    "viz": "page-replacement",
-   "next": "fifo-replacement"
+   "next": "fifo-replacement",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Use LRU with 3 frames on the string 1 2 3 1 4 2. Lists run from least to most recent."
+    },
+    {
+     "type": "p",
+     "text": "After 1, 2, and 3, the list is 1 2 3, with 3 faults. The next 1 is a hit, so it moves to the end: 2 3 1. Page 4 faults and evicts 2, which is now the least recent. The list is 3 1 4. Page 2 faults and evicts 3, leaving 1 4 2."
+    },
+    {
+     "type": "p",
+     "text": "The total is 5 faults."
+    },
+    {
+     "type": "p",
+     "text": "FIFO would treat 4 differently. It ignores the hit on 1, so it evicts 1 instead of 2. The last reference, 2, is then a hit, and FIFO has only 4 faults."
+    },
+    {
+     "type": "p",
+     "text": "LRU is better on most real programs, but it does not win on every string."
+    }
+   ]
   },
   {
    "slug": "fifo-replacement",
@@ -1991,7 +2767,34 @@
     }
    ],
    "viz": "page-replacement",
-   "next": "thrashing"
+   "next": "thrashing",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Run FIFO with 3 frames on the string 5 6 7 5 8 5. The queue is written from oldest to newest."
+    },
+    {
+     "type": "p",
+     "text": "Pages 5, 6, and 7 fault, and the queue is 5 6 7. Page 5 hits, but FIFO does not move it. The queue is still 5 6 7. Page 8 faults and evicts 5, giving 6 7 8. Page 5 faults again and evicts 6, giving 7 8 5."
+    },
+    {
+     "type": "p",
+     "text": "The total is 5 faults."
+    },
+    {
+     "type": "p",
+     "text": "Page 5 was used just one step before it was thrown out, and it was needed one step later. A policy that looked at use would have evicted 6 and had 4 faults."
+    },
+    {
+     "type": "p",
+     "text": "FIFO asks how long a page has been in memory."
+    }
+   ]
   },
   {
    "slug": "thrashing",
@@ -2049,7 +2852,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "file-systems"
+   "next": "file-systems",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A machine has 60 free frames. Each process needs about 20 frames to run without constant faults."
+    },
+    {
+     "type": "p",
+     "text": "With 3 processes, each gets 20 frames. They fault rarely, and the CPU is 90% busy. A fourth process starts, and each now gets 15 frames."
+    },
+    {
+     "type": "p",
+     "text": "Suppose each process now faults after every 1 ms of work, and the shared disk takes 10 ms per fault. The disk serves only one fault every 10 ms, so all four processes together do at most 1 ms of work per 10 ms. CPU use falls to about 10%."
+    },
+    {
+     "type": "p",
+     "text": "A scheduler that sees an idle CPU might start more processes and make things worse. The right step is to suspend one process, so that the other three fit again."
+    }
+   ]
   },
   {
    "slug": "file-systems",
@@ -2104,7 +2930,30 @@
      "level": "advanced"
     }
    ],
-   "next": "disk-scheduling"
+   "next": "disk-scheduling",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "On a disk with 4 KB blocks, a user creates the 10,000-byte file /home/notes.txt. Which blocks change?"
+    },
+    {
+     "type": "p",
+     "text": "The data needs 10,000 ÷ 4,096 = 2.44, so 3 data blocks. The last one holds 1,808 bytes, and its other 2,288 bytes are wasted."
+    },
+    {
+     "type": "p",
+     "text": "The file system also writes metadata: a new inode with the size and block numbers, the inode bitmap, the data bitmap, the directory block for /home with the new name, and the inode of /home with a new time. That is 5 more blocks."
+    },
+    {
+     "type": "p",
+     "text": "So one small file causes 8 block writes. If power fails halfway, the directory might name an inode that was never written. A journal prevents this by first recording the metadata changes as one unit."
+    }
+   ]
   },
   {
    "slug": "disk-scheduling",
@@ -2161,7 +3010,34 @@
      "level": "advanced"
     }
    ],
-   "next": "io"
+   "next": "io",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The disk head is at cylinder 50. Requests wait at 95, 40, 10, and 60, in arrival order."
+    },
+    {
+     "type": "p",
+     "text": "First-come, first-served goes 50 → 95 → 40 → 10 → 60. The movement is 45 + 55 + 30 + 50 = 180 cylinders."
+    },
+    {
+     "type": "p",
+     "text": "Shortest seek first picks the nearest each time. Both 40 and 60 are 10 away. Say it takes 40. The nearest is then 60, then 95, and then 10. The movement is 10 + 20 + 35 + 85 = 150."
+    },
+    {
+     "type": "p",
+     "text": "LOOK, moving down first, goes 50 → 40 → 10 → 60 → 95. The movement is 40 + 85 = 125."
+    },
+    {
+     "type": "p",
+     "text": "Taking the nearest request each time was not the shortest path, because it kept turning around."
+    }
+   ]
   },
   {
    "slug": "io",
@@ -2218,7 +3094,38 @@
      "level": "intermediate"
     }
    ],
-   "next": "interrupts-os"
+   "next": "interrupts-os",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A program reads a 64 KB block from a disk that delivers 100 MB per second. The CPU runs at 1 GHz."
+    },
+    {
+     "type": "p",
+     "text": "The transfer takes 65,536 ÷ 100,000,000 = 0.655 ms, or about 655,000 cycles."
+    },
+    {
+     "type": "p",
+     "text": "With polling, the CPU waits for the whole transfer and spends all 655,000 cycles."
+    },
+    {
+     "type": "p",
+     "text": "With an interrupt for every 4-byte word, there are 16,384 interrupts. At 200 cycles each, that is 3.3 million cycles, which is more than the transfer time. The CPU cannot keep up."
+    },
+    {
+     "type": "p",
+     "text": "With DMA, the CPU spends perhaps 1,000 cycles on setup and 2,000 on one final interrupt. That is 3,000 cycles, or 0.5% of the time."
+    },
+    {
+     "type": "p",
+     "text": "Interrupts alone are not the answer for fast devices. What helps is one interrupt per block instead of one per word."
+    }
+   ]
   },
   {
    "slug": "interrupts-os",
@@ -2276,7 +3183,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "os-signals"
+   "next": "os-signals",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A network card raises 50,000 interrupts per second. Handling each packet takes 8 µs in total."
+    },
+    {
+     "type": "p",
+     "text": "If all the work is done in the interrupt handler, the CPU spends 50,000 × 8 µs = 0.4 s of each second there. Other interrupts on that CPU can wait up to 8 µs."
+    },
+    {
+     "type": "p",
+     "text": "Now split the work. The handler takes 1 µs to acknowledge the card and queue the packet. The other 7 µs run later, with interrupts enabled. The CPU still spends 40% of its time on packets, but the longest wait for another interrupt falls to about 1 µs."
+    },
+    {
+     "type": "p",
+     "text": "If the card instead raises one interrupt per 10 packets, there are only 5,000 interrupts per second."
+    },
+    {
+     "type": "p",
+     "text": "Deferring work improves response time, not total cost."
+    }
+   ]
   },
   {
    "slug": "os-signals",
@@ -2333,7 +3267,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "ipc"
+   "next": "ipc",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A parent starts 3 children. All three exit at almost the same moment, while the parent has the child-exit signal SIGCHLD blocked for a short time."
+    },
+    {
+     "type": "p",
+     "text": "The kernel keeps one pending bit for each standard signal. The first exit sets the bit. The second and third find it already set, so they add nothing."
+    },
+    {
+     "type": "p",
+     "text": "When the parent unblocks the signal, its handler runs once. If the handler calls wait() once, it collects one child. The other two stay as zombies."
+    },
+    {
+     "type": "p",
+     "text": "The correct handler loops: it calls waitpid() with the no-hang option until no finished child is left. One run of the handler then collects all three."
+    },
+    {
+     "type": "p",
+     "text": "A standard signal says that something happened. It does not say how many times. The program must look at the real state."
+    }
+   ]
   },
   {
    "slug": "ipc",
@@ -2390,7 +3351,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "linux-process-model"
+   "next": "linux-process-model",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two processes must exchange 1 GB. Compare a pipe with shared memory. Assume that memory copies run at 5 GB per second."
+    },
+    {
+     "type": "p",
+     "text": "With a pipe, the writer copies data into a kernel buffer, and the reader copies it out. That is 2 GB of copying, or 0.4 s. With a 64 KB buffer, the data crosses in 16,384 pieces."
+    },
+    {
+     "type": "p",
+     "text": "With shared memory, both processes map the same frames. The writer builds the data in place, and the reader uses it there. No extra copy is made."
+    },
+    {
+     "type": "p",
+     "text": "However, the pipe makes the reader wait until data arrives. Shared memory does not. The two processes must add a semaphore, or the reader may see half-written data. Speed is gained by giving up built-in coordination."
+    }
+   ]
   },
   {
    "slug": "linux-process-model",
@@ -2448,7 +3432,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "what-is-networking"
+   "next": "what-is-networking",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A shell starts a container process on Linux. Inside the container, the process sees its own ID as 1. On the host, the same process has ID 4,210."
+    },
+    {
+     "type": "p",
+     "text": "Both numbers are correct. The container has its own PID namespace, which is a private list of process IDs. The kernel keeps one task but gives it a number in each namespace."
+    },
+    {
+     "type": "p",
+     "text": "The process belongs to a cgroup with a memory limit of 256 MB and a CPU quota of 50 ms per 100 ms period. It can use at most half of one core, even if the machine has 8 idle ones."
+    },
+    {
+     "type": "p",
+     "text": "Namespaces control what a process can see. Cgroups control how much it can use."
+    }
+   ]
   },
   {
    "slug": "fork",
@@ -2502,6 +3509,33 @@
      "q": "Why must a multithreaded child be careful before exec?",
      "a": "Only the calling thread survives in the child while locks may have been held by vanished threads; POSIX restricts pre-exec operations to async-signal-safe functions.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Count the processes made by this code: fork(); if (fork() == 0) fork();"
+    },
+    {
+     "type": "p",
+     "text": "We start with one process. The first fork makes 2."
+    },
+    {
+     "type": "p",
+     "text": "Each of these 2 reaches the second fork, which gives 4 processes. In the 2 parents, the call returns the child's ID, so the test is false and they go on. In the 2 new children, it returns 0, so the test is true, and each one forks again. That adds 2 more."
+    },
+    {
+     "type": "p",
+     "text": "The total is 4 + 2 = 6 processes, so 5 were created."
+    },
+    {
+     "type": "p",
+     "text": "The common wrong answer is 2³ = 8, because there are three fork calls in the text. That would be right only if every process ran all three. Always ask which processes reach each call."
     }
    ]
   },
@@ -2560,7 +3594,34 @@
      "level": "beginner"
     }
    ],
-   "next": "file-systems"
+   "next": "file-systems",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A process refers to pages in this order: 2 3 2 4 4 2 7 8 7 8. Use a window of 5 references."
+    },
+    {
+     "type": "p",
+     "text": "After the 6th reference, the window holds 3 2 4 4 2. The working set is {2, 3, 4}, with size 3."
+    },
+    {
+     "type": "p",
+     "text": "After the 10th reference, the window holds 2 7 8 7 8. The working set is {2, 7, 8}, and the size is again 3."
+    },
+    {
+     "type": "p",
+     "text": "The process has moved on to pages 7 and 8. Page 2 stays only because it is still inside the window."
+    },
+    {
+     "type": "p",
+     "text": "With a window of 2, the last set would be {7, 8}. A window that is too small misses needed pages, while one that is too large keeps old ones. The window size is a real choice."
+    }
+   ]
   },
   {
    "slug": "multilevel-queue-scheduling",
@@ -2614,6 +3675,33 @@
      "q": "Which policies cannot starve a process?",
      "a": "FCFS and round robin, since each process is served in turn.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A feedback scheduler has three queues with time slices of 2 ms, 4 ms, and unlimited. New jobs enter the top queue. A job that uses its whole slice moves down."
+    },
+    {
+     "type": "p",
+     "text": "Job X needs 9 ms and arrives at 0. It runs 0–2, uses the full slice, and moves down. A 4 ms slice starts at 2."
+    },
+    {
+     "type": "p",
+     "text": "At 4, job Y arrives and needs 1 ms. The top queue wins, so X is stopped after 2 ms of its slice. Y runs 4–5 without waiting."
+    },
+    {
+     "type": "p",
+     "text": "X continues with the 2 ms left of its slice, from 5 to 7, and then moves to the bottom queue. It has used 6 ms, so it runs its last 3 ms from 7 to 10."
+    },
+    {
+     "type": "p",
+     "text": "The short job won, with no length known."
     }
    ]
   },
@@ -2671,6 +3759,29 @@
      "a": "Mutual exclusion, progress, and bounded waiting.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A buffer has 2 slots, so empty = 2, full = 0, and mutex = 1. A producer adds items, and no consumer is running yet."
+    },
+    {
+     "type": "p",
+     "text": "The first item: wait(empty) gives 1, the item is added, and signal(full) gives 1. The second item: empty becomes 0, and full becomes 2. For the third item, wait(empty) finds 0, so the producer sleeps. It does not hold the mutex at that point."
+    },
+    {
+     "type": "p",
+     "text": "A consumer arrives. wait(full) gives 1, it locks the mutex, takes an item, unlocks, and signals empty. The producer wakes and goes on."
+    },
+    {
+     "type": "p",
+     "text": "Now swap the producer's two waits. It would lock the mutex first and then sleep on empty. The consumer would block on the mutex, and nobody could ever free a slot."
+    }
    ]
   },
   {
@@ -2724,6 +3835,33 @@
      "q": "How does compaction help, and what does it cost?",
      "a": "It joins free holes into one, but must copy memory and update addresses.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Holes of 100, 500, 200, and 300 KB lie in this order. Requests arrive for 212, 290, and 260 KB."
+    },
+    {
+     "type": "p",
+     "text": "First fit: 212 goes into 500 and leaves 288. Then 290 goes into 300 and leaves 10. Then 260 goes into the 288 hole. All three fit."
+    },
+    {
+     "type": "p",
+     "text": "Best fit: 212 goes into 300, the smallest hole that is large enough, and leaves 88. Then 290 goes into 500 and leaves 210. Now 260 fits nowhere. The holes are 100, 210, 200, and 88 KB, which is 598 KB in total."
+    },
+    {
+     "type": "p",
+     "text": "This is external fragmentation: enough free memory, but not in one piece."
+    },
+    {
+     "type": "p",
+     "text": "Best fit sounds safer, yet here it lost to first fit. No simple rule wins on every request list."
     }
    ]
   },
@@ -2781,6 +3919,29 @@
      "a": "It would have to update an ordering on every memory access, so systems use reference bits instead.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Use 3 frames on the string 1 2 3 4 1 2 5 1 2 3."
+    },
+    {
+     "type": "p",
+     "text": "Optimal: 1, 2, and 3 fault. At 4, the next uses are 1 soon, 2 soon, and 3 last, so 3 leaves. Pages 1 and 2 then hit. At 5, page 4 is never used again, so it leaves. Pages 1 and 2 hit. Page 3 faults. The total is 6 faults."
+    },
+    {
+     "type": "p",
+     "text": "FIFO: 1, 2, 3 fault. 4 evicts 1, 1 evicts 2, 2 evicts 3, and 5 evicts 4. Then 1 and 2 hit, and 3 faults. The total is 8 faults."
+    },
+    {
+     "type": "p",
+     "text": "No policy can go below 6 on this string. So FIFO is only 2 faults from the best possible result. The optimal policy serves as a measuring stick."
+    }
    ]
   },
   {
@@ -2834,6 +3995,33 @@
      "q": "What is the difference between a hard and a soft link?",
      "a": "A hard link is another directory entry for the same inode. A soft link is a small file that holds a path.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A file has 1,000 blocks. How many disk reads are needed to get logical block 700? Nothing but the file's own directory entry or inode is in memory."
+    },
+    {
+     "type": "p",
+     "text": "Contiguous: the start block is known, so the address is start + 700. One read."
+    },
+    {
+     "type": "p",
+     "text": "Linked: each block holds the number of the next one. We must read blocks 0 to 699 to find block 700, and then read it. That is 701 reads."
+    },
+    {
+     "type": "p",
+     "text": "Inode with 12 direct pointers and 512 pointers per index block: the single indirect block covers logical blocks 12 to 523. Block 700 lies in the double indirect part. We read the double block, one second-level block, and the data. That is 3 reads."
+    },
+    {
+     "type": "p",
+     "text": "Linked files are poor for random access. Indexes keep the cost small."
     }
    ]
   },
@@ -5179,6 +6367,312 @@
     1
    ],
    "solution": "With poll the full list is passed and checked on each call. With epoll the kernel keeps the list and reports only the ready entries."
+  },
+  {
+   "topic": "multilevel-queue-scheduling",
+   "type": "number",
+   "q": "One CPU runs these jobs, with no switching cost (times in ms):\n\nProcess  Arrival  Burst\nP1       0        9\nP2       1        5\nP3       3        2\nP4       4        7\nP5       6        1\n\nPolicy S is nonpreemptive shortest job first. Policy R is shortest remaining time first. By how many milliseconds is the average waiting time of S larger than that of R? (One decimal place.)",
+   "answer": [
+    2.2,
+    2.2
+   ],
+   "solution": "Waiting time is completion minus arrival minus burst. Under S, P1 runs 0–9, P5 9–10, P3 10–12, P2 12–17, and P4 17–24. The waits are P1 = 0, P2 = 11, P3 = 7, P4 = 13, and P5 = 3, which sum to 34, so the average is 6.8. Under R, P1 runs 0–1, P2 1–3, P3 3–5, P2 5–6, P5 6–7 (1 is less than the 2 that P2 has left), P2 7–9, P4 9–16, and P1 16–24. The waits are 15, 3, 0, 5, and 0, which sum to 23, so the average is 4.6. The difference is 6.8 − 4.6 = 2.2 ms."
+  },
+  {
+   "topic": "round-robin",
+   "type": "number",
+   "q": "Three processes are ready at time 0 in the order P1, P2, P3. Each needs a CPU burst, then I/O, then a final CPU burst (times in ms):\n\nProcess  CPU  I/O  CPU\nP1       4    5    3\nP2       2    10   2\nP3       7    4    1\n\nThe CPU uses round robin with a 3 ms slice and no switching cost. Each process has its own I/O device. A process that returns from I/O joins the tail of the ready queue. If no other process is ready when a slice ends, the running process continues with a new slice. What is the average time that a process spends in the ready queue, in ms? (Exact integer.)",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "Trace the CPU. P1 runs 0–3 and has 1 ms left. P2 runs 3–5 and does I/O until 15. P3 runs 5–8 and has 4 left. P1 runs 8–9 and does I/O until 14. P3 is alone, so it runs 9–13 and does I/O until 17. The CPU is idle 13–14. P1 runs 14–17 and ends. P2, ready since 15, runs 17–19 and ends. P3, ready since 17, runs 19–20 and ends. Ready time is completion minus all CPU and I/O time: P1 is 17 − 12 = 5, P2 is 19 − 14 = 5, and P3 is 20 − 12 = 8. The average is 18 ÷ 3 = 6 ms."
+  },
+  {
+   "topic": "fork",
+   "type": "number",
+   "q": "Every fork() succeeds, and each write call prints one character at once. How many times is x printed in total? (Exact integer.)\n\nint main() {\n    for (int i = 0; i < 2; i++) {\n        if (fork() || fork())\n            fork();\n        write(1, \"x\", 1);\n    }\n}",
+   "answer": [
+    30,
+    30
+   ],
+   "solution": "Find how many processes leave one pass of the loop when one process enters it. The first fork gives a parent, which sees a nonzero value. The || stops there, the test is true, and the parent runs the inner fork, so 2 processes result. The child of the first fork sees 0 and runs the second fork. Its parent side sees a nonzero value and runs the inner fork, giving 2 more. Its child side sees 0, so the test is false, giving 1. The total is 2 + 2 + 1 = 5. In the first pass, 5 processes each print one x. All 5 enter the second pass, which ends with 5 × 5 = 25 processes, each printing one x. The total is 5 + 25 = 30."
+  },
+  {
+   "topic": "tlb",
+   "type": "number",
+   "q": "A system has a three-level page table in main memory. A TLB lookup takes 4 ns and a memory access takes 60 ns. The TLB is searched first, and the page walk starts only after a miss. The TLB hit ratio is 95%. One reference in 20,000 also causes a page fault. Its service time is added to the times above. Service takes 5 ms if the replaced page is clean and 10 ms if it is dirty, and 40% of replaced pages are dirty. Ignore any other cost of restarting the access. What is the average time per memory reference, in ns? (Exact integer.)",
+   "answer": [
+    423,
+    423
+   ],
+   "solution": "Every reference pays for the TLB lookup and the final data access: 4 + 60 = 64 ns. A miss, with probability 0.05, adds a walk of three memory reads: 3 × 60 = 180 ns, or 0.05 × 180 = 9 ns on average. So without faults the time is 73 ns. The average fault service time is 0.6 × 5 + 0.4 × 10 = 7 ms = 7,000,000 ns. Spread over 20,000 references, that is 350 ns. The total is 73 + 350 = 423 ns. A very rare fault costs far more on average than all the page walks."
+  },
+  {
+   "topic": "page-tables",
+   "type": "number",
+   "q": "A machine has 39-bit virtual addresses, 4 KB pages, and 8-byte page table entries. It uses a three-level page table with 9 index bits per level, and every table fills one page. A process uses exactly these address ranges:\n\n- 10 MB starting at address 0\n- 3 MB starting at address 1 GB − 1 MB\n- the last 8 KB of the address space\n\nTables exist only where they are needed. How many pages do all page tables of this process take, including the root? (Exact integer.)",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "A last-level table has 512 entries and covers 512 × 4 KB = 2 MB, with ranges starting at multiples of 2 MB. The first range needs 10 ÷ 2 = 5 tables. The second range covers the last 1 MB below 1 GB and the first 2 MB above it. The part below needs 1 table, and the part above needs 1 table, so 2 in total. The last 8 KB needs 1. That gives 8 last-level tables. A middle-level table covers 512 × 2 MB = 1 GB. The process touches the first GB, the second GB, and the last GB, so it needs 3. With 1 root, the total is 8 + 3 + 1 = 12. The trap is the 3 MB range, which crosses a 1 GB border."
+  },
+  {
+   "topic": "page-replacement",
+   "type": "number",
+   "q": "A process has 3 frames, all empty at first, and uses LRU replacement. In the reference string below, R is a read and W is a write:\n\n1R 2W 3R 1W 4R 2R 5W 1R 4W 3R 5R 2W 1R\n\nEvery fault reads one page from disk. A replaced page is first written to disk if it was changed since it was last loaded. Changed pages that are still in memory at the end are not written. How many disk page transfers take place in total, counting both reads and writes? (Exact integer.)",
+   "answer": [
+    16,
+    16
+   ],
+   "solution": "Mark changed pages with *. References 1, 2, and 3 fault, giving {1, 2*, 3}. 1W hits, so page 1 becomes 1*. 4R faults and replaces 2* (write 1). 2R faults and replaces 3. 5W faults and replaces 1* (write 2). 1R faults and replaces 4. 4W faults and replaces 2, which is clean because it was reloaded and only read. 3R faults and replaces 5* (write 3). 5R faults and replaces 1, which is clean. 2W faults and replaces 4* (write 4). 1R faults and replaces 3. There is one hit in 13 references, so 12 faults and 12 reads. Adding the 4 writes gives 12 + 4 = 16 transfers."
+  },
+  {
+   "topic": "disk-scheduling",
+   "type": "number",
+   "q": "A disk head is at cylinder 80. Requests wait at cylinders 120, 45, 190, 72, 155, 20, and 98. The scheduler uses C-LOOK: it serves requests while moving toward higher cylinders, then jumps to the lowest waiting request and moves up again. Every move between two requests, including the jump, takes 1 ms plus 0.05 ms per cylinder. The disk spins at 7,500 rpm, each request waits half a rotation on average, and each transfer takes 0.1 ms. What is the expected total time to serve all requests, in ms? (One decimal place.)",
+   "answer": [
+    52.3,
+    52.3
+   ],
+   "solution": "The service order is 98, 120, 155, 190, then a jump to 20, then 45 and 72. The movement is 190 − 80 = 110 going up, 190 − 20 = 170 for the jump, and 72 − 20 = 52 for the rest, or 332 cylinders. There are 7 moves, so the seek time is 7 × 1 + 332 × 0.05 = 7 + 16.6 = 23.6 ms. One rotation takes 60,000 ÷ 7,500 = 8 ms, so the average rotational delay is 4 ms, or 28 ms for 7 requests. The transfers take 0.7 ms. The total is 23.6 + 28 + 0.7 = 52.3 ms."
+  },
+  {
+   "topic": "file-allocation",
+   "type": "number",
+   "q": "An inode has 10 direct pointers and one single, one double, and one triple indirect pointer. Blocks are 1 KB, and a block number takes 4 bytes. A file of exactly 80 MB (81,920 KB) has no holes. How many index blocks does the file use, not counting the inode itself? (Exact integer.)",
+   "answer": [
+    323,
+    323
+   ],
+   "solution": "An index block holds 1,024 ÷ 4 = 256 pointers. The file has 81,920 data blocks. The direct pointers cover 10. The single indirect block covers 256 and is 1 index block. The double indirect part covers 256 × 256 = 65,536 blocks and is full, so it uses 1 + 256 = 257 index blocks. The number left is 81,920 − 10 − 256 − 65,536 = 16,118, which goes to the triple indirect part. It needs 16,118 ÷ 256 = 62.96, so 63 lowest-level blocks. One middle block can point to all 63, and there is one top block, giving 65. The total is 1 + 257 + 65 = 323."
+  },
+  {
+   "topic": "semaphore",
+   "type": "number",
+   "q": "Semaphores s and t both start at 0. Three processes each run once:\n\nP1: print A; signal(s); print B\nP2: wait(s); print C; signal(t); print D\nP3: wait(t); print E; print F\n\nEach print is atomic. How many different output strings of six letters are possible? (Exact integer.)",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "The code gives these orders: A before B, A before C (through s), C before D, C before E (through t), and E before F. So A is always first. Now place C, D, E, and F: C comes first, and D can go in any of 3 places around E F: D E F, E D F, or E F D. That gives 3 orders. B only has to follow A, so it can be put into any of the 5 gaps around the four letters C, D, E, and F. The total is 3 × 5 = 15. Each such order can really occur, because no other rule limits the processes."
+  },
+  {
+   "topic": "deadlocks",
+   "type": "number",
+   "q": "Four processes share m identical units of one resource. Two processes need 6 units each, and two need 4 units each. Every process asks for its units two at a time, gets both or neither, waits if they are not available, and releases everything only after it has all it needs. What is the smallest m for which deadlock is impossible? (Exact integer.)",
+   "answer": [
+    14,
+    14
+   ],
+   "solution": "A process that is stuck still needs at least one more pair. So a process that needs 6 can hold at most 4 while stuck, and a process that needs 4 can hold at most 2. In the worst case, all four are stuck and hold 4 + 4 + 2 + 2 = 12 units. They stay stuck when fewer than 2 units are free, that is, 0 or 1. So deadlock can happen with m = 12 and with m = 13. With m = 14, at least 2 units are free even in the worst case, so some process gets its last pair, finishes, and releases its units. The answer is 14. The usual formula, the sum of (need − 1) plus 1, gives 17, but it assumes requests for single units."
+  },
+  {
+   "topic": "working-set",
+   "type": "number",
+   "q": "A pager keeps a page in memory only if it was used in the last 4 references. So a reference is a page fault when its page does not appear among the 4 references just before it. Memory is large enough for every page that the rule keeps, and it is empty at first. How many page faults does this string cause? (Exact integer.)\n\n1 2 1 3 4 4 3 1 5 5 2 5 1 3",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "Check each reference against the 4 before it. Reference 1 (page 1) and 2 (page 2) fault. Reference 3 (page 1) hits. References 4 (page 3) and 5 (page 4) fault. References 6 (page 4) and 7 (page 3) hit. Reference 8 is page 1. The 4 before it are 3 4 4 3, so it faults. Reference 9 (page 5) faults, and 10 hits. Reference 11 is page 2, after 3 1 5 5, so it faults. Reference 12 (page 5) hits. Reference 13 is page 1, after 5 5 2 5, so it faults. Reference 14 is page 3, after 5 2 5 1, so it faults. The faults are at 1, 2, 4, 5, 8, 9, 11, 13, and 14, which makes 9."
+  },
+  {
+   "topic": "context-switching",
+   "type": "number",
+   "q": "Three CPU-bound processes are ready at time 0 in the order P1, P2, P3. They need 10, 4, and 7 ms. The CPU uses round robin with a 4 ms slice. Each change from one process to a different one costs 1 ms. The first start costs nothing. A process that finishes early gives up the CPU at once. What is the average turnaround time in ms? (Two decimal places.)",
+   "answer": [
+    19.33,
+    19.34
+   ],
+   "solution": "Trace the CPU, adding 1 ms for each change. P1 runs 0–4 and has 6 left. P2 runs 5–9 and finishes at 9. P3 runs 10–14 and has 3 left. P1 runs 15–19 and has 2 left. P3 runs 20–23 and finishes at 23. P1 runs 24–26 and finishes at 26. All arrive at 0, so turnaround equals completion time. The average is (26 + 9 + 23) ÷ 3 = 58 ÷ 3 = 19.33 ms. The 5 changes add 5 ms to the 21 ms of real work, which matches the end time of 26."
+  },
+  {
+   "topic": "critical-sections",
+   "type": "many",
+   "q": "Two processes run this code forever. Process i is the process itself, and j is the other one. Both flags start as false, each read or write is atomic, and a process may be paused for any time between steps.\n\nL:  flag[i] = true;\n    if (flag[j]) { flag[i] = false; goto L; }\n    critical section\n    flag[i] = false;\n    other work\n\nWhich statements are true?",
+   "options": [
+    "Both processes can be in the critical section at the same time.",
+    "Under some timing, both can retry forever while neither enters.",
+    "A process that stops forever in its other work blocks the other process.",
+    "One process can enter any number of times while the other keeps trying."
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Each process sets its own flag before it reads the other flag. For both to enter, both would have to read false after both flags were set, which cannot happen. So the first statement is false. If both set their flags, both see true, both clear them, and both repeat in step, neither ever enters. This is livelock, so the second is true. In its other work, a process has a false flag, so the other can enter freely, and the third is false. A fast process can clear its flag, set it again, and enter while a slow one always happens to read true. Nothing limits this, so bounded waiting fails and the fourth is true."
+  },
+  {
+   "topic": "synchronization",
+   "type": "many",
+   "q": "Semaphores S = 1 and T = 0 are shared by two processes. Each process runs its loop exactly twice:\n\nP1: repeat 2 times { wait(S); print a; signal(T); }\nP2: repeat 2 times { wait(T); print b; signal(S); print c; }\n\nEach print is atomic. Which outputs are possible?",
+   "options": [
+    "abcabc",
+    "aabcbc",
+    "abacbc",
+    "abcbac"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "S starts at 1, so the first letter is a. P1 then blocks on S until P2 signals it. P2 prints b and signals S. Now P2's print of c and P1's second a can happen in either order. This gives abc then a, or aba then c. After the second a, T is 1, but P2 can print its second b only after its first c, and then its second c comes last. The full outputs are abcabc and abacbc. The string aabcbc needs two a's before any signal on S, which is impossible. The string abcbac needs a second b before the second a, but T is still 0 at that point."
+  },
+  {
+   "topic": "optimal-replacement",
+   "type": "many",
+   "q": "This reference string runs on empty frames:\n\n3 1 4 2 3 5 1 3 2 4 5 3\n\nConsider FIFO, LRU, and the optimal policy with 3 frames and with 4 frames. Which statements are true?",
+   "options": [
+    "With 4 frames, FIFO causes fewer faults than LRU.",
+    "With 3 frames, LRU causes fewer faults than FIFO.",
+    "With 4 frames, FIFO causes as few faults as the optimal policy.",
+    "Going from 3 to 4 frames increases the number of FIFO faults."
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "With 3 frames, both FIFO and LRU fault on every reference except one, so each has 11 faults, and the second statement is false. With 4 frames, FIFO loads 3, 1, 4, 2, hits 3, loads 5 in place of 3, hits 1, loads 3 in place of 1, and then hits 2, 4, 5, and 3. That is 6 faults. LRU with 4 frames loads 3, 1, 4, 2, hits 3, loads 5 in place of 1, loads 1 in place of 4, hits 3 and 2, loads 4 in place of 5, loads 5 in place of 1, and hits 3. That is 8 faults, so the first statement is true. The optimal policy also needs 6: the first five different pages must fault, and with 4 frames one of them has to be loaded again. So the third is true. FIFO falls from 11 to 6 faults, so the fourth is false."
+  },
+  {
+   "topic": "deadlocks",
+   "type": "many",
+   "q": "A system uses deadlock detection. No units of A, B, or C are free. The current state is:\n\nProcess  Holds (A B C)  Requests (A B C)\nP1       1 0 1          0 1 0\nP2       1 1 0          0 2 0\nP3       0 1 1          3 0 0\nP4       0 1 0          0 0 0\nP5       1 0 1          0 0 1\n\nWhich processes are deadlocked?",
+   "options": [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Use the detection algorithm: find a process whose request fits the free units, assume that it finishes, and add what it holds. Free is (0, 0, 0). P4 requests nothing, so it finishes, and free becomes (0, 1, 0). P1 needs (0, 1, 0), so it finishes, and free becomes (1, 1, 1). P5 needs (0, 0, 1), so it finishes, and free becomes (2, 1, 2). P2 needs 2 units of B, but only 1 is free, and the other 2 are held by P2 itself and P3. P3 needs 3 units of A, but only 2 are free, and P2 holds the third. Neither can go on, so P2 and P3 are deadlocked. P1 and P5 only have to wait."
+  },
+  {
+   "topic": "paging",
+   "type": "many",
+   "q": "Pages are 1 KB, and addresses are byte addresses. A process has this page table, and only pages 0 to 3 belong to it:\n\nPage  Frame  State\n0     5      in memory, read and write\n1     2      in memory, read only\n2     –      valid, but on disk\n3     7      in memory, read and write\n\nWhich statements are true?",
+   "options": [
+    "Reading the byte at 1,100 uses physical address 2,124.",
+    "Writing the byte at 2,000 changes physical address 3,024.",
+    "Reading the byte at 2,500 ends the process with an illegal access.",
+    "A 4-byte read at 1,022 uses bytes from frames 5 and 2."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "Address 1,100 is page 1 with offset 76. Frame 2 starts at 2,048, so the physical address is 2,048 + 76 = 2,124, and the first statement is true. Address 2,000 is page 1 with offset 976. It would map to 3,024, but the page is read only, so the write causes a protection fault and changes nothing. Address 2,500 is page 2. It is valid but on disk, so the page fault is repaired by loading the page, and the process continues. The bytes 1,022 and 1,023 are in page 0 (frame 5), and 1,024 and 1,025 are in page 1 (frame 2), so the last statement is true."
+  },
+  {
+   "topic": "linux-process-model",
+   "type": "many",
+   "q": "On a UNIX-like system, the file f holds the 8 bytes ABCDEFGH. Process P runs the steps below, and all calls succeed:\n\n1. P sets x = 1, opens f as descriptor fd, and reads 1 byte from fd.\n2. P calls fork(), and then waits for the child to exit.\n3. The child opens f again as descriptor g. It reads 2 bytes from fd, reads 2 bytes from g, sets x = 9, closes fd, and exits.\n4. After the wait returns, P reads 2 bytes from fd.\n\nWhich statements are true?",
+   "options": [
+    "The child's read from fd returns BC.",
+    "The child's read from g returns DE.",
+    "The parent's last read fails, because fd was closed.",
+    "The parent's last read returns DE, and its x is still 1."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "fork() copies the descriptor table, but both copies of fd refer to one open file description, which holds the file offset. P's first read moved the offset to 1, so the child reads BC, and the shared offset becomes 3. Opening f again creates a new open file description with its own offset 0, so the read from g returns AB, not DE. Closing fd in the child removes only the child's descriptor, so the parent's descriptor still works. The parent continues at offset 3 and reads DE. Ordinary variables are separate after fork(), so the parent's x stays 1."
+  },
+  {
+   "topic": "classical-synchronization",
+   "type": "one",
+   "q": "Three threads use this barrier once. Initially count = 0, mutex = 1, and door = 0. Reads of count are atomic.\n\nwait(mutex); count = count + 1; signal(mutex);\nif (count == 3) signal(door);\nwait(door);\nsignal(door);\n\nNote that the test of count is outside the mutex. What can happen in this single use?",
+   "options": [
+    "A thread can pass before all three have arrived.",
+    "All three can block forever at wait(door).",
+    "All pass correctly, but door can end at 1, 2, or 3.",
+    "All pass correctly, and door always ends at exactly 1."
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The door opens only after some thread sees count == 3, which needs three arrivals. So nobody passes early. The thread that arrives last always reads 3, since count never falls, so at least one signal is given. Each thread that passes gives back one signal, so all three get through and nobody blocks forever. However, a slow thread may do its test after all three have added to count. Then two or even all three threads see 3 and signal. Each pass takes 1 and returns 1, so the final value equals the number of extra signals: 1, 2, or 3. A second use of this barrier would fail, because the door stays open."
+  },
+  {
+   "topic": "cpu-scheduling",
+   "type": "one",
+   "q": "Four jobs arrive as follows (times in ms):\n\nProcess  Arrival  Burst\nP1       0        6\nP2       1        4\nP3       2        2\nP4       3        3\n\nA scheduler on one CPU produced this schedule, with no switching cost:\n\nP1 0–1, P2 1–2, P3 2–4, P2 4–7, P4 7–10, P1 10–15\n\nTies go to the earlier arrival. Which policy was used?",
+   "options": [
+    "Round robin with a 2 ms slice",
+    "Preemptive priority, with P1 highest and P4 lowest",
+    "Nonpreemptive shortest job first",
+    "Shortest remaining time first"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Test each decision. At 1, P2 (4 left) replaces P1 (5 left). At 2, P3 (2 left) replaces P2 (3 left). At 4, P2 and P4 both have 3 left, and P2 arrived earlier. At 7, P4 (3 left) beats P1 (5 left). Every choice fits shortest remaining time first. Round robin with a 2 ms slice would let P1 run 0–2. With P1 at the highest priority, P1 would never be interrupted. Nonpreemptive shortest job first would run P1 from 0 to 6 without a break."
+  },
+  {
+   "topic": "tlb",
+   "type": "one",
+   "q": "A system has a two-level page table in main memory. A TLB lookup takes 2 ns, a memory access takes 50 ns, and the TLB hit ratio is 90%. The page walk starts after a TLB miss, and there are no page faults or caches. Which single change gives the lowest average access time?",
+   "options": [
+    "Memory with an access time of 46 ns",
+    "A TLB with a hit ratio of 96%",
+    "A one-level page table",
+    "A TLB lookup time of 0 ns"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The average time is lookup + memory + miss ratio × levels × memory. At present it is 2 + 50 + 0.1 × 2 × 50 = 62 ns. With 46 ns memory, it is 2 + 46 + 0.1 × 92 = 57.2 ns. With a 96% hit ratio, it is 2 + 50 + 0.04 × 100 = 56 ns. With a one-level table, it is 2 + 50 + 0.1 × 50 = 57 ns. With a free lookup, it is 50 + 10 = 60 ns. The better hit ratio wins, because it removes 60% of the page walks."
+  },
+  {
+   "topic": "virtual-memory",
+   "type": "one",
+   "q": "A machine has 32-bit virtual addresses, 4 KB pages, 4-byte page table entries, and a two-level page table with 10 + 10 index bits. The root table starts at physical address 0x9000. A process reads virtual address 0x00C05A3C, and the TLB misses. The root entry used holds frame number 0x1F, and the second-level entry used holds frame number 0x2B7. Which physical addresses does the hardware read, in order?",
+   "options": [
+    "0x900C, 0x1F014, 0x2B7A3C",
+    "0x9003, 0x1F005, 0x2B7A3C",
+    "0x900C, 0x1F014, 0x2B75A3C",
+    "0x9014, 0x1F00C, 0x2B7A3C"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Split the address. The low 12 bits are the offset, 0xA3C. The top 20 bits are 0x00C05. The high 10 bits of these give root index 3, and the low 10 bits give second-level index 5. Entries are 4 bytes, so the root entry is at 0x9000 + 3 × 4 = 0x900C. It gives frame 0x1F, so the second table starts at 0x1F000, and its entry is at 0x1F000 + 5 × 4 = 0x1F014. That gives frame 0x2B7, so the data is at 0x2B7A3C. The second option forgets to multiply by the entry size. The third adds a digit of the page number to the offset. The fourth swaps the two indexes."
+  },
+  {
+   "topic": "memory-allocation",
+   "type": "one",
+   "q": "The free holes in memory, in address order, are 300, 500, 180, 420, and 250 KB. Requests for 240, 410, 170, 260, 240, and 260 KB arrive in this order. Each request takes part of one hole, the rest of the hole stays free, and nothing is released. Every search starts at the first hole. Which strategies satisfy all six requests?",
+   "options": [
+    "First fit and best fit",
+    "First fit only",
+    "Worst fit only",
+    "Best fit only"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "First fit places 240 in 300 (60 left), 410 in 500 (90 left), 170 in 180 (10 left), 260 in 420 (160 left), and 240 in 250 (10 left). The largest hole is now 160, so the last 260 fails. Best fit places 240 in 250 (10 left), 410 in 420 (10 left), 170 in 180 (10 left), 260 in 300 (40 left), 240 in 500 (260 left), and the last 260 in that 260 exactly. All six fit. Worst fit places 240 in 500 (260 left), 410 in 420 (10 left), 170 in 300 (130 left), 260 in the 260 hole, and 240 in 250. The largest hole is now 180, so the last request fails. Only best fit works."
+  },
+  {
+   "topic": "bankers-algorithm",
+   "type": "one",
+   "q": "A system uses the banker's algorithm. The free units are A = 3, B = 1, C = 2. The state is:\n\nProcess  Holds (A B C)  Maximum (A B C)\nP1       1 0 2          4 1 3\nP2       2 1 1          3 2 4\nP3       0 2 1          1 4 3\nP4       1 1 0          5 2 2\n\nThe requests below are considered one at a time, each from this same state. Which one can be granted at once?",
+   "options": [
+    "P2 asks for (0, 1, 0)",
+    "P1 asks for (2, 1, 1)",
+    "P4 asks for (1, 0, 0)",
+    "P3 asks for (0, 0, 2)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Need is maximum minus held: P1 (3, 1, 1), P2 (1, 1, 3), P3 (1, 2, 2), and P4 (4, 1, 2). All four requests fit within need and free units, so test safety after each. For P1's request, free becomes (1, 0, 1), and P1 needs (1, 0, 0). P1 finishes, giving (4, 1, 4). Then P2 finishes, giving (6, 2, 5). P3 and P4 follow, so the state is safe. After P2's request, free is (3, 0, 2), and P1, P3, and P4 need B, while P2 needs 3 units of C. After P4's request, free is (2, 1, 2): P1 needs 3 of A, P2 needs 3 of C, P3 needs 2 of B, and P4 needs 3 of A. After P3's request, free is (3, 1, 0), and P1, P2, and P4 need C, while P3 needs 2 of B. These three states are unsafe."
   }
  ],
  "links": {
@@ -5918,5 +7412,95 @@
     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Turnaround, waiting, and response time",
+   "text": "Turnaround = completion − arrival. Waiting = turnaround − CPU burst − I/O time. Response = first run − arrival. Average each over all processes. The trap is forgetting to subtract the arrival time, or counting I/O as waiting."
+  },
+  {
+   "title": "CPU efficiency with switching cost",
+   "text": "Efficiency = q ÷ (q + s), where q is the time slice and s is the switching time. It holds when every process uses its full slice. If a process blocks after t < q, use t in place of q."
+  },
+  {
+   "title": "Round-robin response bound",
+   "text": "With n ready processes, slice q, and switching time s, a process waits at most (n − 1)q + n·s between two of its slices. Use n − 1 for the number of other processes, not n. I/O returns can change the queue order."
+  },
+  {
+   "title": "Burst prediction by exponential average",
+   "text": "τ(n+1) = α·t(n) + (1 − α)·τ(n), where t is the last real burst, τ is the prediction, and 0 ≤ α ≤ 1. α = 1 uses only the last burst, and α = 0 never learns. Do not swap the two weights."
+  },
+  {
+   "title": "CPU use with multiprogramming",
+   "text": "CPU use = 1 − pⁿ, where n processes are in memory and each waits for I/O a fraction p of the time. It assumes that the waits are independent. The trap is using 1 − n·p."
+  },
+  {
+   "title": "Processes created by fork",
+   "text": "If all n fork calls in a row are reached by every process, there are 2ⁿ processes and 2ⁿ − 1 are new. With if, &&, ||, or exit, draw the tree instead: fork returns 0 only in the child."
+  },
+  {
+   "title": "Semaphore count",
+   "text": "Value = initial value − completed waits + signals. If negative values are allowed, count every wait call, and a value of −k means that k processes sleep. If the value never goes below 0, blocked waits are not counted."
+  },
+  {
+   "title": "Critical section requirements",
+   "text": "A correct solution needs mutual exclusion, progress, and bounded waiting. Strict alternation gives the first and third but fails progress. A plain test-and-set lock gives the first two but fails bounded waiting."
+  },
+  {
+   "title": "Deadlock-free resource count",
+   "text": "With m identical units and single-unit requests, deadlock is impossible if m ≥ Σ(needᵢ − 1) + 1. For n processes that each need k, this is n(k − 1) + 1. If units are requested in groups, compute the largest stuck holding again."
+  },
+  {
+   "title": "Banker's safety test",
+   "text": "Need = Max − Allocation. Repeatedly pick a process with Need ≤ Work in every column, then add its Allocation to Work. The state is safe if all finish. Add the allocation, not the maximum. Unsafe does not mean deadlocked."
+  },
+  {
+   "title": "Resource graph cycles",
+   "text": "With one instance of each resource type, a cycle means deadlock, and deadlock means a cycle. With several instances, a cycle is necessary but not sufficient. Then use the detection algorithm on the request matrix."
+  },
+  {
+   "title": "Address split in paging",
+   "text": "Offset bits = log₂(page size). Page number bits = virtual address bits − offset bits. Physical address = frame × page size + offset. The page size is in bytes only if memory is byte addressable, so check the unit."
+  },
+  {
+   "title": "Page table size and levels",
+   "text": "Single-level size = 2^(page number bits) × entry size. Index bits per level = log₂(page size ÷ entry size). Levels = ⌈page number bits ÷ index bits⌉. This holds when each table fills one page."
+  },
+  {
+   "title": "Best page size",
+   "text": "Overhead per process = s·e ÷ p + p ÷ 2, for process size s, entry size e, and page size p. It is smallest at p = √(2·s·e). The p ÷ 2 term is the average waste in the last page."
+  },
+  {
+   "title": "Effective access time with a TLB",
+   "text": "EAT = t + m + (1 − h)·k·m, with TLB time t, memory time m, hit ratio h, and k page table levels in memory. It assumes no faults and no cache. A miss needs k + 1 memory accesses, not k."
+  },
+  {
+   "title": "Effective access time with page faults",
+   "text": "EAT = (1 − p)·m + p·f, where p is the fault rate, m is the normal access time, and f is the total time of a faulting access. If f is only the extra service time, use m + p·f. Convert ms to ns."
+  },
+  {
+   "title": "Fault count for a sequential loop",
+   "text": "A loop over n pages with f < n frames faults on every reference under LRU and FIFO. With f ≥ n frames, only the first n references fault. One missing frame can change everything."
+  },
+  {
+   "title": "Belady's anomaly",
+   "text": "More frames can cause more faults under FIFO. This cannot happen with stack algorithms such as LRU and optimal, where the pages held with n frames are always among those held with n + 1. The anomaly is possible in FIFO, not certain."
+  },
+  {
+   "title": "Disk access time",
+   "text": "Time = seek + rotational delay + transfer. Average rotational delay = ½ × 60 ÷ rpm seconds. Transfer time = rotation time × bytes ÷ bytes per track. For scattered blocks, pay seek and rotation for each block, not once."
+  },
+  {
+   "title": "Head movement for sweep algorithms",
+   "text": "SCAN goes to the last cylinder before turning, while LOOK turns at the last request. C-SCAN and C-LOOK serve in one direction only. Count the return jump unless the question says otherwise."
+  },
+  {
+   "title": "Largest file with an inode",
+   "text": "Size = (d + r + r² + r³) × block size, for d direct pointers and one single, double, and triple indirect pointer, with r = block size ÷ pointer size. Reaching data through a level-k pointer costs k + 1 block reads."
+  },
+  {
+   "title": "Buddy allocation",
+   "text": "A request gets the smallest power of two that is large enough. The buddy of a block of size s at address a is at a XOR s. Two free neighbors merge only if they are buddies, not whenever they touch."
+  }
+ ]
 }

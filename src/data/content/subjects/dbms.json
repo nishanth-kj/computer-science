@@ -53,7 +53,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "relational-databases"
+   "next": "relational-databases",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A shop keeps its orders in a plain text file. Two clerks open the file at once. Clerk A adds order 101 and saves. Clerk B, who still has the old copy, adds order 102 and saves. Order 101 is gone."
+    },
+    {
+     "type": "p",
+     "text": "Now the shop uses a database. Each clerk sends one INSERT. The system adds both rows."
+    },
+    {
+     "type": "p",
+     "text": "Next, a clerk tries to add an order for customer 99, who does not exist. The file would accept it. The database checks its foreign key rule and refuses."
+    },
+    {
+     "type": "p",
+     "text": "Finally, the power fails just after an order is confirmed. On restart, the database reads its log and restores the order."
+    },
+    {
+     "type": "p",
+     "text": "The software around the data prevents lost updates, bad references, and lost commits."
+    }
+   ]
   },
   {
    "slug": "relational-databases",
@@ -111,7 +138,30 @@
      "level": "beginner"
     }
    ],
-   "next": "sql"
+   "next": "sql",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Student has the rows (1, Ana), (2, Ben), and (3, Cy). Takes has the rows (1, DB), (1, OS), and (3, DB). Which students take DB?"
+    },
+    {
+     "type": "p",
+     "text": "Selection keeps the rows of Takes where the course is DB: (1, DB) and (3, DB). The join matches these with Student on the ID, giving (1, Ana, DB) and (3, Cy, DB). Projection keeps only the name: Ana and Cy."
+    },
+    {
+     "type": "p",
+     "text": "How many rows would a plain product of the two tables have? 3 × 3 = 9. The join kept only matching pairs, and filtering first left just 3 × 2 = 6 pairs to consider."
+    },
+    {
+     "type": "p",
+     "text": "Nothing in the tables says how to walk from one to the other. The link is only an equal value, the student ID."
+    }
+   ]
   },
   {
    "slug": "sql",
@@ -170,6 +220,27 @@
     {
      "type": "viz",
      "id": "sql-playground"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Table Sales(city, amount) has the rows (Rome, 50), (Rome, 70), (Oslo, 90), (Oslo, 20), and (Lima, 40). Run this query:"
+    },
+    {
+     "type": "p",
+     "text": "SELECT city, SUM(amount) FROM Sales WHERE amount > 30 GROUP BY city HAVING SUM(amount) > 80 ORDER BY city;"
+    },
+    {
+     "type": "p",
+     "text": "FROM gives 5 rows. WHERE drops (Oslo, 20) and leaves 4. GROUP BY forms Rome with 50 and 70, Oslo with 90, and Lima with 40. The sums are 120, 90, and 40. HAVING drops Lima. SELECT outputs the city and sum, and ORDER BY sorts them: (Oslo, 90), (Rome, 120)."
+    },
+    {
+     "type": "p",
+     "text": "If the filter on 30 were missing, Oslo's sum would be 110. WHERE changes what goes into a group. HAVING only decides which finished groups stay."
     }
    ],
    "viz": "sql-playground",
@@ -239,7 +310,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "primary-keys"
+   "next": "primary-keys",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A price column is stored as a binary floating-point number. A bill has ten items at 0.10 each. The program adds them and gets 0.9999999999999999 instead of 1.00, because 0.10 has no exact binary form. A test for \"total = 1.00\" fails."
+    },
+    {
+     "type": "p",
+     "text": "If the column has type DECIMAL(8, 2), the values are stored in decimal. The sum is exactly 1.00."
+    },
+    {
+     "type": "p",
+     "text": "DECIMAL(8, 2) means 8 digits in total, with 2 after the point. The largest value is 999,999.99. Trying to store 1,000,000.00 gives an error in a strict system."
+    },
+    {
+     "type": "p",
+     "text": "Now add CHECK (price >= 0). A wrong entry of −5.00 is refused at once. The type and the rule together describe which values make sense, so every program that uses the table gets the same protection."
+    }
+   ]
   },
   {
    "slug": "primary-keys",
@@ -297,7 +391,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "foreign-keys"
+   "next": "foreign-keys",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A hotel stores Booking(room, night, guest). A guest may book many nights, and a room is used on many nights."
+    },
+    {
+     "type": "p",
+     "text": "Is room a key? No: room 5 appears on both May 1 and May 2. Is night a key? No: rooms 5 and 6 are both booked on May 1. Together, {room, night} is unique, because a room can be sold only once per night. So it is a candidate key."
+    },
+    {
+     "type": "p",
+     "text": "{room, night, guest} is also unique, but guest is not needed. It is a superkey, not a candidate key. Choosing it as the primary key would be a real bug: rows (5, May 1, Ana) and (5, May 1, Ben) could both be stored."
+    },
+    {
+     "type": "p",
+     "text": "A key that is too wide allows double bookings."
+    }
+   ]
   },
   {
    "slug": "foreign-keys",
@@ -355,7 +472,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "constraints"
+   "next": "constraints",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Dept has the keys 10 and 20. Emp(id, dept) has the rows (1, 10), (2, 10), and (3, NULL), and dept refers to Dept."
+    },
+    {
+     "type": "p",
+     "text": "Insert (4, 30): refused, because no department 30 exists. Insert (4, NULL): allowed, because NULL means that no department is claimed. Delete department 20: allowed, because nobody refers to it."
+    },
+    {
+     "type": "p",
+     "text": "Now delete department 10. With the default rule, this is refused, since employees 1 and 2 use it. With ON DELETE CASCADE, the department and both employees disappear, so one statement removes 3 rows. With ON DELETE SET NULL, employees 1 and 2 stay, and their dept becomes NULL."
+    },
+    {
+     "type": "p",
+     "text": "The rule only guards inserts and updates on the child side, and deletes and key updates on the parent side."
+    }
+   ]
   },
   {
    "slug": "constraints",
@@ -411,7 +551,26 @@
      "level": "beginner"
     }
    ],
-   "next": "joins"
+   "next": "joins",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A table is defined as Seat(num PRIMARY KEY, class NOT NULL, price CHECK (price > 0), code UNIQUE). It is empty."
+    },
+    {
+     "type": "p",
+     "text": "Insert (1, 'A', 50, 'X'): accepted. Insert (2, NULL, 40, 'Y'): refused by NOT NULL. Insert (2, 'B', NULL, 'Y'): accepted. The test NULL > 0 gives unknown, and CHECK refuses a row only when the result is false. Insert (3, 'B', 60, 'X'): refused, because code X is already used. Insert (3, 'B', 60, NULL) and (4, 'B', 60, NULL): both accepted in most systems, because two NULLs do not count as equal for UNIQUE."
+    },
+    {
+     "type": "p",
+     "text": "The table now has 4 rows. If every seat must have a price, CHECK is not enough. You must also add NOT NULL."
+    }
+   ]
   },
   {
    "slug": "joins",
@@ -475,7 +634,34 @@
     }
    ],
    "viz": "sql-playground",
-   "next": "dbms-aggregation"
+   "next": "dbms-aggregation",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Customer has IDs 1, 2, and 3. Orders has (customer 1, 20), (customer 1, 80), and (customer 2, 10)."
+    },
+    {
+     "type": "p",
+     "text": "A LEFT JOIN on the ID gives 4 rows: two for customer 1, one for customer 2, and one for customer 3 with NULL in the order columns."
+    },
+    {
+     "type": "p",
+     "text": "Now we want only orders above 50. If we write WHERE amount > 50, customer 2 fails the test. Customer 3 also fails, because NULL > 50 is unknown. One row is left, just as with an inner join."
+    },
+    {
+     "type": "p",
+     "text": "If we put amount > 50 in the ON clause instead, unmatched customers are kept. The result has 3 rows: (1, 80), (2, NULL), and (3, NULL)."
+    },
+    {
+     "type": "p",
+     "text": "The same condition gives 1 row or 3 rows, depending on where it is placed."
+    }
+   ]
   },
   {
    "slug": "dbms-aggregation",
@@ -532,7 +718,30 @@
     }
    ],
    "viz": "sql-playground",
-   "next": "subqueries"
+   "next": "subqueries",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Table Invoice has (id 1, total 100) and (id 2, total 60). Table Line has three lines for invoice 1 and two lines for invoice 2. We want total revenue and the number of lines."
+    },
+    {
+     "type": "p",
+     "text": "A quick query joins the tables and uses SUM(total) and COUNT(*). The join has 5 rows. Invoice 1's total appears 3 times, and invoice 2's appears twice. The sum is 3 × 100 + 2 × 60 = 420. The true revenue is 160."
+    },
+    {
+     "type": "p",
+     "text": "The fix is to count the lines per invoice first, giving (1, 3) and (2, 2), and then join. Each invoice now appears once, so the sums are 160 for revenue and 5 for lines."
+    },
+    {
+     "type": "p",
+     "text": "Before you add up a column, ask how many times each value appears after the join."
+    }
+   ]
   },
   {
    "slug": "subqueries",
@@ -589,7 +798,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "indexes"
+   "next": "indexes",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Emp has the rows (Ana, dept X, 90), (Ben, X, 50), (Cy, Y, 40), and (Di, Y, 60). Who earns more than the average of their own department?"
+    },
+    {
+     "type": "p",
+     "text": "The subquery is SELECT AVG(sal) FROM Emp e2 WHERE e2.dept = e.dept. It uses e.dept from the outer row, so it is correlated."
+    },
+    {
+     "type": "p",
+     "text": "For Ana and Ben, it gives (90 + 50) ÷ 2 = 70. Ana passes with 90, and Ben fails. For Cy and Di, it gives 50. Cy fails with 40, and Di passes with 60."
+    },
+    {
+     "type": "p",
+     "text": "Without the WHERE link, the average is 240 ÷ 4 = 60 for everyone. Only Ana would pass, since 60 > 60 is false."
+    },
+    {
+     "type": "p",
+     "text": "Read a correlated subquery as if it ran once per outer row."
+    }
+   ]
   },
   {
    "slug": "indexes",
@@ -643,6 +879,31 @@
     {
      "type": "viz",
      "id": "bplus-tree"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A table has 1,000,000 rows, with 100 rows per block, so 10,000 blocks. An index on email has 3 levels."
+    },
+    {
+     "type": "p",
+     "text": "To find one email, the system reads 3 index blocks and 1 table block. That is 4 reads instead of up to 10,000."
+    },
+    {
+     "type": "p",
+     "text": "Now consider an index on a status column where 20% of the rows are \"open\". That is 200,000 rows. If the rows are scattered, each may need its own block read, so up to 200,000 reads. Reading the whole table takes only 10,000."
+    },
+    {
+     "type": "p",
+     "text": "If a query needs only the status and the index stores it, the table is not touched at all. With 250 entries per leaf, 200,000 entries take 800 leaf reads."
+    },
+    {
+     "type": "p",
+     "text": "An index helps when few rows match or when it covers the query."
     }
    ],
    "viz": "bplus-tree",
@@ -712,7 +973,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "transactions"
+   "next": "transactions",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A view is defined as: CREATE VIEW Rich AS SELECT id, sal FROM Emp WHERE sal > 100. Emp has the rows (1, 90), (2, 120), and (3, 150)."
+    },
+    {
+     "type": "p",
+     "text": "A query on Rich returns (2, 120) and (3, 150). The view stores no rows."
+    },
+    {
+     "type": "p",
+     "text": "Now UPDATE Rich SET sal = 95 WHERE id = 2. The view allows it, and the base table changes. Row 2 then disappears from the view. If the view was made WITH CHECK OPTION, the update is refused, because the new row would break the view's own condition."
+    },
+    {
+     "type": "p",
+     "text": "A materialized view stores its rows. Raise row 1 to 200, and a normal view shows the change at once. The stored copy stays old until it is refreshed."
+    }
+   ]
   },
   {
    "slug": "transactions",
@@ -776,7 +1060,30 @@
     }
    ],
    "viz": "transaction-simulator",
-   "next": "acid"
+   "next": "acid",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Move 30 from account A, which has 100, to account B, which has 50. The steps are: read A, write A = 70, read B, write B = 80, commit."
+    },
+    {
+     "type": "p",
+     "text": "The rule to protect is that A + B stays 150. Between the two writes, the sum is 70 + 50 = 120. The rule is broken for a moment, and this is normal inside a transaction."
+    },
+    {
+     "type": "p",
+     "text": "If the program fails after the first write, the system rolls back and restores A to 100. If it fails after the commit, both writes stay. No reader who sees only committed data will ever find 120."
+    },
+    {
+     "type": "p",
+     "text": "Suppose the program also sends an email between the writes. A rollback cannot call it back. Send it only after the commit."
+    }
+   ]
   },
   {
    "slug": "acid",
@@ -828,6 +1135,31 @@
     {
      "type": "viz",
      "id": "transaction-simulator"
+    },
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A bank has a rule that no balance may be negative. A starts at 40. Two withdrawals of 30 run at once."
+    },
+    {
+     "type": "p",
+     "text": "Atomicity: if a withdrawal fails halfway, its partial change is undone. Durability: once confirmed, it survives a crash. Neither of these stops the two from interfering."
+    },
+    {
+     "type": "p",
+     "text": "Suppose both read 40, both decide that 30 is allowed, and both subtract 30 in turn. The balance would be −20. Each transaction was correct by itself. The failure is in isolation."
+    },
+    {
+     "type": "p",
+     "text": "With proper isolation, one runs as if first and leaves 10. The other then sees 10 and refuses. The rule CHECK (balance >= 0) is a second guard: it would reject the second write."
+    },
+    {
+     "type": "p",
+     "text": "Each letter covers a different kind of failure, so one cannot replace another."
     }
    ],
    "viz": "transaction-simulator",
@@ -900,7 +1232,34 @@
     }
    ],
    "viz": "transaction-simulator",
-   "next": "locks-db"
+   "next": "locks-db",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A row has price 10. T1 reads it. T2 changes the price to 12 and commits. T1 rereads it."
+    },
+    {
+     "type": "p",
+     "text": "At read committed, T1 sees 10 and then 12. This is a nonrepeatable read. At repeatable read, T1 sees 10 both times."
+    },
+    {
+     "type": "p",
+     "text": "Now T1 counts products under 20 and gets 5. T2 inserts a new product at price 15 and commits. A new count follows. The standard allows repeatable read to return 6, because the new row is a phantom: no row that T1 had read was changed. Serializable must give 5 again, or stop one of the transactions."
+    },
+    {
+     "type": "p",
+     "text": "At read uncommitted, T1 could even see 12 before T2 commits. If T2 then rolled back, T1 would have used a price that never existed."
+    },
+    {
+     "type": "p",
+     "text": "Each level removes one surprise."
+    }
+   ]
   },
   {
    "slug": "locks-db",
@@ -958,7 +1317,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "mvcc"
+   "next": "mvcc",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A table has 1,000 pages with 50 rows each. A transaction updates 200 rows, all on different pages."
+    },
+    {
+     "type": "p",
+     "text": "With row locks, it needs 200 locks. Other transactions can still use the other 49,800 rows. With page locks, it also needs 200 locks, but each blocks 50 rows, so 10,000 rows are blocked. With a table lock, it needs 1 lock, and all 50,000 rows are blocked."
+    },
+    {
+     "type": "p",
+     "text": "Now another transaction wants to lock the whole table for reading. Instead, the first transaction puts an intention lock (IX) on the table before it locks any row. The table reader needs S, which conflicts with IX, so it waits after a single check."
+    },
+    {
+     "type": "p",
+     "text": "Fine locks allow more sharing. Coarse locks cost less to manage."
+    }
+   ]
   },
   {
    "slug": "mvcc",
@@ -1016,7 +1398,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "concurrency-db"
+   "next": "concurrency-db",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Item X has value 5, written by a transaction that committed at time 10. Reader R starts at time 20 and takes a snapshot."
+    },
+    {
+     "type": "p",
+     "text": "At time 25, writer W sets X to 8 and commits at 30. W does not overwrite the 5. It adds a new version (8, commit time 30)."
+    },
+    {
+     "type": "p",
+     "text": "At time 35, R reads X. It looks for the newest version with a commit time of at most 20. That is 5. A new reader that starts at 40 gets 8. Nobody waited."
+    },
+    {
+     "type": "p",
+     "text": "The old version must stay as long as R is active. If R runs for an hour while X is updated 1,000 times, the versions pile up."
+    },
+    {
+     "type": "p",
+     "text": "The price of easy reads is storage and cleanup."
+    }
+   ]
   },
   {
    "slug": "concurrency-db",
@@ -1074,7 +1483,30 @@
      "level": "advanced"
     }
    ],
-   "next": "normalization"
+   "next": "normalization",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Stock is 10. T1 sells 3, and T2 receives 5. The right final value is 12 in either order."
+    },
+    {
+     "type": "p",
+     "text": "T1 reads 10. T2 reads 10. T1 writes 7. T2 writes 15. The final value is 15, so the sale has vanished. This is a lost update."
+    },
+    {
+     "type": "p",
+     "text": "Look at the conflicts. T1's read comes before T2's write, so T1 must come first. T2's read comes before T1's write, so T2 must come first. The two demands form a cycle, so no serial order matches."
+    },
+    {
+     "type": "p",
+     "text": "There are three fixes. Lock the row before reading. Write the change as one statement, stock = stock − 3, which reads and writes under a lock. Or check at the write that the value is still 10, and retry if it is not."
+    }
+   ]
   },
   {
    "slug": "normalization",
@@ -1132,7 +1564,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "1nf"
+   "next": "1nf",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One table stores Order(order_id, item_id, item_name, qty, customer, city). The key is {order_id, item_id}. item_id gives item_name, order_id gives customer, and customer gives city."
+    },
+    {
+     "type": "p",
+     "text": "Suppose a customer places 20 orders with 5 items each. The city is stored 100 times. A move to a new city means 100 updates, and one missed row makes the data disagree."
+    },
+    {
+     "type": "p",
+     "text": "Splitting gives four tables: Line(order_id, item_id, qty), Item(item_id, item_name), Orders(order_id, customer), and Customer(customer, city). The city is now stored once."
+    },
+    {
+     "type": "p",
+     "text": "Also, a new item can be added before anyone orders it. In the old table, that was impossible, because order_id is part of the key and cannot be NULL."
+    },
+    {
+     "type": "p",
+     "text": "Each split followed one dependency. It was not a guess about table size."
+    }
+   ]
   },
   {
    "slug": "1nf",
@@ -1190,7 +1649,34 @@
     }
    ],
    "viz": "normalization-stepper",
-   "next": "2nf"
+   "next": "2nf",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A table stores Contact(id, name, phones) with the row (7, Ana, \"555-1, 555-2, 555-9\")."
+    },
+    {
+     "type": "p",
+     "text": "To find who owns 555-1, you must search inside the text. A search for \"555-1\" also matches \"555-10\", which belongs to someone else. To remove one number, you must rewrite the whole text."
+    },
+    {
+     "type": "p",
+     "text": "Making columns phone1, phone2, and phone3 is no better. A search must test all three, and a fourth number has no place."
+    },
+    {
+     "type": "p",
+     "text": "In first normal form, we use Phone(id, phone) with the rows (7, 555-1), (7, 555-2), and (7, 555-9). The key is {id, phone}. Finding an owner is a simple equality test, and an index can help."
+    },
+    {
+     "type": "p",
+     "text": "One cell with three values became three rows. The name stays in the Contact table, stored once."
+    }
+   ]
   },
   {
    "slug": "2nf",
@@ -1247,7 +1733,34 @@
     }
    ],
    "viz": "normalization-stepper",
-   "next": "3nf"
+   "next": "3nf",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Result(student, course, name, credits, mark) has the key {student, course}. student gives name, course gives credits, and both together give mark."
+    },
+    {
+     "type": "p",
+     "text": "Check each non-key column. mark needs the full key, so it is fine. name depends on student alone, and credits on course alone. These are two partial dependencies, so the table is not in 2NF."
+    },
+    {
+     "type": "p",
+     "text": "With 200 students taking 5 courses each, there are 1,000 rows. Each name is stored 5 times. If there are 20 courses, each credit value is stored about 50 times."
+    },
+    {
+     "type": "p",
+     "text": "Split into Student(student, name) with 200 rows, Course(course, credits) with 20 rows, and Result(student, course, mark) with 1,000 rows."
+    },
+    {
+     "type": "p",
+     "text": "The join of the three on their shared keys gives back the original table exactly."
+    }
+   ]
   },
   {
    "slug": "3nf",
@@ -1304,7 +1817,34 @@
     }
    ],
    "viz": "normalization-stepper",
-   "next": "bcnf"
+   "next": "bcnf",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Emp(id, dept, floor) has id as its only key. id gives dept, and dept gives floor."
+    },
+    {
+     "type": "p",
+     "text": "The table is in 2NF, because a one-column key has no smaller part. But dept → floor breaks 3NF: dept is not a superkey, and floor is not part of any key."
+    },
+    {
+     "type": "p",
+     "text": "Say department Sales has 40 employees. Moving it means changing 40 rows. If the last Sales employee leaves, the fact that Sales is on floor 3 is lost."
+    },
+    {
+     "type": "p",
+     "text": "Split into Emp(id, dept) and Dept(dept, floor). The move is now one update, and the floor survives an empty department."
+    },
+    {
+     "type": "p",
+     "text": "The split is lossless because the shared column, dept, is the key of the second table. Both dependencies can still be checked inside single tables."
+    }
+   ]
   },
   {
    "slug": "bcnf",
@@ -1361,7 +1901,34 @@
     }
    ],
    "viz": "normalization-stepper",
-   "next": "query-optimization"
+   "next": "query-optimization",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Class(student, subject, teacher) follows two rules. Each teacher teaches only one subject: teacher → subject. Each student has one teacher per subject: {student, subject} → teacher."
+    },
+    {
+     "type": "p",
+     "text": "The keys are {student, subject} and {student, teacher}. The dependency teacher → subject has a left side that is not a superkey, so BCNF fails. But subject belongs to a key, so 3NF holds."
+    },
+    {
+     "type": "p",
+     "text": "Split into T(teacher, subject) and S(student, teacher). Both are in BCNF."
+    },
+    {
+     "type": "p",
+     "text": "Now insert (Ana, Lee) and (Ana, Kim) into S, where Lee and Kim both teach math. Each table accepts its rows. Yet Ana now has two math teachers, which breaks the second rule. No single table can detect it."
+    },
+    {
+     "type": "p",
+     "text": "BCNF removed the repetition, but one rule now needs a join to check."
+    }
+   ]
   },
   {
    "slug": "query-optimization",
@@ -1419,7 +1986,34 @@
      "level": "advanced"
     }
    ],
-   "next": "query-planners"
+   "next": "query-planners",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Orders has 100,000 rows, and Customer has 1,000 rows. A query wants the orders of customers in Rome. There are 10 such customers, and each customer has 100 orders on average."
+    },
+    {
+     "type": "p",
+     "text": "Plan A joins everything and then filters. The join produces 100,000 rows, and the filter keeps 1,000."
+    },
+    {
+     "type": "p",
+     "text": "Plan B filters Customer first, down to 10 rows, and then joins. The join produces only 1,000 rows. The answer is the same, but the middle result is 100 times smaller."
+    },
+    {
+     "type": "p",
+     "text": "With an index on the customer column of Orders, plan B does 10 index lookups and fetches 1,000 rows. It never scans the large table."
+    },
+    {
+     "type": "p",
+     "text": "The rule is that a condition on one table can move below an inner join."
+    }
+   ]
   },
   {
    "slug": "query-planners",
@@ -1476,7 +2070,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "storage-engines"
+   "next": "storage-engines",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A planner thinks that a filter returns 10 rows. It chooses a nested loop: for each row, one index lookup at 4 block reads. The estimated cost is 10 × 4 = 40 reads."
+    },
+    {
+     "type": "p",
+     "text": "The other choice was a hash join that scans the inner table of 5,000 blocks once. At 40 against 5,000, the nested loop looks best."
+    },
+    {
+     "type": "p",
+     "text": "But the statistics are old, and the filter returns 20,000 rows. The nested loop now costs up to 80,000 reads. The hash join would still cost about 5,000."
+    },
+    {
+     "type": "p",
+     "text": "The break-even point is 5,000 ÷ 4 = 1,250 rows. The planner's method was sound, but its input was wrong by a factor of 2,000."
+    },
+    {
+     "type": "p",
+     "text": "When a plan is slow, compare the estimated and actual row counts first."
+    }
+   ]
   },
   {
    "slug": "storage-engines",
@@ -1533,7 +2154,30 @@
      "level": "advanced"
     }
    ],
-   "next": "buffer-pool"
+   "next": "buffer-pool",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A write-heavy service changes one 100-byte row at a time, at random keys. Compare two engines."
+    },
+    {
+     "type": "p",
+     "text": "In a B+ tree engine with 8 KB pages, suppose each page is written to disk after a single change. Then 8,192 bytes are written for 100 bytes of data. That is a write factor of about 82."
+    },
+    {
+     "type": "p",
+     "text": "In an LSM engine, changes collect in memory and are written out in sorted files. Later, merging rewrites them. If each row is rewritten 10 times on its way down the levels, the write factor is about 10."
+    },
+    {
+     "type": "p",
+     "text": "Now read one key. The B+ tree follows one path of about 3 or 4 pages. The LSM engine may have to check several files, though filters skip most of them."
+    }
+   ]
   },
   {
    "slug": "buffer-pool",
@@ -1590,7 +2234,26 @@
      "level": "advanced"
     }
    ],
-   "next": "wal"
+   "next": "wal",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A buffer pool has 3 frames holding pages A, B, and C. A is dirty. C is pinned, which means that a query is using it right now. Page D must be loaded, and the order from least to most recently used is C, A, B."
+    },
+    {
+     "type": "p",
+     "text": "C is the oldest, but a pinned page cannot leave. The next choice is A. It is dirty, so its changes must be saved first. Before that, the log records for A must be on disk. Then A is written, and D is read into its frame."
+    },
+    {
+     "type": "p",
+     "text": "With a hit time of 0.1 µs and a miss time of 5 ms, a hit ratio of 99% gives an average of about 50 µs. At 99.9% it is about 5 µs."
+    }
+   ]
   },
   {
    "slug": "wal",
@@ -1648,7 +2311,34 @@
      "level": "advanced"
     }
    ],
-   "next": "b-trees"
+   "next": "b-trees",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A transaction changes a price from 10 to 12 on page 7 and commits. The log record says: T1, page 7, old value 10, new value 12."
+    },
+    {
+     "type": "p",
+     "text": "At commit, the system forces the log records to disk, not page 7. If 50 transactions commit together, one log write can cover all of them, while their pages may be scattered over 50 places."
+    },
+    {
+     "type": "p",
+     "text": "Case 1: a crash happens after the commit but before page 7 is written. The disk still shows 10. Recovery finds the committed record and writes 12."
+    },
+    {
+     "type": "p",
+     "text": "Case 2: page 7 was written early, and then a crash happens before the commit. The disk shows 12. The log record was written before the page, so recovery can restore 10."
+    },
+    {
+     "type": "p",
+     "text": "The log-first rule makes both repairs possible."
+    }
+   ]
   },
   {
    "slug": "b-trees",
@@ -1704,7 +2394,30 @@
      "level": "intermediate"
     }
    ],
-   "next": "bplus-trees"
+   "next": "bplus-trees",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A B-tree of order 5 allows 4 keys per node. Insert 10, 20, 30, and 40. They all fit in the root."
+    },
+    {
+     "type": "p",
+     "text": "Insert 25. The node would hold 10 20 25 30 40, one too many. Split it: the middle key, 25, moves up. The root is now [25], with children [10 20] and [30 40]."
+    },
+    {
+     "type": "p",
+     "text": "Insert 50 and 60. The right child becomes [30 40 50 60], which is full. Insert 45. The keys 30 40 45 50 60 split, and 45 moves up. The root is [25 45], with children [10 20], [30 40], and [50 60]."
+    },
+    {
+     "type": "p",
+     "text": "There are 8 keys in 2 levels. The key 25 is stored only in the root. The tree grows from the root upward, so all leaves stay at one depth."
+    }
+   ]
   },
   {
    "slug": "bplus-trees",
@@ -1763,7 +2476,26 @@
     }
    ],
    "viz": "bplus-tree",
-   "next": "replication-db"
+   "next": "replication-db",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A B+ tree has room for 100 child pointers per inner node and 100 entries per leaf. If all nodes are full, one leaf level under a root holds 100 × 100 = 10,000 entries. With one more level, it holds 1,000,000."
+    },
+    {
+     "type": "p",
+     "text": "A query asks for keys 500 to 900 in the 3-level tree, where every key exists. The search goes down 3 levels to the leaf that holds 500. The range has 401 entries. If the leaves are full and 500 starts a leaf, the range touches 5 leaves: 4 full ones and 1 entry in a fifth."
+    },
+    {
+     "type": "p",
+     "text": "The total is 2 inner nodes + 5 leaves = 7 block reads. The links between leaves make this possible."
+    }
+   ]
   },
   {
    "slug": "replication-db",
@@ -1820,7 +2552,34 @@
      "level": "beginner"
     }
    ],
-   "next": "sharding"
+   "next": "sharding",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A primary database has one replica that is 200 ms behind. A user changes her name. The page reloads after 50 ms and reads from the replica. The old name appears."
+    },
+    {
+     "type": "p",
+     "text": "One fix is to send a user's own reads to the primary for a second after each write. Another is to wait until the replica has reached the log position of that write."
+    },
+    {
+     "type": "p",
+     "text": "Now the primary fails. It was handling 1,000 commits per second, and the replica was 200 ms behind. About 200 confirmed commits exist only on the failed machine."
+    },
+    {
+     "type": "p",
+     "text": "With synchronous replication, each commit waits for the replica. If a round trip takes 5 ms, every commit is 5 ms slower, but no confirmed commit is lost."
+    },
+    {
+     "type": "p",
+     "text": "The choice is slower commits or a window of loss."
+    }
+   ]
   },
   {
    "slug": "sharding",
@@ -1878,7 +2637,30 @@
     }
    ],
    "viz": "consistent-hashing",
-   "next": "partitioning"
+   "next": "partitioning",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "User data is spread over 4 servers by the rule: server = user ID mod 4. User 14 lives on server 2."
+    },
+    {
+     "type": "p",
+     "text": "Looking up user 14 goes to a single server. Counting all users in Rome must ask all 4."
+    },
+    {
+     "type": "p",
+     "text": "Now a fifth server is added, and the rule becomes mod 5. User 14 must move to server 4. A user stays put only if ID mod 4 equals ID mod 5. Among every 20 IDs, this holds for just 4 of them: 0, 1, 2, and 3. So 80% of the data must move."
+    },
+    {
+     "type": "p",
+     "text": "A better plan makes 1,000 small buckets at the start, with bucket = ID mod 1,000. The new server takes 200 buckets from the others, so only 20% of the data moves."
+    }
+   ]
   },
   {
    "slug": "partitioning",
@@ -1935,7 +2717,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "key-value"
+   "next": "key-value",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A log table covers 36 months, with 10 million rows each month. It is split into 36 partitions by month."
+    },
+    {
+     "type": "p",
+     "text": "A query asks for one week in March. The planner compares the condition with the partition limits and scans only March: 10 million rows instead of 360 million."
+    },
+    {
+     "type": "p",
+     "text": "A query for one user, with no date, cannot be pruned. It must check all 36 partitions. If each has its own index with 3 levels, that is about 36 × 3 = 108 index reads, compared with 3 or 4 for one large index."
+    },
+    {
+     "type": "p",
+     "text": "Removing the oldest month means dropping one partition, which takes moments. Deleting 10 million rows one by one could take hours."
+    },
+    {
+     "type": "p",
+     "text": "Partition by the column that your queries and cleanup jobs use."
+    }
+   ]
   },
   {
    "slug": "key-value",
@@ -1992,7 +2801,30 @@
     }
    ],
    "viz": "hash-collisions",
-   "next": "document-stores"
+   "next": "document-stores",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A shop caches product pages in a key-value store under keys such as product:42. A cache read takes 1 ms, and building the page from the main database takes 40 ms."
+    },
+    {
+     "type": "p",
+     "text": "With a hit ratio of 90%, a hit costs 1 ms, and a miss costs 1 + 40 = 41 ms. The average is 0.9 × 1 + 0.1 × 41 = 5 ms."
+    },
+    {
+     "type": "p",
+     "text": "When the price of product 42 changes, the key is deleted. If the key only expired after 60 seconds, buyers could see the old price for up to a minute."
+    },
+    {
+     "type": "p",
+     "text": "Now someone asks for all products under 20. The values are just bytes to the store, so it must read everything. Lookup by key is fast, but search by content is not."
+    }
+   ]
   },
   {
    "slug": "document-stores",
@@ -2048,7 +2880,34 @@
      "level": "beginner"
     }
    ],
-   "next": "column-stores"
+   "next": "column-stores",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A blog stores each post as one document with its comments inside. A post is 4 KB, and each comment is 200 bytes."
+    },
+    {
+     "type": "p",
+     "text": "A post with 20 comments is 8,000 bytes, taking 4 KB as 4,000 bytes. One read returns everything needed for the page."
+    },
+    {
+     "type": "p",
+     "text": "A popular post gets 50,000 comments. The document grows to about 10 MB. Showing the title now means loading a huge document, unless the system can return only part of it."
+    },
+    {
+     "type": "p",
+     "text": "The fix is to keep comments in their own collection, each with the post's ID, and to store only the latest 20 in the post. The page still needs just one read."
+    },
+    {
+     "type": "p",
+     "text": "Embed what is small and read together. Refer to what can grow without limit."
+    }
+   ]
   },
   {
    "slug": "column-stores",
@@ -2104,7 +2963,34 @@
      "level": "intermediate"
     }
    ],
-   "next": "graph-databases"
+   "next": "graph-databases",
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A sales table has 100 million rows and 20 columns of 8 bytes each. A query sums one column."
+    },
+    {
+     "type": "p",
+     "text": "A row store reads whole rows: 100 million × 160 bytes = 16 GB. A column store reads one column: 100 million × 8 bytes = 0.8 GB. That is 20 times less."
+    },
+    {
+     "type": "p",
+     "text": "Now take a country column with 200 different values, sorted so that equal values sit together. Instead of 100 million entries, the store can keep each value once with its run length: 200 pairs."
+    },
+    {
+     "type": "p",
+     "text": "But fetching one full row means visiting 20 separate columns. In a row store, it is one block."
+    },
+    {
+     "type": "p",
+     "text": "So the layout follows the question. Column stores suit totals over many rows, and row stores suit whole records, one at a time."
+    }
+   ]
   },
   {
    "slug": "graph-databases",
@@ -2156,6 +3042,33 @@
      "q": "What can make graph traversals expensive?",
      "a": "Large branching factors, deep paths, poor entry-point selectivity, and distributed data movement can cause huge traversal work.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A social network has 1,000,000 people, and each has 50 friends. Who can Ana reach in exactly two steps?"
+    },
+    {
+     "type": "p",
+     "text": "Starting from Ana, we visit 50 friends. Each has 50 friends, so we follow 50 × 50 = 2,500 more links. After removing repeats and Ana herself, at most 2,450 new people remain, because each friend's list includes Ana."
+    },
+    {
+     "type": "p",
+     "text": "A relational table of friendships has 50 million rows if both directions are stored. The same question is a self-join. With an index, it needs 51 lookups, which is also fine."
+    },
+    {
+     "type": "p",
+     "text": "At 5 steps, the count could reach 50⁵ = 312 million paths, far more than there are people. A graph query can mark visited people and stop early."
+    },
+    {
+     "type": "p",
+     "text": "The gain comes from variable-length paths, not from simple one-step links."
     }
    ]
   },
@@ -2210,6 +3123,29 @@
      "q": "Where does the grade attribute belong?",
      "a": "On the enrolment relationship, since it describes a student–course pair.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A clinic has Doctor and Patient. A visit links one doctor with one patient on a given date. The same pair can meet many times. Each patient has several phone numbers."
+    },
+    {
+     "type": "p",
+     "text": "Doctor and Patient become tables with keys did and pid. The phone numbers are a multivalued attribute, so they need a table Phone(pid, number) with both columns as the key."
+    },
+    {
+     "type": "p",
+     "text": "Visit links many doctors to many patients. A key of {did, pid} would allow a pair to meet only once. We must add the date: Visit(did, pid, date, notes) with key {did, pid, date}."
+    },
+    {
+     "type": "p",
+     "text": "The result is 4 tables. If every patient also has exactly one family doctor, that is a many-to-one link. It needs only a column family_did NOT NULL in Patient, and no fifth table."
     }
    ]
   },
@@ -2267,6 +3203,33 @@
      "a": "Usually as a double NOT EXISTS: there is no required course that the student has not passed.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the largest value in R(a) = {3, 7, 5} using only basic operators. There is no \"max\" in the basic algebra."
+    },
+    {
+     "type": "p",
+     "text": "Rename a copy of R to S(b). Form the product R × S, which has 3 × 3 = 9 pairs. Keep the pairs where a < b: (3, 7), (3, 5), and (5, 7)."
+    },
+    {
+     "type": "p",
+     "text": "Project on a: {3, 5}. The value 3 appears twice, but a projection removes duplicates. These are the values that lose to some other value."
+    },
+    {
+     "type": "p",
+     "text": "Subtract: {3, 7, 5} − {3, 5} = {7}."
+    },
+    {
+     "type": "p",
+     "text": "The method finds everything that is not the largest and removes it. Projecting on a for pairs with a > b would not work directly: it gives {7, 5}, which is every value except the smallest."
+    }
    ]
   },
   {
@@ -2319,6 +3282,33 @@
      "q": "What makes an expression safe?",
      "a": "Every value in its result comes from the database or from the constants in the formula, so the result is finite.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Takes has the pairs (Ana, DB), (Ana, OS), (Ben, DB), and (Cy, OS). The courses are DB and OS. Who takes every course?"
+    },
+    {
+     "type": "p",
+     "text": "The formula says: student s such that for every course c, the pair (s, c) is in Takes."
+    },
+    {
+     "type": "p",
+     "text": "SQL has no \"for every\", so we turn it around: there is no course c for which the pair (s, c) is missing."
+    },
+    {
+     "type": "p",
+     "text": "Ana: DB is present and OS is present, so nothing is missing. She qualifies. Ben: OS is missing, so he fails. Cy: DB is missing, so he fails. The answer is Ana."
+    },
+    {
+     "type": "p",
+     "text": "If the course list were empty, nobody could be missing a course, so all three would qualify. \"For every\" is true over an empty set."
     }
    ]
   },
@@ -2375,6 +3365,33 @@
      "a": "No. Decomposition applies to the right side only.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "R(A, B, C, D) has the dependencies A → B, BC → D, and D → A. Find the candidate keys."
+    },
+    {
+     "type": "p",
+     "text": "C never appears on a right side, so every key must contain C. Start with C alone: C⁺ = {C}."
+    },
+    {
+     "type": "p",
+     "text": "Add one attribute. {A, C}: A gives B, and BC gives D, so the closure is ABCD. It is a key. {B, C}: BC gives D, and D gives A. It is a key. {C, D}: D gives A, and A gives B. It is a key."
+    },
+    {
+     "type": "p",
+     "text": "Any larger set with C contains one of these, so there are three candidate keys."
+    },
+    {
+     "type": "p",
+     "text": "Every attribute is in some key, so all are prime. This means that R is in 3NF without any split, although A → B breaks BCNF."
+    }
    ]
   },
   {
@@ -2429,6 +3446,29 @@
      "q": "What makes the 3NF synthesis lossless?",
      "a": "One of its tables contains a candidate key of the original relation.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "R(A, B, C) has the rows (1, x, 5) and (2, x, 6). Split it into R1(A, B) and R2(B, C)."
+    },
+    {
+     "type": "p",
+     "text": "R1 has (1, x) and (2, x). R2 has (x, 5) and (x, 6). Join them on B. Every row matches every other row, which gives 4 rows: (1, x, 5), (1, x, 6), (2, x, 5), and (2, x, 6). Two are false."
+    },
+    {
+     "type": "p",
+     "text": "We have more rows but less knowledge, since we can no longer tell which are real. The split is lossy because B determines neither A nor C."
+    },
+    {
+     "type": "p",
+     "text": "Now split on A instead: (A, B) and (A, C). If A → B holds, the shared column A is a key of the first part. The join gives back exactly the 2 original rows."
     }
    ]
   },
@@ -2485,6 +3525,33 @@
      "q": "What does clustering do for range queries?",
      "a": "Matching rows sit in adjacent blocks, so a range is read almost sequentially.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A file has 90,000 records of 200 bytes in 4,096-byte blocks. Records do not cross blocks, and an index entry takes 16 bytes."
+    },
+    {
+     "type": "p",
+     "text": "Each block holds 4,096 ÷ 200 = 20 records, rounded down. The file needs 90,000 ÷ 20 = 4,500 blocks. An index block holds 4,096 ÷ 16 = 256 entries."
+    },
+    {
+     "type": "p",
+     "text": "A sparse index on the sort key has one entry per block: 4,500 entries, so 18 blocks. A binary search over them takes at most 5 reads, plus 1 for the data."
+    },
+    {
+     "type": "p",
+     "text": "A dense index on another column has 90,000 entries: 352 blocks. A search takes at most 9 reads, plus 1."
+    },
+    {
+     "type": "p",
+     "text": "A second level over the 18 blocks needs one block. A lookup then takes 1 + 1 + 1 = 3 reads."
     }
    ]
   },
@@ -2543,6 +3610,33 @@
      "a": "n!.",
      "level": "advanced"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Take the schedule r1(A) r2(B) w2(A) r3(A) w1(B) w3(B), where r1(A) means that T1 reads A."
+    },
+    {
+     "type": "p",
+     "text": "List the conflicts on A: r1 before w2 gives T1 → T2. r1 and r3 are both reads, so there is no conflict. w2 before r3 gives T2 → T3."
+    },
+    {
+     "type": "p",
+     "text": "On B: r2 before w1 gives T2 → T1. r2 before w3 gives T2 → T3. w1 before w3 gives T1 → T3."
+    },
+    {
+     "type": "p",
+     "text": "There are edges T1 → T2 and T2 → T1. This is a cycle, so the schedule is not conflict serializable."
+    },
+    {
+     "type": "p",
+     "text": "Move w1(B) to just after r1(A). Then the B edge becomes T1 → T2, because w1 now comes before r2. The cycle is gone, and the only order is T1, T2, T3."
+    }
    ]
   },
   {
@@ -2598,6 +3692,33 @@
      "q": "Which locking protocol gives strict schedules?",
      "a": "Strict two-phase locking, which holds write locks until the transaction ends.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "T1 writes X = 9. T2 reads X and gets 9. T2 writes Y = 10 and wants to commit."
+    },
+    {
+     "type": "p",
+     "text": "Case 1: T2 commits now, and then T1 aborts. X goes back to its old value, but T2 has used 9, which never officially existed. T2 is committed and cannot be undone. The schedule is not recoverable."
+    },
+    {
+     "type": "p",
+     "text": "Case 2: T2 waits to commit until T1 ends. If T1 aborts, T2 can still be aborted too. This is recoverable, but one failure caused two rollbacks."
+    },
+    {
+     "type": "p",
+     "text": "Case 3: T2 may not read X until T1 has ended. An abort of T1 now affects nobody else. This is cascadeless."
+    },
+    {
+     "type": "p",
+     "text": "If T2 is also not allowed to overwrite X before T1 ends, the schedule is strict."
     }
    ]
   },
@@ -2655,6 +3776,29 @@
      "a": "Cascadeless and strict schedules, because no one sees uncommitted writes.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "T1 moves money from A to B, and T2 adds up A + B. A = 100 and B = 100."
+    },
+    {
+     "type": "p",
+     "text": "Suppose T1 locks A, writes 50, and unlocks A. T2 then locks and reads A = 50 and B = 100, for a sum of 150, and unlocks both. T1 locks B and writes 150. The true sum is always 200, so T2 is wrong. T1 broke the rule: it took a new lock after releasing one."
+    },
+    {
+     "type": "p",
+     "text": "With two-phase locking, T1 must lock B before it unlocks A. T2 now cannot read B until T1 is done with it. T2 waits and reads 50 and 150, which gives 200."
+    },
+    {
+     "type": "p",
+     "text": "T1 reached its lock point first, so the result equals the serial order T1, T2."
+    }
    ]
   },
   {
@@ -2708,6 +3852,33 @@
      "q": "What does Thomas's write rule gain?",
      "a": "It allows some view-serializable schedules that are not conflict serializable, with fewer aborts.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "T1 has timestamp 1, and T2 has timestamp 2. All read and write stamps for X start at 0."
+    },
+    {
+     "type": "p",
+     "text": "T2 reads X. The write stamp is 0, so this is allowed, and the read stamp of X becomes 2."
+    },
+    {
+     "type": "p",
+     "text": "T1 now wants to write X. Its timestamp 1 is less than the read stamp 2. In the order T1, T2, the reader T2 should have seen T1's value, but it has already read the old one. The write comes too late, so T1 is rolled back."
+    },
+    {
+     "type": "p",
+     "text": "T1 starts again with a new timestamp, 3. Now 3 is not less than 2, so the write is allowed, and the write stamp becomes 3."
+    },
+    {
+     "type": "p",
+     "text": "Nobody waited, so there can be no deadlock. The cost is repeated work: T1 ran twice."
     }
    ]
   },
@@ -5638,6 +6809,313 @@
     0
    ],
    "solution": "The cost comes from the number of round trips. One query with a list of author IDs replaces all the single ones."
+  },
+  {
+   "topic": "joins",
+   "type": "number",
+   "q": "The tables contain these rows:\n\nC(id, city): (1, X), (2, Y), (3, X), (4, NULL)\nO(oid, cid, amt): (11, 1, 40), (12, 1, NULL), (13, 2, 70), (14, 2, 30), (15, NULL, 90), (16, 3, 20)\n\nWhat number does this query return? (Exact integer.)\n\nSELECT SUM(10 * k + m)\nFROM (SELECT c.id, COUNT(*) AS k, COUNT(o.amt) AS m\n      FROM C c LEFT JOIN O o ON c.id = o.cid AND o.amt > 25\n      GROUP BY c.id) t;",
+   "answer": [
+    53,
+    53
+   ],
+   "solution": "The condition amt > 25 is part of ON, so it decides only which orders match. Customer 1 matches order 11. Order 12 has a NULL amount, so the test is unknown and there is no match. Customer 2 matches orders 13 and 14. Customer 3 has only an order of 20, so there is no match. Customer 4 has none. Unmatched customers get one row of NULLs. COUNT(*) counts that row, but COUNT(o.amt) does not. The pairs (k, m) are (1, 1), (2, 2), (1, 0), and (1, 0). The sum is 11 + 22 + 10 + 10 = 53."
+  },
+  {
+   "topic": "subqueries",
+   "type": "number",
+   "q": "Has(p, s) contains (a, s1), (a, s2), (a, s3), (b, s1), (b, NULL), (c, s1), (c, s2), (d, s1), (d, s2), (d, s3), (e, NULL). Need(s) contains s1, s2, s3. What number does this query return? (Exact integer.)\n\nSELECT COUNT(DISTINCT h.p)\nFROM Has h\nWHERE NOT EXISTS (\n  SELECT 1 FROM Need n\n  WHERE n.s NOT IN (SELECT x.s FROM Has x WHERE x.p = h.p));",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "The query seems to count people who have every needed skill, but NULL changes it. A person is counted if no needed skill gives true for NOT IN. For a and d, every skill is found, so NOT IN is false each time, and both are counted. For c, s3 is not in {s1, s2}, so NOT IN is true, and c is not counted. For b, the list is {s1, NULL}. The test on s1 is false. The tests on s2 and s3 compare with NULL and give unknown, which WHERE does not keep. The inner query is empty, so b is counted. For e, the list is {NULL}, every test is unknown, and e is counted too. The result is 4: a, b, d, and e."
+  },
+  {
+   "topic": "dbms-aggregation",
+   "type": "number",
+   "q": "Table T(g, x) contains these rows:\n\n(a, 5), (a, 9), (a, NULL), (b, 7), (b, NULL), (NULL, 2), (NULL, 12), (c, NULL), (c, NULL), (d, 3), (d, 3)\n\nWhat does this query return? AVG does not round. (Two decimal places.)\n\nSELECT AVG(m)\nFROM (SELECT g, MAX(x) - MIN(x) AS m\n      FROM T\n      GROUP BY g\n      HAVING COUNT(x) > 1) t;",
+   "answer": [
+    4.66,
+    4.67
+   ],
+   "solution": "GROUP BY puts all rows with a NULL g into one group, so there are five groups. COUNT(x) ignores NULL values. Group a has COUNT 2 and m = 9 − 5 = 4. Group b has COUNT 1 and is dropped. The NULL group has COUNT 2 and m = 12 − 2 = 10. Group c has COUNT 0 and is dropped. Group d has COUNT 2, since duplicates count, and m = 0. The average is (4 + 10 + 0) ÷ 3 = 4.67. Forgetting the NULL group would give 2, and dropping group d would give 7."
+  },
+  {
+   "topic": "functional-dependencies",
+   "type": "number",
+   "q": "Relation R(A, B, C, D, E, F) has the functional dependencies AB → C, C → A, BD → E, and E → B. How many superkeys does R have? (Exact integer.)",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "D and F never appear on a right side, so every superkey contains both. {D, F} alone gives nothing new. A and C: A can be derived only from C, and C only from A together with B. So a superkey must contain A or C. In the same way, B can be derived only from E, and E only from B together with D. So a superkey must contain B or E. These conditions are also enough. With D and one of B or E, we get both B and E. Then with one of A or C, we get both. So there are 3 ways to choose a nonempty part of {A, C} and 3 ways for {B, E}. The number is 3 × 3 = 9. The candidate keys are ABDF, ADEF, BCDF, and CDEF."
+  },
+  {
+   "topic": "serializability",
+   "type": "number",
+   "q": "In this schedule, r1(X) means that T1 reads X, and w2(X) means that T2 writes X:\n\nr1(X) w2(X) r3(Y) w1(Z) w3(X) r4(Z) w5(Y)\n\nHow many serial orders of the five transactions are conflict equivalent to this schedule? (Exact integer.)",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Find the conflicts for each item. On X, r1 comes before w2, giving T1 → T2. r1 comes before w3, giving T1 → T3. w2 comes before w3, giving T2 → T3. On Y, r3 comes before w5, giving T3 → T5. On Z, w1 comes before r4, giving T1 → T4. The graph has no cycle. The edges force the chain T1, T2, T3, T5. T4 must come after T1 but has no other limit, so it can go into any of the 4 places after T1: before T2, before T3, before T5, or last. So there are 4 serial orders."
+  },
+  {
+   "topic": "file-organization",
+   "type": "number",
+   "q": "A dense B+ tree index covers 1,500,000 records. Blocks are 2,048 bytes, keys are 10 bytes, block pointers are 6 bytes, and record pointers are 8 bytes. An internal node with p child pointers holds p − 1 keys. A leaf holds key and record pointer pairs plus one block pointer to the next leaf. All nodes are filled as much as possible. How many blocks does the whole index take? (Exact integer.)",
+   "answer": [
+    13380,
+    13380
+   ],
+   "solution": "For an internal node, 6p + 10(p − 1) ≤ 2,048, so 16p ≤ 2,058 and p = 128. For a leaf, 18n + 6 ≤ 2,048, so n = 113. The number of leaves is 1,500,000 ÷ 113 = 13,274.3, rounded up to 13,275. The level above needs 13,275 ÷ 128 = 103.7, so 104 nodes. One root can point to all 104. The total is 13,275 + 104 + 1 = 13,380 blocks."
+  },
+  {
+   "topic": "query-optimization",
+   "type": "number",
+   "q": "Relations r (1,200 blocks) and s (500 blocks) are joined with a sort-merge join. Neither is sorted. There are 21 buffer blocks. External merge sort first builds sorted runs of 21 blocks and then merges up to 20 runs at a time. Each sorted relation is written to disk in full. The merge join then reads each sorted relation once. The cost of writing the join result is not counted. How many block transfers are needed in total? (Exact integer.)",
+   "answer": [
+    11900,
+    11900
+   ],
+   "solution": "Relation r gives 1,200 ÷ 21 = 57.1, so 58 runs. Merging 20 at a time gives 3 runs, and then 1. That is 1 pass to build runs plus 2 merge passes. Each pass reads and writes all 1,200 blocks, so the cost is 3 × 2 × 1,200 = 7,200. Relation s gives 500 ÷ 21 = 23.8, so 24 runs. These become 2 runs and then 1, which is also 2 merge passes. The cost is 3 × 2 × 500 = 3,000. The final merge join reads 1,200 + 500 = 1,700 blocks. The total is 7,200 + 3,000 + 1,700 = 11,900. The trap is relation s: 24 runs are just too many for a single merge pass."
+  },
+  {
+   "topic": "relational-algebra",
+   "type": "number",
+   "q": "The relations contain these tuples:\n\nR(A, B): (1,1), (1,2), (2,2), (2,3), (3,1), (3,3), (4,4)\nS(B, C): (1,x), (2,x), (2,y), (3,y), (3,z)\n\nAll operators use set semantics. How many tuples are in this expression? (Exact integer.)\n\nπ_{A,C}(R ⋈ S) − π_{A,C}(σ_{B>2}(R ⋈ S))",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Join on B. A = 1 has B = 1 and 2, giving C = x, then x and y. A = 2 has B = 2 and 3, giving x and y, then y and z. A = 3 has B = 1 and 3, giving x, then y and z. A = 4 has B = 4, which has no match. After projection and removal of duplicates, the first part is (1,x), (1,y), (2,x), (2,y), (2,z), (3,x), (3,y), (3,z), or 8 tuples. The second part uses only B = 3: (2,y), (2,z), (3,y), (3,z). Subtracting leaves (1,x), (1,y), (2,x), (3,x), or 4 tuples. The answer is not the same as applying B ≤ 2: that would keep (2,y), which comes from both B = 2 and B = 3."
+  },
+  {
+   "topic": "lossless-decomposition",
+   "type": "number",
+   "q": "Relation R(A, B, C) contains these 7 tuples:\n\n(1,1,1), (1,1,2), (2,1,1), (5,1,3), (2,2,3), (3,2,4), (4,3,1)\n\nR is replaced by its projections on {A, B} and {B, C}, without duplicates. How many tuples does the natural join of the two projections contain that were not in R? (Exact integer.)",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "Work with one value of B at a time, because the join pairs every A with every C that shares the same B. For B = 1, the A values are {1, 2, 5} and the C values are {1, 2, 3}, so the join gives 3 × 3 = 9 tuples. For B = 2, the A values are {2, 3} and the C values are {3, 4}, giving 4. For B = 3, there is one of each, giving 1. The join has 9 + 4 + 1 = 14 tuples. All 7 original tuples are among them, since a join of projections never loses tuples. So 14 − 7 = 7 are false. The decomposition is lossy because B determines neither A nor C."
+  },
+  {
+   "topic": "timestamp-ordering",
+   "type": "number",
+   "q": "Basic timestamp ordering without Thomas' write rule is used. The timestamps are T1 = 10, T2 = 20, T3 = 30, and T4 = 40. All read and write timestamps of X, Y, and Z start at 0. The operations arrive in this order:\n\nr2(X) w3(Y) w1(X) r4(Z) r2(Y) w4(X) w3(Z) r3(X) w4(Y)\n\nA transaction with a rejected operation is rolled back, its later operations are skipped, and it does not restart. Rollback does not change the timestamps of the items. What is the sum of the final read and write timestamps of X, Y, and Z, six values in all? (Exact integer.)",
+   "answer": [
+    140,
+    140
+   ],
+   "solution": "R and W are the read and write timestamps. r2(X) is allowed, so R(X) = 20. w3(Y) is allowed, so W(Y) = 30. w1(X) is rejected, because 10 < R(X) = 20, and T1 is rolled back. r4(Z) is allowed, so R(Z) = 40. r2(Y) is rejected, because 20 < W(Y) = 30, and T2 is rolled back. w4(X) is allowed, since 40 is at least 20, so W(X) = 40. w3(Z) is rejected, because 30 < R(Z) = 40, and T3 is rolled back. r3(X) is skipped. w4(Y) is allowed, so W(Y) = 40. The final values are R(X) = 20, W(X) = 40, R(Y) = 0, W(Y) = 40, R(Z) = 40, and W(Z) = 0. The sum is 140."
+  },
+  {
+   "topic": "indexes",
+   "type": "number",
+   "q": "A table takes 8,000 blocks. A secondary B+ tree index has 3 levels, counting the leaves, and each leaf holds 200 entries. A query matches k records. The index plan reads 2 internal blocks, then as few leaves as can hold k neighboring entries, and then one table block for each matching record. The scan plan reads the whole table. Nothing is cached. What is the largest k for which the index plan reads strictly fewer blocks than the scan? (Exact integer.)",
+   "answer": [
+    7957,
+    7957
+   ],
+   "solution": "The index plan costs 2 + ⌈k ÷ 200⌉ + k block reads. This must be less than 8,000, so k + ⌈k ÷ 200⌉ < 7,998. Since k is just below 8,000, the leaf part is about 40. Try k = 7,957: 7,957 ÷ 200 = 39.8, so 40 leaves, and the cost is 2 + 40 + 7,957 = 7,999. This is less than 8,000. Try k = 7,958: the cost is 2 + 40 + 7,958 = 8,000, which is not less. The cost grows with k, so the largest value is 7,957. The limit depends on the number of blocks, not on the number of records. With 20 records per block, it would be only about 5% of the table."
+  },
+  {
+   "topic": "recoverability",
+   "type": "number",
+   "q": "T1 is w1(X) r1(Y) c1, and T2 is r2(X) w2(X) c2, where c means commit. The order inside each transaction is fixed, so there are 20 possible schedules. How many of them are recoverable but not cascadeless? (Exact integer.)",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "A schedule is not cascadeless exactly when T2 reads X from T1 before T1 commits. So w1(X) comes before r2(X), and r2(X) comes before c1. It is recoverable if c1 then comes before c2. Since r2(X) is the first step of T2, w1(X) must be first overall. Since c1 comes before c2, c2 must be last. The middle has r1(Y) c1 in this order and r2(X) w2(X) in this order, which can be mixed in 6 ways. In one of them, r1(Y) c1 r2(X) w2(X), the read comes after c1, so that schedule is cascadeless. This leaves 6 − 1 = 5."
+  },
+  {
+   "topic": "bcnf",
+   "type": "many",
+   "q": "Relation R(A, B, C, D, E) has the functional dependencies AB → C, C → D, D → B, and A → E. It is split into R1(A, E), R2(A, C), R3(C, D), and R4(B, D). Which statements are true?",
+   "options": [
+    "The decomposition is lossless.",
+    "The decomposition preserves all the dependencies.",
+    "Every one of the four relations is in BCNF.",
+    "Adding R5(A, B, C) preserves all dependencies, but R5 is not in BCNF."
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Join in steps. R3 and R4 share D, and D → B makes D a key of R4. The result (B, C, D) shares C with R2, and C gives D and B, so that join is lossless. R1 shares A with the rest, and A is the key of R1. So the decomposition is lossless. A → E, C → D, and D → B each lie inside one relation. AB → C does not: no part contains A, B, and C, and from A and B the parts give only E. So it is lost. Two of the relations have the keys C and D, R1 has the key A, and R2 has only the key AC with no other dependency. All four are in BCNF. R5 would hold AB → C, but C → B also holds there, and C is not a superkey of R5, so R5 is not in BCNF."
+  },
+  {
+   "topic": "two-phase-locking",
+   "type": "many",
+   "q": "In this schedule, c means commit:\n\nr1(A) w1(A) r2(A) w2(B) c1 c2 r3(B) w3(A) c3\n\nTransactions take shared locks for reads and exclusive locks for writes. A lock may be released right after its last use if the protocol allows it. Which statements are true?",
+   "options": [
+    "Strict two-phase locking can produce it.",
+    "Basic two-phase locking can produce it.",
+    "It is recoverable.",
+    "It is cascadeless."
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "T1 needs only a lock on A. Under basic two-phase locking, it can release A right after w1(A), since it takes no other lock. T2 then locks A and B, and T3 starts after both commits. So basic two-phase locking can produce the schedule. Strict two-phase locking keeps T1's exclusive lock on A until c1. But r2(A) comes before c1, so strict two-phase locking cannot produce it. T2 reads A from T1, and T1 commits before T2. T3 reads B from T2 after c2. So the schedule is recoverable. It is not cascadeless, because T2 reads A while T1 is still uncommitted."
+  },
+  {
+   "topic": "sql",
+   "type": "many",
+   "q": "Tables R(a) and S(a) may contain duplicates and NULL values. Which queries always return the same set of rows as this one?\n\nSELECT DISTINCT R.a FROM R JOIN S ON R.a = S.a;",
+   "options": [
+    "SELECT DISTINCT a FROM R WHERE a IN (SELECT a FROM S);",
+    "SELECT a FROM R INTERSECT SELECT a FROM S;",
+    "SELECT DISTINCT R.a FROM R LEFT JOIN S ON R.a = S.a WHERE S.a IS NOT NULL;",
+    "SELECT a FROM R EXCEPT (SELECT a FROM R EXCEPT SELECT a FROM S);"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "The given query returns each value that occurs in both tables, once. It never returns NULL, because NULL = NULL is unknown. With IN, a value is kept only if some comparison is true. A NULL in S gives unknown and adds nothing, so this query is equal. In the LEFT JOIN, unmatched rows of R get NULL in S.a, and the WHERE clause removes them. A matched row always has a non-NULL S.a, so this query is equal too. INTERSECT and EXCEPT treat two NULLs as the same value. If both tables contain NULL, both of these queries return a NULL row, which the join never does."
+  },
+  {
+   "topic": "foreign-keys",
+   "type": "many",
+   "q": "Three tables have these rules and rows:\n\nDept(d PRIMARY KEY, boss REFERENCES Emp(e) ON DELETE SET NULL): (1, 20), (2, 10), (3, NULL)\nEmp(e PRIMARY KEY, d NOT NULL REFERENCES Dept(d) ON DELETE CASCADE): (10, 1), (11, 1), (20, 2)\nProj(p PRIMARY KEY, e REFERENCES Emp(e)): (100, 11), (101, NULL)\n\nA rule with no action given refuses the change. Each statement below runs alone on this same starting state. Which statements succeed?",
+   "options": [
+    "DELETE FROM Dept WHERE d = 1;",
+    "DELETE FROM Dept WHERE d = 2;",
+    "UPDATE Emp SET d = 4 WHERE e = 10;",
+    "DELETE FROM Emp WHERE e = 20;"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Deleting department 1 cascades to employees 10 and 11. Project 100 refers to employee 11 with no action given, so that delete is refused and the whole statement fails. Deleting department 2 cascades to employee 20. No project refers to employee 20, and department 1 has 20 as its boss, so that boss becomes NULL. The statement succeeds. The update sets d to 4, but no department 4 exists, so it is refused. Deleting employee 20 only sets the boss of department 1 to NULL, so it succeeds."
+  },
+  {
+   "topic": "bplus-trees",
+   "type": "many",
+   "q": "A B+ tree holds at most 3 keys in a leaf and at most 4 child pointers in an internal node. A leaf that would get 4 keys splits 2 and 2, and the first key of the right leaf is copied up. An internal node that would get 5 children keeps 2 keys on the left, moves the third key up, and leaves the last key on the right. A key equal to a separator is found on its right side. These keys are inserted into an empty tree, in order:\n\n50, 20, 70, 30, 60, 10, 80, 25, 35, 40\n\nWhich statements are true about the final tree?",
+   "options": [
+    "It has three levels.",
+    "The key 50 appears in the root and also in a leaf.",
+    "It has four leaves.",
+    "Inserting 28 next would split a leaf."
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": "50, 20, and 70 fill one leaf. Inserting 30 splits it into [20 30] and [50 70] with root [50]. Inserting 60 and 10 gives [10 20 30] and [50 60 70]. Inserting 80 splits the right leaf into [50 60] and [70 80], and the root is [50 70]. Inserting 25 splits [10 20 25 30] into [10 20] and [25 30], and the root is [25 50 70]. Inserting 35 gives [25 30 35]. Inserting 40 splits this leaf into [25 30] and [35 40], and 35 goes up. The root would hold 25, 35, 50, and 70, so it splits, and 50 moves up. The tree has three levels: root [50], internal nodes [25 35] and [70], and five leaves [10 20], [25 30], [35 40], [50 60], and [70 80]. The key 50 is in the root and a leaf. Key 28 goes into [25 30], which has room, so nothing splits."
+  },
+  {
+   "topic": "concurrency-db",
+   "type": "many",
+   "q": "Consider this schedule of three transactions:\n\nw1(Y) w2(X) r1(X) r3(Y) r3(X) w2(Y) w3(Y)\n\nWhich statements are true?",
+   "options": [
+    "It is view equivalent to the serial order T1, T2, T3.",
+    "It is view equivalent to the serial order T2, T1, T3.",
+    "Its precedence graph has a cycle through T1 and T2.",
+    "Without w2(Y), it would still not be conflict serializable."
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Conflicts on X: w2 before r1 gives T2 → T1, and w2 before r3 gives T2 → T3. Conflicts on Y: w1 before r3 and w3 give T1 → T3, w1 before w2 gives T1 → T2, r3 before w2 gives T3 → T2, and w2 before w3 gives T2 → T3. So T1 and T2 form a cycle. For view equivalence, compare who reads from whom. T1 reads X from T2, T3 reads Y from T1 and X from T2, and T3 writes the final Y. In the order T2, T1, T3, all of this is the same, so the second statement is true. In the order T1, T2, T3, T1 would read the first value of X, so the first statement is false. Without w2(Y), only T2 → T1, T2 → T3, and T1 → T3 remain. There is no cycle, so the last statement is false."
+  },
+  {
+   "topic": "normalization",
+   "type": "one",
+   "q": "Relation R(A, B, C, D, E) has the functional dependencies AB → CD, D → E, and E → A. All attribute values are atomic. What is the highest normal form of R?",
+   "options": [
+    "BCNF",
+    "1NF",
+    "3NF",
+    "2NF"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "B never appears on a right side, so every key contains B. {A, B} gives C, D, and E. {B, D} gives E, then A, and then C. {B, E} gives A, and then C and D. So the candidate keys are AB, BD, and BE, and only C is not prime. Partial dependencies: C would have to depend on A, B, D, or E alone, and none of them gives C. So 2NF holds. For 3NF, AB is a superkey. In D → E and E → A, the left side is not a superkey, but E and A are prime. So 3NF holds. BCNF fails, because D is not a superkey."
+  },
+  {
+   "topic": "subqueries",
+   "type": "one",
+   "q": "Table Emp(id, dept, sal) has primary key id and no NULL values. A view should show, for each department, its second highest distinct salary. A department with only one distinct salary must not appear. Which query is correct for all possible contents?",
+   "options": [
+    "SELECT dept, MAX(sal) FROM Emp WHERE sal < (SELECT MAX(sal) FROM Emp) GROUP BY dept;",
+    "SELECT dept, sal FROM (SELECT dept, sal, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY sal DESC) AS k FROM Emp) t WHERE k = 2;",
+    "SELECT dept, MAX(sal) FROM Emp e WHERE sal < (SELECT MAX(sal) FROM Emp x WHERE x.dept = e.dept) GROUP BY dept;",
+    "SELECT DISTINCT dept, sal FROM Emp e WHERE (SELECT COUNT(*) FROM Emp x WHERE x.dept = e.dept AND x.sal > e.sal) = 1;"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The correct query removes every row that has the top salary of its own department and then takes the highest salary left. If only one distinct salary exists, no row is left, so the department does not appear. The query with the plain subquery compares with the top salary of the whole company, so most departments would show their highest salary instead. ROW_NUMBER gives different numbers to equal salaries. With salaries 90, 90, and 80, it returns 90. The counting query asks for exactly one higher-paid employee. With 90, 90, and 80, the salary 80 has two, so nothing is returned."
+  },
+  {
+   "topic": "tuple-calculus",
+   "type": "one",
+   "q": "Student(s), Course(c), CS(c), and Takes(s, c) are relations. CS is a subset of Course, and every tuple of Takes refers to an existing student and course. Consider\n\n{ s | Student(s) ∧ ∀c (Takes(s, c) → CS(c)) }\n\nWhich relational algebra expression always gives the same result?",
+   "options": [
+    "π_s(Takes ⋈ CS)",
+    "Student − π_s(Takes ⋈ (Course − CS))",
+    "Takes ÷ CS",
+    "π_s(Takes) − π_s(Takes ⋈ (Course − CS))"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The formula asks for students who take nothing outside CS. A student who takes no course at all also qualifies, because \"for every\" is true over an empty set. Turn it around: remove the students who take at least one course outside CS. Those are π_s(Takes ⋈ (Course − CS)), and we subtract them from all of Student. The join with CS finds students with at least one CS course, even if they also take others. Division finds students who take every CS course, which is a different question. The last expression starts from π_s(Takes), so it loses the students who take no course."
+  },
+  {
+   "topic": "locks-db",
+   "type": "one",
+   "q": "Transactions T1, T2, and T3 have timestamps 5, 10, and 15, so T1 is the oldest. Items A and B are free at first. Exclusive locks are requested in this order:\n\nT2: A,  T3: B,  T1: B,  T3: A,  T2: B\n\nLocks are held until the end of a transaction, and no transaction ends during this time. A rolled back transaction releases its locks at once and makes no more requests here. A released item goes to a transaction that waits for it. Which transactions are rolled back under wait-die and under wound-wait?",
+   "options": [
+    "Wait-die: T3 only. Wound-wait: T2 and T3.",
+    "Wait-die: T2 and T3. Wound-wait: T2 and T3.",
+    "Wait-die: T3 only. Wound-wait: T3 only.",
+    "Wait-die: T2 and T3. Wound-wait: T3 only."
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "In wait-die, an older requester waits, and a younger requester is rolled back. T2 gets A, and T3 gets B. T1 wants B from the younger T3, so T1 waits. T3 wants A from the older T2, so T3 is rolled back, and T1 gets B. T2 wants B from the older T1, so T2 is rolled back. In wound-wait, an older requester rolls back the younger holder, and a younger requester waits. T1 wants B, so it rolls back T3 and gets B. T3's next request does not happen. T2 wants B from the older T1, so T2 waits. So wait-die rolls back T2 and T3, and wound-wait rolls back only T3."
+  },
+  {
+   "topic": "wal",
+   "type": "one",
+   "q": "At first, A = 10, B = 20, C = 30, and D = 40 on disk. Log records have the form <transaction, item, old value, new value>. This log is on disk when the system crashes:\n\n<T1 start> <T1, A, 10, 15> <T2 start> <T2, B, 20, 25> <T1 commit>\n<checkpoint; active: T2>\n<T3 start> <T3, A, 15, 18> <T2, C, 30, 35> <T3 commit>\n<T4 start> <T4, D, 40, 44>\n\nThe checkpoint wrote all changed pages to disk. Recovery uses undo and redo. What are the values of (A, B, C, D) after recovery?",
+   "options": [
+    "(18, 20, 30, 40)",
+    "(18, 25, 30, 40)",
+    "(15, 20, 30, 40)",
+    "(18, 25, 35, 44)"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "T1 and T3 have commit records, so their changes must stay. T2 and T4 do not, so their changes must be undone. T1's change A = 15 reached the disk at the checkpoint. T3 committed after it, so its change is redone, and A = 18. T2 was active at the checkpoint, and B = 25 was written to disk then. Undo must therefore go back past the checkpoint and restore B = 20. It also restores C = 30. Undoing T4 gives D = 40. The result is (18, 20, 30, 40). The second option forgets T2's change before the checkpoint. The third forgets to redo T3. The last redoes everything and undoes nothing."
+  },
+  {
+   "topic": "er-model",
+   "type": "one",
+   "q": "A ternary relationship Supplies links Supplier, Part, and Project. Two rules hold. For each supplier and project, there is at most one part. For each part and project, there is at most one supplier. No other rule holds. The relationship becomes the table Supplies(sid, pid, jid), where sid, pid, and jid identify the supplier, the part, and the project. Which key constraints express exactly these rules?",
+   "options": [
+    "PRIMARY KEY (sid, pid, jid)",
+    "PRIMARY KEY (sid, jid), UNIQUE (sid, pid)",
+    "PRIMARY KEY (jid), UNIQUE (sid, pid)",
+    "PRIMARY KEY (sid, jid), UNIQUE (pid, jid)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The first rule is the dependency {sid, jid} → pid. The three columns are the whole table, so {sid, jid} is a key. The second rule is {pid, jid} → sid, so {pid, jid} is a key as well. A table can have only one primary key, so the other key is declared UNIQUE. The key on all three columns would allow one supplier to provide two parts to the same project. UNIQUE (sid, pid) would wrongly stop a supplier from providing one part to two projects, and it misses the second rule. A key on jid alone would limit each project to one row."
   }
  ],
  "links": {
@@ -6362,5 +7840,95 @@
     "url": "https://www.postgresql.org/docs/current/functions-window.html"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Attribute closure",
+   "text": "X⁺ is the set of all attributes that X determines. Start with X, and add the right side of each dependency whose left side is already included, until nothing changes. X is a superkey if X⁺ is the whole relation."
+  },
+  {
+   "title": "Finding candidate keys",
+   "text": "An attribute that is never on a right side is in every key. An attribute that is only on right sides is in no key. Start with the first kind and add others until the closure is complete. There can be several keys."
+  },
+  {
+   "title": "Counting superkeys",
+   "text": "With n attributes and one candidate key of size k, there are 2ⁿ⁻ᵏ superkeys. With keys K1 and K2, use 2^(n − |K1|) + 2^(n − |K2|) − 2^(n − |K1 ∪ K2|). The trap is forgetting to subtract the shared part."
+  },
+  {
+   "title": "Normal form tests",
+   "text": "For each nontrivial X → A: BCNF needs X to be a superkey. 3NF also accepts it if A is prime. 2NF forbids a nonprime A that depends on part of a candidate key. Test against all candidate keys, not only the primary key."
+  },
+  {
+   "title": "Lossless split into two",
+   "text": "The split of R into R1 and R2 is lossless if R1 ∩ R2 determines all of R1 or all of R2. With functional dependencies only, this is also necessary. A lossy join gives extra tuples, never fewer."
+  },
+  {
+   "title": "Dependency preservation",
+   "text": "Project the closure F⁺ on each part. The split preserves dependencies if the union of the projections implies all of F. A dependency can be preserved even if no part holds all its attributes. 3NF can always keep them, but BCNF cannot."
+  },
+  {
+   "title": "Minimal cover",
+   "text": "Make every right side a single attribute. Remove extra attributes from left sides. Then remove dependencies that follow from the rest. Keep this order: removing dependencies first can leave a redundant one behind."
+  },
+  {
+   "title": "Natural join size",
+   "text": "0 ≤ |R ⋈ S| ≤ |R| × |S|. If the shared columns are a key of S, the result has at most |R| tuples. It has exactly |R| if they are also a non-null foreign key from R to S."
+  },
+  {
+   "title": "Join size estimate",
+   "text": "Estimated size = |R| × |S| ÷ max(V(R, a), V(S, a)), where V counts distinct values of the join column a. It assumes even spread and that the smaller set of values is inside the larger. It is an estimate, not a bound."
+  },
+  {
+   "title": "Division",
+   "text": "R(A, B) ÷ S(B) = π_A(R) − π_A((π_A(R) × S) − R). It gives the A values paired with every B in S. If S is empty, the result is all of π_A(R), not the empty set."
+  },
+  {
+   "title": "NULL in SQL",
+   "text": "A comparison with NULL gives unknown. WHERE and HAVING keep only true, while CHECK refuses only false. COUNT(*) counts all rows, and other aggregates skip NULL. If a list contains NULL, NOT IN never gives true."
+  },
+  {
+   "title": "Tables from an ER diagram",
+   "text": "Each strong or weak entity type gets a table. Each M:N relationship and each multivalued attribute gets a table. A 1:N relationship becomes a foreign key on the N side. With total participation of the N side, that key is NOT NULL."
+  },
+  {
+   "title": "Conflict serializability test",
+   "text": "Draw Ti → Tj when an operation of Ti comes before a conflicting one of Tj. The schedule is conflict serializable exactly when there is no cycle. Each topological order is an equivalent serial order. Two reads never conflict."
+  },
+  {
+   "title": "Number of interleavings",
+   "text": "Transactions with n₁, n₂, … operations have (n₁ + n₂ + …)! ÷ (n₁! × n₂! × …) schedules. With k transactions, k! of these are serial. The order inside each transaction is fixed."
+  },
+  {
+   "title": "Recoverability classes",
+   "text": "Recoverable: a reader commits after the writer it read from. Cascadeless: read only committed data. Strict: neither read nor overwrite uncommitted data. Strict ⊂ cascadeless ⊂ recoverable. None of these implies serializability."
+  },
+  {
+   "title": "Two-phase locking guarantees",
+   "text": "Basic two-phase locking gives conflict serializability but allows deadlock and cascading rollback. Strict holds exclusive locks to the end, so it is also cascadeless. Conservative takes all locks first, so it has no deadlock. Some conflict serializable schedules are still impossible."
+  },
+  {
+   "title": "Wait-die and wound-wait",
+   "text": "Wait-die: an older requester waits, and a younger one is rolled back. Wound-wait: an older requester rolls back the holder, and a younger one waits. In both, the younger transaction is always the victim, and it keeps its old timestamp."
+  },
+  {
+   "title": "Timestamp ordering rules",
+   "text": "Reject a read of X if TS(T) < W-TS(X). Reject a write if TS(T) < R-TS(X) or TS(T) < W-TS(X). Thomas' rule skips the write in the last case instead. Check the read timestamp first, because that case is always a rollback."
+  },
+  {
+   "title": "B+ tree node capacity",
+   "text": "Internal: p·P + (p − 1)·K ≤ B. Leaf: n·(K + R) + P ≤ B. Here B is the block size, K the key, P the block pointer, and R the record pointer size. An internal node with p children has p − 1 keys, not p."
+  },
+  {
+   "title": "B+ tree minimum filling",
+   "text": "With at most p children, a nonroot internal node has at least ⌈p ÷ 2⌉ children, and the root has at least 2. Fewest entries means fewest children on each level, which gives the greatest height. Full nodes give the smallest height."
+  },
+  {
+   "title": "Index size and lookup",
+   "text": "Records per block = ⌊B ÷ record size⌋. A dense index has one entry per record, and a sparse one has one per data block. Binary search reads about ⌈log₂ b⌉ blocks, and a multilevel index reads one per level. Add the data block."
+  },
+  {
+   "title": "Nested-loop join cost",
+   "text": "Tuple by tuple: b_r + n_r × b_s. Block by block: b_r + ⌈b_r ÷ (M − 2)⌉ × b_s. Here b is blocks, n is tuples, r is the outer relation, and M is the buffer count. Use the smaller relation as the outer one."
+  }
+ ]
 }

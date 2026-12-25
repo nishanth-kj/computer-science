@@ -2294,7 +2294,7 @@
    "title": "What is an OS?",
    "summary": "The program that multiplexes hardware and offers processes a usable machine.",
    "level": "beginner",
-   "minutes": 7
+   "minutes": 8
   },
   {
    "slug": "kernel",
@@ -2302,7 +2302,7 @@
    "title": "Kernel",
    "summary": "The privileged core of the OS: syscalls, scheduling, virtual memory, drivers.",
    "level": "intermediate",
-   "minutes": 7
+   "minutes": 8
   },
   {
    "slug": "system-calls",
@@ -2310,7 +2310,7 @@
    "title": "System Calls",
    "summary": "The trap into the kernel: the only legal way a user program asks for privileged work.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "user-mode",
@@ -2318,7 +2318,7 @@
    "title": "User Mode",
    "summary": "Unprivileged execution. Page faults and syscalls are how you leave it.",
    "level": "beginner",
-   "minutes": 6
+   "minutes": 7
   },
   {
    "slug": "kernel-mode",
@@ -2326,7 +2326,7 @@
    "title": "Kernel Mode",
    "summary": "Privileged execution: the CPU will honor instructions that touch control registers and I/O.",
    "level": "intermediate",
-   "minutes": 6
+   "minutes": 7
   },
   {
    "slug": "processes",
@@ -2334,7 +2334,7 @@
    "title": "Processes",
    "summary": "An OS abstraction: address space, at least one thread, and a pile of kernel metadata.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "threads",
@@ -2342,7 +2342,7 @@
    "title": "Threads",
    "summary": "A schedulable execution context. Threads in one process share an address space.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "process-states",
@@ -2350,7 +2350,7 @@
    "title": "Process States",
    "summary": "New, ready, running, waiting, terminated — and the events that move a process between them.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 13
   },
   {
    "slug": "context-switching",
@@ -2358,7 +2358,7 @@
    "title": "Context Switching",
    "summary": "Saving one thread's registers and loading another's so the CPU can change jobs.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "cpu-scheduling",
@@ -2366,7 +2366,7 @@
    "title": "CPU Scheduling",
    "summary": "The policy that picks the next ready thread. Fairness, latency, and throughput trade off.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "fcfs",
@@ -2374,7 +2374,7 @@
    "title": "FCFS",
    "summary": "First-come, first-served. Simple, convoy-prone, no preemption required.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "sjf",
@@ -2382,7 +2382,7 @@
    "title": "SJF",
    "summary": "Shortest job first. Optimal average waiting time if you magically know run times.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 13
   },
   {
    "slug": "round-robin",
@@ -2390,7 +2390,7 @@
    "title": "Round Robin",
    "summary": "Time slices in a cycle. The quantum is the whole design.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "priority-scheduling",
@@ -2398,7 +2398,7 @@
    "title": "Priority Scheduling",
    "summary": "Run the highest-priority ready thread. Starvation and aging come with it.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 13
   },
   {
    "slug": "synchronization",
@@ -2406,7 +2406,7 @@
    "title": "Synchronization",
    "summary": "Coordinating threads that share state so the result could have been sequential.",
    "level": "intermediate",
-   "minutes": 10
+   "minutes": 14
   },
   {
    "slug": "race-conditions",
@@ -2414,7 +2414,7 @@
    "title": "Race Conditions",
    "summary": "When the result depends on an unlucky interleaving of concurrent accesses.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 13
   },
   {
    "slug": "critical-sections",
@@ -2422,7 +2422,7 @@
    "title": "Critical Sections",
    "summary": "Code that must run as if atomic with respect to other threads touching the same data.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "mutex",
@@ -2430,7 +2430,7 @@
    "title": "Mutex",
    "summary": "Mutual exclusion: at most one holder. The lock you actually want most of the time.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "semaphore",
@@ -2438,7 +2438,7 @@
    "title": "Semaphore",
    "summary": "A counter with wait/signal. Mutexes are semaphores of 1; producer-consumer uses more.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "monitors",
@@ -2446,7 +2446,7 @@
    "title": "Monitors",
    "summary": "A language-level construct: a mutex plus condition variables bundled with the data.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 13
   },
   {
    "slug": "deadlocks",
@@ -2454,7 +2454,7 @@
    "title": "Deadlocks",
    "summary": "A cycle of waits. Coffman conditions, detection, and the ways out.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 19
   },
   {
    "slug": "deadlock-prevention",
@@ -2462,7 +2462,7 @@
    "title": "Deadlock Prevention",
    "summary": "Break a Coffman condition so a cycle cannot form: no hold-and-wait, preemption, ordering.",
    "level": "intermediate",
-   "minutes": 9
+   "minutes": 10
   },
   {
    "slug": "deadlock-avoidance",
@@ -2470,7 +2470,7 @@
    "title": "Deadlock Avoidance",
    "summary": "Admit a request only if the resulting state is safe. Banker's algorithm is the classic.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 13
   },
   {
    "slug": "bankers-algorithm",
@@ -2478,7 +2478,7 @@
    "title": "Banker's Algorithm",
    "summary": "Dijkstra's safety algorithm: pretend to allocate, see if a finish order exists.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "memory-management",
@@ -2486,7 +2486,7 @@
    "title": "Memory Management",
    "summary": "How the OS carves physical memory for processes: allocation, protection, sharing.",
    "level": "intermediate",
-   "minutes": 9
+   "minutes": 10
   },
   {
    "slug": "paging",
@@ -2494,7 +2494,7 @@
    "title": "Paging",
    "summary": "Fixed-size pages and frames. The idea that makes virtual memory practical.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "segmentation",
@@ -2502,7 +2502,7 @@
    "title": "Segmentation",
    "summary": "Variable-sized logical regions (code, heap, stack) with base and limit.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "virtual-memory",
@@ -2510,7 +2510,7 @@
    "title": "Virtual Memory",
    "summary": "Each process sees its own address space, backed by RAM and disk as needed.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "page-tables",
@@ -2518,7 +2518,7 @@
    "title": "Page Tables",
    "summary": "The map from virtual page to frame (or disk). Multi-level to keep them sparse.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "tlb",
@@ -2526,7 +2526,7 @@
    "title": "TLB",
    "summary": "A cache of page-table entries so every load does not walk the page table.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "page-replacement",
@@ -2534,7 +2534,7 @@
    "title": "Page Replacement",
    "summary": "Which resident page to evict on a fault. The policy is the whole game.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "lru",
@@ -2542,7 +2542,7 @@
    "title": "LRU",
    "summary": "Replace the page unused for the longest time. Stack algorithms and clock approximations.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "fifo-replacement",
@@ -2550,7 +2550,7 @@
    "title": "FIFO Replacement",
    "summary": "Evict the oldest page. Belady's anomaly is the interview sting.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "thrashing",
@@ -2558,7 +2558,7 @@
    "title": "Thrashing",
    "summary": "When the working set does not fit, the system spends its time paging, not computing.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "file-systems",
@@ -2566,7 +2566,7 @@
    "title": "File Systems",
    "summary": "The on-disk (and in-memory) structures that turn bytes into files, directories, and mounts.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 13
   },
   {
    "slug": "disk-scheduling",
@@ -2574,7 +2574,7 @@
    "title": "Disk Scheduling",
    "summary": "FCFS, SSTF, SCAN — algorithms from the HDD era that still show up in interviews.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "io",
@@ -2582,7 +2582,7 @@
    "title": "I/O",
    "summary": "How the kernel talks to devices: programmed I/O, interrupts, DMA, block vs character.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "interrupts-os",
@@ -2590,7 +2590,7 @@
    "title": "Interrupts (OS)",
    "summary": "The kernel's view: interrupt context, bottom halves, and why you cannot sleep in a handler.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "os-signals",
@@ -2598,7 +2598,7 @@
    "title": "Signals",
    "summary": "Software interrupts to a process: SIGINT, SIGCHLD, handlers, and async-signal-safety.",
    "level": "intermediate",
-   "minutes": 6
+   "minutes": 7
   },
   {
    "slug": "ipc",
@@ -2606,7 +2606,7 @@
    "title": "IPC",
    "summary": "Pipes, sockets, shared memory, message queues — how processes exchange data.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "linux-process-model",
@@ -2614,7 +2614,7 @@
    "title": "Linux Process Model",
    "summary": "Tasks, fork, clone, copy-on-write, namespaces, and cgroups as the real Unix.",
    "level": "advanced",
-   "minutes": 6
+   "minutes": 10
   },
   {
    "slug": "fork",
@@ -2622,7 +2622,7 @@
    "title": "fork()",
    "summary": "Copy a process: the child gets 0, the parent gets a pid. Copy-on-write makes the copy cheap until a write.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "working-set",
@@ -2630,7 +2630,7 @@
    "title": "Working Set",
    "summary": "The pages a process is actually using. If they do not fit in RAM, the system thrashes.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 12
   },
   {
    "slug": "multilevel-queue-scheduling",
@@ -2638,7 +2638,7 @@
    "title": "SRTF and Multilevel Queue Scheduling",
    "summary": "Preempting for the shortest remaining job, and ranking processes by how they behave.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "classical-synchronization",
@@ -2646,7 +2646,7 @@
    "title": "Classical Synchronization Problems",
    "summary": "Producer–consumer, readers–writers, and dining philosophers: the three patterns behind most concurrent code.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "memory-allocation",
@@ -2654,7 +2654,7 @@
    "title": "Contiguous Allocation and Fragmentation",
    "summary": "Fitting processes into memory holes, and the space that is lost along the way.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "optimal-replacement",
@@ -2662,7 +2662,7 @@
    "title": "Optimal Replacement and Belady's Anomaly",
    "summary": "The best possible page replacement, and why more memory sometimes makes FIFO worse.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "file-allocation",
@@ -2670,7 +2670,7 @@
    "title": "File Allocation Methods and Inodes",
    "summary": "Contiguous, linked, and indexed placement of a file's blocks on disk.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "threading-models",
@@ -2854,7 +2854,7 @@
    "title": "Database Fundamentals",
    "summary": "A database is a managed collection of data with a query language, integrity rules, and a storage engine.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "relational-databases",
@@ -2862,7 +2862,7 @@
    "title": "Relational Databases",
    "summary": "Data as relations (tables), queried with algebra/calculus, constrained by keys.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "sql",
@@ -2870,7 +2870,7 @@
    "title": "SQL",
    "summary": "The declarative language of relational databases: SELECT describes the result, not the plan.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "tables",
@@ -2878,7 +2878,7 @@
    "title": "Tables",
    "summary": "Named relations: a heading of columns and a body of rows. Duplicates depend on whether you mean bag or set.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "primary-keys",
@@ -2886,7 +2886,7 @@
    "title": "Primary Keys",
    "summary": "A column (or set) that uniquely identifies a row. The handle the rest of the schema points at.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "foreign-keys",
@@ -2894,7 +2894,7 @@
    "title": "Foreign Keys",
    "summary": "A column that must match a key in another table. Referential integrity as a constraint, not a hope.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "constraints",
@@ -2902,7 +2902,7 @@
    "title": "Constraints",
    "summary": "Declarations the engine enforces: NOT NULL, UNIQUE, CHECK, FK — integrity that survives a bad insert.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "joins",
@@ -2910,7 +2910,7 @@
    "title": "Joins",
    "summary": "Combining rows from two relations by a predicate: inner, left, right, full, cross, and the nested-loop vs hash implementations.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 17
   },
   {
    "slug": "dbms-aggregation",
@@ -2918,7 +2918,7 @@
    "title": "Aggregation",
    "summary": "GROUP BY, HAVING, and the reduction of many rows to a statistic.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "subqueries",
@@ -2926,7 +2926,7 @@
    "title": "Subqueries",
    "summary": "A query used as a value, a table, or a predicate. Correlated vs uncorrelated is the performance fork.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "indexes",
@@ -2934,7 +2934,7 @@
    "title": "Indexes",
    "summary": "Auxiliary structures (usually B+ trees) that make predicates cheap at the cost of writes and space.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "views",
@@ -2942,7 +2942,7 @@
    "title": "Views",
    "summary": "Named queries. Virtual by default; materialized when you cache the result.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "transactions",
@@ -2950,7 +2950,7 @@
    "title": "Transactions",
    "summary": "A grouping of reads and writes that should succeed or fail as a unit.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "acid",
@@ -2958,7 +2958,7 @@
    "title": "ACID",
    "summary": "Atomicity, Consistency, Isolation, Durability — the classical transaction contract.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "isolation-levels",
@@ -2966,7 +2966,7 @@
    "title": "Isolation Levels",
    "summary": "Read uncommitted through serializable: which anomalies you tolerate for concurrency.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "locks-db",
@@ -2974,7 +2974,7 @@
    "title": "Locks (DB)",
    "summary": "Shared/exclusive, row/table, intention locks. Two-phase locking as a correctness argument.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "mvcc",
@@ -2982,7 +2982,7 @@
    "title": "MVCC",
    "summary": "Readers see a snapshot; writers create versions. Postgres and InnoDB's answer to blocking reads.",
    "level": "advanced",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "concurrency-db",
@@ -2990,7 +2990,7 @@
    "title": "Database Concurrency",
    "summary": "Interleaving transactions without losing integrity. Conflict serializability is the theory.",
    "level": "advanced",
-   "minutes": 8
+   "minutes": 12
   },
   {
    "slug": "normalization",
@@ -2998,7 +2998,7 @@
    "title": "Normalization",
    "summary": "Decomposing schemas to remove redundancy. Normal forms are tests, not decorations.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "1nf",
@@ -3006,7 +3006,7 @@
    "title": "1NF",
    "summary": "Atomic values in cells; no repeating groups. The floor of the relational model.",
    "level": "beginner",
-   "minutes": 9
+   "minutes": 10
   },
   {
    "slug": "2nf",
@@ -3014,7 +3014,7 @@
    "title": "2NF",
    "summary": "1NF plus no partial dependence of a non-key attribute on part of a composite key.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "3nf",
@@ -3022,7 +3022,7 @@
    "title": "3NF",
    "summary": "2NF plus no transitive dependence of a non-key attribute on the key.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "bcnf",
@@ -3030,7 +3030,7 @@
    "title": "BCNF",
    "summary": "Every determinant is a candidate key. Stricter than 3NF; sometimes you lose a dependency.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "query-optimization",
@@ -3038,7 +3038,7 @@
    "title": "Query Optimization",
    "summary": "Turning SQL into a cheap plan: statistics, join order, and access paths.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "query-planners",
@@ -3046,7 +3046,7 @@
    "title": "Query Planners",
    "summary": "Cost-based vs rule-based planners, EXPLAIN, and why the optimizer is the real engine.",
    "level": "advanced",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "storage-engines",
@@ -3054,7 +3054,7 @@
    "title": "Storage Engines",
    "summary": "The physical implementation: heap files, clustered indexes, InnoDB vs MyISAM vs LSM.",
    "level": "advanced",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "buffer-pool",
@@ -3062,7 +3062,7 @@
    "title": "Buffer Pool",
    "summary": "The database's cache of disk pages. Replacement policy, dirty pages, and checkpoints.",
    "level": "advanced",
-   "minutes": 6
+   "minutes": 7
   },
   {
    "slug": "wal",
@@ -3070,7 +3070,7 @@
    "title": "Write-Ahead Log",
    "summary": "Log the change before the page. Redo/undo, crash recovery, and replication's raw feed.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "b-trees",
@@ -3078,7 +3078,7 @@
    "title": "B-Trees",
    "summary": "Balanced multiway trees. Internal nodes hold keys and children; used widely in filesystems and DBs.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 13
   },
   {
    "slug": "bplus-trees",
@@ -3086,7 +3086,7 @@
    "title": "B+ Trees",
    "summary": "All values in leaves, leaves linked. The index structure behind almost every relational PK.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "replication-db",
@@ -3094,7 +3094,7 @@
    "title": "Replication (DB)",
    "summary": "Copying data to other nodes: statement vs row, sync vs async, failover.",
    "level": "advanced",
-   "minutes": 6
+   "minutes": 7
   },
   {
    "slug": "sharding",
@@ -3102,7 +3102,7 @@
    "title": "Sharding",
    "summary": "Partitioning rows across machines by a key. Hotspots and resharding are the cost.",
    "level": "advanced",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "partitioning",
@@ -3110,7 +3110,7 @@
    "title": "Partitioning",
    "summary": "Splitting a table by range, list, or hash — within one instance or across them.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "key-value",
@@ -3118,7 +3118,7 @@
    "title": "Key-Value Stores",
    "summary": "The simplest NoSQL: get/put by key. Redis, Dynamo-style systems.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "document-stores",
@@ -3126,7 +3126,7 @@
    "title": "Document Stores",
    "summary": "JSON/BSON documents with secondary indexes. Schema-on-read, query-on-fields.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "column-stores",
@@ -3134,7 +3134,7 @@
    "title": "Column Stores",
    "summary": "Values stored by column, not row. Analytics, compression, and vectorized execution.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "graph-databases",
@@ -3142,7 +3142,7 @@
    "title": "Graph Databases",
    "summary": "First-class nodes and edges. Index-free adjacency and graph query languages.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "er-model",
@@ -3150,7 +3150,7 @@
    "title": "ER Model",
    "summary": "Drawing entities, relationships, and their cardinalities before creating any table.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "relational-algebra",
@@ -3158,7 +3158,7 @@
    "title": "Relational Algebra",
    "summary": "The operators that queries are made of: select, project, join, union, difference, and division.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "tuple-calculus",
@@ -3166,7 +3166,7 @@
    "title": "Relational Calculus",
    "summary": "Describing the result you want in logic, without saying how to compute it.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "functional-dependencies",
@@ -3174,7 +3174,7 @@
    "title": "Functional Dependencies and Keys",
    "summary": "Which columns determine which others, and how closures reveal the keys.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "lossless-decomposition",
@@ -3182,7 +3182,7 @@
    "title": "Lossless Join and Dependency Preservation",
    "summary": "Splitting a table so that it can be rebuilt exactly and its rules can still be checked.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "file-organization",
@@ -3190,7 +3190,7 @@
    "title": "File Organization and Index Types",
    "summary": "How records are placed in disk blocks, and which index each arrangement allows.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "serializability",
@@ -3198,7 +3198,7 @@
    "title": "Serialisability",
    "summary": "Deciding whether an interleaved schedule is as good as running transactions one by one.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "recoverability",
@@ -3206,7 +3206,7 @@
    "title": "Recoverable, Cascadeless, and Strict Schedules",
    "summary": "Which interleavings can be undone safely when a transaction aborts.",
    "level": "advanced",
-   "minutes": 10
+   "minutes": 14
   },
   {
    "slug": "two-phase-locking",
@@ -3214,7 +3214,7 @@
    "title": "Two-Phase Locking",
    "summary": "Acquire all locks before releasing any, and conflict serialisability follows.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "timestamp-ordering",
@@ -3222,7 +3222,7 @@
    "title": "Timestamp Ordering",
    "summary": "Give each transaction a start time and reject any operation that arrives too late.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "fourth-normal-form",
@@ -7293,9 +7293,9 @@
   "embedded": 12,
   "theory": 51,
   "compilers": 51,
-  "os": 103,
+  "os": 127,
   "linux": 14,
-  "dbms": 108,
+  "dbms": 132,
   "networks": 141,
   "aptitude": 88,
   "learn-c": 18,
