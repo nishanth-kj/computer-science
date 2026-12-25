@@ -39,6 +39,9 @@ In the same file:
 
 - `questions`: at least two original practice questions. `type` is `one`, `many`, or `number`. `answer` holds the positions of the correct options, or the lowest and highest accepted number.
 - `links`: one to three pages under the lesson's slug. Prefer primary sources, and open each link before adding it.
+- `formulas` (optional): results worth knowing by heart, each with a `title` and a `text`. The subject page lists them.
+
+A lesson can also have a worked example: an `h3` block with the id `worked-example` in `extra`, followed by paragraphs.
 
 ```json
 { "topic": "example-topic", "type": "one", "q": "…", "options": ["…", "…", "…", "…"], "answer": [2], "solution": "…" }

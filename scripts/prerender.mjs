@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { lessonPath, readLessons, readLinks, readMinutes, readQuestions, sectionById, sectionGroups, sectionPath } from "./content.mjs";
+import { lessonPath, readFormulas, readLessons, readLinks, readMinutes, readQuestions, sectionById, sectionGroups, sectionPath } from "./content.mjs";
 import { siteOrigin } from "./site-origin.mjs";
 
 const ORIGIN = siteOrigin();
@@ -350,6 +350,7 @@ for (const page of staticPages) {
 }
 
 // 2. Sections
+const formulasBySection = readFormulas();
 for (const s of sectionsList) {
   const routePath = sectionPath(s);
   const routeDir = path.join("dist", routePath.replace(/^\//, ""));
@@ -359,11 +360,13 @@ for (const s of sectionsList) {
   const title = `${sTitle} · Computer Science Handbook`;
   const sectionTopics = navItems.filter((topic) => topic.section === s);
   const desc = `${sectionById[s].blurb} ${sectionTopics.length} free lessons, ${studyTime(sectionTopics)}.`;
+  const formulas = formulasBySection[s].map((formula) => `<dt>${escapeHtml(formula.title)}</dt><dd>${escapeHtml(formula.text)}</dd>`).join("");
   const body = `
     <main style="max-width: 52rem; margin: 0 auto; padding: 3rem 1.5rem;">
       <h1>${escapeHtml(sTitle)}</h1>
       <p>${escapeHtml(desc)}</p>
       ${topicList(sectionTopics, true)}
+      ${formulas ? `<h2>Formulas and facts to remember</h2><dl>${formulas}</dl>` : ""}
       <p><a href="${escapeHtml(localHref("/"))}">Browse all subjects</a></p>
     </main>
   `;

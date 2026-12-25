@@ -25,6 +25,11 @@ export function readLinks() {
   return Object.assign({}, ...subjects.map((subject) => subject.links));
 }
 
+/** Results to remember, by section. */
+export function readFormulas() {
+  return Object.fromEntries(sections.map(({ id }, i) => [id, subjects[i].formulas ?? []]));
+}
+
 /** Study minutes by lesson slug, from the generated catalog. */
 export function readMinutes() {
   return Object.fromEntries(readJson("catalog.json").lessons.map(({ slug, minutes }) => [slug, minutes]));

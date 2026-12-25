@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { readLessons, readLinks, readQuestions, sectionGroups, sections } from "./content.mjs";
+import { readFormulas, readLessons, readLinks, readQuestions, sectionGroups, sections } from "./content.mjs";
 
 // Checks the subject files before anything is built. Every problem is listed, then the build stops.
 const problems = [];
@@ -50,6 +50,11 @@ for (const question of readQuestions()) {
 for (const [slug, links] of Object.entries(readLinks())) {
   if (!slugs.has(slug)) report(`links for ${slug}`, "unknown lesson");
   for (const { title, site, url } of links) if (!text(title) || !text(site) || !/^https:\/\//.test(url)) report(`links for ${slug}`, "needs a title, a site, and an https address");
+}
+
+for (const [id, formulas] of Object.entries(readFormulas())) {
+  if (new Set(formulas.map(({ title }) => title)).size !== formulas.length) report(id, "has two formulas with the same title");
+  if (formulas.some((formula) => !text(formula.title) || !text(formula.text))) report(id, "a formula needs a title and a text");
 }
 
 for (const group of sectionGroups) if (!["core", "further"].includes(group.stage)) report(group.id, `unknown stage "${group.stage}"`);

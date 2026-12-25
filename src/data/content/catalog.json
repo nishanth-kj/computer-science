@@ -3398,7 +3398,7 @@
    "title": "What is Networking?",
    "summary": "Independent machines exchanging messages over a shared, unreliable medium.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "lan",
@@ -3406,7 +3406,7 @@
    "title": "LAN",
    "summary": "A local area network: one broadcast domain or a few, under one administration.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "wan",
@@ -3414,7 +3414,7 @@
    "title": "WAN",
    "summary": "A wide-area network spanning sites and usually several providers.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "man",
@@ -3422,7 +3422,7 @@
    "title": "MAN",
    "summary": "A metropolitan network: a city-scale fabric, often provider-owned fiber.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "pan",
@@ -3430,7 +3430,7 @@
    "title": "PAN",
    "summary": "A personal area network: Bluetooth, USB, the devices around one person.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "network-topology",
@@ -3438,7 +3438,7 @@
    "title": "Network Topology",
    "summary": "Bus, star, ring, mesh, hybrid — how nodes are wired, logically and physically.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "client-server",
@@ -3446,7 +3446,7 @@
    "title": "Client/Server",
    "summary": "A role split: clients initiate, servers wait and respond. Most of the internet.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "peer-to-peer",
@@ -3454,7 +3454,7 @@
    "title": "Peer-to-Peer",
    "summary": "Nodes that are both client and server. BitTorrent, some overlay networks, some blockchains.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "network-devices",
@@ -3462,7 +3462,7 @@
    "title": "Network Devices",
    "summary": "The box-level view: hubs, switches, routers, firewalls, and where each sits in the stack.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "hub",
@@ -3470,7 +3470,7 @@
    "title": "Hub",
    "summary": "A physical-layer repeater: every bit out every port. Collision domain = the whole hub.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "switch",
@@ -3478,7 +3478,7 @@
    "title": "Switch",
    "summary": "A data-link device that forwards frames by MAC and splits collision domains.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "router",
@@ -3486,7 +3486,7 @@
    "title": "Router",
    "summary": "A network-layer device that forwards packets between subnets using a routing table.",
    "level": "beginner",
-   "minutes": 6
+   "minutes": 7
   },
   {
    "slug": "bridge",
@@ -3494,7 +3494,7 @@
    "title": "Bridge",
    "summary": "Connects two L2 segments and learns MACs. A switch is a multi-port bridge.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "gateway",
@@ -3502,7 +3502,7 @@
    "title": "Gateway",
    "summary": "A node that translates between networks or protocols — often just 'the router'.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "repeater",
@@ -3510,7 +3510,7 @@
    "title": "Repeater",
    "summary": "Amplifies or retimes a signal to extend a physical segment.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "modem",
@@ -3518,7 +3518,7 @@
    "title": "Modem",
    "summary": "Modulator-demodulator: analog carrier on, bits off, and the reverse.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "access-point",
@@ -3526,7 +3526,7 @@
    "title": "Access Point",
    "summary": "A bridge between wireless stations and a wired LAN, with association and encryption.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "firewall",
@@ -3534,7 +3534,7 @@
    "title": "Firewall",
    "summary": "A policy box: filter, NAT, or proxy traffic by rule. Host or network, stateful or not.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "osi-model",
@@ -3542,7 +3542,7 @@
    "title": "OSI Model",
    "summary": "Seven layers of function, from photons to application messages. The shared language of networking.",
    "level": "beginner",
-   "minutes": 17
+   "minutes": 18
   },
   {
    "slug": "l7-application",
@@ -3550,7 +3550,7 @@
    "title": "Layer 7 — Application",
    "summary": "The OSI layer where applications meet the network: HTTP, DNS, SMTP, and their data.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "l6-presentation",
@@ -3558,7 +3558,7 @@
    "title": "Layer 6 — Presentation",
    "summary": "Syntax and encryption: encoding, compression, TLS as it is often taught at this layer.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "l5-session",
@@ -3566,7 +3566,7 @@
    "title": "Layer 5 — Session",
    "summary": "Dialogs: setup, teardown, and checkpoints. Thin in TCP/IP, explicit in some RPC systems.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "l4-transport",
@@ -3574,7 +3574,7 @@
    "title": "Layer 4 — Transport",
    "summary": "Process-to-process: ports, reliability, and congestion control. TCP and UDP live here.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "l3-network",
@@ -3582,7 +3582,7 @@
    "title": "Layer 3 — Network",
    "summary": "Host-to-host across hops: IP, routing, ICMP. Packets and logical addresses.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "l2-data-link",
@@ -3590,7 +3590,7 @@
    "title": "Layer 2 — Data Link",
    "summary": "Hop-to-hop frames: MAC addresses, Ethernet, switches, and error detection.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "l1-physical",
@@ -3598,7 +3598,7 @@
    "title": "Layer 1 — Physical",
    "summary": "Bits on a medium: voltage, light, radio, connectors, and the limits of Shannon.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "tcp-ip-model",
@@ -3606,7 +3606,7 @@
    "title": "TCP/IP Model",
    "summary": "Four layers the internet actually runs: application, transport, internet, network access.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "osi-vs-tcpip",
@@ -3614,7 +3614,7 @@
    "title": "OSI vs TCP/IP",
    "summary": "A seven-layer teaching model versus a four-layer running model. Same ideas, different cuts.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "signals",
@@ -3622,7 +3622,7 @@
    "title": "Signals",
    "summary": "The physical representation of bits: analog vs digital, encoding, and noise.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "bandwidth",
@@ -3630,7 +3630,7 @@
    "title": "Bandwidth",
    "summary": "How much spectrum or bit-rate a channel offers. Not the same thing as throughput.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "latency",
@@ -3638,7 +3638,7 @@
    "title": "Latency",
    "summary": "One-way or round-trip delay. Propagation, transmission, queueing, processing.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "transmission-media",
@@ -3646,7 +3646,7 @@
    "title": "Transmission Media",
    "summary": "Copper, fiber, and wireless — each with a noise, cost, and distance story.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "fiber",
@@ -3654,7 +3654,7 @@
    "title": "Fiber",
    "summary": "Light in glass. Huge bandwidth, long reach, immunity to electrical noise.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "copper",
@@ -3662,7 +3662,7 @@
    "title": "Copper",
    "summary": "Twisted pair and coax. Cheap, familiar, and still how most desks are wired.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "wireless-phy",
@@ -3670,7 +3670,7 @@
    "title": "Wireless",
    "summary": "Shared spectrum, fading, and a MAC that is nothing like a wire.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "modulation",
@@ -3678,7 +3678,7 @@
    "title": "Modulation",
    "summary": "Imprinting bits on a carrier: AM, FM, PSK, QAM — the physical alphabet.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "frames",
@@ -3686,7 +3686,7 @@
    "title": "Frames",
    "summary": "The data-link PDU: header, payload, trailer. Ethernet's 14-byte header is the one you will draw.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "mac-addresses",
@@ -3694,7 +3694,7 @@
    "title": "MAC Addresses",
    "summary": "48-bit link-layer identifiers. Unique-ish, local or universal, unicast or group.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "ethernet",
@@ -3710,7 +3710,7 @@
    "title": "Switching",
    "summary": "Learn MACs, flood unknowns, forward knowns, filter the rest. CAM tables and STP.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "arp",
@@ -3718,7 +3718,7 @@
    "title": "ARP",
    "summary": "Resolve IPv4 to MAC on a LAN. The cache, the timeout, and the spoof.",
    "level": "intermediate",
-   "minutes": 9
+   "minutes": 10
   },
   {
    "slug": "error-detection",
@@ -3726,7 +3726,7 @@
    "title": "Error Detection",
    "summary": "Parity, checksums, CRC. Detecting corruption is cheaper than preventing it.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "vlan",
@@ -3734,7 +3734,7 @@
    "title": "VLANs",
    "summary": "One physical switch, many broadcast domains. 802.1Q tags and trunk ports.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "ip",
@@ -3742,7 +3742,7 @@
    "title": "IP",
    "summary": "The internet's network protocol: best-effort datagrams and hierarchical addresses.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "ipv4",
@@ -3750,7 +3750,7 @@
    "title": "IPv4",
    "summary": "32-bit addresses, dotted quad, fragmentation, and a header you should be able to sketch.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "ipv6",
@@ -3758,7 +3758,7 @@
    "title": "IPv6",
    "summary": "128-bit addresses, no NAT-as-crutch, SLAAC, and a simpler header.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "subnetting",
@@ -3766,7 +3766,7 @@
    "title": "Subnetting",
    "summary": "Carving a prefix into smaller networks. Masks, hosts, and the all-zero/all-one rules.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "cidr",
@@ -3774,7 +3774,7 @@
    "title": "CIDR",
    "summary": "Classless addressing: a prefix and a length. Aggregation is the point.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "routing",
@@ -3782,7 +3782,7 @@
    "title": "Routing",
    "summary": "Choosing a next hop. Tables, longest prefix match, and intra- vs inter-domain.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "icmp",
@@ -3790,7 +3790,7 @@
    "title": "ICMP",
    "summary": "IP's control plane for errors and diagnostics. Ping and traceroute ride it.",
    "level": "beginner",
-   "minutes": 9
+   "minutes": 10
   },
   {
    "slug": "nat",
@@ -3798,7 +3798,7 @@
    "title": "NAT",
    "summary": "Rewriting addresses (and usually ports) so many hosts share a public IP.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "routing-protocols",
@@ -3806,7 +3806,7 @@
    "title": "Routing Protocols",
    "summary": "RIP, OSPF, BGP: how routers learn paths they did not configure by hand.",
    "level": "advanced",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "tcp",
@@ -3814,7 +3814,7 @@
    "title": "TCP",
    "summary": "Reliable, ordered, congestion-controlled byte streams between two ports.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "udp",
@@ -3830,7 +3830,7 @@
    "title": "Ports",
    "summary": "16-bit transport addresses that multiplex a host. Well-known, registered, ephemeral.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "tcp-handshake",
@@ -3838,7 +3838,7 @@
    "title": "TCP Handshake",
    "summary": "SYN, SYN-ACK, ACK. Sequence numbers exchanged so a connection can start.",
    "level": "beginner",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "tcp-teardown",
@@ -3846,7 +3846,7 @@
    "title": "TCP Teardown",
    "summary": "Four-way (or three-way with FIN-ACK) close, TIME-WAIT, and why half-open exists.",
    "level": "intermediate",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "flow-control",
@@ -3854,7 +3854,7 @@
    "title": "Flow Control",
    "summary": "Stopping a fast sender from drowning a slow receiver. TCP's window.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "congestion-control",
@@ -3862,7 +3862,7 @@
    "title": "Congestion Control",
    "summary": "Protecting the network from collapse: slow start, AIMD, ECN, and BBR.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "dns",
@@ -3870,7 +3870,7 @@
    "title": "DNS",
    "summary": "The hierarchical lookup that turns names into records — usually addresses.",
    "level": "beginner",
-   "minutes": 13
+   "minutes": 14
   },
   {
    "slug": "dhcp",
@@ -3878,7 +3878,7 @@
    "title": "DHCP",
    "summary": "Automatic host configuration: address, mask, gateway, DNS, lease.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "http",
@@ -3886,7 +3886,7 @@
    "title": "HTTP",
    "summary": "The application protocol of the web: methods, status codes, headers, and now HTTP/2 and /3.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 16
   },
   {
    "slug": "https",
@@ -3894,7 +3894,7 @@
    "title": "HTTPS",
    "summary": "HTTP over TLS. Confidentiality, integrity, and (usually) server authentication.",
    "level": "beginner",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "ftp",
@@ -3902,7 +3902,7 @@
    "title": "FTP",
    "summary": "A historic file protocol with separate control and data channels. Prefer SFTP/HTTPS.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "smtp",
@@ -3910,7 +3910,7 @@
    "title": "SMTP",
    "summary": "How mail moves between MTAs. Store-and-forward, MX records, and spam as an adversarial load.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "ssh",
@@ -3918,7 +3918,7 @@
    "title": "SSH",
    "summary": "Authenticated, encrypted remote shells and tunnels. Keys, not passwords, if you can.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "websockets",
@@ -3926,7 +3926,7 @@
    "title": "WebSockets",
    "summary": "A TCP-backed, full-duplex channel started with an HTTP upgrade.",
    "level": "intermediate",
-   "minutes": 5
+   "minutes": 6
   },
   {
    "slug": "wifi",
@@ -3934,7 +3934,7 @@
    "title": "Wi-Fi",
    "summary": "802.11: association, airtime, and a MAC that is nothing like a switched Ethernet.",
    "level": "beginner",
-   "minutes": 5
+   "minutes": 9
   },
   {
    "slug": "bgp",
@@ -3942,7 +3942,7 @@
    "title": "BGP",
    "summary": "The internet's inter-domain routing protocol: path vectors, policy, and the default-free zone.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "ospf",
@@ -3950,7 +3950,7 @@
    "title": "OSPF",
    "summary": "A link-state IGP: flood LSAs, run Dijkstra, install routes in the RIB.",
    "level": "advanced",
-   "minutes": 8
+   "minutes": 9
   },
   {
    "slug": "stp",
@@ -3958,7 +3958,7 @@
    "title": "Spanning Tree",
    "summary": "A loop-free active topology on a switched LAN. Without it, broadcasts amplify until the LAN dies.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "packet-switching",
@@ -3966,7 +3966,7 @@
    "title": "Circuit, Packet, and Virtual-Circuit Switching",
    "summary": "Reserve a path in advance, or send independent packets that share every link.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "framing",
@@ -3974,7 +3974,7 @@
    "title": "Framing and Bit Stuffing",
    "summary": "Marking where each frame starts and ends in a continuous stream of bits.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "crc",
@@ -3982,7 +3982,7 @@
    "title": "CRC, Checksums, and Hamming Codes",
    "summary": "Redundant bits that reveal errors, or locate them so that they can be corrected.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "medium-access-control",
@@ -3990,7 +3990,7 @@
    "title": "Medium Access: ALOHA, CSMA/CD, and CSMA/CA",
    "summary": "Rules for sharing one channel among many senders.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "sliding-window",
@@ -3998,7 +3998,7 @@
    "title": "Stop-and-Wait, Go-Back-N, and Selective Repeat",
    "summary": "Keeping the link busy by sending several frames before the first acknowledgement returns.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "distance-vector-routing",
@@ -4006,7 +4006,7 @@
    "title": "Distance-Vector Routing",
    "summary": "Each router tells its neighbors its distances, and good routes spread hop by hop.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "link-state-routing",
@@ -4014,7 +4014,7 @@
    "title": "Link-State Routing",
    "summary": "Every router learns the full map and computes its own shortest paths.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "ip-fragmentation",
@@ -4022,7 +4022,7 @@
    "title": "IP Fragmentation",
    "summary": "Cutting a datagram to fit a smaller link, and putting it back together at the destination.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "traffic-shaping",
@@ -4030,7 +4030,7 @@
    "title": "Leaky Bucket and Token Bucket",
    "summary": "Smoothing or limiting traffic so that bursts do not overwhelm the network.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "socket-programming",
@@ -4038,7 +4038,7 @@
    "title": "Sockets",
    "summary": "The programming interface through which an application uses TCP or UDP.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "email-protocols",
@@ -4046,7 +4046,7 @@
    "title": "Email: SMTP, POP3, and IMAP",
    "summary": "One protocol pushes mail between servers, and two others let users fetch it.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "quic-http3",
@@ -4078,7 +4078,7 @@
    "title": "Packet Delay: Transmission, Propagation, and Queuing",
    "summary": "The four parts of every packet's delay, and why queues grow suddenly on a busy link.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 16
   },
   {
    "slug": "network-performance",
@@ -4086,7 +4086,7 @@
    "title": "Throughput and the Bandwidth-Delay Product",
    "summary": "How fast data really arrives, and how much must be in flight to fill a link.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "vlsm",
@@ -4094,7 +4094,7 @@
    "title": "Address Planning with VLSM",
    "summary": "Cutting one block of addresses into subnets of different sizes without waste or overlap.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "tcp-timeouts",
@@ -7296,7 +7296,7 @@
   "os": 103,
   "linux": 14,
   "dbms": 108,
-  "networks": 117,
+  "networks": 141,
   "aptitude": 48,
   "learn-c": 18,
   "learn-cpp": 18,
