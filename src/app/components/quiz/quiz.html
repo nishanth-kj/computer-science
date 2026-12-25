@@ -1,51 +1,7 @@
 @if (question(); as q) {
   <div class="quiz">
     <p class="quiz__count">{{ text("quiz.count", { n: at() + 1, total: questions().length }) }}</p>
-    <p class="quiz__question">{{ q.q }}</p>
-    @if (q.type === "number") {
-      <form class="quiz__number" (submit)="$event.preventDefault(); check()">
-        <input
-          type="text"
-          inputmode="decimal"
-          autocomplete="off"
-          [attr.aria-label]="text('quiz.yourAnswer')"
-          [placeholder]="text('quiz.yourAnswer')"
-          [value]="typed()"
-          [readOnly]="checked()"
-          (input)="typed.set($any($event.target).value)"
-        />
-      </form>
-    } @else {
-      @if (q.type === "many") {
-        <p class="quiz__hint">{{ text("quiz.many") }}</p>
-      }
-      <ul class="quiz__options">
-        @for (option of q.options; track option) {
-          <li>
-            <button
-              type="button"
-              [disabled]="checked()"
-              [attr.aria-pressed]="picked().includes($index)"
-              [class.picked]="picked().includes($index)"
-              [class.right]="checked() && isAnswer($index)"
-              [class.wrong]="checked() && picked().includes($index) && !isAnswer($index)"
-              (click)="pick($index)"
-            >
-              <span class="quiz__mark">
-                @if (checked() && isAnswer($index)) {
-                  <cs-icon name="check" />
-                } @else if (checked() && picked().includes($index)) {
-                  <cs-icon name="x" />
-                } @else {
-                  {{ "ABCDEFGH"[$index] }}
-                }
-              </span>
-              <span>{{ option }}</span>
-            </button>
-          </li>
-        }
-      </ul>
-    }
+    <cs-question [question]="q" [(answer)]="answer" [checked]="checked()" (decided)="check()" />
 
     <div class="quiz__result" aria-live="polite">
       @if (checked()) {
@@ -61,7 +17,7 @@
   </div>
 } @else {
   <div class="quiz quiz--done">
-    <p class="quiz__question">{{ text("quiz.score", { n: score(), total: questions().length }) }}</p>
+    <p class="quiz__score">{{ text("quiz.score", { n: score(), total: questions().length }) }}</p>
     <div class="quiz__after">
       <button type="button" class="quiz__again" (click)="restart()"><cs-icon name="reset" /> {{ text("quiz.again") }}</button>
       <ng-content />

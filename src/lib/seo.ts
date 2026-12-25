@@ -54,17 +54,19 @@ export function describePath(path: string): SeoPage {
   const [head, ...rest] = parts;
   const last = parts.at(-1)!;
 
-  if (head === "practice" && rest.length <= 1 && (rest.length === 0 || last in SECTION_BY_ID)) {
+  if (head === "practice" && rest.length <= 1 && (rest.length === 0 || last === "test" || last in SECTION_BY_ID)) {
     const section = SECTION_BY_ID[last as SectionId];
     return page({
       kind: "collection",
       description: section
         ? `Original ${section.title} practice questions with worked solutions.`
-        : "Original computer science practice questions with worked solutions, by subject.",
+        : last === "test"
+          ? "A timed full-length computer science test: 65 questions, 100 marks, 3 hours, with a score by subject and worked solutions."
+          : "Original computer science practice questions with worked solutions, by subject.",
       breadcrumbs: [
         { name: SITE_NAME, path: "/" },
         { name: "Practice", path: "/practice" },
-        ...(section ? [{ name: section.title, path: `/practice/${last}` }] : []),
+        ...(section ? [{ name: section.title, path: `/practice/${last}` }] : last === "test" ? [{ name: "Full-length test", path: "/practice/test" }] : []),
       ],
     });
   }

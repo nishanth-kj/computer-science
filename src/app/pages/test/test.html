@@ -1,0 +1,62 @@
+<div class="test">
+  @switch (stage()) {
+    @case ("running") {
+      <div class="bar">
+        <p role="timer"><cs-icon name="clock" /> <span class="hidden-label">{{ text("test.left") }}</span> {{ clock() }}</p>
+        <button type="button" class="button" (click)="confirmFinish()">{{ text("test.finish") }}</button>
+      </div>
+      <p class="facts">
+        {{ text("quiz.count", { n: at() + 1, total: items().length }) }} · {{ subject(sectionTitle(item().section)) }} · {{ text("test.marks", { n: item().marks }) }}
+      </p>
+      <cs-question [question]="item().question" [answer]="answer()" (answerChange)="setAnswer($event)" />
+      <div class="actions">
+        <button type="button" class="button" [disabled]="at() === 0" (click)="at.set(at() - 1)">{{ text("test.prev") }}</button>
+        <button type="button" class="button" [disabled]="!isAnswered(at())" (click)="clear()">{{ text("test.clear") }}</button>
+        <button type="button" class="button button--main" [disabled]="at() === items().length - 1" (click)="at.set(at() + 1)">{{ text("quiz.next") }}</button>
+      </div>
+      <ol class="palette">
+        @for (entry of items(); track $index) {
+          <li>
+            <button type="button" [class.answered]="isAnswered($index)" [attr.aria-label]="text('test.go', { n: $index + 1 })" [attr.aria-current]="$index === at() ? 'true' : null" (click)="at.set($index)">{{ $index + 1 }}</button>
+          </li>
+        }
+      </ol>
+    }
+    @case ("done") {
+      <h1>{{ text("test.score", { n: total().score, total: total().marks }) }}</h1>
+      <p class="lede">{{ text("test.counts", { right: total().right, wrong: total().wrong, skipped: total().skipped }) }}</p>
+      <ul class="subjects">
+        @for (part of bySubject(); track part.title) {
+          <li>
+            <span><strong>{{ subject(part.title) }}</strong> {{ text("test.counts", { right: part.right, wrong: part.wrong, skipped: part.skipped }) }}</span>
+            <span>{{ part.score }} / {{ part.marks }}</span>
+          </li>
+        }
+      </ul>
+      <button type="button" class="button button--main" (click)="start()"><cs-icon name="reset" /> {{ text("test.again") }}</button>
+      <h2>{{ text("test.review") }}</h2>
+      @for (entry of review(); track $index) {
+        <details>
+          <summary>
+            <cs-icon [name]="entry.result === 'right' ? 'check' : entry.result === 'wrong' ? 'x' : 'question'" />
+            {{ $index + 1 }}. {{ entry.question.q.length > 110 ? entry.question.q.slice(0, 110) + "…" : entry.question.q }}
+          </summary>
+          <cs-question [question]="entry.question" [answer]="entry.answer" [checked]="true" />
+          <p class="solution">{{ entry.question.solution }}</p>
+        </details>
+      }
+    }
+    @default {
+      <h1>{{ text("test.title") }}</h1>
+      <p class="lede">{{ text("test.intro", size) }}</p>
+      <ul class="rules">
+        <li>{{ text("test.rule1") }}</li>
+        <li>{{ text("test.rule2") }}</li>
+        <li>{{ text("test.rule3") }}</li>
+      </ul>
+      <button type="button" class="button button--main" [disabled]="stage() === 'loading'" (click)="start()">
+        <cs-icon name="play" /> {{ text(stage() === "loading" ? "test.loading" : "test.start") }}
+      </button>
+    }
+  }
+</div>

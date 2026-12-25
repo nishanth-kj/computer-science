@@ -115,9 +115,10 @@ function renderStaticPageBody(page) {
         <h1>${escapeHtml(page.h1)}</h1>
         <p>${escapeHtml(page.desc)}</p>
         <p><a href="${escapeHtml(localHref(lessonPath(navItems.find((topic) => topic.section === sectionGroups[0].sections[0]))))}">Start the course</a></p>
-        <h2>The road to mastering computer science</h2>
+        <h2>Computer science road map</h2>
         <ol>${road}</ol>
         <p><a href="${escapeHtml(localHref("/practice"))}">Practice questions with worked solutions</a></p>
+        <p><a href="${escapeHtml(localHref("/practice/test"))}">Full-length timed test</a></p>
       </main>
     `;
   }
@@ -139,6 +140,12 @@ function renderStaticPageBody(page) {
 }
 
 const staticPages = [
+  {
+    path: "/practice/test",
+    title: "Full-length computer science test · CS",
+    desc: "A timed full-length computer science test: 65 questions, 100 marks, 3 hours, with a score by subject and worked solutions.",
+    h1: "Full-length test",
+  },
   {
     path: "/practice",
     title: "Computer science practice questions · CS",

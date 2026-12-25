@@ -26,6 +26,19 @@
         </li>
       }
     </ol>
+    @if (formulas().length) {
+      <section class="formulas" aria-labelledby="formulas">
+        <h2 id="formulas">{{ text("course.formulas") }}</h2>
+        <dl>
+          @for (formula of formulas(); track formula.title) {
+            <div>
+              <dt>{{ formula.title }}</dt>
+              <dd>{{ formula.text }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
     <cs-ad-slot placement="sectionEnd" />
   </div>
 }

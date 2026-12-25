@@ -1,12 +1,14 @@
 import { Component, computed, inject, input, linkedSignal, output, signal } from "@angular/core";
+import { QuestionView } from "@/app/components/question/question";
 import { Icon } from "@/app/components/ui/icon";
+import { NO_ANSWER, isAnswered, isCorrect } from "@/lib/content/quiz";
 import type { Question } from "@/lib/content/types";
 import { I18n } from "@/lib/i18n";
 
 /** Asks questions one at a time and explains each answer. */
 @Component({
   selector: "cs-quiz",
-  imports: [Icon],
+  imports: [Icon, QuestionView],
   templateUrl: "./quiz.html",
   styleUrl: "./quiz.css",
 })
@@ -17,32 +19,16 @@ export class Quiz {
 
   readonly at = linkedSignal({ source: this.questions, computation: () => 0 });
   readonly score = linkedSignal({ source: this.questions, computation: () => 0 });
-  readonly picked = signal<number[]>([]);
-  readonly typed = signal("");
+  readonly answer = signal(NO_ANSWER);
   readonly checked = signal(false);
 
   /** Missing once every question is answered. */
   readonly question = computed((): Question | undefined => this.questions()[this.at()]);
-  readonly ready = computed(() => (this.question()?.type === "number" ? this.typed().trim() !== "" : this.picked().length > 0));
+  readonly ready = computed(() => isAnswered(this.answer()));
   readonly correct = computed(() => {
     const question = this.question();
-    if (!question) return false;
-    if (question.type === "number") {
-      const value = Number(this.typed().replace(",", "."));
-      return value >= question.answer[0] && value <= question.answer[1];
-    }
-    const picked = this.picked();
-    return picked.length === question.answer.length && question.answer.every((option) => picked.includes(option));
+    return question !== undefined && isCorrect(question, this.answer());
   });
-
-  pick(option: number) {
-    if (this.question()?.type === "many") {
-      this.picked.update((picked) => (picked.includes(option) ? picked.filter((p) => p !== option) : [...picked, option]));
-    } else {
-      this.picked.set([option]);
-      this.check();
-    }
-  }
 
   check() {
     if (!this.ready() || this.checked()) return;
@@ -62,14 +48,8 @@ export class Quiz {
     this.at.set(0);
   }
 
-  isAnswer(option: number) {
-    const question = this.question();
-    return question !== undefined && question.type !== "number" && question.answer.includes(option);
-  }
-
   private clear() {
-    this.picked.set([]);
-    this.typed.set("");
+    this.answer.set(NO_ANSWER);
     this.checked.set(false);
   }
 }

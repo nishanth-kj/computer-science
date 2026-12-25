@@ -1009,558 +1009,6 @@
    "minutes": 12
   },
   {
-   "slug": "c-first-program",
-   "section": "learn-c",
-   "title": "C: Your First Program and How It Is Compiled",
-   "summary": "Write, compile, and run a C program, and see what each build stage does.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "c-types-operators",
-   "section": "learn-c",
-   "title": "C: Types, Operators, and Conversions",
-   "summary": "Integer and floating types, integer division, and the conversions C applies silently.",
-   "level": "beginner",
-   "minutes": 15
-  },
-  {
-   "slug": "c-control-flow",
-   "section": "learn-c",
-   "title": "C: Control Flow",
-   "summary": "if, switch, while, do, and for, with break, continue, and switch fall-through.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "c-functions-scope",
-   "section": "learn-c",
-   "title": "C: Functions, Scope, and Storage Duration",
-   "summary": "Pass by value, prototypes, scope, and static variables that keep their value.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "c-arrays-strings",
-   "section": "learn-c",
-   "title": "C: Arrays and Strings",
-   "summary": "Fixed-size arrays, array-to-pointer conversion, and strings that end with a null character.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "c-pointers",
-   "section": "learn-c",
-   "title": "C: Pointers",
-   "summary": "Addresses, dereferencing, pointer arithmetic, and pointers to functions.",
-   "level": "intermediate",
-   "minutes": 15
-  },
-  {
-   "slug": "c-dynamic-memory",
-   "section": "learn-c",
-   "title": "C: Dynamic Memory",
-   "summary": "Request memory with malloc, grow it with realloc, and release it with free.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "c-structs-unions",
-   "section": "learn-c",
-   "title": "C: Structs, Unions, and Enums",
-   "summary": "Group related data in a struct, share storage in a union, and name values in an enum.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "c-files-preprocessor",
-   "section": "learn-c",
-   "title": "C: Files and the Preprocessor",
-   "summary": "Read and write files through FILE streams, and use macros and headers with care.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "cpp-from-c",
-   "section": "learn-cpp",
-   "title": "C++: From C to C++",
-   "summary": "Streams, std::string, std::vector, auto, overloads, and the range-based for loop.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "cpp-references-const",
-   "section": "learn-cpp",
-   "title": "C++: References and const",
-   "summary": "Another name for an object, and a promise not to change it.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "cpp-classes-raii",
-   "section": "learn-cpp",
-   "title": "C++: Classes, Constructors, and RAII",
-   "summary": "Tie each resource to an object so that cleanup always happens.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "cpp-smart-pointers-move",
-   "section": "learn-cpp",
-   "title": "C++: Smart Pointers and Move Semantics",
-   "summary": "Own heap objects with unique_ptr or shared_ptr, and transfer them by moving.",
-   "level": "intermediate",
-   "minutes": 15
-  },
-  {
-   "slug": "cpp-templates",
-   "section": "learn-cpp",
-   "title": "C++: Templates and Concepts",
-   "summary": "Write code once for many types, and state what those types must support.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "cpp-stl-containers-algorithms",
-   "section": "learn-cpp",
-   "title": "C++: Standard Containers and Algorithms",
-   "summary": "vector, map, and unordered_map, and the algorithms that work on iterators.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "cpp-inheritance-virtual",
-   "section": "learn-cpp",
-   "title": "C++: Inheritance and Virtual Functions",
-   "summary": "Derived classes, dynamic dispatch, abstract classes, and virtual destructors.",
-   "level": "intermediate",
-   "minutes": 15
-  },
-  {
-   "slug": "cpp-lambdas",
-   "section": "learn-cpp",
-   "title": "C++: Lambda Expressions",
-   "summary": "Small unnamed functions that can capture variables around them.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "cpp-exceptions-concurrency",
-   "section": "learn-cpp",
-   "title": "C++: Exceptions and Concurrency",
-   "summary": "Report errors by throwing, and share data between threads without races.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-first-program",
-   "section": "learn-rust",
-   "title": "Rust: Your First Program and Cargo",
-   "summary": "Write a program, print with println!, and let Cargo build and run it.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-variables-types",
-   "section": "learn-rust",
-   "title": "Rust: Variables, Types, and Expressions",
-   "summary": "Immutable by default, shadowing, fixed-size integers, and blocks that return values.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-ownership",
-   "section": "learn-rust",
-   "title": "Rust: Ownership and Moves",
-   "summary": "One owner per value, moves on assignment, and automatic cleanup.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-borrowing-lifetimes",
-   "section": "learn-rust",
-   "title": "Rust: Borrowing and Lifetimes",
-   "summary": "Use a value without owning it, and prove that no reference outlives its data.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-structs-enums-match",
-   "section": "learn-rust",
-   "title": "Rust: Structs, Enums, and match",
-   "summary": "Model data with structs and enums, and handle every case with match.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-result-errors",
-   "section": "learn-rust",
-   "title": "Rust: Result and Error Handling",
-   "summary": "Return Result for expected failures, pass errors up with ?, and panic only for bugs.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-traits-generics",
-   "section": "learn-rust",
-   "title": "Rust: Traits and Generics",
-   "summary": "Describe shared behavior with traits, and write code for any type that has it.",
-   "level": "intermediate",
-   "minutes": 15
-  },
-  {
-   "slug": "rust-collections-iterators",
-   "section": "learn-rust",
-   "title": "Rust: Collections and Iterators",
-   "summary": "Vec, HashMap, and String, and lazy iterator chains that process them.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "rust-concurrency",
-   "section": "learn-rust",
-   "title": "Rust: Fearless Concurrency",
-   "summary": "Threads, channels, and Arc<Mutex<T>>, with data races stopped at compile time.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "java-first-program",
-   "section": "learn-java",
-   "title": "Java: Your First Program and the JVM",
-   "summary": "Compile a class to bytecode, run it on the Java Virtual Machine, and print output.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "java-types-strings",
-   "section": "learn-java",
-   "title": "Java: Types and Strings",
-   "summary": "Eight primitive types, reference types, integer rules, and immutable strings.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "java-control-flow-methods",
-   "section": "learn-java",
-   "title": "Java: Control Flow and Methods",
-   "summary": "Loops, switch expressions, method overloading, and variable arguments.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "java-classes-objects",
-   "section": "learn-java",
-   "title": "Java: Classes, Objects, and Records",
-   "summary": "Fields, constructors, static members, equals, and compact data classes.",
-   "level": "beginner",
-   "minutes": 15
-  },
-  {
-   "slug": "java-inheritance-interfaces",
-   "section": "learn-java",
-   "title": "Java: Inheritance and Interfaces",
-   "summary": "extends, overriding, abstract classes, interfaces, and sealed types.",
-   "level": "intermediate",
-   "minutes": 15
-  },
-  {
-   "slug": "java-generics-collections",
-   "section": "learn-java",
-   "title": "Java: Generics and Collections",
-   "summary": "List, Set, and Map with type parameters, wildcards, and type erasure.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "java-exceptions",
-   "section": "learn-java",
-   "title": "Java: Exceptions",
-   "summary": "Checked and unchecked exceptions, finally, and try-with-resources.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "java-streams-lambdas",
-   "section": "learn-java",
-   "title": "Java: Lambdas and Streams",
-   "summary": "Pass behavior as a value, and process data with lazy pipelines.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "java-threads",
-   "section": "learn-java",
-   "title": "Java: Threads and Virtual Threads",
-   "summary": "Run tasks with executors, protect shared data, and use cheap virtual threads.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "python-first-program",
-   "section": "learn-python",
-   "title": "Python: First Program and Indentation",
-   "summary": "Write and run a Python file, and see how indentation marks which lines belong together.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "python-types-and-names",
-   "section": "learn-python",
-   "title": "Python: Types and Names",
-   "summary": "Names point to objects, objects have types, and some objects can change in place.",
-   "level": "beginner",
-   "minutes": 15
-  },
-  {
-   "slug": "python-strings",
-   "section": "learn-python",
-   "title": "Python: Strings and Formatting",
-   "summary": "Index, slice, search, and join text, then print it neatly with f-strings.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "python-lists-tuples",
-   "section": "learn-python",
-   "title": "Python: Lists, Tuples, and Slicing",
-   "summary": "Ordered collections you can grow, slice, sort, and unpack.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "python-dicts-sets",
-   "section": "learn-python",
-   "title": "Python: Dictionaries and Sets",
-   "summary": "Look things up by key, count items, and test membership quickly.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "python-functions",
-   "section": "learn-python",
-   "title": "Python: Functions and Arguments",
-   "summary": "Define functions, pass arguments by position or name, and avoid the default-value trap.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "python-comprehensions-generators",
-   "section": "learn-python",
-   "title": "Python: Comprehensions and Generators",
-   "summary": "Build collections in one expression, or produce values one at a time as they are needed.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "python-classes",
-   "section": "learn-python",
-   "title": "Python: Classes and Dunder Methods",
-   "summary": "Bundle data with behavior, and make your objects work with operators, len, and print.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "python-context-managers-errors",
-   "section": "learn-python",
-   "title": "Python: Exceptions and Context Managers",
-   "summary": "Handle errors where you can fix them, and release resources every time with the with statement.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "python-modules-venv",
-   "section": "learn-python",
-   "title": "Python: Modules, Packages, and Virtual Environments",
-   "summary": "Split code into files, import it, and give each project its own set of libraries.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "python-decorators",
-   "section": "learn-python",
-   "title": "Python: Decorators",
-   "summary": "Wrap a function with extra behavior by writing one line above it.",
-   "level": "advanced",
-   "minutes": 13
-  },
-  {
-   "slug": "python-typing-asyncio",
-   "section": "learn-python",
-   "title": "Python: Type Hints and asyncio",
-   "summary": "Describe types for tools to check, and run many waiting tasks at once on one thread.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "js-first-program",
-   "section": "learn-javascript",
-   "title": "JavaScript: First Program and Where It Runs",
-   "summary": "Run JavaScript in a browser or in Node.js, and know what each place provides.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "js-values-types",
-   "section": "learn-javascript",
-   "title": "JavaScript: Values, Types, and Coercion",
-   "summary": "The seven primitive types, objects, and how values change type on their own.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "js-scope",
-   "section": "learn-javascript",
-   "title": "JavaScript: Scope, let, and const",
-   "summary": "Where a name can be seen, and why let and const are safer than var.",
-   "level": "beginner",
-   "minutes": 15
-  },
-  {
-   "slug": "js-functions-closures",
-   "section": "learn-javascript",
-   "title": "JavaScript: Functions and Closures",
-   "summary": "Functions are values, and they remember the variables around the place they were created.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "js-objects-prototypes",
-   "section": "learn-javascript",
-   "title": "JavaScript: Objects and Prototypes",
-   "summary": "Objects hold named properties and borrow missing ones through the prototype chain.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "js-arrays",
-   "section": "learn-javascript",
-   "title": "JavaScript: Arrays and Iteration",
-   "summary": "Transform lists with map, filter, and reduce, and know which methods change the array.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "js-iterators-generators",
-   "section": "learn-javascript",
-   "title": "JavaScript: Iterators and Generators",
-   "summary": "The small protocol behind for...of and spread, and functions that can pause.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "js-this-classes",
-   "section": "learn-javascript",
-   "title": "JavaScript: this and Classes",
-   "summary": "How a call decides the value of this, and how classes build on prototypes.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "js-promises-async",
-   "section": "learn-javascript",
-   "title": "JavaScript: Promises and async/await",
-   "summary": "Handle results that arrive later without blocking, and predict the order things run.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "js-modules",
-   "section": "learn-javascript",
-   "title": "JavaScript: Modules",
-   "summary": "Split code into files with export and import, and load code only when it is needed.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "js-errors",
-   "section": "learn-javascript",
-   "title": "JavaScript: Errors",
-   "summary": "Throw useful errors, catch the ones you can handle, and always clean up.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-first-program",
-   "section": "learn-typescript",
-   "title": "TypeScript: Why Types, and How It Compiles",
-   "summary": "TypeScript checks your JavaScript for mistakes, then removes the types and leaves plain JavaScript.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-basic-types",
-   "section": "learn-typescript",
-   "title": "TypeScript: Basic and Inferred Types",
-   "summary": "Annotate what you must, let inference do the rest, and choose unknown over any.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-unions-narrowing",
-   "section": "learn-typescript",
-   "title": "TypeScript: Unions and Narrowing",
-   "summary": "Say that a value can be one of several types, then let checks prove which one it is.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-interfaces-aliases",
-   "section": "learn-typescript",
-   "title": "TypeScript: Interfaces and Type Aliases",
-   "summary": "Name the shape of your objects, combine shapes, and know when to use each form.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-functions",
-   "section": "learn-typescript",
-   "title": "TypeScript: Functions",
-   "summary": "Type parameters, results, callbacks, and overloads so that wrong calls are caught.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-generics",
-   "section": "learn-typescript",
-   "title": "TypeScript: Generics",
-   "summary": "Write code once that works for many types and still remembers which one it got.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-type-operators",
-   "section": "learn-typescript",
-   "title": "TypeScript: keyof, Mapped, and Conditional Types",
-   "summary": "Compute new types from existing ones, so that one definition drives the rest.",
-   "level": "advanced",
-   "minutes": 15
-  },
-  {
-   "slug": "ts-utility-types",
-   "section": "learn-typescript",
-   "title": "TypeScript: Utility Types",
-   "summary": "Built-in helpers such as Partial, Pick, Omit, and Record that reshape types you already have.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-classes-modules",
-   "section": "learn-typescript",
-   "title": "TypeScript: Classes and Modules",
-   "summary": "Add typed fields, access rules, and contracts to classes, and import types safely.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "ts-tsconfig-strict",
-   "section": "learn-typescript",
-   "title": "TypeScript: tsconfig and Strict Mode",
-   "summary": "Set up a project with tsconfig.json, and see what each strict check protects you from.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
    "slug": "propositional-logic",
    "section": "discrete-math",
    "title": "Propositional Logic",
@@ -2502,6 +1950,342 @@
    "title": "IoT Protocols: MQTT and CoAP",
    "summary": "How small devices report to the cloud with little power and unreliable links.",
    "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "finite-automata",
+   "section": "theory",
+   "title": "Finite Automata",
+   "summary": "Machines with a fixed number of states and no other memory.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "nfa",
+   "section": "theory",
+   "title": "Nondeterministic Finite Automata",
+   "summary": "Automata that may follow several paths at once, yet are no more powerful than DFAs.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "regular-expressions",
+   "section": "theory",
+   "title": "Regular Expressions",
+   "summary": "An algebra of union, concatenation, and star that describes exactly the regular languages.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "regular-language-properties",
+   "section": "theory",
+   "title": "Closure Properties of Regular Languages",
+   "summary": "Which operations keep a language regular, and which questions about it can always be answered.",
+   "level": "intermediate",
+   "minutes": 11
+  },
+  {
+   "slug": "pumping-lemma",
+   "section": "theory",
+   "title": "Pumping Lemma",
+   "summary": "Long strings in a regular language must contain a repeatable piece, a fact used to prove non-regularity.",
+   "level": "advanced",
+   "minutes": 15
+  },
+  {
+   "slug": "context-free-grammars",
+   "section": "theory",
+   "title": "Context-Free Grammars",
+   "summary": "Rewriting rules that can describe nesting, such as brackets and programming-language syntax.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "pushdown-automata",
+   "section": "theory",
+   "title": "Pushdown Automata",
+   "summary": "A finite automaton with a stack, which is exactly what context-free languages need.",
+   "level": "intermediate",
+   "minutes": 11
+  },
+  {
+   "slug": "context-free-properties",
+   "section": "theory",
+   "title": "Properties of Context-Free Languages",
+   "summary": "What context-free languages are closed under, and where the closure fails.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "turing-machines",
+   "section": "theory",
+   "title": "Turing Machines",
+   "summary": "A finite control with an unlimited tape: the standard definition of what can be computed.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "undecidability",
+   "section": "theory",
+   "title": "Undecidability",
+   "summary": "Problems no algorithm can solve for every input, beginning with the halting problem.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "chomsky-hierarchy",
+   "section": "theory",
+   "title": "Chomsky Hierarchy",
+   "summary": "Four nested families of languages, each matched with a grammar type and a machine.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "np-completeness",
+   "section": "theory",
+   "title": "P, NP, and NP-Completeness",
+   "summary": "Which problems can be solved quickly, and which can only be checked quickly as far as we know.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "regex-to-automaton",
+   "section": "theory",
+   "title": "From Regular Expression to Automaton",
+   "summary": "Turning a text pattern into a machine that reads each letter once.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "dfa-minimization",
+   "section": "theory",
+   "title": "DFA Minimization",
+   "summary": "Shrinking a finite machine to the fewest states without changing what it accepts.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "cfg-normal-forms",
+   "section": "theory",
+   "title": "Grammar Normal Forms and CYK",
+   "summary": "Rewriting a grammar into a simple shape, so that a table can decide whether it produces a string.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "turing-machine-variants",
+   "section": "theory",
+   "title": "Variants of the Turing Machine",
+   "summary": "More tapes, more heads, or guessing: none of these lets a Turing machine solve more problems.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "reductions",
+   "section": "theory",
+   "title": "Reductions Between Problems",
+   "summary": "Proving that a problem is hard by showing that it could solve another hard problem.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "rices-theorem",
+   "section": "theory",
+   "title": "Rice's Theorem",
+   "summary": "No program can decide any interesting question about what programs compute.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "complexity-classes-map",
+   "section": "theory",
+   "title": "A Map of Complexity Classes",
+   "summary": "How P, NP, co-NP, PSPACE, and EXP fit together, and what nobody knows yet.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "cryptographic-hardness",
+   "section": "theory",
+   "title": "Computational Hardness in Cryptography",
+   "summary": "How secrecy can rest on problems that are easy one way and very hard the other way.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "quantum-computing-basics",
+   "section": "theory",
+   "title": "Quantum Computing Basics",
+   "summary": "Computing with amplitudes that can cancel out, which speeds up some special problems.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "compiler-phases",
+   "section": "compilers",
+   "title": "Phases of a Compiler",
+   "summary": "The pipeline from source text to machine code, one representation at a time.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "lexical-analysis",
+   "section": "compilers",
+   "title": "Lexical Analysis",
+   "summary": "Grouping characters into tokens such as identifiers, numbers, and operators.",
+   "level": "beginner",
+   "minutes": 11
+  },
+  {
+   "slug": "parsing",
+   "section": "compilers",
+   "title": "Parsing Overview",
+   "summary": "Checking that tokens follow the grammar, and recovering the tree that shows how.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "ll-parsing",
+   "section": "compilers",
+   "title": "LL(1) Parsing",
+   "summary": "Predict the production from one token of lookahead.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "lr-parsing",
+   "section": "compilers",
+   "title": "LR Parsing",
+   "summary": "Shift tokens onto a stack and reduce when the top matches a production.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "syntax-directed-translation",
+   "section": "compilers",
+   "title": "Syntax-Directed Translation",
+   "summary": "Attaching rules to grammar productions so that parsing computes something useful.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "intermediate-code",
+   "section": "compilers",
+   "title": "Intermediate Code Generation",
+   "summary": "A machine-independent form between the syntax tree and the final code.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "runtime-environments",
+   "section": "compilers",
+   "title": "Runtime Environments",
+   "summary": "How storage is organized while a program runs: static data, stack, and heap.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "code-optimization",
+   "section": "compilers",
+   "title": "Code Optimization",
+   "summary": "Transformations that make code faster or smaller without changing what it does.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "data-flow-analysis",
+   "section": "compilers",
+   "title": "Data-Flow Analysis",
+   "summary": "Working out facts about variables at each point of a program, by iterating over its flow graph.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "linking-loading",
+   "section": "compilers",
+   "title": "Linking and Loading",
+   "summary": "Joining separately compiled pieces into one program and placing it in memory.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "symbol-tables",
+   "section": "compilers",
+   "title": "Symbol Tables",
+   "summary": "The compiler's notebook of every name, what it is, and where it is valid.",
+   "level": "beginner",
+   "minutes": 12
+  },
+  {
+   "slug": "semantic-analysis",
+   "section": "compilers",
+   "title": "Semantic Analysis and Type Checking",
+   "summary": "Checking that a grammatically correct program also makes sense.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "first-follow-sets",
+   "section": "compilers",
+   "title": "FIRST and FOLLOW Sets",
+   "summary": "Working out which token can start a rule, and which can come right after it.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "slr-lalr-conflicts",
+   "section": "compilers",
+   "title": "SLR, LALR, and Parser Conflicts",
+   "summary": "Why a bottom-up parser may be unsure what to do, and how better lookahead or rules settle it.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "parser-error-recovery",
+   "section": "compilers",
+   "title": "Syntax Error Recovery",
+   "summary": "How a compiler continues after a mistake, so that one run can show several errors.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "control-flow-graphs",
+   "section": "compilers",
+   "title": "Control-Flow Graphs and Loops",
+   "summary": "Drawing a program as blocks and arrows, so that the compiler can see its branches and loops.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "ssa-form",
+   "section": "compilers",
+   "title": "Static Single Assignment (SSA) Form",
+   "summary": "Renaming variables so that each one is assigned at exactly one place.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "instruction-selection",
+   "section": "compilers",
+   "title": "Instruction Selection",
+   "summary": "Choosing real machine instructions that cover the compiler's tree at the lowest cost.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "register-allocation",
+   "section": "compilers",
+   "title": "Register Allocation",
+   "summary": "Deciding which values stay in the processor's few fast registers and which go to memory.",
+   "level": "advanced",
+   "minutes": 12
+  },
+  {
+   "slug": "jit-compilation",
+   "section": "compilers",
+   "title": "Just-in-Time Compilation",
+   "summary": "Compiling the busy parts of a program while it is already running.",
+   "level": "advanced",
    "minutes": 12
   },
   {
@@ -4369,340 +4153,708 @@
    "minutes": 13
   },
   {
-   "slug": "finite-automata",
-   "section": "theory",
-   "title": "Finite Automata",
-   "summary": "Machines with a fixed number of states and no other memory.",
+   "slug": "percentages-ratios",
+   "section": "aptitude",
+   "title": "Percentages and Ratios",
+   "summary": "Comparing quantities by scale, and chaining changes without losing track of the base.",
+   "level": "beginner",
+   "minutes": 15
+  },
+  {
+   "slug": "averages-mixtures",
+   "section": "aptitude",
+   "title": "Averages and Mixtures",
+   "summary": "Weighted averages, and finding the blend that hits a target.",
    "level": "beginner",
    "minutes": 14
   },
   {
-   "slug": "nfa",
-   "section": "theory",
-   "title": "Nondeterministic Finite Automata",
-   "summary": "Automata that may follow several paths at once, yet are no more powerful than DFAs.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "regular-expressions",
-   "section": "theory",
-   "title": "Regular Expressions",
-   "summary": "An algebra of union, concatenation, and star that describes exactly the regular languages.",
+   "slug": "time-and-work",
+   "section": "aptitude",
+   "title": "Time and Work",
+   "summary": "Adding rates of work, for people, pipes, and machines.",
    "level": "beginner",
    "minutes": 14
   },
   {
-   "slug": "regular-language-properties",
-   "section": "theory",
-   "title": "Closure Properties of Regular Languages",
-   "summary": "Which operations keep a language regular, and which questions about it can always be answered.",
-   "level": "intermediate",
-   "minutes": 11
+   "slug": "speed-distance",
+   "section": "aptitude",
+   "title": "Speed, Distance, and Time",
+   "summary": "Relative speed, average speed, trains, and boats.",
+   "level": "beginner",
+   "minutes": 14
   },
   {
-   "slug": "pumping-lemma",
-   "section": "theory",
-   "title": "Pumping Lemma",
-   "summary": "Long strings in a regular language must contain a repeatable piece, a fact used to prove non-regularity.",
+   "slug": "number-properties",
+   "section": "aptitude",
+   "title": "Number Properties",
+   "summary": "Divisors, remainders, last digits, and factorials.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "probability-puzzles",
+   "section": "aptitude",
+   "title": "Probability Puzzles",
+   "summary": "Counting equally likely cases, and updating them when you learn something.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "data-interpretation",
+   "section": "aptitude",
+   "title": "Data Interpretation",
+   "summary": "Reading tables and charts accurately, and not concluding more than they show.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "logical-deduction",
+   "section": "aptitude",
+   "title": "Logical Deduction",
+   "summary": "Finding what must be true from arrangements, conditions, and statements.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "spatial-reasoning",
+   "section": "aptitude",
+   "title": "Spatial Reasoning",
+   "summary": "Folding, cutting, rotating, and counting shapes without drawing every step.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "reading-and-grammar",
+   "section": "aptitude",
+   "title": "Reading and Grammar",
+   "summary": "Finding what a passage really says, and spotting errors in a sentence.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "interest-profit",
+   "section": "aptitude",
+   "title": "Interest, Profit, and Discount",
+   "summary": "Percentages applied to money: what you earn, what you owe, and what you save.",
+   "level": "beginner",
+   "minutes": 12
+  },
+  {
+   "slug": "clocks-calendars",
+   "section": "aptitude",
+   "title": "Clocks and Calendars",
+   "summary": "Puzzles about the angles of clock hands and the weekday of a date.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "seating-arrangements",
+   "section": "aptitude",
+   "title": "Seating Arrangements",
+   "summary": "Placing people in a row or circle so that every clue holds, or counting the ways.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "number-series-coding",
+   "section": "aptitude",
+   "title": "Number Series and Coding Puzzles",
+   "summary": "Finding the hidden rule in a row of numbers or in a coded word.",
+   "level": "beginner",
+   "minutes": 12
+  },
+  {
+   "slug": "blood-relations",
+   "section": "aptitude",
+   "title": "Family Relation Puzzles",
+   "summary": "Working out how two people are related from a chain of clues.",
+   "level": "beginner",
+   "minutes": 12
+  },
+  {
+   "slug": "syllogisms",
+   "section": "aptitude",
+   "title": "Syllogisms",
+   "summary": "Deciding what must follow from statements such as all, some, and no.",
+   "level": "intermediate",
+   "minutes": 12
+  },
+  {
+   "slug": "venn-puzzles",
+   "section": "aptitude",
+   "title": "Sets and Venn Puzzles",
+   "summary": "Counting people in overlapping groups by drawing circles.",
+   "level": "beginner",
+   "minutes": 12
+  },
+  {
+   "slug": "sentence-completion",
+   "section": "aptitude",
+   "title": "Vocabulary and Sentence Completion",
+   "summary": "Choosing the word that fits the meaning, tone, and grammar of a sentence.",
+   "level": "beginner",
+   "minutes": 12
+  },
+  {
+   "slug": "mensuration",
+   "section": "aptitude",
+   "title": "Geometry and Mensuration",
+   "summary": "Finding lengths, areas, and volumes of common shapes.",
+   "level": "beginner",
+   "minutes": 12
+  },
+  {
+   "slug": "c-first-program",
+   "section": "learn-c",
+   "title": "C: Your First Program and How It Is Compiled",
+   "summary": "Write, compile, and run a C program, and see what each build stage does.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "c-types-operators",
+   "section": "learn-c",
+   "title": "C: Types, Operators, and Conversions",
+   "summary": "Integer and floating types, integer division, and the conversions C applies silently.",
+   "level": "beginner",
+   "minutes": 15
+  },
+  {
+   "slug": "c-control-flow",
+   "section": "learn-c",
+   "title": "C: Control Flow",
+   "summary": "if, switch, while, do, and for, with break, continue, and switch fall-through.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "c-functions-scope",
+   "section": "learn-c",
+   "title": "C: Functions, Scope, and Storage Duration",
+   "summary": "Pass by value, prototypes, scope, and static variables that keep their value.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "c-arrays-strings",
+   "section": "learn-c",
+   "title": "C: Arrays and Strings",
+   "summary": "Fixed-size arrays, array-to-pointer conversion, and strings that end with a null character.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "c-pointers",
+   "section": "learn-c",
+   "title": "C: Pointers",
+   "summary": "Addresses, dereferencing, pointer arithmetic, and pointers to functions.",
+   "level": "intermediate",
+   "minutes": 15
+  },
+  {
+   "slug": "c-dynamic-memory",
+   "section": "learn-c",
+   "title": "C: Dynamic Memory",
+   "summary": "Request memory with malloc, grow it with realloc, and release it with free.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "c-structs-unions",
+   "section": "learn-c",
+   "title": "C: Structs, Unions, and Enums",
+   "summary": "Group related data in a struct, share storage in a union, and name values in an enum.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "c-files-preprocessor",
+   "section": "learn-c",
+   "title": "C: Files and the Preprocessor",
+   "summary": "Read and write files through FILE streams, and use macros and headers with care.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "cpp-from-c",
+   "section": "learn-cpp",
+   "title": "C++: From C to C++",
+   "summary": "Streams, std::string, std::vector, auto, overloads, and the range-based for loop.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "cpp-references-const",
+   "section": "learn-cpp",
+   "title": "C++: References and const",
+   "summary": "Another name for an object, and a promise not to change it.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "cpp-classes-raii",
+   "section": "learn-cpp",
+   "title": "C++: Classes, Constructors, and RAII",
+   "summary": "Tie each resource to an object so that cleanup always happens.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "cpp-smart-pointers-move",
+   "section": "learn-cpp",
+   "title": "C++: Smart Pointers and Move Semantics",
+   "summary": "Own heap objects with unique_ptr or shared_ptr, and transfer them by moving.",
+   "level": "intermediate",
+   "minutes": 15
+  },
+  {
+   "slug": "cpp-templates",
+   "section": "learn-cpp",
+   "title": "C++: Templates and Concepts",
+   "summary": "Write code once for many types, and state what those types must support.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "cpp-stl-containers-algorithms",
+   "section": "learn-cpp",
+   "title": "C++: Standard Containers and Algorithms",
+   "summary": "vector, map, and unordered_map, and the algorithms that work on iterators.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "cpp-inheritance-virtual",
+   "section": "learn-cpp",
+   "title": "C++: Inheritance and Virtual Functions",
+   "summary": "Derived classes, dynamic dispatch, abstract classes, and virtual destructors.",
+   "level": "intermediate",
+   "minutes": 15
+  },
+  {
+   "slug": "cpp-lambdas",
+   "section": "learn-cpp",
+   "title": "C++: Lambda Expressions",
+   "summary": "Small unnamed functions that can capture variables around them.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "cpp-exceptions-concurrency",
+   "section": "learn-cpp",
+   "title": "C++: Exceptions and Concurrency",
+   "summary": "Report errors by throwing, and share data between threads without races.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-first-program",
+   "section": "learn-rust",
+   "title": "Rust: Your First Program and Cargo",
+   "summary": "Write a program, print with println!, and let Cargo build and run it.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-variables-types",
+   "section": "learn-rust",
+   "title": "Rust: Variables, Types, and Expressions",
+   "summary": "Immutable by default, shadowing, fixed-size integers, and blocks that return values.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-ownership",
+   "section": "learn-rust",
+   "title": "Rust: Ownership and Moves",
+   "summary": "One owner per value, moves on assignment, and automatic cleanup.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-borrowing-lifetimes",
+   "section": "learn-rust",
+   "title": "Rust: Borrowing and Lifetimes",
+   "summary": "Use a value without owning it, and prove that no reference outlives its data.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-structs-enums-match",
+   "section": "learn-rust",
+   "title": "Rust: Structs, Enums, and match",
+   "summary": "Model data with structs and enums, and handle every case with match.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-result-errors",
+   "section": "learn-rust",
+   "title": "Rust: Result and Error Handling",
+   "summary": "Return Result for expected failures, pass errors up with ?, and panic only for bugs.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-traits-generics",
+   "section": "learn-rust",
+   "title": "Rust: Traits and Generics",
+   "summary": "Describe shared behavior with traits, and write code for any type that has it.",
+   "level": "intermediate",
+   "minutes": 15
+  },
+  {
+   "slug": "rust-collections-iterators",
+   "section": "learn-rust",
+   "title": "Rust: Collections and Iterators",
+   "summary": "Vec, HashMap, and String, and lazy iterator chains that process them.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "rust-concurrency",
+   "section": "learn-rust",
+   "title": "Rust: Fearless Concurrency",
+   "summary": "Threads, channels, and Arc<Mutex<T>>, with data races stopped at compile time.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "java-first-program",
+   "section": "learn-java",
+   "title": "Java: Your First Program and the JVM",
+   "summary": "Compile a class to bytecode, run it on the Java Virtual Machine, and print output.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "java-types-strings",
+   "section": "learn-java",
+   "title": "Java: Types and Strings",
+   "summary": "Eight primitive types, reference types, integer rules, and immutable strings.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "java-control-flow-methods",
+   "section": "learn-java",
+   "title": "Java: Control Flow and Methods",
+   "summary": "Loops, switch expressions, method overloading, and variable arguments.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "java-classes-objects",
+   "section": "learn-java",
+   "title": "Java: Classes, Objects, and Records",
+   "summary": "Fields, constructors, static members, equals, and compact data classes.",
+   "level": "beginner",
+   "minutes": 15
+  },
+  {
+   "slug": "java-inheritance-interfaces",
+   "section": "learn-java",
+   "title": "Java: Inheritance and Interfaces",
+   "summary": "extends, overriding, abstract classes, interfaces, and sealed types.",
+   "level": "intermediate",
+   "minutes": 15
+  },
+  {
+   "slug": "java-generics-collections",
+   "section": "learn-java",
+   "title": "Java: Generics and Collections",
+   "summary": "List, Set, and Map with type parameters, wildcards, and type erasure.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "java-exceptions",
+   "section": "learn-java",
+   "title": "Java: Exceptions",
+   "summary": "Checked and unchecked exceptions, finally, and try-with-resources.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "java-streams-lambdas",
+   "section": "learn-java",
+   "title": "Java: Lambdas and Streams",
+   "summary": "Pass behavior as a value, and process data with lazy pipelines.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "java-threads",
+   "section": "learn-java",
+   "title": "Java: Threads and Virtual Threads",
+   "summary": "Run tasks with executors, protect shared data, and use cheap virtual threads.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "python-first-program",
+   "section": "learn-python",
+   "title": "Python: First Program and Indentation",
+   "summary": "Write and run a Python file, and see how indentation marks which lines belong together.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "python-types-and-names",
+   "section": "learn-python",
+   "title": "Python: Types and Names",
+   "summary": "Names point to objects, objects have types, and some objects can change in place.",
+   "level": "beginner",
+   "minutes": 15
+  },
+  {
+   "slug": "python-strings",
+   "section": "learn-python",
+   "title": "Python: Strings and Formatting",
+   "summary": "Index, slice, search, and join text, then print it neatly with f-strings.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "python-lists-tuples",
+   "section": "learn-python",
+   "title": "Python: Lists, Tuples, and Slicing",
+   "summary": "Ordered collections you can grow, slice, sort, and unpack.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "python-dicts-sets",
+   "section": "learn-python",
+   "title": "Python: Dictionaries and Sets",
+   "summary": "Look things up by key, count items, and test membership quickly.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "python-functions",
+   "section": "learn-python",
+   "title": "Python: Functions and Arguments",
+   "summary": "Define functions, pass arguments by position or name, and avoid the default-value trap.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "python-comprehensions-generators",
+   "section": "learn-python",
+   "title": "Python: Comprehensions and Generators",
+   "summary": "Build collections in one expression, or produce values one at a time as they are needed.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "python-classes",
+   "section": "learn-python",
+   "title": "Python: Classes and Dunder Methods",
+   "summary": "Bundle data with behavior, and make your objects work with operators, len, and print.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "python-context-managers-errors",
+   "section": "learn-python",
+   "title": "Python: Exceptions and Context Managers",
+   "summary": "Handle errors where you can fix them, and release resources every time with the with statement.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "python-modules-venv",
+   "section": "learn-python",
+   "title": "Python: Modules, Packages, and Virtual Environments",
+   "summary": "Split code into files, import it, and give each project its own set of libraries.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "python-decorators",
+   "section": "learn-python",
+   "title": "Python: Decorators",
+   "summary": "Wrap a function with extra behavior by writing one line above it.",
+   "level": "advanced",
+   "minutes": 13
+  },
+  {
+   "slug": "python-typing-asyncio",
+   "section": "learn-python",
+   "title": "Python: Type Hints and asyncio",
+   "summary": "Describe types for tools to check, and run many waiting tasks at once on one thread.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "js-first-program",
+   "section": "learn-javascript",
+   "title": "JavaScript: First Program and Where It Runs",
+   "summary": "Run JavaScript in a browser or in Node.js, and know what each place provides.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "js-values-types",
+   "section": "learn-javascript",
+   "title": "JavaScript: Values, Types, and Coercion",
+   "summary": "The seven primitive types, objects, and how values change type on their own.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "js-scope",
+   "section": "learn-javascript",
+   "title": "JavaScript: Scope, let, and const",
+   "summary": "Where a name can be seen, and why let and const are safer than var.",
+   "level": "beginner",
+   "minutes": 15
+  },
+  {
+   "slug": "js-functions-closures",
+   "section": "learn-javascript",
+   "title": "JavaScript: Functions and Closures",
+   "summary": "Functions are values, and they remember the variables around the place they were created.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "js-objects-prototypes",
+   "section": "learn-javascript",
+   "title": "JavaScript: Objects and Prototypes",
+   "summary": "Objects hold named properties and borrow missing ones through the prototype chain.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "js-arrays",
+   "section": "learn-javascript",
+   "title": "JavaScript: Arrays and Iteration",
+   "summary": "Transform lists with map, filter, and reduce, and know which methods change the array.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "js-iterators-generators",
+   "section": "learn-javascript",
+   "title": "JavaScript: Iterators and Generators",
+   "summary": "The small protocol behind for...of and spread, and functions that can pause.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "js-this-classes",
+   "section": "learn-javascript",
+   "title": "JavaScript: this and Classes",
+   "summary": "How a call decides the value of this, and how classes build on prototypes.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "js-promises-async",
+   "section": "learn-javascript",
+   "title": "JavaScript: Promises and async/await",
+   "summary": "Handle results that arrive later without blocking, and predict the order things run.",
+   "level": "advanced",
+   "minutes": 14
+  },
+  {
+   "slug": "js-modules",
+   "section": "learn-javascript",
+   "title": "JavaScript: Modules",
+   "summary": "Split code into files with export and import, and load code only when it is needed.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "js-errors",
+   "section": "learn-javascript",
+   "title": "JavaScript: Errors",
+   "summary": "Throw useful errors, catch the ones you can handle, and always clean up.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "ts-first-program",
+   "section": "learn-typescript",
+   "title": "TypeScript: Why Types, and How It Compiles",
+   "summary": "TypeScript checks your JavaScript for mistakes, then removes the types and leaves plain JavaScript.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "ts-basic-types",
+   "section": "learn-typescript",
+   "title": "TypeScript: Basic and Inferred Types",
+   "summary": "Annotate what you must, let inference do the rest, and choose unknown over any.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "ts-unions-narrowing",
+   "section": "learn-typescript",
+   "title": "TypeScript: Unions and Narrowing",
+   "summary": "Say that a value can be one of several types, then let checks prove which one it is.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "ts-interfaces-aliases",
+   "section": "learn-typescript",
+   "title": "TypeScript: Interfaces and Type Aliases",
+   "summary": "Name the shape of your objects, combine shapes, and know when to use each form.",
+   "level": "beginner",
+   "minutes": 14
+  },
+  {
+   "slug": "ts-functions",
+   "section": "learn-typescript",
+   "title": "TypeScript: Functions",
+   "summary": "Type parameters, results, callbacks, and overloads so that wrong calls are caught.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "ts-generics",
+   "section": "learn-typescript",
+   "title": "TypeScript: Generics",
+   "summary": "Write code once that works for many types and still remembers which one it got.",
+   "level": "intermediate",
+   "minutes": 14
+  },
+  {
+   "slug": "ts-type-operators",
+   "section": "learn-typescript",
+   "title": "TypeScript: keyof, Mapped, and Conditional Types",
+   "summary": "Compute new types from existing ones, so that one definition drives the rest.",
    "level": "advanced",
    "minutes": 15
   },
   {
-   "slug": "context-free-grammars",
-   "section": "theory",
-   "title": "Context-Free Grammars",
-   "summary": "Rewriting rules that can describe nesting, such as brackets and programming-language syntax.",
+   "slug": "ts-utility-types",
+   "section": "learn-typescript",
+   "title": "TypeScript: Utility Types",
+   "summary": "Built-in helpers such as Partial, Pick, Omit, and Record that reshape types you already have.",
    "level": "intermediate",
    "minutes": 14
   },
   {
-   "slug": "pushdown-automata",
-   "section": "theory",
-   "title": "Pushdown Automata",
-   "summary": "A finite automaton with a stack, which is exactly what context-free languages need.",
-   "level": "intermediate",
-   "minutes": 11
-  },
-  {
-   "slug": "context-free-properties",
-   "section": "theory",
-   "title": "Properties of Context-Free Languages",
-   "summary": "What context-free languages are closed under, and where the closure fails.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "turing-machines",
-   "section": "theory",
-   "title": "Turing Machines",
-   "summary": "A finite control with an unlimited tape: the standard definition of what can be computed.",
+   "slug": "ts-classes-modules",
+   "section": "learn-typescript",
+   "title": "TypeScript: Classes and Modules",
+   "summary": "Add typed fields, access rules, and contracts to classes, and import types safely.",
    "level": "intermediate",
    "minutes": 14
   },
   {
-   "slug": "undecidability",
-   "section": "theory",
-   "title": "Undecidability",
-   "summary": "Problems no algorithm can solve for every input, beginning with the halting problem.",
+   "slug": "ts-tsconfig-strict",
+   "section": "learn-typescript",
+   "title": "TypeScript: tsconfig and Strict Mode",
+   "summary": "Set up a project with tsconfig.json, and see what each strict check protects you from.",
    "level": "advanced",
    "minutes": 14
-  },
-  {
-   "slug": "chomsky-hierarchy",
-   "section": "theory",
-   "title": "Chomsky Hierarchy",
-   "summary": "Four nested families of languages, each matched with a grammar type and a machine.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "np-completeness",
-   "section": "theory",
-   "title": "P, NP, and NP-Completeness",
-   "summary": "Which problems can be solved quickly, and which can only be checked quickly as far as we know.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "regex-to-automaton",
-   "section": "theory",
-   "title": "From Regular Expression to Automaton",
-   "summary": "Turning a text pattern into a machine that reads each letter once.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "dfa-minimization",
-   "section": "theory",
-   "title": "DFA Minimization",
-   "summary": "Shrinking a finite machine to the fewest states without changing what it accepts.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "cfg-normal-forms",
-   "section": "theory",
-   "title": "Grammar Normal Forms and CYK",
-   "summary": "Rewriting a grammar into a simple shape, so that a table can decide whether it produces a string.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "turing-machine-variants",
-   "section": "theory",
-   "title": "Variants of the Turing Machine",
-   "summary": "More tapes, more heads, or guessing: none of these lets a Turing machine solve more problems.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "reductions",
-   "section": "theory",
-   "title": "Reductions Between Problems",
-   "summary": "Proving that a problem is hard by showing that it could solve another hard problem.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "rices-theorem",
-   "section": "theory",
-   "title": "Rice's Theorem",
-   "summary": "No program can decide any interesting question about what programs compute.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "complexity-classes-map",
-   "section": "theory",
-   "title": "A Map of Complexity Classes",
-   "summary": "How P, NP, co-NP, PSPACE, and EXP fit together, and what nobody knows yet.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "cryptographic-hardness",
-   "section": "theory",
-   "title": "Computational Hardness in Cryptography",
-   "summary": "How secrecy can rest on problems that are easy one way and very hard the other way.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "quantum-computing-basics",
-   "section": "theory",
-   "title": "Quantum Computing Basics",
-   "summary": "Computing with amplitudes that can cancel out, which speeds up some special problems.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "compiler-phases",
-   "section": "compilers",
-   "title": "Phases of a Compiler",
-   "summary": "The pipeline from source text to machine code, one representation at a time.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "lexical-analysis",
-   "section": "compilers",
-   "title": "Lexical Analysis",
-   "summary": "Grouping characters into tokens such as identifiers, numbers, and operators.",
-   "level": "beginner",
-   "minutes": 11
-  },
-  {
-   "slug": "parsing",
-   "section": "compilers",
-   "title": "Parsing Overview",
-   "summary": "Checking that tokens follow the grammar, and recovering the tree that shows how.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "ll-parsing",
-   "section": "compilers",
-   "title": "LL(1) Parsing",
-   "summary": "Predict the production from one token of lookahead.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "lr-parsing",
-   "section": "compilers",
-   "title": "LR Parsing",
-   "summary": "Shift tokens onto a stack and reduce when the top matches a production.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "syntax-directed-translation",
-   "section": "compilers",
-   "title": "Syntax-Directed Translation",
-   "summary": "Attaching rules to grammar productions so that parsing computes something useful.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "intermediate-code",
-   "section": "compilers",
-   "title": "Intermediate Code Generation",
-   "summary": "A machine-independent form between the syntax tree and the final code.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "runtime-environments",
-   "section": "compilers",
-   "title": "Runtime Environments",
-   "summary": "How storage is organized while a program runs: static data, stack, and heap.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "code-optimization",
-   "section": "compilers",
-   "title": "Code Optimization",
-   "summary": "Transformations that make code faster or smaller without changing what it does.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "data-flow-analysis",
-   "section": "compilers",
-   "title": "Data-Flow Analysis",
-   "summary": "Working out facts about variables at each point of a program, by iterating over its flow graph.",
-   "level": "advanced",
-   "minutes": 14
-  },
-  {
-   "slug": "linking-loading",
-   "section": "compilers",
-   "title": "Linking and Loading",
-   "summary": "Joining separately compiled pieces into one program and placing it in memory.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "symbol-tables",
-   "section": "compilers",
-   "title": "Symbol Tables",
-   "summary": "The compiler's notebook of every name, what it is, and where it is valid.",
-   "level": "beginner",
-   "minutes": 12
-  },
-  {
-   "slug": "semantic-analysis",
-   "section": "compilers",
-   "title": "Semantic Analysis and Type Checking",
-   "summary": "Checking that a grammatically correct program also makes sense.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "first-follow-sets",
-   "section": "compilers",
-   "title": "FIRST and FOLLOW Sets",
-   "summary": "Working out which token can start a rule, and which can come right after it.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "slr-lalr-conflicts",
-   "section": "compilers",
-   "title": "SLR, LALR, and Parser Conflicts",
-   "summary": "Why a bottom-up parser may be unsure what to do, and how better lookahead or rules settle it.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "parser-error-recovery",
-   "section": "compilers",
-   "title": "Syntax Error Recovery",
-   "summary": "How a compiler continues after a mistake, so that one run can show several errors.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "control-flow-graphs",
-   "section": "compilers",
-   "title": "Control-Flow Graphs and Loops",
-   "summary": "Drawing a program as blocks and arrows, so that the compiler can see its branches and loops.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "ssa-form",
-   "section": "compilers",
-   "title": "Static Single Assignment (SSA) Form",
-   "summary": "Renaming variables so that each one is assigned at exactly one place.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "instruction-selection",
-   "section": "compilers",
-   "title": "Instruction Selection",
-   "summary": "Choosing real machine instructions that cover the compiler's tree at the lowest cost.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "register-allocation",
-   "section": "compilers",
-   "title": "Register Allocation",
-   "summary": "Deciding which values stay in the processor's few fast registers and which go to memory.",
-   "level": "advanced",
-   "minutes": 12
-  },
-  {
-   "slug": "jit-compilation",
-   "section": "compilers",
-   "title": "Just-in-Time Compilation",
-   "summary": "Compiling the busy parts of a program while it is already running.",
-   "level": "advanced",
-   "minutes": 12
   },
   {
    "slug": "software-lifecycle",
@@ -7127,158 +7279,6 @@
    "summary": "Updating a game world in steady steps and finding out which objects touch.",
    "level": "intermediate",
    "minutes": 12
-  },
-  {
-   "slug": "percentages-ratios",
-   "section": "aptitude",
-   "title": "Percentages and Ratios",
-   "summary": "Comparing quantities by scale, and chaining changes without losing track of the base.",
-   "level": "beginner",
-   "minutes": 15
-  },
-  {
-   "slug": "averages-mixtures",
-   "section": "aptitude",
-   "title": "Averages and Mixtures",
-   "summary": "Weighted averages, and finding the blend that hits a target.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "time-and-work",
-   "section": "aptitude",
-   "title": "Time and Work",
-   "summary": "Adding rates of work, for people, pipes, and machines.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "speed-distance",
-   "section": "aptitude",
-   "title": "Speed, Distance, and Time",
-   "summary": "Relative speed, average speed, trains, and boats.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "number-properties",
-   "section": "aptitude",
-   "title": "Number Properties",
-   "summary": "Divisors, remainders, last digits, and factorials.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "probability-puzzles",
-   "section": "aptitude",
-   "title": "Probability Puzzles",
-   "summary": "Counting equally likely cases, and updating them when you learn something.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "data-interpretation",
-   "section": "aptitude",
-   "title": "Data Interpretation",
-   "summary": "Reading tables and charts accurately, and not concluding more than they show.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "logical-deduction",
-   "section": "aptitude",
-   "title": "Logical Deduction",
-   "summary": "Finding what must be true from arrangements, conditions, and statements.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "spatial-reasoning",
-   "section": "aptitude",
-   "title": "Spatial Reasoning",
-   "summary": "Folding, cutting, rotating, and counting shapes without drawing every step.",
-   "level": "intermediate",
-   "minutes": 14
-  },
-  {
-   "slug": "reading-and-grammar",
-   "section": "aptitude",
-   "title": "Reading and Grammar",
-   "summary": "Finding what a passage really says, and spotting errors in a sentence.",
-   "level": "beginner",
-   "minutes": 14
-  },
-  {
-   "slug": "interest-profit",
-   "section": "aptitude",
-   "title": "Interest, Profit, and Discount",
-   "summary": "Percentages applied to money: what you earn, what you owe, and what you save.",
-   "level": "beginner",
-   "minutes": 12
-  },
-  {
-   "slug": "clocks-calendars",
-   "section": "aptitude",
-   "title": "Clocks and Calendars",
-   "summary": "Puzzles about the angles of clock hands and the weekday of a date.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "seating-arrangements",
-   "section": "aptitude",
-   "title": "Seating Arrangements",
-   "summary": "Placing people in a row or circle so that every clue holds, or counting the ways.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "number-series-coding",
-   "section": "aptitude",
-   "title": "Number Series and Coding Puzzles",
-   "summary": "Finding the hidden rule in a row of numbers or in a coded word.",
-   "level": "beginner",
-   "minutes": 12
-  },
-  {
-   "slug": "blood-relations",
-   "section": "aptitude",
-   "title": "Family Relation Puzzles",
-   "summary": "Working out how two people are related from a chain of clues.",
-   "level": "beginner",
-   "minutes": 12
-  },
-  {
-   "slug": "syllogisms",
-   "section": "aptitude",
-   "title": "Syllogisms",
-   "summary": "Deciding what must follow from statements such as all, some, and no.",
-   "level": "intermediate",
-   "minutes": 12
-  },
-  {
-   "slug": "venn-puzzles",
-   "section": "aptitude",
-   "title": "Sets and Venn Puzzles",
-   "summary": "Counting people in overlapping groups by drawing circles.",
-   "level": "beginner",
-   "minutes": 12
-  },
-  {
-   "slug": "sentence-completion",
-   "section": "aptitude",
-   "title": "Vocabulary and Sentence Completion",
-   "summary": "Choosing the word that fits the meaning, tone, and grammar of a sentence.",
-   "level": "beginner",
-   "minutes": 12
-  },
-  {
-   "slug": "mensuration",
-   "section": "aptitude",
-   "title": "Geometry and Mensuration",
-   "summary": "Finding lengths, areas, and volumes of common shapes.",
-   "level": "beginner",
-   "minutes": 12
   }
  ],
  "questions": {
@@ -7286,6 +7286,18 @@
   "languages": 31,
   "oop": 38,
   "dsa": 145,
+  "discrete-math": 73,
+  "engineering-math": 90,
+  "digital-logic": 50,
+  "architecture": 59,
+  "embedded": 12,
+  "theory": 51,
+  "compilers": 51,
+  "os": 103,
+  "linux": 14,
+  "dbms": 108,
+  "networks": 117,
+  "aptitude": 48,
   "learn-c": 18,
   "learn-cpp": 18,
   "learn-rust": 18,
@@ -7293,17 +7305,6 @@
   "learn-python": 24,
   "learn-javascript": 22,
   "learn-typescript": 20,
-  "discrete-math": 73,
-  "engineering-math": 90,
-  "digital-logic": 50,
-  "architecture": 59,
-  "embedded": 12,
-  "os": 103,
-  "linux": 14,
-  "dbms": 108,
-  "networks": 117,
-  "theory": 51,
-  "compilers": 51,
   "software-engineering": 56,
   "web": 44,
   "mobile": 20,
@@ -7321,7 +7322,6 @@
   "vision": 20,
   "ir": 20,
   "robotics": 18,
-  "graphics": 38,
-  "aptitude": 48
+  "graphics": 38
  }
 }

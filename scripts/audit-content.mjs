@@ -52,6 +52,7 @@ for (const [slug, links] of Object.entries(readLinks())) {
   for (const { title, site, url } of links) if (!text(title) || !text(site) || !/^https:\/\//.test(url)) report(`links for ${slug}`, "needs a title, a site, and an https address");
 }
 
+for (const group of sectionGroups) if (!["core", "further"].includes(group.stage)) report(group.id, `unknown stage "${group.stage}"`);
 const grouped = sectionGroups.flatMap((group) => group.sections);
 for (const id of sectionIds) {
   if (grouped.filter((other) => other === id).length !== 1) report(id, "must be in exactly one section group");

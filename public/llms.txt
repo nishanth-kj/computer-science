@@ -140,96 +140,6 @@
 - [Stable Sorting and External Sorting](https://computer-science.site/programming/dsa/external-sorting): Keeping equal items in order, and sorting data that does not fit in memory.
 - [Cache-Aware Algorithms](https://computer-science.site/programming/dsa/cache-aware-algorithms): Arranging work so that data is already close to the processor when it is needed.
 
-## C Programming
-
-- [C: Your First Program and How It Is Compiled](https://computer-science.site/learn-c/c-first-program): Write, compile, and run a C program, and see what each build stage does.
-- [C: Types, Operators, and Conversions](https://computer-science.site/learn-c/c-types-operators): Integer and floating types, integer division, and the conversions C applies silently.
-- [C: Control Flow](https://computer-science.site/learn-c/c-control-flow): if, switch, while, do, and for, with break, continue, and switch fall-through.
-- [C: Functions, Scope, and Storage Duration](https://computer-science.site/learn-c/c-functions-scope): Pass by value, prototypes, scope, and static variables that keep their value.
-- [C: Arrays and Strings](https://computer-science.site/learn-c/c-arrays-strings): Fixed-size arrays, array-to-pointer conversion, and strings that end with a null character.
-- [C: Pointers](https://computer-science.site/learn-c/c-pointers): Addresses, dereferencing, pointer arithmetic, and pointers to functions.
-- [C: Dynamic Memory](https://computer-science.site/learn-c/c-dynamic-memory): Request memory with malloc, grow it with realloc, and release it with free.
-- [C: Structs, Unions, and Enums](https://computer-science.site/learn-c/c-structs-unions): Group related data in a struct, share storage in a union, and name values in an enum.
-- [C: Files and the Preprocessor](https://computer-science.site/learn-c/c-files-preprocessor): Read and write files through FILE streams, and use macros and headers with care.
-
-## C++ Programming
-
-- [C++: From C to C++](https://computer-science.site/learn-cpp/cpp-from-c): Streams, std::string, std::vector, auto, overloads, and the range-based for loop.
-- [C++: References and const](https://computer-science.site/learn-cpp/cpp-references-const): Another name for an object, and a promise not to change it.
-- [C++: Classes, Constructors, and RAII](https://computer-science.site/learn-cpp/cpp-classes-raii): Tie each resource to an object so that cleanup always happens.
-- [C++: Smart Pointers and Move Semantics](https://computer-science.site/learn-cpp/cpp-smart-pointers-move): Own heap objects with unique_ptr or shared_ptr, and transfer them by moving.
-- [C++: Templates and Concepts](https://computer-science.site/learn-cpp/cpp-templates): Write code once for many types, and state what those types must support.
-- [C++: Standard Containers and Algorithms](https://computer-science.site/learn-cpp/cpp-stl-containers-algorithms): vector, map, and unordered_map, and the algorithms that work on iterators.
-- [C++: Inheritance and Virtual Functions](https://computer-science.site/learn-cpp/cpp-inheritance-virtual): Derived classes, dynamic dispatch, abstract classes, and virtual destructors.
-- [C++: Lambda Expressions](https://computer-science.site/learn-cpp/cpp-lambdas): Small unnamed functions that can capture variables around them.
-- [C++: Exceptions and Concurrency](https://computer-science.site/learn-cpp/cpp-exceptions-concurrency): Report errors by throwing, and share data between threads without races.
-
-## Rust Programming
-
-- [Rust: Your First Program and Cargo](https://computer-science.site/learn-rust/rust-first-program): Write a program, print with println!, and let Cargo build and run it.
-- [Rust: Variables, Types, and Expressions](https://computer-science.site/learn-rust/rust-variables-types): Immutable by default, shadowing, fixed-size integers, and blocks that return values.
-- [Rust: Ownership and Moves](https://computer-science.site/learn-rust/rust-ownership): One owner per value, moves on assignment, and automatic cleanup.
-- [Rust: Borrowing and Lifetimes](https://computer-science.site/learn-rust/rust-borrowing-lifetimes): Use a value without owning it, and prove that no reference outlives its data.
-- [Rust: Structs, Enums, and match](https://computer-science.site/learn-rust/rust-structs-enums-match): Model data with structs and enums, and handle every case with match.
-- [Rust: Result and Error Handling](https://computer-science.site/learn-rust/rust-result-errors): Return Result for expected failures, pass errors up with ?, and panic only for bugs.
-- [Rust: Traits and Generics](https://computer-science.site/learn-rust/rust-traits-generics): Describe shared behavior with traits, and write code for any type that has it.
-- [Rust: Collections and Iterators](https://computer-science.site/learn-rust/rust-collections-iterators): Vec, HashMap, and String, and lazy iterator chains that process them.
-- [Rust: Fearless Concurrency](https://computer-science.site/learn-rust/rust-concurrency): Threads, channels, and Arc<Mutex<T>>, with data races stopped at compile time.
-
-## Java Programming
-
-- [Java: Your First Program and the JVM](https://computer-science.site/learn-java/java-first-program): Compile a class to bytecode, run it on the Java Virtual Machine, and print output.
-- [Java: Types and Strings](https://computer-science.site/learn-java/java-types-strings): Eight primitive types, reference types, integer rules, and immutable strings.
-- [Java: Control Flow and Methods](https://computer-science.site/learn-java/java-control-flow-methods): Loops, switch expressions, method overloading, and variable arguments.
-- [Java: Classes, Objects, and Records](https://computer-science.site/learn-java/java-classes-objects): Fields, constructors, static members, equals, and compact data classes.
-- [Java: Inheritance and Interfaces](https://computer-science.site/learn-java/java-inheritance-interfaces): extends, overriding, abstract classes, interfaces, and sealed types.
-- [Java: Generics and Collections](https://computer-science.site/learn-java/java-generics-collections): List, Set, and Map with type parameters, wildcards, and type erasure.
-- [Java: Exceptions](https://computer-science.site/learn-java/java-exceptions): Checked and unchecked exceptions, finally, and try-with-resources.
-- [Java: Lambdas and Streams](https://computer-science.site/learn-java/java-streams-lambdas): Pass behavior as a value, and process data with lazy pipelines.
-- [Java: Threads and Virtual Threads](https://computer-science.site/learn-java/java-threads): Run tasks with executors, protect shared data, and use cheap virtual threads.
-
-## Python Programming
-
-- [Python: First Program and Indentation](https://computer-science.site/learn-python/python-first-program): Write and run a Python file, and see how indentation marks which lines belong together.
-- [Python: Types and Names](https://computer-science.site/learn-python/python-types-and-names): Names point to objects, objects have types, and some objects can change in place.
-- [Python: Strings and Formatting](https://computer-science.site/learn-python/python-strings): Index, slice, search, and join text, then print it neatly with f-strings.
-- [Python: Lists, Tuples, and Slicing](https://computer-science.site/learn-python/python-lists-tuples): Ordered collections you can grow, slice, sort, and unpack.
-- [Python: Dictionaries and Sets](https://computer-science.site/learn-python/python-dicts-sets): Look things up by key, count items, and test membership quickly.
-- [Python: Functions and Arguments](https://computer-science.site/learn-python/python-functions): Define functions, pass arguments by position or name, and avoid the default-value trap.
-- [Python: Comprehensions and Generators](https://computer-science.site/learn-python/python-comprehensions-generators): Build collections in one expression, or produce values one at a time as they are needed.
-- [Python: Classes and Dunder Methods](https://computer-science.site/learn-python/python-classes): Bundle data with behavior, and make your objects work with operators, len, and print.
-- [Python: Exceptions and Context Managers](https://computer-science.site/learn-python/python-context-managers-errors): Handle errors where you can fix them, and release resources every time with the with statement.
-- [Python: Modules, Packages, and Virtual Environments](https://computer-science.site/learn-python/python-modules-venv): Split code into files, import it, and give each project its own set of libraries.
-- [Python: Decorators](https://computer-science.site/learn-python/python-decorators): Wrap a function with extra behavior by writing one line above it.
-- [Python: Type Hints and asyncio](https://computer-science.site/learn-python/python-typing-asyncio): Describe types for tools to check, and run many waiting tasks at once on one thread.
-
-## JavaScript Programming
-
-- [JavaScript: First Program and Where It Runs](https://computer-science.site/learn-javascript/js-first-program): Run JavaScript in a browser or in Node.js, and know what each place provides.
-- [JavaScript: Values, Types, and Coercion](https://computer-science.site/learn-javascript/js-values-types): The seven primitive types, objects, and how values change type on their own.
-- [JavaScript: Scope, let, and const](https://computer-science.site/learn-javascript/js-scope): Where a name can be seen, and why let and const are safer than var.
-- [JavaScript: Functions and Closures](https://computer-science.site/learn-javascript/js-functions-closures): Functions are values, and they remember the variables around the place they were created.
-- [JavaScript: Objects and Prototypes](https://computer-science.site/learn-javascript/js-objects-prototypes): Objects hold named properties and borrow missing ones through the prototype chain.
-- [JavaScript: Arrays and Iteration](https://computer-science.site/learn-javascript/js-arrays): Transform lists with map, filter, and reduce, and know which methods change the array.
-- [JavaScript: Iterators and Generators](https://computer-science.site/learn-javascript/js-iterators-generators): The small protocol behind for...of and spread, and functions that can pause.
-- [JavaScript: this and Classes](https://computer-science.site/learn-javascript/js-this-classes): How a call decides the value of this, and how classes build on prototypes.
-- [JavaScript: Promises and async/await](https://computer-science.site/learn-javascript/js-promises-async): Handle results that arrive later without blocking, and predict the order things run.
-- [JavaScript: Modules](https://computer-science.site/learn-javascript/js-modules): Split code into files with export and import, and load code only when it is needed.
-- [JavaScript: Errors](https://computer-science.site/learn-javascript/js-errors): Throw useful errors, catch the ones you can handle, and always clean up.
-
-## TypeScript Programming
-
-- [TypeScript: Why Types, and How It Compiles](https://computer-science.site/learn-typescript/ts-first-program): TypeScript checks your JavaScript for mistakes, then removes the types and leaves plain JavaScript.
-- [TypeScript: Basic and Inferred Types](https://computer-science.site/learn-typescript/ts-basic-types): Annotate what you must, let inference do the rest, and choose unknown over any.
-- [TypeScript: Unions and Narrowing](https://computer-science.site/learn-typescript/ts-unions-narrowing): Say that a value can be one of several types, then let checks prove which one it is.
-- [TypeScript: Interfaces and Type Aliases](https://computer-science.site/learn-typescript/ts-interfaces-aliases): Name the shape of your objects, combine shapes, and know when to use each form.
-- [TypeScript: Functions](https://computer-science.site/learn-typescript/ts-functions): Type parameters, results, callbacks, and overloads so that wrong calls are caught.
-- [TypeScript: Generics](https://computer-science.site/learn-typescript/ts-generics): Write code once that works for many types and still remembers which one it got.
-- [TypeScript: keyof, Mapped, and Conditional Types](https://computer-science.site/learn-typescript/ts-type-operators): Compute new types from existing ones, so that one definition drives the rest.
-- [TypeScript: Utility Types](https://computer-science.site/learn-typescript/ts-utility-types): Built-in helpers such as Partial, Pick, Omit, and Record that reshape types you already have.
-- [TypeScript: Classes and Modules](https://computer-science.site/learn-typescript/ts-classes-modules): Add typed fields, access rules, and contracts to classes, and import types safely.
-- [TypeScript: tsconfig and Strict Mode](https://computer-science.site/learn-typescript/ts-tsconfig-strict): Set up a project with tsconfig.json, and see what each strict check protects you from.
-
 ## Discrete Mathematics
 
 - [Propositional Logic](https://computer-science.site/discrete-math/propositional-logic): Statements that are true or false, the connectives that combine them, and the rules for deriving new truths.
@@ -362,6 +272,54 @@
 - [UART, I2C, and SPI](https://computer-science.site/embedded/serial-buses): Three common ways for chips on a board to talk over a few wires.
 - [Real-Time Scheduling](https://computer-science.site/embedded/real-time-scheduling): Making sure that every task finishes before its deadline, not just quickly on average.
 - [IoT Protocols: MQTT and CoAP](https://computer-science.site/embedded/iot-protocols): How small devices report to the cloud with little power and unreliable links.
+
+## Theory of Computation
+
+- [Finite Automata](https://computer-science.site/theory/finite-automata): Machines with a fixed number of states and no other memory.
+- [Nondeterministic Finite Automata](https://computer-science.site/theory/nfa): Automata that may follow several paths at once, yet are no more powerful than DFAs.
+- [Regular Expressions](https://computer-science.site/theory/regular-expressions): An algebra of union, concatenation, and star that describes exactly the regular languages.
+- [Closure Properties of Regular Languages](https://computer-science.site/theory/regular-language-properties): Which operations keep a language regular, and which questions about it can always be answered.
+- [Pumping Lemma](https://computer-science.site/theory/pumping-lemma): Long strings in a regular language must contain a repeatable piece, a fact used to prove non-regularity.
+- [Context-Free Grammars](https://computer-science.site/theory/context-free-grammars): Rewriting rules that can describe nesting, such as brackets and programming-language syntax.
+- [Pushdown Automata](https://computer-science.site/theory/pushdown-automata): A finite automaton with a stack, which is exactly what context-free languages need.
+- [Properties of Context-Free Languages](https://computer-science.site/theory/context-free-properties): What context-free languages are closed under, and where the closure fails.
+- [Turing Machines](https://computer-science.site/theory/turing-machines): A finite control with an unlimited tape: the standard definition of what can be computed.
+- [Undecidability](https://computer-science.site/theory/undecidability): Problems no algorithm can solve for every input, beginning with the halting problem.
+- [Chomsky Hierarchy](https://computer-science.site/theory/chomsky-hierarchy): Four nested families of languages, each matched with a grammar type and a machine.
+- [P, NP, and NP-Completeness](https://computer-science.site/theory/np-completeness): Which problems can be solved quickly, and which can only be checked quickly as far as we know.
+- [From Regular Expression to Automaton](https://computer-science.site/theory/regex-to-automaton): Turning a text pattern into a machine that reads each letter once.
+- [DFA Minimization](https://computer-science.site/theory/dfa-minimization): Shrinking a finite machine to the fewest states without changing what it accepts.
+- [Grammar Normal Forms and CYK](https://computer-science.site/theory/cfg-normal-forms): Rewriting a grammar into a simple shape, so that a table can decide whether it produces a string.
+- [Variants of the Turing Machine](https://computer-science.site/theory/turing-machine-variants): More tapes, more heads, or guessing: none of these lets a Turing machine solve more problems.
+- [Reductions Between Problems](https://computer-science.site/theory/reductions): Proving that a problem is hard by showing that it could solve another hard problem.
+- [Rice's Theorem](https://computer-science.site/theory/rices-theorem): No program can decide any interesting question about what programs compute.
+- [A Map of Complexity Classes](https://computer-science.site/theory/complexity-classes-map): How P, NP, co-NP, PSPACE, and EXP fit together, and what nobody knows yet.
+- [Computational Hardness in Cryptography](https://computer-science.site/theory/cryptographic-hardness): How secrecy can rest on problems that are easy one way and very hard the other way.
+- [Quantum Computing Basics](https://computer-science.site/theory/quantum-computing-basics): Computing with amplitudes that can cancel out, which speeds up some special problems.
+
+## Compiler Design
+
+- [Phases of a Compiler](https://computer-science.site/compilers/compiler-phases): The pipeline from source text to machine code, one representation at a time.
+- [Lexical Analysis](https://computer-science.site/compilers/lexical-analysis): Grouping characters into tokens such as identifiers, numbers, and operators.
+- [Parsing Overview](https://computer-science.site/compilers/parsing): Checking that tokens follow the grammar, and recovering the tree that shows how.
+- [LL(1) Parsing](https://computer-science.site/compilers/ll-parsing): Predict the production from one token of lookahead.
+- [LR Parsing](https://computer-science.site/compilers/lr-parsing): Shift tokens onto a stack and reduce when the top matches a production.
+- [Syntax-Directed Translation](https://computer-science.site/compilers/syntax-directed-translation): Attaching rules to grammar productions so that parsing computes something useful.
+- [Intermediate Code Generation](https://computer-science.site/compilers/intermediate-code): A machine-independent form between the syntax tree and the final code.
+- [Runtime Environments](https://computer-science.site/compilers/runtime-environments): How storage is organized while a program runs: static data, stack, and heap.
+- [Code Optimization](https://computer-science.site/compilers/code-optimization): Transformations that make code faster or smaller without changing what it does.
+- [Data-Flow Analysis](https://computer-science.site/compilers/data-flow-analysis): Working out facts about variables at each point of a program, by iterating over its flow graph.
+- [Linking and Loading](https://computer-science.site/compilers/linking-loading): Joining separately compiled pieces into one program and placing it in memory.
+- [Symbol Tables](https://computer-science.site/compilers/symbol-tables): The compiler's notebook of every name, what it is, and where it is valid.
+- [Semantic Analysis and Type Checking](https://computer-science.site/compilers/semantic-analysis): Checking that a grammatically correct program also makes sense.
+- [FIRST and FOLLOW Sets](https://computer-science.site/compilers/first-follow-sets): Working out which token can start a rule, and which can come right after it.
+- [SLR, LALR, and Parser Conflicts](https://computer-science.site/compilers/slr-lalr-conflicts): Why a bottom-up parser may be unsure what to do, and how better lookahead or rules settle it.
+- [Syntax Error Recovery](https://computer-science.site/compilers/parser-error-recovery): How a compiler continues after a mistake, so that one run can show several errors.
+- [Control-Flow Graphs and Loops](https://computer-science.site/compilers/control-flow-graphs): Drawing a program as blocks and arrows, so that the compiler can see its branches and loops.
+- [Static Single Assignment (SSA) Form](https://computer-science.site/compilers/ssa-form): Renaming variables so that each one is assigned at exactly one place.
+- [Instruction Selection](https://computer-science.site/compilers/instruction-selection): Choosing real machine instructions that cover the compiler's tree at the lowest cost.
+- [Register Allocation](https://computer-science.site/compilers/register-allocation): Deciding which values stay in the processor's few fast registers and which go to memory.
+- [Just-in-Time Compilation](https://computer-science.site/compilers/jit-compilation): Compiling the busy parts of a program while it is already running.
 
 ## Operating Systems
 
@@ -608,53 +566,117 @@
 - [Network Troubleshooting Tools](https://computer-science.site/networks/network-troubleshooting): Finding a network fault step by step with a handful of standard tools.
 - [Cellular Networks: 4G and 5G](https://computer-science.site/networks/cellular-networks): How phones share the air, stay connected while moving, and reach the internet.
 
-## Theory of Computation
+## Reasoning & Aptitude
 
-- [Finite Automata](https://computer-science.site/theory/finite-automata): Machines with a fixed number of states and no other memory.
-- [Nondeterministic Finite Automata](https://computer-science.site/theory/nfa): Automata that may follow several paths at once, yet are no more powerful than DFAs.
-- [Regular Expressions](https://computer-science.site/theory/regular-expressions): An algebra of union, concatenation, and star that describes exactly the regular languages.
-- [Closure Properties of Regular Languages](https://computer-science.site/theory/regular-language-properties): Which operations keep a language regular, and which questions about it can always be answered.
-- [Pumping Lemma](https://computer-science.site/theory/pumping-lemma): Long strings in a regular language must contain a repeatable piece, a fact used to prove non-regularity.
-- [Context-Free Grammars](https://computer-science.site/theory/context-free-grammars): Rewriting rules that can describe nesting, such as brackets and programming-language syntax.
-- [Pushdown Automata](https://computer-science.site/theory/pushdown-automata): A finite automaton with a stack, which is exactly what context-free languages need.
-- [Properties of Context-Free Languages](https://computer-science.site/theory/context-free-properties): What context-free languages are closed under, and where the closure fails.
-- [Turing Machines](https://computer-science.site/theory/turing-machines): A finite control with an unlimited tape: the standard definition of what can be computed.
-- [Undecidability](https://computer-science.site/theory/undecidability): Problems no algorithm can solve for every input, beginning with the halting problem.
-- [Chomsky Hierarchy](https://computer-science.site/theory/chomsky-hierarchy): Four nested families of languages, each matched with a grammar type and a machine.
-- [P, NP, and NP-Completeness](https://computer-science.site/theory/np-completeness): Which problems can be solved quickly, and which can only be checked quickly as far as we know.
-- [From Regular Expression to Automaton](https://computer-science.site/theory/regex-to-automaton): Turning a text pattern into a machine that reads each letter once.
-- [DFA Minimization](https://computer-science.site/theory/dfa-minimization): Shrinking a finite machine to the fewest states without changing what it accepts.
-- [Grammar Normal Forms and CYK](https://computer-science.site/theory/cfg-normal-forms): Rewriting a grammar into a simple shape, so that a table can decide whether it produces a string.
-- [Variants of the Turing Machine](https://computer-science.site/theory/turing-machine-variants): More tapes, more heads, or guessing: none of these lets a Turing machine solve more problems.
-- [Reductions Between Problems](https://computer-science.site/theory/reductions): Proving that a problem is hard by showing that it could solve another hard problem.
-- [Rice's Theorem](https://computer-science.site/theory/rices-theorem): No program can decide any interesting question about what programs compute.
-- [A Map of Complexity Classes](https://computer-science.site/theory/complexity-classes-map): How P, NP, co-NP, PSPACE, and EXP fit together, and what nobody knows yet.
-- [Computational Hardness in Cryptography](https://computer-science.site/theory/cryptographic-hardness): How secrecy can rest on problems that are easy one way and very hard the other way.
-- [Quantum Computing Basics](https://computer-science.site/theory/quantum-computing-basics): Computing with amplitudes that can cancel out, which speeds up some special problems.
+- [Percentages and Ratios](https://computer-science.site/aptitude/percentages-ratios): Comparing quantities by scale, and chaining changes without losing track of the base.
+- [Averages and Mixtures](https://computer-science.site/aptitude/averages-mixtures): Weighted averages, and finding the blend that hits a target.
+- [Time and Work](https://computer-science.site/aptitude/time-and-work): Adding rates of work, for people, pipes, and machines.
+- [Speed, Distance, and Time](https://computer-science.site/aptitude/speed-distance): Relative speed, average speed, trains, and boats.
+- [Number Properties](https://computer-science.site/aptitude/number-properties): Divisors, remainders, last digits, and factorials.
+- [Probability Puzzles](https://computer-science.site/aptitude/probability-puzzles): Counting equally likely cases, and updating them when you learn something.
+- [Data Interpretation](https://computer-science.site/aptitude/data-interpretation): Reading tables and charts accurately, and not concluding more than they show.
+- [Logical Deduction](https://computer-science.site/aptitude/logical-deduction): Finding what must be true from arrangements, conditions, and statements.
+- [Spatial Reasoning](https://computer-science.site/aptitude/spatial-reasoning): Folding, cutting, rotating, and counting shapes without drawing every step.
+- [Reading and Grammar](https://computer-science.site/aptitude/reading-and-grammar): Finding what a passage really says, and spotting errors in a sentence.
+- [Interest, Profit, and Discount](https://computer-science.site/aptitude/interest-profit): Percentages applied to money: what you earn, what you owe, and what you save.
+- [Clocks and Calendars](https://computer-science.site/aptitude/clocks-calendars): Puzzles about the angles of clock hands and the weekday of a date.
+- [Seating Arrangements](https://computer-science.site/aptitude/seating-arrangements): Placing people in a row or circle so that every clue holds, or counting the ways.
+- [Number Series and Coding Puzzles](https://computer-science.site/aptitude/number-series-coding): Finding the hidden rule in a row of numbers or in a coded word.
+- [Family Relation Puzzles](https://computer-science.site/aptitude/blood-relations): Working out how two people are related from a chain of clues.
+- [Syllogisms](https://computer-science.site/aptitude/syllogisms): Deciding what must follow from statements such as all, some, and no.
+- [Sets and Venn Puzzles](https://computer-science.site/aptitude/venn-puzzles): Counting people in overlapping groups by drawing circles.
+- [Vocabulary and Sentence Completion](https://computer-science.site/aptitude/sentence-completion): Choosing the word that fits the meaning, tone, and grammar of a sentence.
+- [Geometry and Mensuration](https://computer-science.site/aptitude/mensuration): Finding lengths, areas, and volumes of common shapes.
 
-## Compiler Design
+## C Programming
 
-- [Phases of a Compiler](https://computer-science.site/compilers/compiler-phases): The pipeline from source text to machine code, one representation at a time.
-- [Lexical Analysis](https://computer-science.site/compilers/lexical-analysis): Grouping characters into tokens such as identifiers, numbers, and operators.
-- [Parsing Overview](https://computer-science.site/compilers/parsing): Checking that tokens follow the grammar, and recovering the tree that shows how.
-- [LL(1) Parsing](https://computer-science.site/compilers/ll-parsing): Predict the production from one token of lookahead.
-- [LR Parsing](https://computer-science.site/compilers/lr-parsing): Shift tokens onto a stack and reduce when the top matches a production.
-- [Syntax-Directed Translation](https://computer-science.site/compilers/syntax-directed-translation): Attaching rules to grammar productions so that parsing computes something useful.
-- [Intermediate Code Generation](https://computer-science.site/compilers/intermediate-code): A machine-independent form between the syntax tree and the final code.
-- [Runtime Environments](https://computer-science.site/compilers/runtime-environments): How storage is organized while a program runs: static data, stack, and heap.
-- [Code Optimization](https://computer-science.site/compilers/code-optimization): Transformations that make code faster or smaller without changing what it does.
-- [Data-Flow Analysis](https://computer-science.site/compilers/data-flow-analysis): Working out facts about variables at each point of a program, by iterating over its flow graph.
-- [Linking and Loading](https://computer-science.site/compilers/linking-loading): Joining separately compiled pieces into one program and placing it in memory.
-- [Symbol Tables](https://computer-science.site/compilers/symbol-tables): The compiler's notebook of every name, what it is, and where it is valid.
-- [Semantic Analysis and Type Checking](https://computer-science.site/compilers/semantic-analysis): Checking that a grammatically correct program also makes sense.
-- [FIRST and FOLLOW Sets](https://computer-science.site/compilers/first-follow-sets): Working out which token can start a rule, and which can come right after it.
-- [SLR, LALR, and Parser Conflicts](https://computer-science.site/compilers/slr-lalr-conflicts): Why a bottom-up parser may be unsure what to do, and how better lookahead or rules settle it.
-- [Syntax Error Recovery](https://computer-science.site/compilers/parser-error-recovery): How a compiler continues after a mistake, so that one run can show several errors.
-- [Control-Flow Graphs and Loops](https://computer-science.site/compilers/control-flow-graphs): Drawing a program as blocks and arrows, so that the compiler can see its branches and loops.
-- [Static Single Assignment (SSA) Form](https://computer-science.site/compilers/ssa-form): Renaming variables so that each one is assigned at exactly one place.
-- [Instruction Selection](https://computer-science.site/compilers/instruction-selection): Choosing real machine instructions that cover the compiler's tree at the lowest cost.
-- [Register Allocation](https://computer-science.site/compilers/register-allocation): Deciding which values stay in the processor's few fast registers and which go to memory.
-- [Just-in-Time Compilation](https://computer-science.site/compilers/jit-compilation): Compiling the busy parts of a program while it is already running.
+- [C: Your First Program and How It Is Compiled](https://computer-science.site/learn-c/c-first-program): Write, compile, and run a C program, and see what each build stage does.
+- [C: Types, Operators, and Conversions](https://computer-science.site/learn-c/c-types-operators): Integer and floating types, integer division, and the conversions C applies silently.
+- [C: Control Flow](https://computer-science.site/learn-c/c-control-flow): if, switch, while, do, and for, with break, continue, and switch fall-through.
+- [C: Functions, Scope, and Storage Duration](https://computer-science.site/learn-c/c-functions-scope): Pass by value, prototypes, scope, and static variables that keep their value.
+- [C: Arrays and Strings](https://computer-science.site/learn-c/c-arrays-strings): Fixed-size arrays, array-to-pointer conversion, and strings that end with a null character.
+- [C: Pointers](https://computer-science.site/learn-c/c-pointers): Addresses, dereferencing, pointer arithmetic, and pointers to functions.
+- [C: Dynamic Memory](https://computer-science.site/learn-c/c-dynamic-memory): Request memory with malloc, grow it with realloc, and release it with free.
+- [C: Structs, Unions, and Enums](https://computer-science.site/learn-c/c-structs-unions): Group related data in a struct, share storage in a union, and name values in an enum.
+- [C: Files and the Preprocessor](https://computer-science.site/learn-c/c-files-preprocessor): Read and write files through FILE streams, and use macros and headers with care.
+
+## C++ Programming
+
+- [C++: From C to C++](https://computer-science.site/learn-cpp/cpp-from-c): Streams, std::string, std::vector, auto, overloads, and the range-based for loop.
+- [C++: References and const](https://computer-science.site/learn-cpp/cpp-references-const): Another name for an object, and a promise not to change it.
+- [C++: Classes, Constructors, and RAII](https://computer-science.site/learn-cpp/cpp-classes-raii): Tie each resource to an object so that cleanup always happens.
+- [C++: Smart Pointers and Move Semantics](https://computer-science.site/learn-cpp/cpp-smart-pointers-move): Own heap objects with unique_ptr or shared_ptr, and transfer them by moving.
+- [C++: Templates and Concepts](https://computer-science.site/learn-cpp/cpp-templates): Write code once for many types, and state what those types must support.
+- [C++: Standard Containers and Algorithms](https://computer-science.site/learn-cpp/cpp-stl-containers-algorithms): vector, map, and unordered_map, and the algorithms that work on iterators.
+- [C++: Inheritance and Virtual Functions](https://computer-science.site/learn-cpp/cpp-inheritance-virtual): Derived classes, dynamic dispatch, abstract classes, and virtual destructors.
+- [C++: Lambda Expressions](https://computer-science.site/learn-cpp/cpp-lambdas): Small unnamed functions that can capture variables around them.
+- [C++: Exceptions and Concurrency](https://computer-science.site/learn-cpp/cpp-exceptions-concurrency): Report errors by throwing, and share data between threads without races.
+
+## Rust Programming
+
+- [Rust: Your First Program and Cargo](https://computer-science.site/learn-rust/rust-first-program): Write a program, print with println!, and let Cargo build and run it.
+- [Rust: Variables, Types, and Expressions](https://computer-science.site/learn-rust/rust-variables-types): Immutable by default, shadowing, fixed-size integers, and blocks that return values.
+- [Rust: Ownership and Moves](https://computer-science.site/learn-rust/rust-ownership): One owner per value, moves on assignment, and automatic cleanup.
+- [Rust: Borrowing and Lifetimes](https://computer-science.site/learn-rust/rust-borrowing-lifetimes): Use a value without owning it, and prove that no reference outlives its data.
+- [Rust: Structs, Enums, and match](https://computer-science.site/learn-rust/rust-structs-enums-match): Model data with structs and enums, and handle every case with match.
+- [Rust: Result and Error Handling](https://computer-science.site/learn-rust/rust-result-errors): Return Result for expected failures, pass errors up with ?, and panic only for bugs.
+- [Rust: Traits and Generics](https://computer-science.site/learn-rust/rust-traits-generics): Describe shared behavior with traits, and write code for any type that has it.
+- [Rust: Collections and Iterators](https://computer-science.site/learn-rust/rust-collections-iterators): Vec, HashMap, and String, and lazy iterator chains that process them.
+- [Rust: Fearless Concurrency](https://computer-science.site/learn-rust/rust-concurrency): Threads, channels, and Arc<Mutex<T>>, with data races stopped at compile time.
+
+## Java Programming
+
+- [Java: Your First Program and the JVM](https://computer-science.site/learn-java/java-first-program): Compile a class to bytecode, run it on the Java Virtual Machine, and print output.
+- [Java: Types and Strings](https://computer-science.site/learn-java/java-types-strings): Eight primitive types, reference types, integer rules, and immutable strings.
+- [Java: Control Flow and Methods](https://computer-science.site/learn-java/java-control-flow-methods): Loops, switch expressions, method overloading, and variable arguments.
+- [Java: Classes, Objects, and Records](https://computer-science.site/learn-java/java-classes-objects): Fields, constructors, static members, equals, and compact data classes.
+- [Java: Inheritance and Interfaces](https://computer-science.site/learn-java/java-inheritance-interfaces): extends, overriding, abstract classes, interfaces, and sealed types.
+- [Java: Generics and Collections](https://computer-science.site/learn-java/java-generics-collections): List, Set, and Map with type parameters, wildcards, and type erasure.
+- [Java: Exceptions](https://computer-science.site/learn-java/java-exceptions): Checked and unchecked exceptions, finally, and try-with-resources.
+- [Java: Lambdas and Streams](https://computer-science.site/learn-java/java-streams-lambdas): Pass behavior as a value, and process data with lazy pipelines.
+- [Java: Threads and Virtual Threads](https://computer-science.site/learn-java/java-threads): Run tasks with executors, protect shared data, and use cheap virtual threads.
+
+## Python Programming
+
+- [Python: First Program and Indentation](https://computer-science.site/learn-python/python-first-program): Write and run a Python file, and see how indentation marks which lines belong together.
+- [Python: Types and Names](https://computer-science.site/learn-python/python-types-and-names): Names point to objects, objects have types, and some objects can change in place.
+- [Python: Strings and Formatting](https://computer-science.site/learn-python/python-strings): Index, slice, search, and join text, then print it neatly with f-strings.
+- [Python: Lists, Tuples, and Slicing](https://computer-science.site/learn-python/python-lists-tuples): Ordered collections you can grow, slice, sort, and unpack.
+- [Python: Dictionaries and Sets](https://computer-science.site/learn-python/python-dicts-sets): Look things up by key, count items, and test membership quickly.
+- [Python: Functions and Arguments](https://computer-science.site/learn-python/python-functions): Define functions, pass arguments by position or name, and avoid the default-value trap.
+- [Python: Comprehensions and Generators](https://computer-science.site/learn-python/python-comprehensions-generators): Build collections in one expression, or produce values one at a time as they are needed.
+- [Python: Classes and Dunder Methods](https://computer-science.site/learn-python/python-classes): Bundle data with behavior, and make your objects work with operators, len, and print.
+- [Python: Exceptions and Context Managers](https://computer-science.site/learn-python/python-context-managers-errors): Handle errors where you can fix them, and release resources every time with the with statement.
+- [Python: Modules, Packages, and Virtual Environments](https://computer-science.site/learn-python/python-modules-venv): Split code into files, import it, and give each project its own set of libraries.
+- [Python: Decorators](https://computer-science.site/learn-python/python-decorators): Wrap a function with extra behavior by writing one line above it.
+- [Python: Type Hints and asyncio](https://computer-science.site/learn-python/python-typing-asyncio): Describe types for tools to check, and run many waiting tasks at once on one thread.
+
+## JavaScript Programming
+
+- [JavaScript: First Program and Where It Runs](https://computer-science.site/learn-javascript/js-first-program): Run JavaScript in a browser or in Node.js, and know what each place provides.
+- [JavaScript: Values, Types, and Coercion](https://computer-science.site/learn-javascript/js-values-types): The seven primitive types, objects, and how values change type on their own.
+- [JavaScript: Scope, let, and const](https://computer-science.site/learn-javascript/js-scope): Where a name can be seen, and why let and const are safer than var.
+- [JavaScript: Functions and Closures](https://computer-science.site/learn-javascript/js-functions-closures): Functions are values, and they remember the variables around the place they were created.
+- [JavaScript: Objects and Prototypes](https://computer-science.site/learn-javascript/js-objects-prototypes): Objects hold named properties and borrow missing ones through the prototype chain.
+- [JavaScript: Arrays and Iteration](https://computer-science.site/learn-javascript/js-arrays): Transform lists with map, filter, and reduce, and know which methods change the array.
+- [JavaScript: Iterators and Generators](https://computer-science.site/learn-javascript/js-iterators-generators): The small protocol behind for...of and spread, and functions that can pause.
+- [JavaScript: this and Classes](https://computer-science.site/learn-javascript/js-this-classes): How a call decides the value of this, and how classes build on prototypes.
+- [JavaScript: Promises and async/await](https://computer-science.site/learn-javascript/js-promises-async): Handle results that arrive later without blocking, and predict the order things run.
+- [JavaScript: Modules](https://computer-science.site/learn-javascript/js-modules): Split code into files with export and import, and load code only when it is needed.
+- [JavaScript: Errors](https://computer-science.site/learn-javascript/js-errors): Throw useful errors, catch the ones you can handle, and always clean up.
+
+## TypeScript Programming
+
+- [TypeScript: Why Types, and How It Compiles](https://computer-science.site/learn-typescript/ts-first-program): TypeScript checks your JavaScript for mistakes, then removes the types and leaves plain JavaScript.
+- [TypeScript: Basic and Inferred Types](https://computer-science.site/learn-typescript/ts-basic-types): Annotate what you must, let inference do the rest, and choose unknown over any.
+- [TypeScript: Unions and Narrowing](https://computer-science.site/learn-typescript/ts-unions-narrowing): Say that a value can be one of several types, then let checks prove which one it is.
+- [TypeScript: Interfaces and Type Aliases](https://computer-science.site/learn-typescript/ts-interfaces-aliases): Name the shape of your objects, combine shapes, and know when to use each form.
+- [TypeScript: Functions](https://computer-science.site/learn-typescript/ts-functions): Type parameters, results, callbacks, and overloads so that wrong calls are caught.
+- [TypeScript: Generics](https://computer-science.site/learn-typescript/ts-generics): Write code once that works for many types and still remembers which one it got.
+- [TypeScript: keyof, Mapped, and Conditional Types](https://computer-science.site/learn-typescript/ts-type-operators): Compute new types from existing ones, so that one definition drives the rest.
+- [TypeScript: Utility Types](https://computer-science.site/learn-typescript/ts-utility-types): Built-in helpers such as Partial, Pick, Omit, and Record that reshape types you already have.
+- [TypeScript: Classes and Modules](https://computer-science.site/learn-typescript/ts-classes-modules): Add typed fields, access rules, and contracts to classes, and import types safely.
+- [TypeScript: tsconfig and Strict Mode](https://computer-science.site/learn-typescript/ts-tsconfig-strict): Set up a project with tsconfig.json, and see what each strict check protects you from.
 
 ## Software Engineering
 
@@ -1012,25 +1034,3 @@
 - [Shaders: Small Programs on the GPU](https://computer-science.site/graphics/shader-programming): Short programs that run once for every vertex or pixel, thousands at a time.
 - [Physically Based Rendering](https://computer-science.site/graphics/physically-based-rendering): Materials that obey the physics of light, so they look right under any lighting.
 - [Game Loops and Collision Detection](https://computer-science.site/graphics/collision-detection): Updating a game world in steady steps and finding out which objects touch.
-
-## Reasoning & Aptitude
-
-- [Percentages and Ratios](https://computer-science.site/aptitude/percentages-ratios): Comparing quantities by scale, and chaining changes without losing track of the base.
-- [Averages and Mixtures](https://computer-science.site/aptitude/averages-mixtures): Weighted averages, and finding the blend that hits a target.
-- [Time and Work](https://computer-science.site/aptitude/time-and-work): Adding rates of work, for people, pipes, and machines.
-- [Speed, Distance, and Time](https://computer-science.site/aptitude/speed-distance): Relative speed, average speed, trains, and boats.
-- [Number Properties](https://computer-science.site/aptitude/number-properties): Divisors, remainders, last digits, and factorials.
-- [Probability Puzzles](https://computer-science.site/aptitude/probability-puzzles): Counting equally likely cases, and updating them when you learn something.
-- [Data Interpretation](https://computer-science.site/aptitude/data-interpretation): Reading tables and charts accurately, and not concluding more than they show.
-- [Logical Deduction](https://computer-science.site/aptitude/logical-deduction): Finding what must be true from arrangements, conditions, and statements.
-- [Spatial Reasoning](https://computer-science.site/aptitude/spatial-reasoning): Folding, cutting, rotating, and counting shapes without drawing every step.
-- [Reading and Grammar](https://computer-science.site/aptitude/reading-and-grammar): Finding what a passage really says, and spotting errors in a sentence.
-- [Interest, Profit, and Discount](https://computer-science.site/aptitude/interest-profit): Percentages applied to money: what you earn, what you owe, and what you save.
-- [Clocks and Calendars](https://computer-science.site/aptitude/clocks-calendars): Puzzles about the angles of clock hands and the weekday of a date.
-- [Seating Arrangements](https://computer-science.site/aptitude/seating-arrangements): Placing people in a row or circle so that every clue holds, or counting the ways.
-- [Number Series and Coding Puzzles](https://computer-science.site/aptitude/number-series-coding): Finding the hidden rule in a row of numbers or in a coded word.
-- [Family Relation Puzzles](https://computer-science.site/aptitude/blood-relations): Working out how two people are related from a chain of clues.
-- [Syllogisms](https://computer-science.site/aptitude/syllogisms): Deciding what must follow from statements such as all, some, and no.
-- [Sets and Venn Puzzles](https://computer-science.site/aptitude/venn-puzzles): Counting people in overlapping groups by drawing circles.
-- [Vocabulary and Sentence Completion](https://computer-science.site/aptitude/sentence-completion): Choosing the word that fits the meaning, tone, and grammar of a sentence.
-- [Geometry and Mensuration](https://computer-science.site/aptitude/mensuration): Finding lengths, areas, and volumes of common shapes.

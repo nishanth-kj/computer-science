@@ -9,6 +9,7 @@
   } @else {
     <h1>{{ text("practice.title") }}</h1>
     <p>{{ text("practice.text", { n: total }) }}</p>
+    <a class="button button--main test" routerLink="/practice/test"><cs-icon name="clock" /> {{ text("test.title") }}</a>
     <ul>
       @for (s of subjects; track s.id) {
         <li>

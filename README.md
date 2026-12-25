@@ -17,7 +17,7 @@ A free road from your first program to expert-level computer science: narrated l
 
 ## Overview
 
-Each lesson opens with a narrated flow diagram, then explains what the idea is, why it matters, how it works, and which mistakes to avoid. It ends with a quiz and links to primary sources. Many lessons also have code or an interactive simulation, such as a CPU scheduler, a TCP handshake, or a B+ tree. Subjects are ordered as a road map with an estimated study time for each course.
+Each lesson opens with a narrated flow diagram, then explains what the idea is, why it matters, how it works, and which mistakes to avoid. It ends with a quiz and links to primary sources. Many lessons also have code or an interactive simulation, such as a CPU scheduler, a TCP handshake, or a B+ tree. Subjects are ordered as a road map with an estimated study time for each course. A timed full-length test covers all core subjects.
 
 The site is a static Angular app. It has no server, database, or user accounts. Every catalog page is written out as HTML at build time, so its text is available before JavaScript runs.
 
@@ -26,18 +26,18 @@ The site is a static Angular app. It has no server, database, or user accounts. 
 | Area | Lessons | Subjects |
 | --- | ---: | --- |
 | Programming | 126 | Programming Fundamentals, Programming Languages, Object-Oriented Design, Data Structures & Algorithms |
-| Languages in Depth | 69 | C Programming, C++ Programming, Rust Programming, Java Programming, Python Programming, JavaScript Programming, TypeScript Programming |
 | Mathematics | 69 | Discrete Mathematics, Engineering Mathematics |
 | Computer Hardware | 49 | Digital Logic, Computer Organization & Architecture, Embedded Systems & IoT |
+| Theory & Compilers | 42 | Theory of Computation, Compiler Design |
 | Operating Systems | 70 | Operating Systems, Linux & the Shell |
 | Databases | 68 | Databases / DBMS |
 | Networks | 95 | Computer Networks |
-| Theory & Compilers | 42 | Theory of Computation, Compiler Design |
+| Aptitude | 19 | Reasoning & Aptitude |
+| Languages in Depth | 69 | C Programming, C++ Programming, Rust Programming, Java Programming, Python Programming, JavaScript Programming, TypeScript Programming |
 | Software Engineering | 90 | Software Engineering, Web Development, Mobile Development, DevOps & Cloud, Human–Computer Interaction |
 | Cybersecurity | 22 | Cybersecurity |
 | Large Systems | 49 | Distributed Systems, System Design, Parallel Computing |
 | AI & Graphics | 142 | Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, Large Language Models, Computer Vision, Search & Recommendation, Robotics, Computer Graphics |
-| Aptitude | 19 | Reasoning & Aptitude |
 | **Total** | **910** | |
 
 ## Quick start

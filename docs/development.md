@@ -36,6 +36,8 @@ npx ng test --watch=false
 This is the command CI uses, and it exits when the tests finish. `ng test` runs every `*.spec.ts` file under `src/` with Vitest.
 
 - `src/lib/content/content.spec.ts` tests addresses, search, study times, subject loading, and the quiz builder.
+- `src/lib/content/mock-test.spec.ts` tests how the full-length test is drawn and scored.
+- `src/lib/speech.spec.ts` tests how symbols and formulas are read aloud.
 - Each page has a spec next to it. They share providers from `src/app/pages/page-spec.ts`.
 - Content itself is checked by `npm run check:content`, not by the tests.
 

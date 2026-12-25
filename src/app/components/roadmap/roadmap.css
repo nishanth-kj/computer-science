@@ -97,14 +97,14 @@ li:nth-child(even) .stop__card {
   border-color: var(--fg);
 }
 
-h3 {
+h4 {
   margin: 0;
   font-size: 1.1875rem;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
-h3 span {
+h4 span {
   margin-right: 0.35rem;
   color: var(--subtle);
   font-variant-numeric: tabular-nums;
@@ -121,14 +121,10 @@ h3 span {
 }
 
 .stop__card p {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 0.3rem 0 0.7rem;
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--muted);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .stop__facts {
@@ -193,7 +189,17 @@ h3 span {
     right: 0;
     left: 6.75rem;
     width: auto;
-    padding: 0.9rem 1rem;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .stop__card p {
+    margin: 0.2rem 0 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .stop__facts {
+    gap: 0.2rem 1rem;
   }
 }
 

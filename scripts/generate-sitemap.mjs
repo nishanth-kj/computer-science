@@ -21,6 +21,7 @@ const urls = [
   { loc: "/affiliate-disclosure", priority: "0.2", changefreq: "yearly" },
   ...listed.map(({ id }) => ({ loc: sectionPath(id), priority: "0.8", changefreq: "weekly" })),
   ...topics.map((topic) => ({ loc: lessonPath(topic), priority: "0.7", changefreq: "monthly" })),
+  { loc: "/practice/test", priority: "0.7", changefreq: "monthly" },
   { loc: "/practice", priority: "0.7", changefreq: "weekly" },
   ...listed.filter(({ id }) => withQuestions.has(id)).map(({ id }) => ({ loc: `/practice/${id}`, priority: "0.6", changefreq: "monthly" })),
 ];

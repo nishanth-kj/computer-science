@@ -120,6 +120,8 @@ export type SectionGroup = {
   title: string;
   icon: string;
   blurb: string;
+  /** The core subjects come first on the road map. */
+  stage: "core" | "further";
   sections: SectionId[];
 };
 
@@ -143,4 +145,6 @@ export type Subject = {
   lessons: Topic[];
   questions: Question[];
   links: Record<string, Reference[]>;
+  /** Results worth knowing by heart. */
+  formulas?: { title: string; text: string }[];
 };

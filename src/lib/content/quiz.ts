@@ -3,6 +3,23 @@ import type { InterviewQ, Question, Subject, Topic } from "./types";
 
 const OPTIONS = 4;
 
+/** What a reader has entered: positions of the chosen options, or a typed number. */
+export type Answer = { picked: number[]; typed: string };
+export const NO_ANSWER: Answer = { picked: [], typed: "" };
+
+export function isAnswered({ picked, typed }: Answer) {
+  return picked.length > 0 || typed.trim() !== "";
+}
+
+export function isCorrect(question: Question, answer: Answer): boolean {
+  if (!isAnswered(answer)) return false;
+  if (question.type === "number") {
+    const value = Number(answer.typed.replace(",", "."));
+    return value >= question.answer[0] && value <= question.answer[1];
+  }
+  return answer.picked.length === question.answer.length && question.answer.every((option) => answer.picked.includes(option));
+}
+
 /** The same text always gives the same number, so options keep their order between visits. */
 function hash(text: string) {
   let value = 7;

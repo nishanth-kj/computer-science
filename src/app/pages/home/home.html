@@ -13,6 +13,10 @@
   <section aria-labelledby="road-title">
     <h2 id="road-title">{{ text("home.road") }}</h2>
     <p>{{ text("home.roadText") }}</p>
-    <cs-roadmap />
+    <h3>{{ text("home.core") }}</h3>
+    <cs-roadmap stage="core" />
+    <a class="button test" routerLink="/practice/test"><cs-icon name="clock" /> {{ text("test.title") }}</a>
+    <h3>{{ text("home.further") }}</h3>
+    <cs-roadmap stage="further" />
   </section>
 </div>

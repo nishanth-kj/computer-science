@@ -14,92 +14,18 @@
   margin: 0;
 }
 
-.quiz__count,
-.quiz__hint {
+.quiz__count {
   font-size: 0.875rem;
   color: var(--subtle);
 }
 
-/* Some questions show a small table as plain lines */
-.quiz__question {
-  margin-top: 0.4rem !important;
+cs-question {
+  margin-top: 0.4rem;
+}
+
+.quiz__score {
   font-size: 1.1875rem;
   font-weight: 600;
-  line-height: 1.5;
-  white-space: pre-wrap;
-}
-
-.quiz__hint {
-  margin-top: 0.5rem !important;
-}
-
-.quiz__options {
-  display: grid;
-  gap: 0.6rem;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.quiz__options button {
-  display: flex;
-  width: 100%;
-  align-items: flex-start;
-  gap: 0.85rem;
-  padding: 0.8rem 1rem;
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  color: var(--fg);
-  line-height: 1.5;
-  text-align: left;
-}
-
-.quiz__options button:hover:not(:disabled),
-.quiz__options .picked {
-  border-color: var(--fg);
-}
-
-.quiz__mark {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1.5px solid currentColor;
-  border-radius: var(--radius-sm);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.quiz__options .picked .quiz__mark,
-.quiz__options .right .quiz__mark {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-fg);
-}
-
-.quiz__options .right {
-  border-color: var(--fg);
-  background: var(--surface-2);
-  font-weight: 600;
-}
-
-.quiz__options .wrong {
-  border-style: dashed;
-  color: var(--muted);
-  text-decoration: line-through;
-}
-
-.quiz__number input {
-  width: 100%;
-  max-width: 16rem;
-  height: 2.9rem;
-  margin-top: 1rem;
-  padding: 0 1rem;
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  color: var(--fg);
 }
 
 .quiz__result:not(:empty) {

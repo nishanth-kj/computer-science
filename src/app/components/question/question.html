@@ -1,0 +1,46 @@
+@let q = question();
+<p class="question">{{ q.q }}</p>
+@if (q.type === "number") {
+  <form (submit)="$event.preventDefault(); decided.emit()">
+    <input
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      [attr.aria-label]="text('quiz.yourAnswer')"
+      [placeholder]="text('quiz.yourAnswer')"
+      [value]="answer().typed"
+      [readOnly]="checked()"
+      (input)="type($any($event.target).value)"
+    />
+  </form>
+} @else {
+  @if (q.type === "many") {
+    <p class="hint">{{ text("quiz.many") }}</p>
+  }
+  <ul>
+    @for (option of q.options; track option) {
+      <li>
+        <button
+          type="button"
+          [disabled]="checked()"
+          [attr.aria-pressed]="answer().picked.includes($index)"
+          [class.picked]="answer().picked.includes($index)"
+          [class.right]="checked() && isAnswer($index)"
+          [class.wrong]="checked() && answer().picked.includes($index) && !isAnswer($index)"
+          (click)="pick($index)"
+        >
+          <span class="mark">
+            @if (checked() && isAnswer($index)) {
+              <cs-icon name="check" />
+            } @else if (checked() && answer().picked.includes($index)) {
+              <cs-icon name="x" />
+            } @else {
+              {{ "ABCDEFGH"[$index] }}
+            }
+          </span>
+          <span>{{ option }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}

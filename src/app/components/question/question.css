@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+p {
+  margin: 0;
+}
+
+/* Some questions show a small table as plain lines */
+.question {
+  margin-top: 0.4rem;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: var(--subtle);
+  margin-top: 0.5rem;
+}
+
+ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--fg);
+  line-height: 1.5;
+  text-align: left;
+}
+
+button:hover:not(:disabled),
+.picked {
+  border-color: var(--fg);
+}
+
+.mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.picked .mark,
+.right .mark {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.right {
+  border-color: var(--fg);
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.wrong {
+  border-style: dashed;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+input {
+  width: 100%;
+  max-width: 16rem;
+  height: 2.9rem;
+  margin-top: 1rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--fg);
+}

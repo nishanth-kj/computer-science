@@ -24,6 +24,78 @@
     "blurb": "Big-O, arrays to graphs, sorting and searching, and dynamic programming: choosing a shape for the data and a way to walk it."
   },
   {
+    "id": "discrete-math",
+    "title": "Discrete Mathematics",
+    "short": "Discrete Math",
+    "blurb": "Logic, sets, relations, counting, recurrences, and graph theory."
+  },
+  {
+    "id": "engineering-math",
+    "title": "Engineering Mathematics",
+    "short": "Engineering Math",
+    "blurb": "Linear algebra, calculus, probability, and statistics for computing."
+  },
+  {
+    "id": "digital-logic",
+    "title": "Digital Logic",
+    "short": "Digital Logic",
+    "blurb": "Number systems, Boolean algebra, combinational circuits, and sequential circuits."
+  },
+  {
+    "id": "architecture",
+    "title": "Computer Organization & Architecture",
+    "short": "Architecture",
+    "blurb": "Instructions, data paths, pipelining, caches, and input and output."
+  },
+  {
+    "id": "embedded",
+    "title": "Embedded Systems & IoT",
+    "short": "Embedded",
+    "blurb": "Microcontrollers, interrupts, sensors, buses, and real-time software."
+  },
+  {
+    "id": "theory",
+    "title": "Theory of Computation",
+    "short": "Theory",
+    "blurb": "Automata, grammars, Turing machines, decidability, and complexity."
+  },
+  {
+    "id": "compilers",
+    "title": "Compiler Design",
+    "short": "Compilers",
+    "blurb": "Lexing, parsing, translation, optimization, and code generation."
+  },
+  {
+    "id": "os",
+    "title": "Operating Systems",
+    "short": "OS",
+    "blurb": "Processes, memory, scheduling, and the kernel abstractions every program sits on."
+  },
+  {
+    "id": "linux",
+    "title": "Linux & the Shell",
+    "short": "Linux",
+    "blurb": "Files, permissions, processes, pipes, and shell scripts."
+  },
+  {
+    "id": "dbms",
+    "title": "Databases / DBMS",
+    "short": "DBMS",
+    "blurb": "Relational theory, SQL, storage engines, transactions, and how queries get fast."
+  },
+  {
+    "id": "networks",
+    "title": "Computer Networks",
+    "short": "Networks",
+    "blurb": "Layers, TCP/IP, routing, and the path a packet takes from socket to wire."
+  },
+  {
+    "id": "aptitude",
+    "title": "Reasoning & Aptitude",
+    "short": "Aptitude",
+    "blurb": "Numbers, ratios, logic, data interpretation, and clear English."
+  },
+  {
     "id": "learn-c",
     "title": "C Programming",
     "short": "C",
@@ -64,72 +136,6 @@
     "title": "TypeScript Programming",
     "short": "TypeScript",
     "blurb": "Types, narrowing, generics, and safer JavaScript programs."
-  },
-  {
-    "id": "discrete-math",
-    "title": "Discrete Mathematics",
-    "short": "Discrete Math",
-    "blurb": "Logic, sets, relations, counting, recurrences, and graph theory."
-  },
-  {
-    "id": "engineering-math",
-    "title": "Engineering Mathematics",
-    "short": "Engineering Math",
-    "blurb": "Linear algebra, calculus, probability, and statistics for computing."
-  },
-  {
-    "id": "digital-logic",
-    "title": "Digital Logic",
-    "short": "Digital Logic",
-    "blurb": "Number systems, Boolean algebra, combinational circuits, and sequential circuits."
-  },
-  {
-    "id": "architecture",
-    "title": "Computer Organization & Architecture",
-    "short": "Architecture",
-    "blurb": "Instructions, data paths, pipelining, caches, and input and output."
-  },
-  {
-    "id": "embedded",
-    "title": "Embedded Systems & IoT",
-    "short": "Embedded",
-    "blurb": "Microcontrollers, interrupts, sensors, buses, and real-time software."
-  },
-  {
-    "id": "os",
-    "title": "Operating Systems",
-    "short": "OS",
-    "blurb": "Processes, memory, scheduling, and the kernel abstractions every program sits on."
-  },
-  {
-    "id": "linux",
-    "title": "Linux & the Shell",
-    "short": "Linux",
-    "blurb": "Files, permissions, processes, pipes, and shell scripts."
-  },
-  {
-    "id": "dbms",
-    "title": "Databases / DBMS",
-    "short": "DBMS",
-    "blurb": "Relational theory, SQL, storage engines, transactions, and how queries get fast."
-  },
-  {
-    "id": "networks",
-    "title": "Computer Networks",
-    "short": "Networks",
-    "blurb": "Layers, TCP/IP, routing, and the path a packet takes from socket to wire."
-  },
-  {
-    "id": "theory",
-    "title": "Theory of Computation",
-    "short": "Theory",
-    "blurb": "Automata, grammars, Turing machines, decidability, and complexity."
-  },
-  {
-    "id": "compilers",
-    "title": "Compiler Design",
-    "short": "Compilers",
-    "blurb": "Lexing, parsing, translation, optimization, and code generation."
   },
   {
     "id": "software-engineering",
@@ -238,11 +244,5 @@
     "title": "Computer Graphics",
     "short": "Graphics",
     "blurb": "Transforms, rasterization, lighting, and curves."
-  },
-  {
-    "id": "aptitude",
-    "title": "Reasoning & Aptitude",
-    "short": "Aptitude",
-    "blurb": "Numbers, ratios, logic, data interpretation, and clear English."
   }
 ]

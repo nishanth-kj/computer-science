@@ -7,6 +7,7 @@ const loadGroup = () => import("@/app/pages/group/group").then((m) => m.GroupPag
 const loadSubjectPage = () => import("@/app/pages/subject/subject").then((m) => m.SubjectPage);
 const loadLesson = () => import("@/app/pages/lesson/lesson").then((m) => m.LessonPage);
 const loadPractice = () => import("@/app/pages/practice/practice").then((m) => m.PracticePage);
+const loadTest = () => import("@/app/pages/test/test").then((m) => m.TestPage);
 const loadAbout = () => import("@/app/pages/about/about").then((m) => m.AboutPage);
 const loadPrivacy = () => import("@/app/pages/privacy/privacy").then((m) => m.PrivacyPage);
 const loadTerms = () => import("@/app/pages/terms/terms").then((m) => m.TermsPage);
@@ -37,6 +38,7 @@ const catalogRoutes: Routes = [
       title: `${topic.title} · CS`,
     })),
   ]),
+  { path: "practice/test", loadComponent: loadTest, title: "Full-length computer science test · CS" },
   { path: "practice", pathMatch: "full", loadComponent: loadPractice, title: "Computer science practice questions · CS" },
 ];
 
