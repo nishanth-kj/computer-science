@@ -4158,7 +4158,7 @@
    "title": "Percentages and Ratios",
    "summary": "Comparing quantities by scale, and chaining changes without losing track of the base.",
    "level": "beginner",
-   "minutes": 15
+   "minutes": 18
   },
   {
    "slug": "averages-mixtures",
@@ -4166,7 +4166,7 @@
    "title": "Averages and Mixtures",
    "summary": "Weighted averages, and finding the blend that hits a target.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 17
   },
   {
    "slug": "time-and-work",
@@ -4174,7 +4174,7 @@
    "title": "Time and Work",
    "summary": "Adding rates of work, for people, pipes, and machines.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 17
   },
   {
    "slug": "speed-distance",
@@ -4182,7 +4182,7 @@
    "title": "Speed, Distance, and Time",
    "summary": "Relative speed, average speed, trains, and boats.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 20
   },
   {
    "slug": "number-properties",
@@ -4190,7 +4190,7 @@
    "title": "Number Properties",
    "summary": "Divisors, remainders, last digits, and factorials.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 23
   },
   {
    "slug": "probability-puzzles",
@@ -4198,7 +4198,7 @@
    "title": "Probability Puzzles",
    "summary": "Counting equally likely cases, and updating them when you learn something.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 20
   },
   {
    "slug": "data-interpretation",
@@ -4206,7 +4206,7 @@
    "title": "Data Interpretation",
    "summary": "Reading tables and charts accurately, and not concluding more than they show.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 23
   },
   {
    "slug": "logical-deduction",
@@ -4214,7 +4214,7 @@
    "title": "Logical Deduction",
    "summary": "Finding what must be true from arrangements, conditions, and statements.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 23
   },
   {
    "slug": "spatial-reasoning",
@@ -4222,7 +4222,7 @@
    "title": "Spatial Reasoning",
    "summary": "Folding, cutting, rotating, and counting shapes without drawing every step.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 23
   },
   {
    "slug": "reading-and-grammar",
@@ -4230,7 +4230,7 @@
    "title": "Reading and Grammar",
    "summary": "Finding what a passage really says, and spotting errors in a sentence.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 29
   },
   {
    "slug": "interest-profit",
@@ -4238,7 +4238,7 @@
    "title": "Interest, Profit, and Discount",
    "summary": "Percentages applied to money: what you earn, what you owe, and what you save.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "clocks-calendars",
@@ -4246,7 +4246,7 @@
    "title": "Clocks and Calendars",
    "summary": "Puzzles about the angles of clock hands and the weekday of a date.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "seating-arrangements",
@@ -4254,7 +4254,7 @@
    "title": "Seating Arrangements",
    "summary": "Placing people in a row or circle so that every clue holds, or counting the ways.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "number-series-coding",
@@ -4262,7 +4262,7 @@
    "title": "Number Series and Coding Puzzles",
    "summary": "Finding the hidden rule in a row of numbers or in a coded word.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "blood-relations",
@@ -4270,7 +4270,7 @@
    "title": "Family Relation Puzzles",
    "summary": "Working out how two people are related from a chain of clues.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "syllogisms",
@@ -4278,7 +4278,7 @@
    "title": "Syllogisms",
    "summary": "Deciding what must follow from statements such as all, some, and no.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "venn-puzzles",
@@ -4286,7 +4286,7 @@
    "title": "Sets and Venn Puzzles",
    "summary": "Counting people in overlapping groups by drawing circles.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "sentence-completion",
@@ -4294,7 +4294,7 @@
    "title": "Vocabulary and Sentence Completion",
    "summary": "Choosing the word that fits the meaning, tone, and grammar of a sentence.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 21
   },
   {
    "slug": "mensuration",
@@ -4302,7 +4302,7 @@
    "title": "Geometry and Mensuration",
    "summary": "Finding lengths, areas, and volumes of common shapes.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "c-first-program",
@@ -6150,7 +6150,7 @@
    "title": "Intelligent Agents",
    "summary": "Programs that observe their surroundings, choose an action, and are judged by the result.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "uninformed-search",
@@ -6158,7 +6158,7 @@
    "title": "Search Problems and Uninformed Search",
    "summary": "Turning a problem into states and moves, then exploring without any hint of where the goal is.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "a-star-search",
@@ -6166,7 +6166,7 @@
    "title": "A* and Heuristic Search",
    "summary": "Finding the cheapest path quickly by adding what you have spent to what you expect to spend.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 17
   },
   {
    "slug": "game-playing",
@@ -6174,7 +6174,7 @@
    "title": "Minimax and Alpha–Beta Pruning",
    "summary": "Choosing a move by assuming that your opponent will reply with their best one.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 20
   },
   {
    "slug": "constraint-satisfaction",
@@ -6182,7 +6182,7 @@
    "title": "Constraint Satisfaction Problems",
    "summary": "Giving values to variables so that every rule is satisfied, and using the rules to avoid useless guesses.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "knowledge-representation",
@@ -6190,7 +6190,7 @@
    "title": "Knowledge Representation and Reasoning",
    "summary": "Writing down facts and rules so that a machine can derive new facts from them.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "bayesian-networks",
@@ -6198,7 +6198,7 @@
    "title": "Bayesian Networks",
    "summary": "A graph of causes and effects that lets you reason with uncertain evidence.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "local-search",
@@ -6206,7 +6206,7 @@
    "title": "Local Search and Genetic Algorithms",
    "summary": "Improving one complete answer step by step, when only the result matters and not the path.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "probabilistic-inference",
@@ -6214,7 +6214,7 @@
    "title": "Inference in Bayesian Networks: Elimination and Sampling",
    "summary": "Computing the chance of a hidden cause, exactly if you can and by sampling if you cannot.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "markov-decision-processes",
@@ -6222,7 +6222,7 @@
    "title": "Planning and Markov Decision Processes",
    "summary": "Choosing actions when their results are uncertain and rewards come later.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "heuristic-design",
@@ -6230,7 +6230,7 @@
    "title": "Designing Good Heuristics",
    "summary": "Building distance estimates that guide search without breaking its guarantees.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "automated-planning",
@@ -6238,7 +6238,7 @@
    "title": "Automated Planning",
    "summary": "Finding a sequence of actions that turns the current situation into a wanted one.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "resolution-proofs",
@@ -6246,7 +6246,7 @@
    "title": "Proof by Resolution",
    "summary": "One simple rule that can prove any true consequence by finding a contradiction.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "expert-systems",
@@ -6262,7 +6262,7 @@
    "title": "Fuzzy Logic",
    "summary": "Logic in which a statement can be partly true, such as fairly warm.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "hidden-markov-models",
@@ -6270,7 +6270,7 @@
    "title": "Hidden Markov Models",
    "summary": "Working out hidden states from noisy signals that depend on them over time.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "decision-theory",
@@ -6278,7 +6278,7 @@
    "title": "Decision Theory: Acting under Uncertainty",
    "summary": "Choosing the action with the best average outcome, measured by what you truly value.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "game-theory-agents",
@@ -6286,7 +6286,7 @@
    "title": "Multi-Agent Systems and Game Theory",
    "summary": "Predicting what happens when several decision makers affect each other.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "ai-safety-ethics",
@@ -6302,7 +6302,7 @@
    "title": "What Is Machine Learning?",
    "summary": "Letting a program find the rule from examples when nobody can write the rule down.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 12
   },
   {
    "slug": "linear-regression",
@@ -6310,7 +6310,7 @@
    "title": "Linear Regression",
    "summary": "Drawing the straight line that best fits the data, and knowing what \"best\" means.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "logistic-regression",
@@ -6318,7 +6318,7 @@
    "title": "Logistic Regression",
    "summary": "Turning a weighted sum into a probability, for yes-or-no questions.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "gradient-descent",
@@ -6326,7 +6326,7 @@
    "title": "Gradient Descent",
    "summary": "Reaching the bottom of a valley in the fog by always stepping downhill.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "overfitting",
@@ -6334,7 +6334,7 @@
    "title": "Overfitting and Regularization",
    "summary": "When a model memorizes its examples in place of learning from them, and how to prevent it.",
    "level": "intermediate",
-   "minutes": 10
+   "minutes": 11
   },
   {
    "slug": "model-evaluation",
@@ -6342,7 +6342,7 @@
    "title": "Evaluating Models: Precision, Recall, and ROC",
    "summary": "Why 99% accuracy can be useless, and which numbers to use then.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 18
   },
   {
    "slug": "decision-trees",
@@ -6350,7 +6350,7 @@
    "title": "Decision Trees and Random Forests",
    "summary": "A flow chart learned from data, and why a crowd of them does better than one.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "naive-bayes",
@@ -6358,7 +6358,7 @@
    "title": "Naive Bayes",
    "summary": "Classifying with Bayes' theorem and one bold simplification.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "support-vector-machines",
@@ -6366,7 +6366,7 @@
    "title": "k-Nearest Neighbors and Support Vector Machines",
    "summary": "Two geometric classifiers: ask the nearest examples, or draw the widest possible border.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "clustering",
@@ -6374,7 +6374,7 @@
    "title": "Clustering and k-Means",
    "summary": "Finding groups in data that nobody has labeled.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "dimensionality-reduction",
@@ -6382,7 +6382,7 @@
    "title": "Principal Component Analysis",
    "summary": "Describing data with fewer numbers while keeping most of what makes the items differ.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "neural-networks",
@@ -6390,7 +6390,7 @@
    "title": "Neural Networks",
    "summary": "Layers of simple units that together can represent almost any function.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "backpropagation",
@@ -6398,7 +6398,7 @@
    "title": "Backpropagation",
    "summary": "Working out how much each weight contributed to the error, in one pass backwards.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "convolutional-networks",
@@ -6406,7 +6406,7 @@
    "title": "Convolutional Networks and Computer Vision",
    "summary": "Small filters that slide over an image and find the same pattern wherever it appears.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 14
   },
   {
    "slug": "transformers",
@@ -6414,7 +6414,7 @@
    "title": "Transformers and Language Models",
    "summary": "Networks in which every word looks at every other word to decide what it means.",
    "level": "advanced",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "reinforcement-learning",
@@ -6446,7 +6446,7 @@
    "title": "Cross-Validation and Hyperparameter Tuning",
    "summary": "Letting every example take a turn as the exam, and tuning without fooling yourself.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "bias-variance",
@@ -6462,7 +6462,7 @@
    "title": "Ridge, Lasso, and Elastic Net",
    "summary": "Charging a price for large weights so that a linear model stays calm.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "multiclass-classification",
@@ -6470,7 +6470,7 @@
    "title": "Multi-Class Classification and Softmax",
    "summary": "Choosing one of many labels, with probabilities that add up to one.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "linear-discriminant-analysis",
@@ -6486,7 +6486,7 @@
    "title": "Kernels and the Kernel Trick",
    "summary": "Drawing curved boundaries with a straight-line method by changing how similarity is measured.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "boosting",
@@ -6494,7 +6494,7 @@
    "title": "Ensembles: Bagging, Boosting, and Stacking",
    "summary": "Combining many weak models so that each one repairs what the others missed.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "hierarchical-clustering",
@@ -6502,7 +6502,7 @@
    "title": "Hierarchical Clustering",
    "summary": "Merging the closest groups step by step, and keeping the whole family tree.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "gaussian-mixtures",
@@ -6510,7 +6510,7 @@
    "title": "Gaussian Mixtures and the EM Algorithm",
    "summary": "Soft clustering: every point belongs a little to every group.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "anomaly-detection",
@@ -6566,7 +6566,7 @@
    "title": "Association Rules and Apriori",
    "summary": "Finding items that appear together more often than chance would explain.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "semi-supervised-learning",
@@ -6582,7 +6582,7 @@
    "title": "Multi-Armed Bandits",
    "summary": "Learning which option is best while already using the options.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "q-learning",
@@ -7297,7 +7297,7 @@
   "linux": 14,
   "dbms": 108,
   "networks": 141,
-  "aptitude": 48,
+  "aptitude": 88,
   "learn-c": 18,
   "learn-cpp": 18,
   "learn-rust": 18,
@@ -7314,8 +7314,8 @@
   "distributed": 38,
   "system-design": 36,
   "parallel": 26,
-  "ai": 38,
-  "ml": 76,
+  "ai": 62,
+  "ml": 100,
   "deep-learning": 28,
   "nlp": 18,
   "llm": 30,

@@ -50,6 +50,29 @@
      "a": "It reacts only to the current observation. Without memory it cannot track what it no longer sees.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A delivery robot can take corridor A or corridor B. A takes 10 minutes, but with probability 0.3 it is blocked, and then the robot loses 20 more minutes. B always takes 14 minutes. The performance measure is the expected time."
+    },
+    {
+     "type": "p",
+     "text": "For A the expected time is 10 + 0.3 × 20 = 16 minutes. B is better, so a rational robot takes B."
+    },
+    {
+     "type": "p",
+     "text": "Now the robot gets a camera that shows the entrance of A. When the entrance looks free, the chance of a block falls to 0.05. The expected time for A is then 10 + 0.05 × 20 = 11 minutes, and the rational choice changes to A."
+    },
+    {
+     "type": "p",
+     "text": "Only the percept is different. Rational action depends on what the agent has perceived."
+    }
    ]
   },
   {
@@ -105,6 +128,29 @@
      "q": "When is depth-first search a poor choice?",
      "a": "When paths can be very deep or endless, or when you need the shortest solution.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The start S has an edge to the goal G with cost 10 and an edge to A with cost 2. A leads to B with cost 3, and B leads to G with cost 2."
+    },
+    {
+     "type": "p",
+     "text": "Breadth-first search counts edges, so it returns S, G with cost 10."
+    },
+    {
+     "type": "p",
+     "text": "Uniform-cost search always takes out the cheapest state. After S the frontier holds A with 2 and G with 10. It takes out A and adds B with 2 + 3 = 5. It takes out B and finds G with 5 + 2 = 7, which replaces the 10. Then G is the cheapest and comes out with cost 7."
+    },
+    {
+     "type": "p",
+     "text": "G was in the frontier with cost 10 after the first step. Stopping then would have returned the wrong path."
     }
    ]
   },
@@ -293,6 +339,29 @@
      "a": "Each value of a variable has at least one compatible value in each neighbor. It does not guarantee that the whole problem has a solution.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Color the regions A, B, C, and D with red, green, or blue. Neighbors must differ, and the neighbor pairs are AB, AC, BC, BD, and CD."
+    },
+    {
+     "type": "p",
+     "text": "Set A = red. Forward checking removes red from B and C, which both keep green and blue. D still has three colors. B and C have the fewest options, so set B = green. C loses green and keeps only blue. D loses green and keeps red and blue."
+    },
+    {
+     "type": "p",
+     "text": "C now has one value left, so it comes next: C = blue. D loses blue and keeps only red. Set D = red. A and D may be equal, because they are not neighbors."
+    },
+    {
+     "type": "p",
+     "text": "Four choices solved the problem without going back. There are 3⁴ = 81 combinations."
+    }
    ]
   },
   {
@@ -348,6 +417,25 @@
      "a": "In a closed world, anything not known is false, as in most databases. In an open world it is only unknown, as on the semantic web.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A repair system has these rules. R1: no light and no sound → no power. R2: no power and cable fine → supply broken. R3: supply broken → replace supply. R4: screen cracked → replace screen. The facts are: no light, no sound, cable fine."
+    },
+    {
+     "type": "p",
+     "text": "Ask with backward chaining: should we replace the supply? R3 would prove it, so the new goal is \"supply broken\". R2 would prove that, so it needs \"no power\" and \"cable fine\". The cable is a known fact. For \"no power\", R1 needs \"no light\" and \"no sound\", and both are facts."
+    },
+    {
+     "type": "p",
+     "text": "Every subgoal is proved, so the answer is yes. The system used three rules and never looked at R4. Working backward from a question ignores rules that cannot help to answer it."
+    }
    ]
   },
   {
@@ -401,6 +489,29 @@
      "q": "What is explaining away?",
      "a": "When one cause of an observed effect is confirmed, the other causes become less likely.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Rain (0.2) and a sprinkler (0.3) are independent causes of wet grass. P(wet) is 0.99 with both, 0.9 with rain only, 0.8 with the sprinkler only, and 0 with neither."
+    },
+    {
+     "type": "p",
+     "text": "Multiply along the graph to get each case with wet grass. Both: 0.2 × 0.3 × 0.99 = 0.0594. Rain only: 0.2 × 0.7 × 0.9 = 0.126. Sprinkler only: 0.8 × 0.3 × 0.8 = 0.192. The sum is 0.3774."
+    },
+    {
+     "type": "p",
+     "text": "So P(rain | wet) = (0.0594 + 0.126) ÷ 0.3774 ≈ 0.49. Now you also see that the sprinkler was on. Only the first and third case remain: 0.0594 ÷ (0.0594 + 0.192) ≈ 0.24."
+    },
+    {
+     "type": "p",
+     "text": "The sprinkler explains the wet grass, so rain becomes less likely. This is explaining away, in numbers."
     }
    ]
   },
@@ -1742,6 +1853,313 @@
     85.01
    ],
    "solution": "200 - 30 = 170 people are flagged wrongly, and 170 / 200 = 85 percent."
+  },
+  {
+   "topic": "uninformed-search",
+   "type": "number",
+   "q": "You have an empty 7-liter jug, an empty 4-liter jug, and a tap. One move is to fill a jug completely from the tap, to empty a jug completely, or to pour from one jug into the other until the first is empty or the second is full. What is the smallest number of moves after which the 7-liter jug holds exactly 2 liters? Give an integer.",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "Write a state as (7-liter jug, 4-liter jug). Fill the large jug first: (7, 0). Pour: (3, 4). Empty the small jug: (3, 0). Pour: (0, 3). Fill the large jug: (7, 3). Pour 1 liter: (6, 4). Empty the small jug: (6, 0). Pour 4 liters: (2, 4). That is 8 moves. Filling the small jug first gives (0, 4), (4, 0), (4, 4), (7, 1), (0, 1), (1, 0), (1, 4), (5, 0), (5, 4), (7, 2), and the 2 liters must still change jugs. Breadth-first search visits all states level by level. It finds no state with 2 liters in the large jug before level 8, so 8 is the minimum."
+  },
+  {
+   "topic": "a-star-search",
+   "type": "number",
+   "q": "A graph has these directed edges with costs: S→A 1, S→B 4, S→D 2, A→B 2, A→C 6, A→E 2, B→C 3, B→G 8, C→G 3, D→G 10, E→G 8. The heuristic values are S 7, A 6, B 5, C 3, D 8, E 7, and G 0. A* and uniform-cost search both stop when they take G out of the frontier. How many more states does uniform-cost search expand than A* before it stops? Do not count G. Give an integer.",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "A* takes out the state with the smallest f = g + h. S has f = 7. Then A has f = 1 + 6 = 7, B has 9, and D has 2 + 8 = 10. Expand A: B improves to g = 3, f = 8, C has f = 7 + 3 = 10, and E has f = 3 + 7 = 10. Expand B: C improves to g = 6, f = 9, and G has f = 11. Expand C: G improves to f = 9. G comes out next. A* expanded S, A, B, and C, which is 4 states. Uniform-cost search orders by g alone: S 0, A 1, D 2, B 3, E 3, C 6, and then G 9. It expanded 6 states. The difference is 2. Both find the cheapest path S, A, B, C, G with cost 9."
+  },
+  {
+   "topic": "game-playing",
+   "type": "number",
+   "q": "The maximizer moves at the root and has two moves, L and R. After each one the minimizer has two moves, and then the maximizer picks one of three leaves. From left to right, the leaves after L are (5, 8, 3) and (9, 2, 6), and after R they are (10, 2, 3) and (6, 11, 12). Alpha–beta search goes from left to right and stops at a node as soon as alpha ≥ beta. How many of the 12 leaves does it evaluate? Give an integer.",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "First the node (5, 8, 3): all 3 leaves are read, and the value is 8. The minimizer above it can now get 8, so beta = 8. In (9, 2, 6) the leaf 9 already reaches beta, so 2 and 6 are skipped. L is worth 8, and alpha at the root is 8. Now R starts with alpha = 8. In (10, 2, 3) no bound is reached, because beta is still infinite, so 3 leaves are read and the value is 10. The minimizer sets beta = 10. In (6, 11, 12) the leaf 6 gives no cutoff, the leaf 11 reaches beta, and 12 is skipped. The count is 3 + 1 + 3 + 2 = 9. The root value is 10."
+  },
+  {
+   "topic": "constraint-satisfaction",
+   "type": "number",
+   "q": "Variables A, B, C, and D each take a value from {1, 2, 3, 4}. The constraints are A ≠ B, B ≠ C, C ≠ D, D ≠ A, and A < C. How many complete assignments satisfy all constraints? Give an integer.",
+   "answer": [
+    24,
+    24
+   ],
+   "solution": "A < C allows 6 pairs of values for A and C, because there are 4 × 3 ÷ 2 = 6 ways to choose two different values and put them in order. B must differ from both A and C, which are different from each other, so B has 2 choices. D has the same 2 choices. B and D have no constraint between them, so they may be equal. The total is 6 × 2 × 2 = 24."
+  },
+  {
+   "topic": "bayesian-networks",
+   "type": "number",
+   "q": "A computer overheats (O) because of a broken fan (F) or because of dust (D). The causes are independent, with P(F) = 0.1 and P(D) = 0.2. The probability of O is 0.95 with both causes, 0.8 with F only, 0.4 with D only, and 0.05 with neither. You see that the computer overheats, and later you also find dust. By how much does the dust lower the probability of a broken fan? Give the difference of the two probabilities to two decimal places.",
+   "answer": [
+    0.22,
+    0.23
+   ],
+   "solution": "Given only O, sum over dust. With F: 0.1 × (0.2 × 0.95 + 0.8 × 0.8) = 0.1 × 0.83 = 0.083. Without F: 0.9 × (0.2 × 0.4 + 0.8 × 0.05) = 0.9 × 0.12 = 0.108. So P(F | O) = 0.083 ÷ 0.191 ≈ 0.435. Given O and D: with F, 0.1 × 0.95 = 0.095, and without F, 0.9 × 0.4 = 0.36. So P(F | O, D) = 0.095 ÷ 0.455 ≈ 0.209. The drop is about 0.23. This is explaining away: the dust already accounts for the heat."
+  },
+  {
+   "topic": "probabilistic-inference",
+   "type": "number",
+   "q": "In a network Rain → Wet, P(wet | rain) = 0.9 and P(wet | no rain) = 0.2. You estimate P(rain | wet) by likelihood weighting: Rain is sampled from its prior, and each sample is weighted by the probability of the evidence. Eight samples give rain 3 times and no rain 5 times. What is the estimate? Give two decimal places.",
+   "answer": [
+    0.725,
+    0.735
+   ],
+   "solution": "The evidence Wet is fixed, not sampled. A sample with rain gets the weight 0.9, and one without rain gets 0.2. The total weight with rain is 3 × 0.9 = 2.7. Without rain it is 5 × 0.2 = 1.0. The estimate is 2.7 ÷ 3.7 ≈ 0.73. The plain share 3 ÷ 8 = 0.375 ignores the evidence and estimates the prior."
+  },
+  {
+   "topic": "markov-decision-processes",
+   "type": "number",
+   "q": "A Markov decision process has two states and the discount factor 0.9. In state A, the action \"stay\" gives the reward 2 and stays in A, and the action \"go\" gives the reward 0 and leads to B. In state B, the only action gives the reward 5 and leads to A or B with probability 0.5 each. What is the optimal value of state A? Round to one decimal place.",
+   "answer": [
+    30.95,
+    31.05
+   ],
+   "solution": "Staying for ever is worth 2 ÷ (1 − 0.9) = 20. Now try \"go\" in A. Then V(A) = 0.9V(B), and V(B) = 5 + 0.9(0.5V(A) + 0.5V(B)) = 5 + 0.405V(B) + 0.45V(B). So 0.145V(B) = 5, V(B) ≈ 34.48, and V(A) ≈ 31.03. Check that this is optimal: staying once and then going gives 2 + 0.9 × 31.03 ≈ 29.9, which is less than 31.03. So \"go\" is best, and the value is about 31.0. The reward 0 looks worse than 2, but it leads to a better state."
+  },
+  {
+   "topic": "hidden-markov-models",
+   "type": "number",
+   "q": "A machine is good or worn, and you cannot see which. At the first observation it is good with probability 0.8. Between observations a good machine becomes worn with probability 0.3, and a worn one stays worn. A good machine makes a noise with probability 0.1 at each observation, and a worn one with probability 0.6. You hear a noise at both of the first two observations. What is the probability that the machine is worn at the second observation? Give two decimal places.",
+   "answer": [
+    0.935,
+    0.945
+   ],
+   "solution": "Use the forward algorithm. After the first noise: good 0.8 × 0.1 = 0.08, and worn 0.2 × 0.6 = 0.12. Move one step: good 0.08 × 0.7 = 0.056, and worn 0.08 × 0.3 + 0.12 = 0.144. Weight by the second noise: good 0.056 × 0.1 = 0.0056, and worn 0.144 × 0.6 = 0.0864. The probability of worn is 0.0864 ÷ 0.092 ≈ 0.94. The start value was 0.2, so two noises are strong evidence."
+  },
+  {
+   "topic": "decision-theory",
+   "type": "number",
+   "q": "A product succeeds with probability 0.6. Launching it gains 100 if it succeeds and loses 80 if it fails. Not launching gives 0. Before you decide, you can buy a market test. It says \"good\" with probability 0.9 for a product that will succeed, and with probability 0.2 for one that will fail. What is the most you should pay for the test if you maximize expected value? Give one decimal place.",
+   "answer": [
+    19.6,
+    19.6
+   ],
+   "solution": "Without the test, launching is worth 0.6 × 100 − 0.4 × 80 = 28, which beats 0. With the test, look at each result. \"Good\" and success has probability 0.54, and \"good\" and failure has 0.08. Launching then adds 0.54 × 100 − 0.08 × 80 = 47.6. \"Bad\" and success has probability 0.06, and \"bad\" and failure has 0.32. Launching would add 6 − 25.6 < 0, so you do not launch and get 0. The value with the test is 47.6. The test is worth 47.6 − 28 = 19.6. The trap is to compare with 0 instead of with the best choice without the test."
+  },
+  {
+   "topic": "game-theory-agents",
+   "type": "number",
+   "q": "In a zero-sum game the row player chooses the top or the bottom row, and the column player chooses the left or the right column at the same time. The table shows what the column player pays to the row player.\n\n | Left | Right\nTop | 5 | −1\nBottom | −2 | 2\n\nBoth play optimally and may choose at random. What is the value of the game for the row player? Give one decimal place.",
+   "answer": [
+    0.8,
+    0.8
+   ],
+   "solution": "There is no fixed best pair. The smallest entries of the rows are −1 and −2, and the largest entries of the columns are 5 and 2, so the two sides do not meet. Let the row player choose top with probability p. Against left this is worth 5p − 2(1 − p) = 7p − 2. Against right it is worth −p + 2(1 − p) = 2 − 3p. The best p makes both equal: 7p − 2 = 2 − 3p, so p = 0.4. The value is 7 × 0.4 − 2 = 0.8."
+  },
+  {
+   "topic": "fuzzy-logic",
+   "type": "number",
+   "q": "A fuzzy fan controller uses these sets. The degree of \"warm\" rises in a straight line from 0 at 20 °C to 1 at 25 °C and falls to 0 at 30 °C. \"Hot\" rises from 0 at 25 °C to 1 at 30 °C. \"Humid\" rises from 0 at 40% to 1 at 80%, and \"dry\" is 1 minus humid. The rules are: warm AND dry gives speed 30, warm AND humid gives speed 60, and hot gives speed 100. AND is the minimum, and the output is the average of the speeds weighted by the rule strengths. What is the speed at 26 °C and 70% humidity? Give one decimal place.",
+   "answer": [
+    60.35,
+    60.45
+   ],
+   "solution": "At 26 °C, warm is (30 − 26) ÷ 5 = 0.8 and hot is (26 − 25) ÷ 5 = 0.2. At 70%, humid is (70 − 40) ÷ 40 = 0.75 and dry is 0.25. The rule strengths are min(0.8, 0.25) = 0.25, min(0.8, 0.75) = 0.75, and 0.2. The weighted sum is 0.25 × 30 + 0.75 × 60 + 0.2 × 100 = 7.5 + 45 + 20 = 72.5. The strengths add up to 1.2. The speed is 72.5 ÷ 1.2 ≈ 60.4. Forgetting to divide by 1.2 gives 72.5."
+  },
+  {
+   "topic": "local-search",
+   "type": "number",
+   "q": "Five queens stand on a 5 × 5 board, one in each column. In columns 1 to 5 their rows are 3, 1, 2, 5, 4. Two queens attack each other if they share a row or a diagonal, even with another queen in between. Hill climbing moves one queen within its column so that the number of attacking pairs becomes as small as possible. How many attacking pairs remain after this one move? Give an integer.",
+   "answer": [
+    2,
+    2
+   ],
+   "solution": "Find the attacking pairs first. Two queens share a diagonal when the difference of their rows equals the difference of their columns. This holds for columns 2 and 3, 2 and 5, 3 and 5, and 4 and 5, so there are 4 pairs. The queen in column 5 is in three of them. Without it, only the pair 2 and 3 remains. Every other row in column 5 is attacked exactly once: row 1 by column 2, row 2 by column 3, row 3 by column 1, and row 5 by column 4. So moving it leaves 1 + 1 = 2 pairs. Any other queen is in at most two pairs, so moving it leaves at least 2. The best result is 2, and the climb has not reached 0 yet."
+  },
+  {
+   "topic": "heuristic-design",
+   "type": "many",
+   "q": "A graph has these directed edges with costs: S→A 2, A→G 5, S→B 4, B→G 2, A→B 1. G is the goal, and every heuristic below gives G the value 0.\n\nHeuristic | S | A | B\nh1 | 4 | 3 | 2\nh2 | 5 | 1 | 2\nh3 | 5 | 4 | 2\n\nAdmissible means that h never exceeds the true cheapest cost to G. Consistent means that h(u) ≤ cost(u→v) + h(v) for every edge. Which statements are true? Select all that apply.",
+   "options": [
+    "h3 is admissible",
+    "h1 is admissible and consistent",
+    "The larger of h1 and h2 at each state is not admissible",
+    "h2 is admissible but not consistent"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The true costs to G are 2 from B, 1 + 2 = 3 from A, and 2 + 3 = 5 from S. h1 never exceeds them. Its edges also hold: 4 ≤ 2 + 3, 4 ≤ 4 + 2, 3 ≤ 1 + 2, 3 ≤ 5, and 2 ≤ 2. So it is admissible and consistent. h2 stays below the true costs too, but for S→A we get 5 > 2 + 1, so it is not consistent. h3 gives A the value 4, which is more than 3, so it is not admissible. The larger of two admissible values is still at most the true cost, so the maximum of h1 and h2 is admissible."
+  },
+  {
+   "topic": "resolution-proofs",
+   "type": "many",
+   "q": "A knowledge base contains these sentences: P → Q, Q → R, ¬R ∨ S, P ∨ T, and ¬S. Which sentences follow from it? Select all that apply.",
+   "options": [
+    "T",
+    "¬R",
+    "T → P",
+    "¬P"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "From ¬R ∨ S and ¬S, resolution gives ¬R. With Q → R, which is the clause ¬Q ∨ R, we get ¬Q. With P → Q, which is ¬P ∨ Q, we get ¬P. Together with P ∨ T this gives T. So ¬R, ¬P, and T follow. T is true and P is false, so T → P is false."
+  },
+  {
+   "topic": "bayesian-networks",
+   "type": "many",
+   "q": "A Bayesian network has the arrows A → C, B → C, C → D, and B → E. Which independence statements hold for every choice of the probability tables? Select all that apply; it may be only one.",
+   "options": [
+    "A and E are independent when nothing is observed",
+    "A and E are independent given C",
+    "A and B are independent given D",
+    "B and D are independent given A"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "The only path from A to E is A → C ← B → E. At C two arrows meet, so C is a collider. A collider blocks the path until it, or something below it, is observed. With nothing observed the path is blocked, so the first statement holds. Observing C opens the path, so A tells something about B and through B about E. Observing D, which lies below C, also opens the collider, so A and B become dependent. The path B → C → D is a chain. Observing A does not block it, so B and D stay dependent."
+  },
+  {
+   "topic": "automated-planning",
+   "type": "many",
+   "q": "A robot starts at home. A door is locked. The actions are:\n\nGetKey: needs AtHome; adds HasKey\nGo: needs AtHome; adds AtDoor; deletes AtHome\nUnlock: needs AtDoor, HasKey, and Locked; adds Open; deletes Locked\n\nThe goal is AtDoor and Open. Which statements are true? Select all that apply.",
+   "options": [
+    "The plan Go, GetKey, Unlock reaches the goal",
+    "From the state right after a first action Go, the goal is out of reach",
+    "If all deletes are ignored, the shortest plan still has three actions",
+    "The shortest plan has three actions"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "The plan GetKey, Go, Unlock works, and each of the three actions is necessary, so three is the minimum. If Go comes first, AtHome is deleted. GetKey needs AtHome, and no action adds it again, so the robot can never get the key. That is why the goal is out of reach, and why the plan Go, GetKey, Unlock fails. Ignoring deletes removes this dead end, but Unlock still needs both AtDoor and HasKey, so three actions remain necessary."
+  },
+  {
+   "topic": "game-playing",
+   "type": "many",
+   "q": "All leaf values of a game tree are positive and different, and every move leads to a different value. Which changes to all leaves are certain to keep the best move at the root the same? Expectiminimax is minimax with chance nodes, which take expected values. Select all that apply.",
+   "options": [
+    "Minimax, and every leaf x becomes −x",
+    "Minimax, and every leaf x becomes x³",
+    "Expectiminimax, and every leaf x becomes 2x − 3",
+    "Expectiminimax, and every leaf x becomes x²"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Minimax only compares values. The function x³ is increasing, so it keeps every comparison. Negating the leaves reverses every comparison, so the best move can change. Chance nodes compute averages, and an increasing function can change which average is larger. For example, a sure 6 beats an even chance of 1 or 10, whose average is 5.5. After squaring, 36 loses to (1 + 100) ÷ 2 = 50.5. A change of the form ax + b with a > 0 moves every average in the same way, so 2x − 3 keeps the best move."
+  },
+  {
+   "topic": "constraint-satisfaction",
+   "type": "many",
+   "q": "Variables X, Y, and Z start with the domain {1, 2, 3, 4, 5, 6}. The constraints are X = 2Y, Z = X − 1, and Y ≠ Z. A solver makes the problem arc consistent: it removes every value that has no partner in some constraint, until nothing changes. Which statements are true afterward? Select all that apply.",
+   "options": [
+    "Every remaining value belongs to some solution",
+    "X has exactly three values left",
+    "The problem has exactly two solutions",
+    "The value 1 has been removed from Y"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "X = 2Y leaves X in {2, 4, 6} and Y in {1, 2, 3}. Z = X − 1 leaves Z in {1, 3, 5}. For Y ≠ Z, every value still has a partner on the other side, so nothing more is removed. X has three values, and Y still contains 1. Now test the full assignments. Y = 1 gives X = 2 and Z = 1, which breaks Y ≠ Z. Y = 2 gives X = 4 and Z = 3, and Y = 3 gives X = 6 and Z = 5. Both work, so there are two solutions. The values X = 2, Y = 1, and Z = 1 survived although no solution uses them. Arc consistency looks at one constraint at a time."
+  },
+  {
+   "topic": "game-playing",
+   "type": "one",
+   "q": "Two players take turns removing 1, 3, or 4 stones from a pile. The player who takes the last stone wins. The pile has 12 stones, and it is your turn. Which first move wins against every reply?",
+   "options": [
+    "Take 1",
+    "Take 3",
+    "Take 4",
+    "No first move wins"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A pile is losing for the player to move if every move leads to a winning pile for the other player. Work upward: 0 is losing. From 1, 3, and 4 you can reach 0, so they are winning. From 2 you can only go to 1, so 2 is losing. From 5 and 6 you can reach 2, so they are winning. From 7 you can reach 6, 4, and 3, all winning, so 7 is losing. From 8, 10, and 11 you can reach 7, so they are winning. From 9 you can reach 8, 6, and 5, all winning, so 9 is losing. From 12 you want to leave a losing pile: 12 − 3 = 9 works. Leaving 11 or 8 gives the other player a winning pile."
+  },
+  {
+   "topic": "uninformed-search",
+   "type": "one",
+   "q": "A graph has these directed edges with costs: S→A 1, S→B 5, A→C 1, B→G 1, C→G 2. The heuristic values are A 3, B 4, C 2, and G 0. Neighbors are tried in alphabetical order. Each algorithm searches from S to G. Which one returns the path S, B, G?",
+   "options": [
+    "Uniform-cost search",
+    "Depth-first search",
+    "Breadth-first search",
+    "Greedy best-first search"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Breadth-first search finds a path with the fewest edges. S, B, G has two edges, and S, A, C, G has three, so it returns S, B, G, although its cost of 6 is higher. Uniform-cost search returns the cheapest path S, A, C, G with cost 1 + 1 + 2 = 4. Depth-first search follows A first, then C, and reaches G. Greedy best-first search picks the smallest heuristic value: A with 3 before B with 4, then C with 2, then G with 0."
+  },
+  {
+   "topic": "local-search",
+   "type": "one",
+   "q": "A genetic algorithm crosses the parents 110100 and 011010. One-point crossover cuts both strings at the same place, between two positions, and joins the front of one parent to the back of the other. There is no mutation. Which child cannot be produced?",
+   "options": [
+    "111010",
+    "110110",
+    "011100",
+    "010110"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "The front may come from either parent. 111010 is 1 from the first parent and 11010 from the second. 110110 is 1101 from the first and 10 from the second. 011100 is 011 from the second and 100 from the first. For 010110, look at the last two bits: 10 is the end of the second parent, so the front would come from the first parent. But the first parent starts with 1, and the child starts with 0. So the child would need two cuts, and one cut cannot produce it."
+  },
+  {
+   "topic": "resolution-proofs",
+   "type": "one",
+   "q": "In first-order logic, x, y, and z are variables, A is a constant, and f and g are functions. What is the most general unifier of Knows(x, f(x)) and Knows(g(y), z), meaning the substitution that makes them equal and fixes no more than necessary?",
+   "options": [
+    "{x / y, z / f(y)}",
+    "{x / g(y), z / f(g(y))}",
+    "{x / g(A), y / A, z / f(g(A))}",
+    "They cannot be unified, because x occurs in f(x)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Compare the arguments from left to right. The first pair is x and g(y), so x becomes g(y). The second pair is then f(g(y)) and z, so z becomes f(g(y)). Both sentences turn into Knows(g(y), f(g(y))). The first option makes the first arguments y and g(y), which differ. The third option does unify the sentences, but it fixes y to A without need, so it is not the most general. The occurs check fails only when a variable must equal a term that contains it. Here x must equal g(y), which does not contain x."
+  },
+  {
+   "topic": "game-theory-agents",
+   "type": "one",
+   "q": "Two players choose at the same time. In each cell the first number is the payoff of the row player and the second is the payoff of the column player.\n\n | L | C | R\nT | 3, 3 | 2, 1 | 0, 2\nM | 2, 1 | 1, 4 | 5, 0\nB | 1, 5 | 1, 0 | −1, 6\n\nEach player removes strictly dominated strategies, one at a time, for as long as possible. Which cell is left?",
+   "options": [
+    "T and L",
+    "M and R",
+    "M and C",
+    "B and R"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "T is better than B for the row player in every column: 3 > 1, 2 > 1, and 0 > −1. So B goes. Without B, L is better than R for the column player: 3 > 2 in row T, and 1 > 0 in row M. So R goes. Without R, T is better than M: 3 > 2 and 2 > 1. So M goes. In row T, L is better than C: 3 > 1. The cell T and L is left. M and R gives the row player the largest payoff, 5, but the column player would never choose R once B is gone."
+  },
+  {
+   "topic": "a-star-search",
+   "type": "one",
+   "q": "Weighted A* takes out the state with the smallest g + 1.5h, where h is admissible and consistent. The cheapest path to the goal costs 30. Which cost of the returned path is impossible?",
+   "options": [
+    "30",
+    "38",
+    "45",
+    "47"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Let w = 1.5. Until the goal is taken out, some state n of a cheapest path is in the frontier with its correct cost g(n). For it, g(n) + 1.5h(n) ≤ 1.5 × (g(n) + h(n)) ≤ 1.5 × 30 = 45. The goal has h = 0, so it is taken out only if its cost is not larger than this. The returned cost is therefore at most 45, and 47 is impossible. The bound is a worst case. The search may still return a path of cost 30, or one between 30 and 45."
   }
  ],
  "links": {
@@ -1905,5 +2323,91 @@
     "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Cost of uninformed search",
+   "text": "With branching factor b, goal depth d, and maximum depth m: breadth-first needs O(bᵈ) time and memory, depth-first O(bᵐ) time and O(bm) memory, and iterative deepening O(bᵈ) time and O(bd) memory. Trap: calling depth-first optimal because it saves memory."
+  },
+  {
+   "title": "Nodes in a full tree",
+   "text": "A tree with branching factor b > 1 and depths 0 to d has (bᵈ⁺¹ − 1) ÷ (b − 1) nodes. Iterative deepening visits a node at depth i in d − i + 1 rounds, so sum (d − i + 1)bⁱ. Trap: starting the depth at 1."
+  },
+  {
+   "title": "A* evaluation",
+   "text": "A* takes out the state with the smallest f(n) = g(n) + h(n), where g is the cost so far and h the estimate to the goal. Stop when the goal is taken out, not when it is first added. Trap: greedy search uses h alone."
+  },
+  {
+   "title": "Admissible and consistent",
+   "text": "Admissible: h(n) ≤ true cheapest cost from n to a goal. Consistent: h(n) ≤ cost(n → n′) + h(n′), with h = 0 at goals. Consistent implies admissible, but not the reverse. Trap: graph search that never reopens states needs consistency."
+  },
+  {
+   "title": "Combining heuristics",
+   "text": "If h₁ and h₂ are admissible, then max(h₁, h₂) is admissible and at least as good as each. The sum is safe only if the two count separate costs, as with disjoint patterns. Trap: adding heuristics that count the same move twice."
+  },
+  {
+   "title": "Weighted A*",
+   "text": "With f = g + w × h, w ≥ 1, and an admissible h, the returned cost is at most w times the best cost. It often expands fewer states. Trap: reading the bound as the usual result. The path may still be the best one."
+  },
+  {
+   "title": "Alpha–beta savings",
+   "text": "Minimax reads bᵈ leaves for branching factor b and depth d. With perfect move order, alpha–beta reads b^⌈d/2⌉ + b^⌊d/2⌋ − 1. Stop at a node when alpha ≥ beta. Trap: pruning never changes the root value, but skipped nodes have no exact value."
+  },
+  {
+   "title": "Chance nodes",
+   "text": "A chance node is worth Σ probability × child value. The best move stays the same only under changes of the form ax + b with a > 0. For plain minimax any increasing change is safe. Trap: using leaf scores that only give an order."
+  },
+  {
+   "title": "Arc consistency",
+   "text": "The arc X → Y is consistent if every value of X has a partner in Y. AC-3 enforces it in O(cd³) time for c binary constraints and d values. An empty domain proves that no solution exists. Trap: no empty domain does not prove that one exists."
+  },
+  {
+   "title": "Trees of constraints",
+   "text": "A problem with n variables, d values, and a constraint graph without cycles is solved in O(nd²) time, against dⁿ assignments in general. Trap: one cycle breaks this. Fix enough variables to cut all cycles first."
+  },
+  {
+   "title": "Resolution",
+   "text": "From A ∨ B and ¬B ∨ C derive A ∨ C. To prove S, add ¬S and derive the empty clause. An implication P → Q is the clause ¬P ∨ Q. Trap: removing two different pairs of opposite literals in one step, which is not allowed."
+  },
+  {
+   "title": "Unification",
+   "text": "Two terms unify if one substitution makes them equal. A variable cannot be replaced by a term that contains it. This is the occurs check. The most general unifier fixes the least. Trap: forgetting to rename variables that two clauses share by accident."
+  },
+  {
+   "title": "Factoring a Bayesian network",
+   "text": "P(x₁, ..., xₙ) = ΠP(xᵢ | parents of xᵢ). A yes-no node with k yes-no parents needs 2ᵏ stored numbers, against 2ⁿ − 1 for the full table. Trap: storing both P and 1 − P and counting them twice."
+  },
+  {
+   "title": "Blocked paths",
+   "text": "A chain A → B → C or a fork A ← B → C is blocked when B is observed. A collider A → B ← C is blocked unless B or something below it is observed. Variables are independent if all paths are blocked. Trap: observing a collider opens the path."
+  },
+  {
+   "title": "Bayes' rule",
+   "text": "P(H | E) = P(E | H)P(H) ÷ ΣP(E | h)P(h), where the sum runs over all hypotheses h. Trap: confusing P(H | E) with P(E | H). For a rare H, even a good test gives many false alarms."
+  },
+  {
+   "title": "Bellman equation",
+   "text": "V(s) = maxₐ [R(s, a) + γΣP(s′ | s, a)V(s′)], with discount factor γ < 1. An endless constant reward r is worth r ÷ (1 − γ). Trap: taking the action with the largest immediate reward."
+  },
+  {
+   "title": "HMM forward and Viterbi",
+   "text": "Forward: αₜ(j) = P(oₜ | j)Σᵢαₜ₋₁(i)P(j | i). Viterbi uses max instead of the sum. With N states and T steps both take O(N²T) time. Trap: the most likely path need not consist of the most likely single states."
+  },
+  {
+   "title": "Value of information",
+   "text": "Value of information = expected value with the best choice after each result − expected value of the best choice now. It is never negative for one decision maker. Trap: it is 0 when no result would change the decision."
+  },
+  {
+   "title": "Simulated annealing",
+   "text": "A move that makes the score worse by Δ > 0 is accepted with probability e^(−Δ ÷ T), where T is the temperature. A better move is always accepted. Trap: a high T accepts almost everything, and a T near 0 is plain hill climbing."
+  },
+  {
+   "title": "Mixed strategies in a 2 × 2 game",
+   "text": "For row payoffs a, b over c, d without a saddle point, play the top row with probability (d − c) ÷ (a − b − c + d). The value is (ad − bc) ÷ (a − b − c + d). Trap: check for a saddle point first, because then the formula fails."
+  },
+  {
+   "title": "Fuzzy operators",
+   "text": "AND is min(a, b), OR is max(a, b), and NOT is 1 − a, for degrees between 0 and 1. A weighted-average output is Σ strength × output ÷ Σ strength. Trap: degrees are not probabilities, and a AND NOT a can be above 0."
+  }
+ ]
 }

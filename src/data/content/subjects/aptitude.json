@@ -1925,6 +1925,518 @@
     36.001
    ],
    "solution": "The long side is sqrt(81 + 144) = 15, so the perimeter is 9 + 12 + 15 = 36."
+  },
+  {
+   "topic": "percentages-ratios",
+   "type": "number",
+   "q": "A college had 7,500 students last year. This year the number of men fell by 10% and the number of women rose by 20%, and the total rose by 4%. How many women are there this year? Give an integer.",
+   "answer": [
+    4200,
+    4200
+   ],
+   "solution": "Let W be last year's women, so there were 7,500 − W men. The total rose by 4% of 7,500 = 300. The change is also 0.20W − 0.10(7,500 − W) = 0.30W − 750. Setting 0.30W − 750 = 300 gives W = 3,500. This year there are 3,500 × 1.20 = 4,200 women. Check: 4,000 men become 3,600, and 3,600 + 4,200 = 7,800 = 7,500 × 1.04. The trap is to stop at 3,500, which is last year's number."
+  },
+  {
+   "topic": "averages-mixtures",
+   "type": "number",
+   "q": "A tank holds 80 liters of pure acid. A worker removes 20 liters and refills the tank with water, mixes it, and then does the same once more. How many liters of pure acid must now be added, without removing anything, to make a mixture that is 75% acid? Give an integer.",
+   "answer": [
+    60,
+    60
+   ],
+   "solution": "Each replacement keeps 60 ÷ 80 = 3/4 of the acid. After two rounds the acid is 80 × (3/4)² = 45 liters, and the water is 80 − 45 = 35 liters. Adding acid does not change the water. In the final mixture the water is 25%, so the total must be 35 ÷ 0.25 = 140 liters. The acid to add is 140 − 80 = 60 liters. Check: (45 + 60) ÷ 140 = 0.75."
+  },
+  {
+   "topic": "time-and-work",
+   "type": "number",
+   "q": "Pipe P alone fills an empty tank in 10 hours, and pipe Q alone fills it in 15 hours. Drain R alone empties a full tank in 12 hours. The tank starts empty. Exactly one of them is open at any time: P for one hour, then Q for one hour, then R for one hour, and so on in this order. After how many hours is the tank full for the first time? Give an integer.",
+   "answer": [
+    32,
+    32
+   ],
+   "solution": "Take a tank of 60 units, a common multiple of 10, 15, and 12. Then P adds 6 per hour, Q adds 4, and R removes 5. Each cycle of three hours adds 5 units. The level peaks after Q, not at the end of a cycle. After k full cycles the level is 5k, and P and Q can then raise it by 10. We need 5k + 10 ≥ 60, so k = 10. That is 30 hours at 50 units, then P gives 56 and Q gives exactly 60. The total is 30 + 2 = 32 hours. Taking 60 ÷ 5 = 12 cycles gives 36 hours, which ignores the earlier peak."
+  },
+  {
+   "topic": "speed-distance",
+   "type": "number",
+   "q": "Ana walks up an escalator that is moving up. At 2 steps per second she reaches the top after taking 40 steps herself. At 3 steps per second she reaches the top after taking 48 steps herself. How many steps would she have to climb if the escalator stood still? Give an integer.",
+   "answer": [
+    80,
+    80
+   ],
+   "solution": "Let the escalator move e steps per second. The number of visible steps is her own steps plus the steps the escalator carries her. The first trip takes 40 ÷ 2 = 20 seconds, so N = 40 + 20e. The second takes 48 ÷ 3 = 16 seconds, so N = 48 + 16e. Setting them equal gives 4e = 8, so e = 2 and N = 40 + 40 = 80. The second equation agrees: 48 + 32 = 80."
+  },
+  {
+   "topic": "speed-distance",
+   "type": "number",
+   "q": "Two trains start at the same moment from stations A and B and travel toward each other at constant speeds on parallel tracks. After they pass each other, the train from A needs 4 more hours to reach B, and the train from B needs 9 more hours to reach A. The train from A travels at 60 km/h. What is the distance between the stations in kilometers? Treat the trains as points. Give an integer.",
+   "answer": [
+    600,
+    600
+   ],
+   "solution": "Let them meet after t hours, with speeds u = 60 and v. The train from A covers in 4 hours what the other covered in t hours: 4u = vt. The train from B covers in 9 hours what the first covered in t hours: 9v = ut. Multiply the two: 36uv = uvt², so t = 6 hours. Then v = 4 × 60 ÷ 6 = 40 km/h. The distance is (60 + 40) × 6 = 600 km."
+  },
+  {
+   "topic": "number-properties",
+   "type": "number",
+   "q": "What is the largest integer k for which 12ᵏ divides 100! (the product of the integers from 1 to 100)? Give an integer.",
+   "answer": [
+    48,
+    48
+   ],
+   "solution": "Write 12 = 2² × 3. Count each prime in 100!. For 2: 50 + 25 + 12 + 6 + 3 + 1 = 97. For 3: 33 + 11 + 3 + 1 = 48. The twos allow k ≤ 97 ÷ 2, rounded down, which is 48. The threes allow k ≤ 48. Both limits are 48, so k = 48. A common error is to count only the multiples of 12, which gives 8."
+  },
+  {
+   "topic": "number-properties",
+   "type": "number",
+   "q": "How many integers from 1 to 600 are divisible by 4 or by 6, but not by 9? Give an integer.",
+   "answer": [
+    167,
+    167
+   ],
+   "solution": "First count the multiples of 4 or 6 by inclusion and exclusion. There are 150 multiples of 4, 100 multiples of 6, and 50 multiples of both, meaning of 12. That gives 150 + 100 − 50 = 200. Now remove those that are also multiples of 9. Multiples of 4 and 9 are the multiples of 36: 16. Multiples of 6 and 9 are the multiples of 18: 33. Multiples of all three are the multiples of 36: 16. So 16 + 33 − 16 = 33 are removed. The answer is 200 − 33 = 167. The trap is to use 54 for 6 and 9, although their least common multiple is 18."
+  },
+  {
+   "topic": "probability-puzzles",
+   "type": "number",
+   "q": "Ana and Ben take turns rolling a fair six-sided die, and Ana rolls first. Ana wins as soon as she rolls a 6. Ben wins as soon as he rolls a 5 or a 6. They continue until somebody wins. What is the probability that Ana wins? Give three decimal places.",
+   "answer": [
+    0.375,
+    0.375
+   ],
+   "solution": "Let p be the probability that Ana wins when it is her turn. She wins at once with probability 1/6. Otherwise, with probability 5/6, Ben rolls, and he fails with probability 4/6 = 2/3. Then the game is back at the start. So p = 1/6 + (5/6)(2/3)p = 1/6 + (5/9)p. This gives (4/9)p = 1/6, so p = 9/24 = 0.375."
+  },
+  {
+   "topic": "probability-puzzles",
+   "type": "number",
+   "q": "Ana and Ben each arrive at a cafe at a random moment between 5:00 and 6:00. The two times are independent and uniform. Ana waits up to 10 minutes for Ben, and Ben waits up to 20 minutes for Ana, even if this goes past 6:00. What is the probability that they meet? Round to two decimal places.",
+   "answer": [
+    0.425,
+    0.435
+   ],
+   "solution": "Draw a square of side 60 with Ana's time on one axis and Ben's on the other. They miss each other if Ben comes more than 10 minutes after Ana, or if Ana comes more than 20 minutes after Ben. The first region is a right triangle with legs 50 and area 1,250. The second is a right triangle with legs 40 and area 800. The square has area 3,600. The chance to miss is 2,050 ÷ 3,600 ≈ 0.569, so the chance to meet is about 0.431, or 0.43. Using 10 minutes for both, or 20 for both, ignores who comes first."
+  },
+  {
+   "topic": "data-interpretation",
+   "type": "number",
+   "q": "The table shows the monthly output of four plants.\n\nPlant | Output (units) | Defective\nA | 40,000 | 5%\nB | 60,000 | 4%\nC | 50,000 | 2%\nD | 50,000 | 6%\n\nPlant C doubles its output, its defect rate stays the same, and nothing else changes. What percentage of all units is then defective? Give two decimal places.",
+   "answer": [
+    3.755,
+    3.765
+   ],
+   "solution": "Find the defective units, not the average of the rates. A has 2,000, B has 2,400, and D has 3,000. Plant C now makes 100,000 units with 2,000 defects. The defects add up to 9,400. The total output is 40,000 + 60,000 + 100,000 + 50,000 = 250,000. The overall rate is 9,400 ÷ 250,000 = 3.76%. The plain average of the four rates, 4.25%, is wrong because the plants differ in size."
+  },
+  {
+   "topic": "data-interpretation",
+   "type": "number",
+   "q": "All 100 people who took a quiz scored between 0 and 99 points. The table is cumulative.\n\nScore at least | Number of people\n0 | 100\n20 | 90\n40 | 72\n60 | 35\n80 | 10\n\nEstimate the average score. Treat each person in the bands 0 to 20, 20 to 40, and so on as scoring the middle of the band: 10, 30, 50, 70, or 90. Give one decimal place.",
+   "answer": [
+    51.4,
+    51.4
+   ],
+   "solution": "Turn the cumulative counts into band counts by subtracting neighbors. The bands hold 100 − 90 = 10, 90 − 72 = 18, 72 − 35 = 37, 35 − 10 = 25, and 10 people. These add up to 100. The weighted sum is 10 × 10 + 18 × 30 + 37 × 50 + 25 × 70 + 10 × 90 = 100 + 540 + 1,850 + 1,750 + 900 = 5,140. The estimate is 5,140 ÷ 100 = 51.4. Using the cumulative numbers as weights counts high scorers several times."
+  },
+  {
+   "topic": "logical-deduction",
+   "type": "number",
+   "q": "Five teams play each other exactly once. A win gives 3 points, a draw gives 1 point to each team, and a loss gives 0. The final points are 10, 7, 4, 4, and 2. How many of the matches ended in a draw? Give an integer.",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "Five teams play 5 × 4 ÷ 2 = 10 matches. A match with a winner gives out 3 points, and a draw gives out 2. With d draws the total is 30 − d. The points add up to 10 + 7 + 4 + 4 + 2 = 27, so d = 3. Such a table is possible: 10 is 3 wins and 1 draw, 7 is 2 wins and 1 draw, each 4 is 1 win and 1 draw, and 2 is 2 draws. That makes 6 team-draws, which is 3 matches."
+  },
+  {
+   "topic": "spatial-reasoning",
+   "type": "number",
+   "q": "A solid block measures 4 × 5 × 6 units. One of its 5 × 6 faces is left bare, and the other five faces are painted. The block is then cut into 120 unit cubes. How many unit cubes have exactly one painted face? Give an integer.",
+   "answer": [
+    54,
+    54
+   ],
+   "solution": "Put the bare face on top. The block then has 4 layers, each 5 × 6. In the bottom layer, a cube with exactly one painted face lies in the inside of the bottom face: 3 × 4 = 12. In each of the other 3 layers, only the four sides can carry paint. The edge cells that are not corners have one painted face: 2 × 3 + 2 × 4 = 14 per layer. That is 3 × 14 = 42. The total is 12 + 42 = 54. The top layer counts like a middle layer because its upper face has no paint."
+  },
+  {
+   "topic": "interest-profit",
+   "type": "number",
+   "q": "A loan of 21,000 has compound interest of 10% per year, added at the end of each year. It is paid back completely in two equal payments, one at the end of the first year and one at the end of the second. How large is each payment? Give an integer.",
+   "answer": [
+    12100,
+    12100
+   ],
+   "solution": "Follow the debt with payment x. After one year it is 21,000 × 1.1 = 23,100, and then 23,100 − x remains. After the second year it is (23,100 − x) × 1.1 = 25,410 − 1.1x, and this must equal x. So 2.1x = 25,410 and x = 12,100. Check: 23,100 − 12,100 = 11,000, and 11,000 × 1.1 = 12,100. Dividing 21,000 × 1.21 = 25,410 by 2 is wrong, because the first payment saves a year of interest."
+  },
+  {
+   "topic": "interest-profit",
+   "type": "number",
+   "q": "A trader marks goods 40% above the cost price and then gives a 15% discount on the marked price. His scale also cheats: a customer who pays for 1,000 grams receives only 950 grams. What is his actual profit as a percentage of his cost? Round to one decimal place.",
+   "answer": [
+    25.25,
+    25.35
+   ],
+   "solution": "Let 1,000 grams cost him 100. He marks them at 140 and charges 140 × 0.85 = 119 for a stated 1,000 grams. He hands over only 950 grams, which cost him 95. The profit is 119 − 95 = 24 on a cost of 95, so 24 ÷ 95 ≈ 25.3%. Adding 19% and 5% gives 24%, which is wrong because the base is the smaller cost of 95."
+  },
+  {
+   "topic": "clocks-calendars",
+   "type": "number",
+   "q": "Between 4:00 and 5:00 the hour hand and the minute hand of a clock are at a right angle twice. How many minutes pass between these two moments? Round to one decimal place.",
+   "answer": [
+    32.65,
+    32.75
+   ],
+   "solution": "The minute hand gains 6 − 0.5 = 5.5 degrees per minute on the hour hand. At 4:00 the hour hand is 120 degrees ahead. The first right angle comes when the lead has shrunk to 90 degrees. The second comes when the minute hand is 90 degrees ahead. Between them the minute hand gains 90 + 90 = 180 degrees. That takes 180 ÷ 5.5 ≈ 32.7 minutes. The moments are about 4:05.5 and 4:38.2. The answer is not 30, because the hour hand moves too."
+  },
+  {
+   "topic": "seating-arrangements",
+   "type": "number",
+   "q": "Seven people, including A, B, C, and D, stand in a row. A and B must not stand next to each other. C must stand somewhere to the left of D, not necessarily next to D. How many arrangements are possible? Give an integer.",
+   "answer": [
+    1800,
+    1800
+   ],
+   "solution": "Without conditions there are 7! = 5,040 rows. Treat A and B as one block to count the rows where they are neighbors: 6! × 2 = 1,440. So 5,040 − 1,440 = 3,600 rows keep them apart. Swapping C and D pairs each such row with C on the left with one where C is on the right, and the swap does not move A or B. Exactly half fit: 3,600 ÷ 2 = 1,800."
+  },
+  {
+   "topic": "number-series-coding",
+   "type": "number",
+   "q": "In the series 3, 8, 22, 63, 185, ..., each term is the previous term times a fixed whole number, minus an amount that grows by 1 at every step. What is the 8th term? Give an integer.",
+   "answer": [
+    4925,
+    4925
+   ],
+   "solution": "Test the multiplier 3: 3 × 3 − 1 = 8, 8 × 3 − 2 = 22, 22 × 3 − 3 = 63, and 63 × 3 − 4 = 185. The rule fits. Continue with the 6th term: 185 × 3 − 5 = 550. The 7th is 550 × 3 − 6 = 1,644. The 8th is 1,644 × 3 − 7 = 4,925."
+  },
+  {
+   "topic": "venn-puzzles",
+   "type": "number",
+   "q": "Of 120 people, 70 drink tea, 60 drink coffee, 50 drink juice, and 15 drink none of these. The number who drink exactly two of the drinks is three times the number who drink all three. How many people drink exactly one? Give an integer.",
+   "answer": [
+    45,
+    45
+   ],
+   "solution": "Let t people drink all three, so 3t drink exactly two, and let s drink exactly one. The people who drink something number s + 3t + t = 120 − 15 = 105. Adding the three drink totals counts each person once per drink: s + 2 × 3t + 3t = 70 + 60 + 50 = 180. Subtract the first from the second: 5t = 75, so t = 15. Then s = 105 − 4 × 15 = 45. Check: 45 + 45 + 15 = 105."
+  },
+  {
+   "topic": "mensuration",
+   "type": "number",
+   "q": "A closed box is 12 cm long, 6 cm wide, and 3 cm high. An ant walks on its outer surface from one corner to the corner diagonally opposite through the inside of the box. How long is its shortest path in centimeters? Give an integer.",
+   "answer": [
+    15,
+    15
+   ],
+   "solution": "Unfold two neighboring faces into one flat rectangle. The path is then a straight line, and its length is a hypotenuse. There are three ways to unfold. Joining 6 and 3 gives √(12² + 9²) = √225 = 15. Joining 12 and 3 gives √(15² + 6²) = √261 ≈ 16.2. Joining 12 and 6 gives √(18² + 3²) = √333 ≈ 18.2. The shortest is 15 cm. The line through the inside, √(144 + 36 + 9) ≈ 13.7, is not on the surface."
+  },
+  {
+   "topic": "data-interpretation",
+   "type": "many",
+   "q": "The table shows last month's online orders. Assume that each returned order is refunded in full at the average order value of its region. Net revenue is revenue minus refunds.\n\nRegion | Orders | Returned orders | Average order value ($)\nNorth | 1,200 | 96 | 50\nSouth | 800 | 72 | 80\nEast | 1,500 | 90 | 40\nWest | 500 | 45 | 120\n\nWhich statements are true? Select all that apply.",
+   "options": [
+    "Exactly 8% of all orders were returned",
+    "East has the second highest net revenue",
+    "West has a higher net revenue than North",
+    "South leads before and after refunds"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Revenue before refunds is 60,000 for North, 64,000 for South, 60,000 for East, and 60,000 for West. The return rates are 8%, 9%, 6%, and 9%. Net revenue is 55,200 for North, 58,240 for South, 56,400 for East, and 54,600 for West. So South leads both times, and East is second. West is below North, because its return rate is higher on the same revenue. Overall, 303 of 4,000 orders came back, which is 7.575%. The value 8% is only the plain average of the four rates."
+  },
+  {
+   "topic": "logical-deduction",
+   "type": "many",
+   "q": "Each of four people either always tells the truth or always lies. Exactly two of them are liars.\n\nAna says: \"Ben is a liar.\"\nBen says: \"Cara and Dev both tell the truth.\"\nCara says: \"Ana tells the truth.\"\nDev says: \"Cara is a liar.\"\n\nWhich statements are true? Select all that apply.",
+   "options": [
+    "Ana and Cara are of the same kind",
+    "Dev is a liar",
+    "Exactly one of Ben and Dev is a liar",
+    "Ben is a liar"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "Ana's claim means that exactly one of Ana and Ben lies. Since there are two liars in total, exactly one of Cara and Dev lies. So Ben's claim that both tell the truth is false, and Ben is a liar. Then Ana tells the truth. Cara says so, which is true, so Cara tells the truth. Dev is the second liar, and his claim about Cara is indeed false. Ana and Cara are therefore the same kind, and both Ben and Dev are liars. So it is not exactly one of them."
+  },
+  {
+   "topic": "syllogisms",
+   "type": "many",
+   "q": "Assume that these statements about the books in a library are true. Every novel is a translation. Some translations are illustrated. No illustrated book is on loan. Some novels are on loan. Which conclusions must follow? Select all that apply.",
+   "options": [
+    "Some translations are not on loan",
+    "Some novels are illustrated",
+    "All translations on loan are novels",
+    "Some translations are on loan"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "Some translations are illustrated, and no illustrated book is on loan, so those translations are not on loan. Some novels are on loan, and every novel is a translation, so some translations are on loan. Nothing connects novels with pictures: the illustrated translations may all be non-novels. A translation on loan does not have to be a novel, because \"every novel is a translation\" does not work backward."
+  },
+  {
+   "topic": "blood-relations",
+   "type": "many",
+   "q": "P and Q are married to each other, and S is their daughter. R is the brother of Q, and T is the son of R. U is the mother of P. Each child named here is the child of both married partners. Which statements must be true? Select all that apply.",
+   "options": [
+    "P is the father of S",
+    "U is a grandmother of S",
+    "T is a nephew of Q",
+    "U is the mother-in-law of R"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "U is the mother of P, and P is a parent of S, so U is a grandmother of S. T is the son of Q's brother, so T is a nephew of Q. Nothing tells us which of P and Q is the husband, so P may be the mother of S. U is the mother-in-law of Q, who is married to her child P. R is only Q's brother, so U is not his mother-in-law."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "many",
+   "q": "Read the passage: \"For decades the farmers of the valley flooded their fields each spring. The practice wasted water, yet it also fed the wells of the villages downstream. When drip lines replaced flooding, the farms used a third less water, and within five years half of those wells were dry.\" Which statements does the passage support? Select all that apply.",
+   "options": [
+    "Some water that the old method lost to the farms reached the wells",
+    "Drip lines need more water in total than flooding",
+    "The farmers knew that the change would harm the villages",
+    "A measure that saves water in one place can reduce it in another"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "The passage says that flooding fed the wells, so part of the water that the farms lost ended up there. After the farms saved water, half of the wells ran dry, so a saving in one place can cause a shortage in another. The claim about drip lines contradicts the text, which says that the farms used a third less. What the farmers knew is not mentioned, so that statement goes beyond the passage."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "many",
+   "q": "Which sentences are correct in standard written English? Select all that apply.",
+   "options": [
+    "The number of failed builds have doubled since March.",
+    "Neither the manager nor the engineers were told about the change.",
+    "Each of the servers in the two racks need a new fan.",
+    "Had the backup been tested, the data would have been saved."
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "With \"neither ... nor\", the verb agrees with the nearer subject, so \"the engineers were\" is right. \"Had the backup been tested\" is a correct short form of \"If the backup had been tested\", and \"would have been\" matches it. In the first sentence the subject is \"the number\", which is singular, so it needs \"has doubled\". In the third the subject is \"each\", also singular, so it needs \"needs\". The plural nouns in between do not change the verb."
+  },
+  {
+   "topic": "seating-arrangements",
+   "type": "many",
+   "q": "Six people P, Q, R, S, T, and U sit evenly spaced around a round table and face the center. P sits opposite S. Q sits directly to the right of P. T does not sit next to P. Which statements must be true? Select all that apply.",
+   "options": [
+    "T sits opposite Q",
+    "Either R or U sits next to P",
+    "T sits next to S",
+    "R sits next to S"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Number the seats 0 to 5, moving to the right around the table. Put P in seat 0, S in seat 3, and Q in seat 1. The seats 2, 4, and 5 remain. T may not take seat 5, which is next to P, so T is in seat 2 or 4. Both of these are next to S in seat 3, so T always sits next to S. Seat 5 must go to R or U, so one of them sits next to P. T is opposite Q only if T is in seat 4, and it may be in seat 2. R may be in seat 5, away from S."
+  },
+  {
+   "topic": "spatial-reasoning",
+   "type": "many",
+   "q": "Opposite faces of a standard die add up to 7. A die lies on a table with 1 on top, 2 facing you, and 3 on the right side. You roll it over its edge one step to the right, and then one step away from you. Which statements are true now? Select all that apply.",
+   "options": [
+    "The top shows 2",
+    "The bottom shows 6",
+    "The right side shows 1",
+    "The side facing you shows 4"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "At the start: top 1, bottom 6, front 2, back 5, right 3, left 4. Rolling to the right moves the top to the right, the right to the bottom, the bottom to the left, and the left to the top. Now top 4, right 1, bottom 3, left 6, front 2, back 5. Rolling away from you moves the top to the back, the back to the bottom, the bottom to the front, and the front to the top. Now top 2, back 4, bottom 5, front 3, right 1, left 6. So the top shows 2 and the right shows 1. The bottom shows 5, not 6. The 4 is on the back, and the front shows 3."
+  },
+  {
+   "topic": "number-properties",
+   "type": "many",
+   "q": "The integer n is odd, greater than 3, and not divisible by 3. Which statements are true for every such n? Select all that apply.",
+   "options": [
+    "n² − 1 is divisible by 48",
+    "n² + 11 is divisible by 12",
+    "n² + 2 is divisible by 3",
+    "n² − 1 is divisible by 24"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "Write n² − 1 = (n − 1)(n + 1). These are two neighboring even numbers, so one of them is divisible by 4 and the product by 8. One of n − 1, n, n + 1 is divisible by 3, and it is not n. So n² − 1 is divisible by 8 × 3 = 24. It follows that n² leaves remainder 1 when divided by 3, so n² + 2 is divisible by 3. Also n² + 11 = (n² − 1) + 12, and both parts are divisible by 12. The value n = 5 breaks the claim about 48, because 25 − 1 = 24."
+  },
+  {
+   "topic": "sentence-completion",
+   "type": "many",
+   "q": "\"Far from being the ___ writer that her critics described, she removed every word that was not needed.\" Which words fit the meaning of the sentence? Select all that apply.",
+   "options": [
+    "laconic",
+    "prolix",
+    "verbose",
+    "lucid"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "\"Far from being\" signals that she is the opposite of the missing word. She removes needless words, so the critics must have called her wordy. Both \"prolix\" and \"verbose\" mean using too many words. \"Laconic\" means using few words, which describes what she really is. \"Lucid\" means clear, which is not the opposite of cutting words."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "one",
+   "q": "Which sentence is correct and uses parallel structure, meaning the same grammatical form for every item in the list?",
+   "options": [
+    "The plan calls for cutting costs, to hire two testers, and moving the office.",
+    "The plan calls for costs to be cut, hiring two testers, and the office moves.",
+    "The plan calls for cutting costs, hiring two testers, and moving the office.",
+    "The plan call for cutting costs, hiring two testers, and moving the office."
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The three items must have the same form after \"calls for\": cutting, hiring, moving. The first sentence breaks the pattern with \"to hire\". The second mixes three forms. The last list is parallel, but \"plan\" is singular and needs \"calls\", not \"call\"."
+  },
+  {
+   "topic": "sentence-completion",
+   "type": "one",
+   "q": "\"The peace treaty was meant to ___ the old rivalry, but to everyone's regret its vague wording only ___ it.\" Which pair fits best?",
+   "options": [
+    "assuage … exacerbated",
+    "inflame … aggravated",
+    "mitigate … alleviated",
+    "provoke … eased"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "\"But\" and \"to everyone's regret\" call for a good intention and a bad result. \"Assuage\" means to calm, and \"exacerbated\" means made worse, which fits. \"Inflame\" and \"aggravated\" are both bad, so there is no contrast. \"Mitigate\" and \"alleviated\" are both good, again without contrast. \"Provoke\" and \"eased\" contrast, but in the wrong direction: a peace treaty is not meant to provoke, and nobody regrets easing a rivalry."
+  },
+  {
+   "topic": "sentence-completion",
+   "type": "one",
+   "q": "\"Had the team ___ the early warnings, it would not have been forced to ___ the release.\" Which pair fits both grammar and meaning?",
+   "options": [
+    "dismissed … cancel",
+    "heed … withdrawn",
+    "ignored … withdraw",
+    "heeded … withdraw"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "\"Had the team\" needs a past participle, and \"forced to\" needs a base verb. So \"heed\" and \"withdrawn\" fail on grammar. In meaning, the sentence says that a different reaction would have avoided the trouble. Paying attention to the warnings, \"heeded\", would have avoided it. Ignoring or dismissing warnings would not have helped."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "one",
+   "q": "Read the passage: \"A city closed one lane of a crowded bridge for repairs. Planners expected longer delays on the other bridges. Instead, the total number of car trips in the city fell, and travel times hardly changed. When the lane opened again a year later, the number of trips was back at its old level within weeks.\" Which statement does the passage support best?",
+   "options": [
+    "The other bridges carried all the cars that the closed lane had carried before",
+    "Some trips were made only because the road space for them was there",
+    "The repairs made the bridge faster than it had been before the lane was closed",
+    "Closing a road will always reduce the number of car trips in a city"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Trips disappeared when the space shrank and came back when it returned. So some trips depended on the space being there. The first option contradicts the text, because total trips fell rather than moving to other bridges. The speed of the bridge after the repairs is not mentioned. The word \"always\" in the last option goes too far, since the passage describes one case."
+  },
+  {
+   "topic": "reading-and-grammar",
+   "type": "one",
+   "q": "A firm found that employees who use its gym take fewer sick days than those who do not. It concludes that using the gym keeps people healthy. Which fact, if true, weakens this conclusion the most?",
+   "options": [
+    "The gym opened two years before the study began",
+    "Staff who are often ill rarely join the gym in the first place",
+    "The gym is free for all staff members and their families",
+    "Some people who use the gym took a few sick days in the study"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The conclusion assumes that the gym causes the better health. If people who are often ill do not join, then health decides who uses the gym, and the difference would appear even if exercise did nothing. This is reverse causation. The opening date and the price do not explain the difference. The last option fits the finding, which says fewer sick days, not none."
+  },
+  {
+   "topic": "number-series-coding",
+   "type": "one",
+   "q": "In a code, the first letter of a word moves 1 place forward in the alphabet, the second letter 2 places, the third 3 places, and so on. The result is then written backward. TABLE becomes JPECU. What does CHAIR become?",
+   "options": [
+    "DJDMW",
+    "WNDJD",
+    "WMDJD",
+    "VMDJD"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Move the letters: C + 1 = D, H + 2 = J, A + 3 = D, I + 4 = M, R + 5 = W. This gives DJDMW. Written backward it is WMDJD. The first option forgets to reverse. WNDJD moves I by 5 instead of 4, and VMDJD moves R by 4 instead of 5. Check with TABLE: U, C, E, P, J, backward JPECU."
+  },
+  {
+   "topic": "blood-relations",
+   "type": "one",
+   "q": "In a code, A + B means A is the father of B. A − B means A is the sister of B. A × B means A is the mother of B. A ÷ B means A is the husband of B. Read a longer chain as a series of such facts about neighbors. In which chain is P an uncle of T by marriage?",
+   "options": [
+    "P + Q − R × T",
+    "P − Q ÷ R × T",
+    "P ÷ Q × R + T",
+    "P ÷ Q − R × T"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "In the last chain, P is the husband of Q, Q is the sister of R, and R is the mother of T. So Q is T's aunt, and her husband P is an uncle by marriage. In the first chain, P is the father of Q, and Q is the sister of T's mother, so P is a grandfather. In the second, P is the sister of Q, so P is a woman, and she is an aunt. In the third, P is the husband of Q, who is the mother of T's father R, so P is a grandfather."
+  },
+  {
+   "topic": "syllogisms",
+   "type": "one",
+   "q": "Assume that these statements are true. Only members may vote. Some members are students. No student is a trustee. Which conclusion must follow?",
+   "options": [
+    "Some students may vote",
+    "Some members are not trustees",
+    "No trustee may vote",
+    "Everyone who may vote is a student"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The members who are students are not trustees, so some members are not trustees. \"Only members may vote\" means that every voter is a member. It does not say that every member, or any student, may vote. A trustee may be a member who votes, as long as he or she is not a student. The same case shows that a voter does not have to be a student."
+  },
+  {
+   "topic": "spatial-reasoning",
+   "type": "one",
+   "q": "Nine letters are printed on a square card in three rows:\n\nA B C\nD E F\nG H I\n\nFollow only the positions of the letters, not how each letter is tilted. The card is turned 90° clockwise, then mirrored left to right, and then turned 90° clockwise again. What are the three rows now, from top to bottom?",
+   "options": [
+    "A D G / B E H / C F I",
+    "I H G / F E D / C B A",
+    "G H I / D E F / A B C",
+    "C B A / F E D / I H G"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "After the first turn the rows are G D A / H E B / I F C. Mirroring left to right gives A D G / B E H / C F I. In the second turn, each new row is an old column read from bottom to top. The first column A B C becomes the top row C B A, then F E D, then I H G. The two turns do not add up to a half turn, because the mirror lies between them. The overall effect is a single left-to-right mirror. The first option stops before the last turn. I H G / F E D / C B A is a plain half turn, and G H I / D E F / A B C is a top-to-bottom mirror."
+  },
+  {
+   "topic": "logical-deduction",
+   "type": "one",
+   "q": "Five talks V, W, X, Y, and Z are given on Monday to Friday, one per day. W is given exactly two days after V. Z is given on the day right after Y. Z comes before W. Which talk is given on Thursday?",
+   "options": [
+    "V",
+    "X",
+    "Z",
+    "W"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "V and W can be on days 1 and 3, 2 and 4, or 3 and 5. In the first case days 2, 4, and 5 are left, so Y and Z need days 4 and 5, and Z would come after W. In the second case days 1, 3, and 5 are left, and no two of them are neighbors. In the third case days 1, 2, and 4 are left, so Y is on Monday, Z on Tuesday, and X on Thursday. Z comes before W, as required. V is on Wednesday and W on Friday, so only X fits Thursday."
   }
  ],
  "links": {
@@ -2053,5 +2565,91 @@
     "url": "https://owl.purdue.edu/owl/general_writing/grammar/index.html"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Successive percentage changes",
+   "text": "Changes of a% and b% together make a + b + ab ÷ 100 percent. Use negative numbers for falls. It applies when the second change acts on the result of the first. Trap: simply adding a and b."
+  },
+  {
+   "title": "Undoing a percentage change",
+   "text": "To undo a rise of r%, fall by 100r ÷ (100 + r) percent. To undo a fall of r%, rise by 100r ÷ (100 − r) percent. Trap: using r itself, although the base has changed."
+  },
+  {
+   "title": "Mixing rule",
+   "text": "Mix a part with value c and a part with value d, where c < d, to reach the average m. The amounts are in the ratio (d − m) : (m − c). Trap: swapping the two differences. The part closer to m is the larger one."
+  },
+  {
+   "title": "Repeated replacement",
+   "text": "A vessel holds V liters. Each time, x liters are removed and replaced by water. After n rounds the original liquid is V(1 − x ÷ V)ⁿ. Trap: subtracting n × x, although later draws remove some water too."
+  },
+  {
+   "title": "Work rates",
+   "text": "If A needs a days and B needs b days, together they need ab ÷ (a + b) days. It assumes constant and independent speeds. A drain has a negative rate. Trap: adding or averaging the days instead of adding the rates 1 ÷ a and 1 ÷ b."
+  },
+  {
+   "title": "Average speed",
+   "text": "Average speed = total distance ÷ total time. For two equal distances at speeds u and v it is 2uv ÷ (u + v). For two equal times it is (u + v) ÷ 2. Trap: using the plain mean for equal distances."
+  },
+  {
+   "title": "Relative speed and trains",
+   "text": "Toward each other, speeds add. In the same direction, they subtract. Two trains of lengths L₁ and L₂ pass completely in (L₁ + L₂) ÷ relative speed. To turn km/h into m/s, multiply by 5 ÷ 18. Trap: forgetting one of the lengths."
+  },
+  {
+   "title": "Times after meeting",
+   "text": "Two travelers start together from opposite ends. After they meet, they need a and b more hours to finish. They met after √(ab) hours, and their speeds are in the ratio √b : √a. Trap: turning the ratio around. The faster one needs less time."
+  },
+  {
+   "title": "Boats and streams",
+   "text": "With boat speed b and stream speed s, the speed is b + s downstream and b − s upstream. So b is half the sum of the two speeds, and s is half their difference. Trap: averaging the speeds of a round trip."
+  },
+  {
+   "title": "Number of divisors",
+   "text": "If n = pᵃ × qᵇ × ... with different primes p, q, ..., then n has (a + 1)(b + 1)... positive divisors, including 1 and n. Trap: applying it before n is split completely into primes."
+  },
+  {
+   "title": "Power of a prime in n!",
+   "text": "The exponent of a prime p in n! is ⌊n ÷ p⌋ + ⌊n ÷ p²⌋ + ⌊n ÷ p³⌋ + ..., where ⌊ ⌋ rounds down. For zeros at the end of n!, use p = 5. Trap: stopping after the first term, or using a number that is not prime."
+  },
+  {
+   "title": "Remainders of powers",
+   "text": "If p is prime and does not divide a, then aᵖ⁻¹ leaves remainder 1 when divided by p. So reduce the exponent modulo p − 1. Trap: reducing the exponent modulo p, or using the rule for a divisor that is not prime."
+  },
+  {
+   "title": "Simple and compound interest",
+   "text": "For principal P, rate r% per year, and t years, simple interest is Prt ÷ 100. The compound amount is P(1 + r ÷ 100)ᵗ. For 2 years, compound interest is larger by P(r ÷ 100)². Trap: confusing the final amount with the interest."
+  },
+  {
+   "title": "Profit, discount, and markup",
+   "text": "Profit % = 100 × (selling price − cost) ÷ cost. A discount is a percentage of the marked price. A markup of m% and a discount of d% give the selling price cost × (1 + m ÷ 100)(1 − d ÷ 100). Trap: taking profit on the selling price."
+  },
+  {
+   "title": "Angle of clock hands",
+   "text": "At h hours and m minutes the angle is |30h − 5.5m| degrees. If it is more than 180, subtract it from 360. The minute hand gains 5.5 degrees per minute. Trap: forgetting that the hour hand moves between the hours."
+  },
+  {
+   "title": "Calendar shifts",
+   "text": "A normal year moves a date forward by 1 weekday and a year of 366 days by 2. A year has 366 days if 4 divides it, except for century years that 400 does not divide. Trap: counting 29 February when the period does not include it."
+  },
+  {
+   "title": "Circular arrangements",
+   "text": "n different people can sit around a round table in (n − 1)! ways, because turning the table gives the same seating. For a necklace that can be flipped, divide by 2. Trap: using n!, or using (n − 1)! when the seats are numbered."
+  },
+  {
+   "title": "Together and apart",
+   "text": "For k people who must sit together in a row of n, count (n − k + 1)! × k! ways. For two people who must stay apart, subtract the \"together\" count from n!. Trap: forgetting the k! orders inside the block."
+  },
+  {
+   "title": "Three overlapping sets",
+   "text": "|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|. Exactly two = the sum of the pair overlaps − 3 × the triple overlap. Trap: treating a pair overlap as \"only these two\"."
+  },
+  {
+   "title": "Painted cube",
+   "text": "A cube painted outside and cut into n × n × n small cubes, with n ≥ 2, has 8 with three painted faces, 12(n − 2) with two, 6(n − 2)² with one, and (n − 2)³ with none. Trap: using n instead of n − 2."
+  },
+  {
+   "title": "Shortest path on a box",
+   "text": "For sides a ≥ b ≥ c, the shortest surface path between opposite corners is √(a² + (b + c)²). Unfold two faces and draw a straight line. Trap: using √(a² + b² + c²), which goes through the inside."
+  }
+ ]
 }

@@ -53,6 +53,29 @@
      "a": "No, it is unsupervised. Clustering is an example.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "You know the size and price of six apartments. Four are for training: 40 m² for 120, 50 for 150, 60 for 180, and 70 for 210. Two are held back: 55 m² for 170 and 80 m² for 235."
+    },
+    {
+     "type": "p",
+     "text": "A baseline ignores size and always predicts the training average, 165. On the held-back apartments it misses by 5 and 70, so the average error is 37.5."
+    },
+    {
+     "type": "p",
+     "text": "In the training data every price is 3 times the size, so the fitted model is price = 3 × size. It predicts 165 and 240 for the held-back apartments. It misses by 5 and 5, an average error of 5."
+    },
+    {
+     "type": "p",
+     "text": "The model beats the baseline by far on unseen data, so it has learned something useful."
+    }
    ]
   },
   {
@@ -306,6 +329,25 @@
      "a": "It underfits. Use a more flexible model or better features. More data of the same kind will help little.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A penalty can change which model wins. Model A has the weights 1 and 2 and a training loss of 4. Model B has the weights 6 and 5 and a training loss of only 1. An L2 penalty adds λ times the sum of the squared weights: 5 for A and 61 for B."
+    },
+    {
+     "type": "p",
+     "text": "With λ = 0 the totals are 4 and 1, so B wins. With λ = 0.1 they are 4 + 0.5 = 4.5 and 1 + 6.1 = 7.1, so A wins."
+    },
+    {
+     "type": "p",
+     "text": "Validation data decides which λ is right. Suppose that A has a validation loss of 5 and B has 14. The large weights of B followed noise, so λ = 0.1 is the better setting."
+    }
    ]
   },
   {
@@ -358,6 +400,25 @@
      "q": "Why the harmonic mean in F1?",
      "a": "It is pulled toward the smaller value, so a model cannot hide poor recall behind perfect precision.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A model scores five messages. The two spam messages get 0.9 and 0.6. The three normal ones get 0.7, 0.4, and 0.2."
+    },
+    {
+     "type": "p",
+     "text": "With a threshold of 0.5, the messages at 0.9, 0.7, and 0.6 are flagged. Two of these three are spam, so precision is 2/3, and recall is 2/2 = 1. With a threshold of 0.8, only 0.9 is flagged. Precision rises to 1, and recall falls to 1/2."
+    },
+    {
+     "type": "p",
+     "text": "The area under the ROC curve does not depend on a threshold. Compare every spam message with every normal one, which gives 2 × 3 = 6 pairs. The score 0.9 beats all three, and 0.6 beats two. That is 5 of 6 pairs, so the area is about 0.83."
     }
    ]
   },
@@ -545,6 +606,25 @@
      "q": "Why use an odd k for two classes?",
      "a": "It avoids tied votes.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Class A has the points (1, 1) and (2, 2). Class B has the point (4, 4). The closest points, (2, 2) and (4, 4), are the support vectors."
+    },
+    {
+     "type": "p",
+     "text": "The boundary runs through (3, 3), halfway between them. With w = (0.5, 0.5) and b = −3 the score is 0.5x + 0.5y − 3. Check: (2, 2) gives −1 and (4, 4) gives 1. The length of w is √0.5 ≈ 0.71, so the margin is 2 ÷ 0.71 ≈ 2.83 wide. That equals the distance between the two points."
+    },
+    {
+     "type": "p",
+     "text": "A new point (3, 4) has the score 1.5 + 2 − 3 = 0.5. It is positive, so the point is in class B. Moving (1, 1) slightly changes nothing, because it is not a support vector."
     }
    ]
   },
@@ -929,6 +1009,29 @@
      "q": "How does retrieval help a language model?",
      "a": "Relevant documents are found and added to the prompt, so the answer can rest on current sources that the reader can check.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "One token looks at three tokens. The keys have size d = 4. The dot products of its query with the three keys are 4, 2, and 0. The values are the plain numbers 10, 20, and 30."
+    },
+    {
+     "type": "p",
+     "text": "First divide by √4 = 2. The scores become 2, 1, and 0. Softmax takes e to the power of each: 7.39, 2.72, and 1, with the sum 11.11. Dividing by the sum gives the weights 0.665, 0.245, and 0.090."
+    },
+    {
+     "type": "p",
+     "text": "The output is the weighted sum: 0.665 × 10 + 0.245 × 20 + 0.090 × 30 ≈ 14.2."
+    },
+    {
+     "type": "p",
+     "text": "Without the division by √d, the weights would be about 0.867, 0.117, and 0.016. Nearly all attention would go to one token. Scaling prevents this."
     }
    ]
   },
@@ -3538,6 +3641,314 @@
     0.736059
    ],
    "solution": "e^1 / (e^1 + e^0) = 2.718 / 3.718 = 0.731."
+  },
+  {
+   "topic": "linear-regression",
+   "type": "number",
+   "q": "A least-squares line with an intercept is fitted to the points (1, 2), (2, 3), (3, 5), (4, 4), and (5, 6). What is R², the share of the variation in y that the line explains? Give two decimal places.",
+   "answer": [
+    0.805,
+    0.815
+   ],
+   "solution": "The means are x̄ = 3 and ȳ = 4. The products of the deviations add up to (−2)(−2) + (−1)(−1) + 0 × 1 + 1 × 0 + 2 × 2 = 9. The squared x deviations add up to 10, so the slope is 0.9 and the intercept is 4 − 0.9 × 3 = 1.3. The predictions are 2.2, 3.1, 4.0, 4.9, and 5.8. The squared errors are 0.04 + 0.01 + 1 + 0.81 + 0.04 = 1.9. The total variation of y is 4 + 1 + 1 + 0 + 4 = 10. So R² = 1 − 1.9 ÷ 10 = 0.81."
+  },
+  {
+   "topic": "gradient-descent",
+   "type": "number",
+   "q": "Gradient descent with momentum minimizes f(w) = w² from w = 10. The velocity starts at v = 0. Each step first sets v ← 0.5v + f′(w), and then w ← w − 0.1v. What is w after three steps? Give two decimal places.",
+   "answer": [
+    3.015,
+    3.025
+   ],
+   "solution": "The slope is f′(w) = 2w. Step 1: v = 20, w = 10 − 2 = 8. Step 2: v = 0.5 × 20 + 16 = 26, w = 8 − 2.6 = 5.4. Step 3: v = 0.5 × 26 + 10.8 = 23.8, w = 5.4 − 2.38 = 3.02. Without momentum the values would be 8, 6.4, and 5.12, so momentum moves faster here."
+  },
+  {
+   "topic": "logistic-regression",
+   "type": "number",
+   "q": "A logistic regression model without an intercept has two weights that both start at 0. The training data are x = (1, 2) with label 1 and x = (3, 1) with label 0. You make one step of gradient descent with learning rate 1 on the average log loss over both examples. What probability of label 1 does the model then give to x = (1, 4)? Give two decimal places.",
+   "answer": [
+    0.615,
+    0.625
+   ],
+   "solution": "With zero weights both predictions are 0.5. The gradient for one example is (p − y)x. The first gives −0.5 × (1, 2) = (−0.5, −1), and the second gives 0.5 × (3, 1) = (1.5, 0.5). Their average is (0.5, −0.25). The step gives w = (−0.5, 0.25). For x = (1, 4) the score is −0.5 + 1 = 0.5. The sigmoid of 0.5 is 1 ÷ (1 + e^−0.5) ≈ 0.62. Using the sum of the gradients would double the step and give 0.73."
+  },
+  {
+   "topic": "decision-trees",
+   "type": "number",
+   "q": "Six training examples have the feature values 1, 2, 3, 4, 5, 6 and the labels +, +, −, +, −, −, in this order. A decision tree chooses one threshold on this feature and splits the examples into a left and a right group. The quality of a split is the average Gini impurity of the two groups, weighted by their sizes. What is the lowest value that any threshold reaches? Give two decimal places.",
+   "answer": [
+    0.245,
+    0.255
+   ],
+   "solution": "The Gini impurity of a group is 1 − p² − (1 − p)², where p is the share of +. Splitting after 1: the right group has 2 + and 3 −, impurity 0.48, weighted 5/6 × 0.48 = 0.40. After 2: the left is pure, the right has 1 + and 3 −, impurity 0.375, weighted 4/6 × 0.375 = 0.25. After 3: both groups have impurity 0.444, so the value is 0.444. After 4: the left has 3 + and 1 −, which again gives 0.25. After 5: 0.40 by symmetry. The lowest value is 0.25, compared with 0.5 before the split."
+  },
+  {
+   "topic": "naive-bayes",
+   "type": "number",
+   "q": "Of 10 past days, 6 were \"play\" days and 4 were \"stay\" days. Wind has the values strong and weak. Sky has the values sunny, cloudy, and rainy. Strong wind was seen on 3 play days and 3 stay days. Sunny sky was seen on 2 play days and 3 stay days. A naive Bayes model uses add-one smoothing for the feature probabilities, but not for the class shares. Today has strong wind and a sunny sky. What probability of \"play\" does the model give? Give two decimal places.",
+   "answer": [
+    0.39,
+    0.4
+   ],
+   "solution": "Add-one smoothing adds 1 to each count and the number of possible values to the total. For play: P(strong) = (3 + 1) ÷ (6 + 2) = 0.5, and P(sunny) = (2 + 1) ÷ (6 + 3) = 1/3. The score is 0.6 × 0.5 × 1/3 = 0.1. For stay: P(strong) = (3 + 1) ÷ (4 + 2) = 2/3, and P(sunny) = (3 + 1) ÷ (4 + 3) = 4/7. The score is 0.4 × 2/3 × 4/7 ≈ 0.1524. Normalize: 0.1 ÷ 0.2524 ≈ 0.40. The trap is to add the same number to both totals, although wind has 2 values and sky has 3."
+  },
+  {
+   "topic": "dimensionality-reduction",
+   "type": "number",
+   "q": "Centered data with two features has the covariance matrix [[4, 2], [2, 3]]. What share of the total variance does the first principal component explain? Give two decimal places.",
+   "answer": [
+    0.785,
+    0.795
+   ],
+   "solution": "The variance along a principal component is an eigenvalue of the covariance matrix. The eigenvalues solve λ² − (4 + 3)λ + (4 × 3 − 2 × 2) = 0, which is λ² − 7λ + 8 = 0. So λ = (7 ± √17) ÷ 2, which is about 5.56 and 1.44. Their sum equals the trace, 7. The share of the first is 5.56 ÷ 7 ≈ 0.79. Using the diagonal entry, 4 ÷ 7 ≈ 0.57, ignores the covariance."
+  },
+  {
+   "topic": "convolutional-networks",
+   "type": "number",
+   "q": "An image passes through these layers in order: 3 × 3 convolution with stride 1, 2 × 2 pooling with stride 2, 3 × 3 convolution with stride 1, 2 × 2 pooling with stride 2, and 3 × 3 convolution with stride 1. How many pixels wide is the receptive field of one output unit, meaning the width of the input area that can affect it? Give an integer.",
+   "answer": [
+    18,
+    18
+   ],
+   "solution": "Track the field r and the jump j, which is the distance in input pixels between neighboring units. A layer with kernel k and stride s changes r to r + (k − 1)j, and then j to j × s. Start with r = 1 and j = 1. Convolution: r = 3. Pooling: r = 4, j = 2. Convolution: r = 4 + 2 × 2 = 8. Pooling: r = 8 + 1 × 2 = 10, j = 4. Convolution: r = 10 + 2 × 4 = 18. Forgetting the jump gives 3 + 1 + 2 + 1 + 2 = 9."
+  },
+  {
+   "topic": "backpropagation",
+   "type": "number",
+   "q": "A tiny network has one hidden unit and no biases: h = σ(w₁x) and p = σ(w₂h), where σ is the sigmoid. The loss is the log loss L = −ln p, because the label is 1. The values are x = 1, w₁ = 0, and w₂ = 2. What is dL/dw₁? Give three decimal places, with the sign.",
+   "answer": [
+    -0.135,
+    -0.134
+   ],
+   "solution": "Go forward first: h = σ(0) = 0.5, and the output score is z = 2 × 0.5 = 1, so p = σ(1) ≈ 0.7311. Now go backward. For the sigmoid with log loss, dL/dz = p − 1 ≈ −0.2689. Then dz/dh = w₂ = 2. The slope of the hidden sigmoid is h(1 − h) = 0.25, and the last factor is x = 1. The product is −0.2689 × 2 × 0.25 × 1 ≈ −0.134. The sign is negative, so raising w₁ lowers the loss."
+  },
+  {
+   "topic": "hierarchical-clustering",
+   "type": "number",
+   "q": "The points 0, 2, 5, 9, and 15 on a line are grouped from the bottom up with complete linkage: the distance between two clusters is the largest distance between their points. At which distance does the third merge happen? Give an integer.",
+   "answer": [
+    9,
+    9
+   ],
+   "solution": "First merge: 0 and 2 at distance 2. Now {0, 2} is 5 from the point 5, while 5 and 9 are 4 apart. Second merge: 5 and 9 at distance 4. The clusters are {0, 2}, {5, 9}, and {15}. The complete distance from {0, 2} to {5, 9} is 9 − 0 = 9. From {5, 9} to 15 it is 15 − 5 = 10. From {0, 2} to 15 it is 15. The third merge happens at 9. Single linkage would merge at 2, 3, and then 4."
+  },
+  {
+   "topic": "model-evaluation",
+   "type": "number",
+   "q": "A model gives four positive examples the scores 0.9, 0.7, 0.4, and 0.35. It gives five negative examples the scores 0.8, 0.5, 0.4, 0.2, and 0.1. What is the area under the ROC curve, with a tie counted as one half? Give three decimal places.",
+   "answer": [
+    0.675,
+    0.675
+   ],
+   "solution": "The area equals the share of positive and negative pairs in which the positive has the higher score. There are 4 × 5 = 20 pairs. The score 0.9 beats all 5 negatives. The score 0.7 beats 4 of them, all except 0.8. The score 0.4 beats 0.2 and 0.1 and ties with 0.4, which gives 2.5. The score 0.35 beats 2. The sum is 13.5, and 13.5 ÷ 20 = 0.675."
+  },
+  {
+   "topic": "gaussian-mixtures",
+   "type": "number",
+   "q": "The EM algorithm fits a mixture of Gaussians to the three points 0, 2, and 6. After an E-step, cluster 1 has the responsibilities 0.9, 0.6, and 0.1 for them. What variance does the following M-step give to cluster 1? Round to two decimal places.",
+   "answer": [
+    2.475,
+    2.49
+   ],
+   "solution": "The M-step computes weighted averages. The total weight is 0.9 + 0.6 + 0.1 = 1.6. The new mean is (0.9 × 0 + 0.6 × 2 + 0.1 × 6) ÷ 1.6 = 1.8 ÷ 1.6 = 1.125. The weighted mean of the squares is (0 + 0.6 × 4 + 0.1 × 36) ÷ 1.6 = 6 ÷ 1.6 = 3.75. The variance is 3.75 − 1.125² ≈ 2.48. Dividing by 3, the number of points, is wrong, because the cluster owns only 1.6 points in total."
+  },
+  {
+   "topic": "boosting",
+   "type": "number",
+   "q": "AdaBoost trains on 10 examples with equal starting weights. The first weak model gets 2 examples wrong. The weights are updated and scaled to add up to 1. The second weak model gets 3 examples wrong: one that the first model also got wrong, and two that it got right. Which vote α = ½ ln((1 − ε) ÷ ε) does the second model get? Give two decimal places.",
+   "answer": [
+    0.25,
+    0.26
+   ],
+   "solution": "In round 1 the error is 2 ÷ 10 = 0.2. AdaBoost's update always gives the wrongly labeled examples half of the total weight. So the 2 wrong examples share 0.5, which is 0.25 each, and the 8 right ones share 0.5, which is 0.0625 each. The second model's error is 0.25 + 2 × 0.0625 = 0.375. Its vote is ½ ln(0.625 ÷ 0.375) = ½ ln(1.6667) ≈ 0.26. Using the plain error 3 ÷ 10 gives 0.42, which ignores the new weights."
+  },
+  {
+   "topic": "support-vector-machines",
+   "type": "many",
+   "q": "A hard-margin linear SVM separates the positive points (3, 1), (3, −1), and (6, 0) from the negative points (1, 0), (0, 1), and (0, −1). It is scaled so that w · x + b is 1 or −1 at the support vectors. Which statements are true? Select all that apply.",
+   "options": [
+    "Removing (6, 0) moves the boundary",
+    "The margin between the classes is 2 wide",
+    "‖w‖ equals 2",
+    "Moving (0, 1) to (0.5, 1) leaves the boundary as it is"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "The closest parts of the two groups are the segment from (3, −1) to (3, 1) and the point (1, 0). So the boundary is the vertical line x₁ = 2, halfway between 1 and 3. The margin is 3 − 1 = 2 wide. Since the width is 2 ÷ ‖w‖, the norm is 1, not 2. The point (6, 0) lies far beyond the margin, so removing it changes nothing. The point (0.5, 1) still lies to the left of x₁ = 1, so it does not enter the margin, and the boundary stays."
+  },
+  {
+   "topic": "ridge-lasso",
+   "type": "many",
+   "q": "The columns of a data matrix are orthonormal, meaning that each has length 1 and they are at right angles. Plain least squares gives the weights 3, −0.5, and 1. Ridge regression adds ½λ times the sum of the squared weights to the loss ½‖y − Xw‖². Lasso adds λ times the sum of the absolute weights instead. Which statements are true? Select all that apply.",
+   "options": [
+    "Ridge with λ = 1 sets the second weight to 0",
+    "Lasso with λ = 1 keeps exactly one weight that is not 0",
+    "With λ = 1, lasso gives the first weight a larger value than ridge does",
+    "Ridge with λ = 3 sets all three weights to 0"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "With orthonormal columns every weight can be solved on its own. Ridge divides each least-squares weight by 1 + λ. For λ = 1 this gives 1.5, −0.25, and 0.5, so none is 0. Lasso moves each weight toward 0 by λ and stops at 0. For λ = 1 this gives 2, 0, and 0, so exactly one weight is left. For the first weight, 2 is larger than 1.5. Ridge with λ = 3 gives 0.75, −0.125, and 0.25. Ridge only shrinks weights that are not 0, however large λ is. Lasso with λ = 3 would remove all three."
+  },
+  {
+   "topic": "model-evaluation",
+   "type": "many",
+   "q": "A model scores eight examples. The table lists the scores and the true labels.\n\nScore | 0.9 | 0.8 | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 | 0.2\nLabel | + | + | − | + | − | − | + | −\n\nAn example is predicted positive when its score is at least the threshold. Which statements are true? Select all that apply.",
+   "options": [
+    "Of the thresholds 0.3, 0.6, and 0.8, the F1 score is highest at 0.6",
+    "At the threshold 0.6 the accuracy is 75%",
+    "The highest threshold with full recall has a precision above 60%",
+    "Raising the threshold from 0.6 to 0.8 raises precision and lowers recall"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "At 0.6 four examples are predicted positive, and 3 of them are right. Precision and recall are both 3/4, so F1 = 0.75. At 0.8 precision is 2/2 = 1 and recall is 2/4, so F1 ≈ 0.67. At 0.3 precision is 4/7 and recall is 1, so F1 = 8/11 ≈ 0.73. So 0.6 is best. Going from 0.6 to 0.8 raises precision from 0.75 to 1 and lowers recall from 0.75 to 0.5. At 0.6 there are 3 true positives and 3 true negatives, so accuracy is 6/8 = 75%. Full recall needs the threshold 0.3, where precision is about 57%."
+  },
+  {
+   "topic": "transformers",
+   "type": "many",
+   "q": "A multi-head self-attention layer works on token vectors of size 512. It has 8 heads, and each head uses queries, keys, and values of size 64. The query, key, value, and output projections have no biases. Which statements are true? Select all that apply.",
+   "options": [
+    "Doubling the length of the text doubles the number of attention scores",
+    "With 16 heads of size 32 the layer has the same number of parameters",
+    "Dividing by √64 makes the attention weights of a token add up to 1",
+    "With a causal mask, 6 tokens give 21 allowed query-key pairs per head"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "For all heads together, the query projection maps 512 numbers to 8 × 64 = 512 numbers. That is 512² weights, and the same holds for keys, values, and the output: 4 × 262,144 = 1,048,576. With 16 × 32 = 512 nothing changes. A causal mask lets token i look at itself and at earlier tokens, so there are 1 + 2 + ... + 6 = 21 pairs. The number of scores is the square of the length, so doubling the length gives four times as many. The weights add up to 1 because of softmax. The division only keeps the scores from growing too large."
+  },
+  {
+   "topic": "association-rules",
+   "type": "many",
+   "q": "Eight shopping baskets contain these items:\n\n1: A, B, C\n2: A, B\n3: A, C\n4: B, C\n5: A, B, C\n6: A, D\n7: B, D\n8: A, B, D\n\nThe minimum support is 3 of the 8 baskets, and the minimum confidence is 70%. Which statements are true? Select all that apply.",
+   "options": [
+    "The rule A → B passes both limits",
+    "The rule C → A passes both limits",
+    "Apriori must count {A, B, C}, but the set turns out not to be frequent",
+    "The rule C → B passes both limits"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "Count first: A 6, B 6, C 4, D 3. The pairs are AB 4, AC 3, BC 3, AD 2, BD 2, and CD 0. The rule A → B has enough support, but its confidence is 4/6 ≈ 67%. The rule C → A has support 3 and confidence 3/4 = 75%, so it passes. The rule C → B has the same numbers and passes too. All pairs inside {A, B, C} are frequent, so Apriori cannot rule the set out in advance and must count it. It appears only in baskets 1 and 5, which is too few."
+  },
+  {
+   "topic": "neural-networks",
+   "type": "many",
+   "q": "Consider fully connected networks with two inputs that are 0 or 1. Which statements are true? Select all that apply.",
+   "options": [
+    "A network with three layers and only linear activations equals one linear layer",
+    "One sigmoid unit with a cutoff of 0.5 can compute XOR",
+    "If all weights of a hidden layer start equal, training makes its units differ",
+    "One hidden layer with two step units and a step output unit can compute XOR"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "A chain of linear layers multiplies weight matrices, and the product is again one matrix, so depth adds nothing. XOR is not linearly separable: a sigmoid unit with a cutoff of 0.5 divides the plane by one straight line, and no line separates (0, 1) and (1, 0) from (0, 0) and (1, 1). With two step units the network can compute OR and AND, and the output unit can compute \"OR but not AND\", which is XOR. Units that start with the same incoming and outgoing weights receive the same gradients, so they stay equal. That is why weights start at random values. The third statement reverses this."
+  },
+  {
+   "topic": "kernel-methods",
+   "type": "one",
+   "q": "A valid kernel K(x, z) must equal an inner product of some feature vectors of x and z. So it is symmetric, and the matrix of its values on any set of points has no negative eigenvalue. Which function is NOT a valid kernel for vectors x and z of real numbers?",
+   "options": [
+    "exp(−‖x − z‖²)",
+    "(x · z + 1)³",
+    "x · z − 1",
+    "x · z + 2(x · z)²"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Take the single point x = z = 0. Then x · z − 1 = −1. An inner product of a vector with itself cannot be negative, so this is not a kernel. The first function is the Gaussian kernel. The product x · z and the constant 1 are kernels, and sums and products of kernels are kernels again. This covers the second function. The fourth is a sum of kernels with positive factors."
+  },
+  {
+   "topic": "multi-armed-bandits",
+   "type": "one",
+   "q": "A UCB agent plays the arm with the largest value of (average reward) + √(2 ln t ÷ n), where n is the number of plays of that arm and t is the total number of plays. After t = 100 plays the arms look like this.\n\nArm | Average reward | Plays\nA | 0.60 | 50\nB | 0.50 | 25\nC | 0.40 | 15\nD | 0.20 | 10\n\nWhich arm does it play next?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Here 2 ln 100 ≈ 9.21. The bonuses are √(9.21 ÷ 50) ≈ 0.43 for A, √(9.21 ÷ 25) ≈ 0.61 for B, √(9.21 ÷ 15) ≈ 0.78 for C, and √(9.21 ÷ 10) ≈ 0.96 for D. The totals are about 1.03, 1.11, 1.18, and 1.16. C is the largest. A has the best average, but it has been tried so often that its bonus is small. D has the largest bonus, but its average is too low."
+  },
+  {
+   "topic": "clustering",
+   "type": "one",
+   "q": "k-means with k = 2 runs on the four points (0, 0), (0, 2), (5, 0), and (5, 2) until nothing changes. Which pair of starting centers ends with the largest total squared distance?",
+   "options": [
+    "(0, 0) and (5, 0)",
+    "(0, 0) and (5, 2)",
+    "(0, 2) and (5, 0)",
+    "(0, 0) and (0, 2)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Start with (0, 0) and (0, 2). The point (5, 0) is closer to (0, 0), and (5, 2) is closer to (0, 2). The clusters are the lower pair and the upper pair, with centers (2.5, 0) and (2.5, 2). No point changes its cluster, so the run stops. The total is 4 × 2.5² = 25. The other three starts have one center on each side, so they end with the left and right pairs. Their total is 4 × 1² = 4. So k-means can stop at a poor local optimum, and it helps to start several times."
+  },
+  {
+   "topic": "multiclass-classification",
+   "type": "one",
+   "q": "A softmax classifier gives three classes the probabilities 0.2, 0.5, and 0.3 for one example. The true class is the third. The loss is the cross-entropy. What is the gradient of the loss with respect to the three class scores before softmax?",
+   "options": [
+    "(0.2, 0.5, −0.7)",
+    "(−0.2, −0.5, 0.7)",
+    "(0, 0, −3.33)",
+    "(0.2, 0.5, 0.3)"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "For softmax with cross-entropy the gradient for each score is the probability minus the target. The target is 1 for the true class and 0 for the others. This gives 0.2 − 0 = 0.2, 0.5 − 0 = 0.5, and 0.3 − 1 = −0.7. The second option has the opposite sign, which is the direction of the step, not the gradient. The value −3.33 = −1 ÷ 0.3 is the derivative with respect to the probability, before the chain rule through softmax. The last option forgets the target. The entries of a correct gradient add up to 0."
+  },
+  {
+   "topic": "boosting",
+   "type": "one",
+   "q": "You average the predictions of 9 models. Each prediction has a variance of 4, and every two models have a correlation of 0.25. What is the variance of the average?",
+   "options": [
+    "0.44",
+    "1.00",
+    "1.33",
+    "4.00"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "The variance of an average of n equally correlated models is ρσ² + (1 − ρ)σ² ÷ n. Here it is 0.25 × 4 + 0.75 × 4 ÷ 9 = 1 + 0.333 ≈ 1.33. The value 0.44 = 4 ÷ 9 would be right only for independent models. The value 1.00 is the limit for infinitely many models: averaging cannot remove the shared part. The value 4.00 would mean that averaging does not help, which is true only for a correlation of 1."
+  },
+  {
+   "topic": "cross-validation",
+   "type": "one",
+   "q": "A data set has 5 positive and 5 negative examples. A simple model ignores the inputs and always predicts the class that is more common in its training data. What error does leave-one-out cross-validation report for this model?",
+   "options": [
+    "0%",
+    "100%",
+    "50%",
+    "90%"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Leave-one-out trains on 9 examples and tests on the one left out. If the left-out example is positive, the training data has 4 positive and 5 negative examples, so the model predicts negative, which is wrong. If it is negative, the same happens the other way around. All 10 tests fail, so the reported error is 100%. The true error of such a model on balanced data is 50%. The example shows that leaving one out can upset the class balance and mislead."
   }
  ],
  "links": {
@@ -4050,5 +4461,95 @@
     "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Least-squares line",
+   "text": "Slope = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)², and intercept = ȳ − slope × x̄. In matrix form w = (XᵀX)⁻¹Xᵀy, if XᵀX can be inverted. Trap: leaving out the intercept column in X. The line always passes through (x̄, ȳ)."
+  },
+  {
+   "title": "R² score",
+   "text": "R² = 1 − Σ(y − ŷ)² ÷ Σ(y − ȳ)², where ŷ is the prediction and ȳ the mean. It is the explained share of the variation. Trap: on training data, extra features never lower it, and on test data it can be negative."
+  },
+  {
+   "title": "Sigmoid and its slope",
+   "text": "σ(z) = 1 ÷ (1 + e⁻ᶻ), and its slope is σ(z)(1 − σ(z)), at most 0.25. In logistic regression z = ln(p ÷ (1 − p)), so raising a feature by 1 multiplies the odds by e to its weight. Trap: multiplying the probability instead."
+  },
+  {
+   "title": "Log-loss gradient",
+   "text": "For the sigmoid or softmax with cross-entropy, the gradient by the score is p − y: predicted probability minus target. By the weights it is (p − y)x. Trap: multiplying by the slope of the sigmoid again, which belongs to squared error."
+  },
+  {
+   "title": "Gradient descent stability",
+   "text": "The step is w ← w − η∇L, with learning rate η. For a quadratic loss with largest curvature a, it converges when 0 < η < 2 ÷ a. Trap: for cw² the curvature is 2c, not c."
+  },
+  {
+   "title": "Ridge and lasso weights",
+   "text": "Ridge: w = (XᵀX + λI)⁻¹Xᵀy for the loss ‖y − Xw‖² + λ‖w‖². For orthonormal columns and the loss ½‖y − Xw‖² + λΣ|w|, lasso moves each weight toward 0 by λ and stops at 0. Trap: ridge shrinks weights but does not remove them."
+  },
+  {
+   "title": "Bias and variance",
+   "text": "Expected squared error = bias² + variance + noise. Bias is the average prediction minus the truth. Variance is the spread of predictions over different training sets. Trap: forgetting to square the bias, or trying to remove the noise."
+  },
+  {
+   "title": "Precision, recall, and F1",
+   "text": "Precision = TP ÷ (TP + FP), recall = TP ÷ (TP + FN), and F1 = 2TP ÷ (2TP + FP + FN). TP, FP, and FN are true positives, false positives, and false negatives. Trap: F1 ignores true negatives and changes when the classes are swapped."
+  },
+  {
+   "title": "Area under the ROC curve",
+   "text": "The area is the probability that a random positive example gets a higher score than a random negative one, with ties counted as one half. The curve plots TP ÷ (TP + FN) against FP ÷ (FP + TN). Trap: it says nothing about precision with rare positives."
+  },
+  {
+   "title": "Entropy, Gini, and gain",
+   "text": "Entropy = −Σp log₂ p, and Gini = 1 − Σp², where p are the class shares in a node. Information gain = parent entropy − the size-weighted entropies of the children. Trap: averaging the children without weighting them by size."
+  },
+  {
+   "title": "Naive Bayes with smoothing",
+   "text": "Score of class c = P(c) × ΠP(xᵢ | c). With add-one smoothing, P(x | c) = (count + 1) ÷ (total + V), where V is the number of possible values. It assumes independent features within a class. Trap: adding 1 to the total instead of V."
+  },
+  {
+   "title": "SVM margin",
+   "text": "For the boundary w · x + b = 0, scaled to ±1 at the support vectors, the margin is 2 ÷ ‖w‖ wide. The distance from a point to the boundary is |w · x + b| ÷ ‖w‖. Trap: mixing up the full margin and the half on one side."
+  },
+  {
+   "title": "Valid kernels",
+   "text": "K(x, z) is valid if it is symmetric and every matrix of its values has no negative eigenvalue. Sums, products, and positive multiples of kernels are kernels. Trap: a difference of two kernels does not have to be one."
+  },
+  {
+   "title": "Explained variance in PCA",
+   "text": "The variance along a component is an eigenvalue λ of the covariance matrix. The first k components explain (λ₁ + ... + λₖ) ÷ (sum of all λ), and that sum equals the trace. Trap: forgetting to center the data, and to scale it if the units differ."
+  },
+  {
+   "title": "Fisher's direction",
+   "text": "For two classes, linear discriminant analysis projects on w ∝ S⁻¹(m₁ − m₂), where S is the scatter within the classes and m₁ and m₂ are the means. With c classes there are at most c − 1 directions. Trap: joining the means directly and ignoring S."
+  },
+  {
+   "title": "Convolution output size",
+   "text": "Output width = ⌊(n + 2p − k) ÷ s⌋ + 1 for input width n, padding p, kernel k, and stride s. The parameters are (k × k × input channels + 1) × filters. Trap: leaving out the input channels or the bias."
+  },
+  {
+   "title": "Receptive field",
+   "text": "Start with r = 1 and j = 1. Each layer with kernel k and stride s makes r ← r + (k − 1)j, and then j ← j × s. Here r is the receptive field and j the jump in input pixels. Trap: updating j before r."
+  },
+  {
+   "title": "Scaled dot-product attention",
+   "text": "Attention = softmax(QKᵀ ÷ √d)V, where d is the key size. For n tokens there are n² scores per head. Trap: softmax runs over the keys, so each row of weights adds up to 1, and the columns do not."
+  },
+  {
+   "title": "AdaBoost vote",
+   "text": "With weighted error ε, the vote is α = ½ ln((1 − ε) ÷ ε). Weights are multiplied by e^α for wrong examples and by e^−α for right ones, and then scaled to 1. The wrong ones then hold half of the weight. Trap: using the unweighted error."
+  },
+  {
+   "title": "Average of correlated models",
+   "text": "The average of n models with variance σ² and pairwise correlation ρ has the variance ρσ² + (1 − ρ)σ² ÷ n. Trap: writing σ² ÷ n, which needs independent models. More trees cannot remove the part ρσ²."
+  },
+  {
+   "title": "k-means objective",
+   "text": "k-means lowers Σ‖x − center of x‖². Each step, assigning points and moving centers to means, never raises it. So it always stops, but maybe at a local optimum. Trap: comparing this value for different k, since the best value never rises with k."
+  },
+  {
+   "title": "Support, confidence, and lift",
+   "text": "Support(A → B) = share of baskets with both. Confidence = support(A and B) ÷ support(A). Lift = confidence ÷ support(B). A lift of 1 means independence. Trap: a high confidence can come only from B being common."
+  }
+ ]
 }
