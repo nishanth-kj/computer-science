@@ -50,6 +50,33 @@
      "a": "−10: invert to 00001001, add 1 to get 00001010 = 10.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Convert the decimal number 45.625 to binary, octal, and hexadecimal."
+    },
+    {
+     "type": "p",
+     "text": "Whole part: divide by 2 and keep the remainders. 45, 22, 11, 5, 2, 1 give 1, 0, 1, 1, 0, 1. Read them from last to first: 101101."
+    },
+    {
+     "type": "p",
+     "text": "Fraction: multiply by 2 and keep the whole digits. 0.625 → 1.25, 0.25 → 0.5, 0.5 → 1.0 gives .101. So 45.625 = 101101.101 in binary."
+    },
+    {
+     "type": "p",
+     "text": "For octal, group the bits in threes, starting at the point: 101 101 . 101 = 55.5. For hexadecimal, group in fours and pad with zeros: 0010 1101 . 1010 = 2D.A."
+    },
+    {
+     "type": "p",
+     "text": "Check: 2 · 16 + 13 + 10/16 = 45.625. Padding on the wrong side is the common error. The fraction 101 becomes 1010, not 0101."
+    }
    ]
   },
   {
@@ -105,6 +132,33 @@
      "a": "Larger exponents then have larger bit patterns, so magnitude comparison is simple.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Why is 0.1 not stored exactly? Write it in binary by doubling the fraction and keeping the whole digits: 0.0001100110011…, where the block 0011 repeats for ever."
+    },
+    {
+     "type": "p",
+     "text": "Normalize: 1.10011001100… × 2⁻⁴. The sign is 0. The stored exponent is −4 + 127 = 123 = 01111011."
+    },
+    {
+     "type": "p",
+     "text": "Single precision keeps 23 fraction bits: 10011001100110011001100. The bits cut off start with 1100…, which is more than half a step, so we round up. The fraction ends in 101."
+    },
+    {
+     "type": "p",
+     "text": "The result is 3DCCCCCD in hexadecimal. Its value is about 0.100000001490, slightly too large."
+    },
+    {
+     "type": "p",
+     "text": "So the error enters when the number is stored, before any arithmetic. That is why programs compare such numbers with a small tolerance, not with exact equality."
+    }
    ]
   },
   {
@@ -159,6 +213,33 @@
      "a": "The least significant variable, because exactly the odd rows are 1.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Write F = A + B′C as a sum of minterms and as a product of maxterms."
+    },
+    {
+     "type": "p",
+     "text": "Expand each term until it contains A, B, and C. The term A covers rows 4, 5, 6, 7. The term B′C covers rows 1 and 5. Together F = Σm(1, 4, 5, 6, 7)."
+    },
+    {
+     "type": "p",
+     "text": "The rows left over are the zeros: 0, 2, 3. So F = ΠM(0, 2, 3) = (A + B + C)(A + B′ + C)(A + B′ + C′)."
+    },
+    {
+     "type": "p",
+     "text": "Check: the last two factors combine to A + B′. Then (A + B + C)(A + B′) = A + B′C."
+    },
+    {
+     "type": "p",
+     "text": "In a maxterm, a variable that is 1 in the row appears complemented. That is the opposite of the rule for minterms."
+    }
    ]
   },
   {
@@ -212,6 +293,33 @@
      "q": "How does XOR help to detect errors?",
      "a": "The XOR of all the bits is the parity, which changes whenever an odd number of bits flip.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Convert F = AB + CD into NAND gates only."
+    },
+    {
+     "type": "p",
+     "text": "Complement twice, which changes nothing: F = ((AB + CD)′)′. Apply De Morgan to the inner part: (AB + CD)′ = (AB)′(CD)′. So F = ((AB)′ · (CD)′)′."
+    },
+    {
+     "type": "p",
+     "text": "Read this from the inside. One NAND makes (AB)′, a second makes (CD)′, and a third combines them. That is 3 gates in 2 levels."
+    },
+    {
+     "type": "p",
+     "text": "Test A = 1, B = 1, C = 0, D = 1. The first gate gives 0, the second gives 1, and the third gives NAND(0, 1) = 1. The original gives 1 + 0 = 1."
+    },
+    {
+     "type": "p",
+     "text": "The pattern is general. Any two-level AND–OR circuit becomes NAND–NAND with the same wiring. A term with a single literal needs an inverter first."
     }
    ]
   },
@@ -268,6 +376,29 @@
      "a": "So that physically adjacent cells differ in one variable, which can then be eliminated by X + X′ = 1.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Minimize F(A, B, C, D) = Σm(0, 2, 5, 7, 8, 10, 13) with don't-care cell 15."
+    },
+    {
+     "type": "p",
+     "text": "Cells 0, 2, 8, 10 are the four corners of the map. The edges wrap around, so they form one group: B′D′."
+    },
+    {
+     "type": "p",
+     "text": "Cells 5, 7, 13 are left. Alone they give only pairs, such as A′BD and BC′D. If we treat 15 as a 1, the cells 5, 7, 13, 15 form a square with B = 1 and D = 1. That gives BD."
+    },
+    {
+     "type": "p",
+     "text": "So F = BD + B′D′. The answer has 4 literals. Without the don't-care cell it would need B′D′ + A′BD + BC′D, with 8. The output for input 15 is now 1, which is allowed."
+    }
    ]
   },
   {
@@ -322,6 +453,29 @@
      "a": "Every carry is computed directly from the inputs rather than waiting for the previous stage, at the price of more gates.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Add 0111 and 0001 with a 4-bit ripple-carry adder and follow the carry. Suppose each full adder needs 2 ns for its carry output and 2 ns for its sum output, counted from its last input."
+    },
+    {
+     "type": "p",
+     "text": "Bit 0: 1 + 1 gives sum 0, carry 1 at 2 ns. Bit 1 gives sum 0, carry 1 at 4 ns. Bit 2 is the same, with its carry at 6 ns. Bit 3 gives sum 1 at 8 ns. The result is 1000."
+    },
+    {
+     "type": "p",
+     "text": "Before 8 ns the outputs show wrong values. At 2 ns the sum bits still read 0110, which is 7 + 1 = 6."
+    },
+    {
+     "type": "p",
+     "text": "So the delay depends on the longest carry chain. For n bits in the worst case it is 2n ns."
+    }
    ]
   },
   {
@@ -375,6 +529,33 @@
      "q": "What is the race-around problem?",
      "a": "A level-triggered JK latch with J = K = 1 toggles repeatedly while the clock is high. Edge triggering or a master–slave design prevents it.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Feed the same signal D to a latch that is open while the clock is 1, and to a flip-flop that acts on the rising edge. Both start at 0."
+    },
+    {
+     "type": "p",
+     "text": "The clock is 1 from 10 to 20 ns and from 30 to 40 ns. D rises at 12 ns, falls at 16 ns, and rises again at 24 ns."
+    },
+    {
+     "type": "p",
+     "text": "The latch goes to 1 at 12 ns and back to 0 at 16 ns. At 24 ns it is closed. It becomes 1 at 30 ns, when it opens again."
+    },
+    {
+     "type": "p",
+     "text": "The flip-flop looks only at the edges. At 10 ns D is 0, so Q stays 0. At 30 ns D is 1, so Q becomes 1."
+    },
+    {
+     "type": "p",
+     "text": "The short pulse passed the latch but never reached the flip-flop."
     }
    ]
   },
@@ -432,6 +613,33 @@
      "a": "All its flip-flops change state on the same clock edge.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Minimize this Mealy machine. Each entry is next state / output, for input 0 and then input 1."
+    },
+    {
+     "type": "p",
+     "text": "A: B/0, C/0. B: D/0, C/1. C: A/0, E/1. D: B/0, E/0. E: D/0, C/1."
+    },
+    {
+     "type": "p",
+     "text": "First group states with equal outputs: {A, D} and {B, C, E}."
+    },
+    {
+     "type": "p",
+     "text": "Now check where each state goes. A goes to B and C, and D goes to B and E. Both stay in the second group, so A and D remain together. B goes to D and C, C goes to A and E, and E goes to D and C. For input 0 all reach the first group, and for input 1 the second. Nothing splits."
+    },
+    {
+     "type": "p",
+     "text": "The machine needs 2 states, not 5, and one flip-flop replaces three. Equal outputs alone are not enough."
+    }
    ]
   },
   {
@@ -483,6 +691,33 @@
      "q": "How many flip-flops does a mod-12 counter need?",
      "a": "Four, leaving 4 unused states.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Build a mod-6 counter from a 3-bit binary up counter with an asynchronous clear."
+    },
+    {
+     "type": "p",
+     "text": "The wanted states are 000 to 101, that is 0 to 5. Connect the clear to Q₂ AND Q₁, which first becomes 1 at state 110."
+    },
+    {
+     "type": "p",
+     "text": "Trace the clock pulses: 0, 1, 2, 3, 4, 5. At the next pulse the counter enters 110. The clear acts at once, so 110 lasts only a few nanoseconds, and the counter shows 000. There are 6 stable states."
+    },
+    {
+     "type": "p",
+     "text": "A synchronous clear would wait for the next clock edge. Then 110 would last a full cycle, and the counter would have 7 states. In that case we must detect 101 instead."
+    },
+    {
+     "type": "p",
+     "text": "With a 12 MHz clock, Q₂ repeats every 6 pulses, so its frequency is 2 MHz."
     }
    ]
   },
@@ -1964,6 +2199,316 @@
     2
    ],
    "solution": "A DRAM bit is charge on a tiny capacitor, and it slowly leaks. An SRAM cell holds its state actively for as long as it has power."
+  },
+  {
+   "topic": "number-systems",
+   "type": "number",
+   "q": "Two 4-bit two's complement numbers A and B are added in a 4-bit adder. For how many of the 256 ordered pairs (A, B) does signed overflow occur?",
+   "answer": [
+    64,
+    64
+   ],
+   "solution": "The range is −8 to 7. Overflow needs a true sum of at least 8 or at most −9.\nBoth positive: A and B are from 0 to 7 with A + B ≥ 8. For A = 1 there is 1 value of B (7), for A = 2 there are 2, and so on up to A = 7 with 7. That gives 1 + 2 + … + 7 = 28 pairs.\nBoth negative: write A = −1 − u and B = −1 − v with u and v from 0 to 7. A + B ≤ −9 means u + v ≥ 7. For u = 0 there is 1 value, and so on up to u = 7 with 8. That gives 1 + 2 + … + 8 = 36 pairs.\nNumbers of opposite sign never overflow. The total is 28 + 36 = 64."
+  },
+  {
+   "topic": "floating-point",
+   "type": "number",
+   "q": "A 16-bit floating-point format follows the IEEE 754 rules. It has 1 sign bit, 5 exponent bits with bias 15, and 10 fraction bits. How many different numbers x with 100 ≤ x < 180 can it represent exactly?",
+   "answer": [
+    864,
+    864
+   ],
+   "solution": "Within one interval from 2ᴱ to 2ᴱ⁺¹, neighboring numbers differ by 2^(E − 10).\nFrom 100 to 128 the exponent is E = 6, so the step is 2⁻⁴ = 1/16. The interval has length 28, giving 28 · 16 = 448 numbers.\nFrom 128 to 180 the exponent is E = 7, so the step is 2⁻³ = 1/8. The interval has length 52, giving 52 · 8 = 416 numbers.\nBoth starting points are representable, and both intervals leave out their right end, so nothing is counted twice.\nThe total is 448 + 416 = 864. Using a single step for the whole range is the usual mistake."
+  },
+  {
+   "topic": "boolean-algebra",
+   "type": "number",
+   "q": "How many Boolean functions f of four variables satisfy f(A, B, C, D) = f(B, C, D, A) for every input?",
+   "answer": [
+    64,
+    64
+   ],
+   "solution": "The rule says that f does not change when the four input bits are rotated by one place. So all rows that are rotations of each other must have the same output.\nGroup the 16 rows by rotation:\n{0000}, {1111}: 2 groups.\nOne 1: {0001, 0010, 0100, 1000}: 1 group.\nThree 1s: 1 group of 4 rows.\nTwo 1s next to each other: {0011, 0110, 1100, 1001}: 1 group.\nTwo 1s apart: {0101, 1010}: 1 group.\nThere are 6 groups with 1 + 1 + 4 + 4 + 4 + 2 = 16 rows. Each group can be given 0 or 1 freely, so there are 2⁶ = 64 functions."
+  },
+  {
+   "topic": "k-maps",
+   "type": "number",
+   "q": "How many prime implicants does F(A, B, C, D) = Σm(0, 1, 4, 6, 7, 9, 13, 15) have? A is the most significant bit.",
+   "answer": [
+    8,
+    8
+   ],
+   "solution": "Look for neighbors, which are cells that differ in one bit.\n0 (0000): 1 and 4. 1 (0001): 0 and 9. 9 (1001): 1 and 13. 13 (1101): 9 and 15. 15 (1111): 13 and 7. 7 (0111): 15 and 6. 6 (0110): 7 and 4. 4 (0100): 6 and 0.\nEvery cell has exactly two neighbors, and they form one closed ring: 0–1–9–13–15–7–6–4–0.\nA group of four needs four cells that form a square, and a single ring of eight has none. So the largest groups are the pairs along the ring.\nA ring of 8 cells has 8 pairs, so there are 8 prime implicants. Each cell lies in two of them, so none is essential, and a minimal cover uses 4."
+  },
+  {
+   "topic": "combinational-circuits",
+   "type": "number",
+   "q": "A circuit has two unsigned 3-bit inputs A and B. Its output is 1 when A and B differ by 3 or more. How many of its 64 input rows give the output 1?",
+   "answer": [
+    30,
+    30
+   ],
+   "solution": "Count the ordered pairs by the difference d = |A − B|. For d ≥ 1 the smaller number can be 0 to 7 − d, which is 8 − d choices. Either A or B can be the larger one, so there are 2(8 − d) pairs.\nd = 3: 10. d = 4: 8. d = 5: 6. d = 6: 4. d = 7: 2.\nThe total is 10 + 8 + 6 + 4 + 2 = 30.\nCheck with the rest: d = 0 gives 8, d = 1 gives 14, and d = 2 gives 12. That is 34, and 34 + 30 = 64."
+  },
+  {
+   "topic": "setup-hold-timing",
+   "type": "number",
+   "q": "Flip-flops F1 and F2 use the same clock source, but the clock edge reaches F2 0.5 ns later than F1. Each flip-flop has a clock-to-output delay of 0.6 ns and a setup time of 0.4 ns. The logic from F1 to F2 takes at most 4.1 ns, and the logic from F2 back to F1 takes at most 3.2 ns. Hold times are met. What is the highest clock frequency in MHz? Round to one decimal place.",
+   "answer": [
+    212.6,
+    212.9
+   ],
+   "solution": "Check the setup condition on each path separately.\nF1 to F2: the capture edge arrives 0.5 ns late, which gives extra time. T + 0.5 ≥ 0.6 + 4.1 + 0.4, so T ≥ 4.6 ns.\nF2 to F1: the data starts 0.5 ns late, which costs time. T ≥ 0.5 + 0.6 + 3.2 + 0.4 = 4.7 ns.\nBoth must hold, so T = 4.7 ns. The frequency is 1000/4.7 ≈ 212.8 MHz.\nThe path with the longer logic is not the limit here. The skew helps it and hurts the other path."
+  },
+  {
+   "topic": "sequential-circuits",
+   "type": "number",
+   "q": "A Moore machine reads one bit per clock. After each bit, its output is 1 exactly when at least two of the last three bits read were 1. Before the first bit, all earlier bits count as 0. What is the minimum number of states?",
+   "answer": [
+    6,
+    6
+   ],
+   "solution": "Start with 8 states, one for each value xyz of the last three bits, where z is the newest. On input w, the state xyz moves to yzw.\nThe outputs are 1 for 011, 101, 110, 111 and 0 for 000, 001, 010, 100.\nTwo states can merge only if their outputs are equal and their next states match. States that share yz have identical next states.\n000 and 100: both output 0, so they merge. 011 and 111: both output 1, so they merge. 001 and 101 have different outputs. So do 010 and 110.\nSix states remain: {000, 100}, 001, 010, {011, 111}, 101, 110.\nWith output 0: from 001, input 1 gives 011 with output 1. From 010, input 1 gives 101 with output 1, but then input 0 gives 010 (output 0), while 011 then gives 110 (output 1). From {000, 100}, input 1 gives output 0. All three differ.\nWith output 1: input 0 takes {011, 111} to output 1, while 101 and 110 go to output 0. Input 1 takes both of these to output 1. But then input 0 gives 110 (output 1) after 101 and 010 (output 0) after 110. All three differ, so the minimum is 6."
+  },
+  {
+   "topic": "counters-registers",
+   "type": "number",
+   "q": "Four D flip-flops with outputs Q₃Q₂Q₁Q₀ share one clock and start at 0000. Their inputs are:\n\nD₃ = Q₂\nD₂ = Q₁\nD₁ = Q₀\nD₀ = (Q₃ ⊕ Q₁)′\n\nAfter 100 clock pulses, what is the decimal value of Q₃Q₂Q₁Q₀, with Q₃ as the most significant bit?",
+   "answer": [
+    12,
+    12
+   ],
+   "solution": "Each pulse shifts the bits left. The new Q₀ is 1 when Q₃ and Q₁ are equal.\nStart 0000: Q₃ = Q₁, so shift in 1: 0001.\n0001: equal, shift in 1: 0011.\n0011: Q₃ = 0, Q₁ = 1, shift in 0: 0110.\n0110: 0 and 1, shift in 0: 1100.\n1100: 1 and 0, shift in 0: 1000.\n1000: 1 and 0, shift in 0: 0000.\nThe cycle has 6 states. It does not have 15 or 16, although there are four flip-flops.\n100 = 16 · 6 + 4, so the state equals the one after 4 pulses: 1100, which is 12."
+  },
+  {
+   "topic": "synchronous-counter-design",
+   "type": "number",
+   "q": "Counters X and Y are 4-bit binary up counters. Each has clear logic that detects its own state 1001. In X the clear is synchronous: it acts at the next clock edge. In Y the clear is asynchronous: it acts at once. A 7.2 MHz clock drives X. X sends one pulse to the clock of Y per full cycle of X. What is the frequency in kHz of one full cycle of Y?",
+   "answer": [
+    80,
+    80
+   ],
+   "solution": "X: state 1001 is held until the next edge and then cleared. So X shows the states 0 to 9, which is 10 states. It divides by 10.\nY: state 1001 is cleared as soon as it appears, so it is not a stable state. Y shows the states 0 to 8, which is 9 states. It divides by 9.\nTogether they divide by 10 · 9 = 90.\n7200 kHz / 90 = 80 kHz.\nTreating both counters as mod 10 gives 72 kHz, which is wrong."
+  },
+  {
+   "topic": "binary-multiplication",
+   "type": "number",
+   "q": "Radix-4 Booth recoding of a 16-bit two's complement multiplier uses 8 digits. With b₋₁ = 0, digit i is −2b₂ᵢ₊₁ + b₂ᵢ + b₂ᵢ₋₁ for i = 0 to 7. How many of the digits are not zero for the multiplier 3C7E (hexadecimal)?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Write the multiplier in bits: 0011 1100 0111 1110. Take pairs from the right, each with the bit to the right of it.\ni = 0: pair 10, right bit 0: −2 + 0 + 0 = −2.\ni = 1: pair 11, right bit 1: −2 + 1 + 1 = 0.\ni = 2: pair 11, right bit 1: 0.\ni = 3: pair 01, right bit 1: 0 + 1 + 1 = 2.\ni = 4: pair 00, right bit 0: 0.\ni = 5: pair 11, right bit 0: −2 + 1 + 0 = −1.\ni = 6: pair 11, right bit 1: 0.\ni = 7: pair 00, right bit 1: 1.\nFour digits are not zero: −2, 2, −1, 1.\nCheck: −2 · 1 + 2 · 64 − 1 · 1024 + 1 · 16384 = 15486, which is 3C7E."
+  },
+  {
+   "topic": "adders-subtractors",
+   "type": "number",
+   "q": "An 8-bit ripple-carry adder-subtractor uses these gates: XOR takes 3 ns, AND takes 2 ns, and OR takes 2 ns. Each bit of B passes through an XOR gate with the mode bit M, and M is also the carry into bit 0. Each full adder computes P = A ⊕ B*, S = P ⊕ C, and Cₒᵤₜ = AB* + PC, where B* is the output of the mode XOR. All inputs, including M, are applied at time 0. In the worst case, after how many nanoseconds are all sum bits valid?",
+   "answer": [
+    37,
+    37
+   ],
+   "solution": "B* is ready at 3 ns. In every full adder, P = A ⊕ B* is ready at 6 ns, all at the same time.\nCarry out of bit 0: PC needs P at 6 ns and then an AND (2) and an OR (2), so C₁ is ready at 10 ns. The other term AB* is ready earlier, at 5 ns.\nEach later bit waits only for its carry: AND plus OR adds 4 ns. So C₂ is ready at 14 ns, and C₇ at 10 + 6 · 4 = 34 ns.\nThe last sum bit is S₇ = P₇ ⊕ C₇, ready at 34 + 3 = 37 ns.\nThe final carry C₈ is ready at 38 ns, but the question asks for the sum bits. Leaving out the mode XOR would give 34 ns."
+  },
+  {
+   "topic": "multiplexers-decoders",
+   "type": "number",
+   "q": "F(A, B, C, D) = Σm(1, 3, 4, 6, 9, 10, 12, 15), with A as the most significant bit. F is built from one 8-to-1 multiplexer whose select lines are A, B, C. Each data input is connected to 0, 1, D, or D′. How many of the eight data inputs are connected to D?",
+   "answer": [
+    4,
+    4
+   ],
+   "solution": "Each data input covers two neighboring minterms: input i covers 2i (D = 0) and 2i + 1 (D = 1).\nI₀: minterms 0, 1: only 1 is in F, so D.\nI₁: 2, 3: only 3, so D.\nI₂: 4, 5: only 4, so D′.\nI₃: 6, 7: only 6, so D′.\nI₄: 8, 9: only 9, so D.\nI₅: 10, 11: only 10, so D′.\nI₆: 12, 13: only 12, so D′.\nI₇: 14, 15: only 15, so D.\nThe inputs I₀, I₁, I₄, and I₇ are connected to D, so the answer is 4."
+  },
+  {
+   "topic": "signed-arithmetic",
+   "type": "one",
+   "q": "An 8-bit ALU computes 5A − C3 (both hexadecimal) by adding 5A, the bitwise complement of C3, and 1. What are the 8-bit result, the carry out C of the adder, and the signed overflow flag V?",
+   "options": [
+    "97, C = 1, V = 1",
+    "97, C = 0, V = 1",
+    "97, C = 0, V = 0",
+    "1D, C = 1, V = 0"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The complement of C3 is 3C. 5A + 3C + 1 = 97 in hexadecimal, or 90 + 60 + 1 = 151. This is less than 256, so the carry out is C = 0.\nSigned view: 5A is 90, and C3 is 195 − 256 = −61. The true difference is 90 + 61 = 151, which is above 127. So V = 1. The result 97 reads as −105.\nC = 0 also shows that the unsigned subtraction 90 − 195 needed a borrow. The options with C = 1 or V = 0 miss one of these facts. The result 1D comes from adding 5A and C3 instead of subtracting."
+  },
+  {
+   "topic": "floating-point",
+   "type": "one",
+   "q": "All values are in IEEE 754 single precision, and every addition is rounded to the nearest value, with ties going to the even fraction. Let x = 2²⁵. What are P = (x + 2) + 2 and Q = x + (2 + 2)?",
+   "options": [
+    "P = x + 4 and Q = x + 4",
+    "P = x + 2 and Q = x + 4",
+    "P = x + 4 and Q = x",
+    "P = x and Q = x + 4"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Single precision has 24 significant bits. From 2²⁵ to 2²⁶, neighboring numbers differ by 2^(25 − 23) = 4.\nx + 2 lies exactly halfway between x and x + 4. The tie goes to the even fraction. The fraction of x is all zeros, which is even, so x + 2 is rounded to x.\nAdding 2 again gives the same tie, so P = x.\nIn Q, 2 + 2 = 4 is exact, and x + 4 can be represented. So Q = x + 4.\nx + 2 cannot be a final value, because it is not representable. The example shows that floating-point addition is not associative."
+  },
+  {
+   "topic": "boolean-algebra",
+   "type": "one",
+   "q": "Which expression equals (A + B′ + C)(A + B′ + C′)(A + B + C)(A′ + B + C)?",
+   "options": [
+    "AB + B′C",
+    "A + B′C",
+    "AC + B′",
+    "AB′ + BC"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Combine the first two factors. They differ only in C, so (A + B′ + C)(A + B′ + C′) = A + B′.\nCombine the last two factors. They differ only in A, so (A + B + C)(A′ + B + C) = B + C.\nMultiply: (A + B′)(B + C) = AB + AC + B′B + B′C = AB + AC + B′C.\nAC is the consensus of AB and B′C, so it can be dropped: AB + B′C.\nTest A = 1, B = 0, C = 0: the factor A′ + B + C is 0, so the value is 0. But A + B′C and AC + B′ give 1, and so does AB′ + BC."
+  },
+  {
+   "topic": "combinational-circuits",
+   "type": "one",
+   "q": "Multiplexer M1 outputs B when A = 0 and C when A = 1. Multiplexer M2 outputs the complement of M1 when C = 0, and M1 itself when C = 1. The output of M2 is F(A, B, C). Which expression equals F?",
+   "options": [
+    "A + (B ⊕ C)",
+    "A′ + (B ⊕ C)′",
+    "A + (B ⊕ C)′",
+    "(A ⊕ B)′ + C"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "M2 outputs 1 exactly when M1 and C are equal, so F = (M1 ⊕ C)′.\nA = 1: M1 = C, so the two are always equal and F = 1.\nA = 0: M1 = B, so F = (B ⊕ C)′, which is 1 when B and C are equal.\nTogether, F = A + (B ⊕ C)′.\nA + (B ⊕ C) is wrong at A = B = C = 0, where F = 1. A′ + (B ⊕ C)′ is wrong at A = 1, B = 1, C = 0, where F = 1. (A ⊕ B)′ + C is wrong at A = 0, B = 0, C = 1, where F = 0."
+  },
+  {
+   "topic": "flip-flops",
+   "type": "one",
+   "q": "An MN flip-flop works as follows at each clock edge:\n\nMN = 00: Q becomes 0\nMN = 01: Q keeps its value\nMN = 10: Q changes to its complement\nMN = 11: Q becomes 1\n\nX means that either value works. Which inputs are needed for the change 0 → 1, and which for the change 1 → 0?",
+   "options": [
+    "0 → 1: M = X, N = 1; 1 → 0: M = 0, N = X",
+    "0 → 1: M = 1, N = 0; 1 → 0: M = 0, N = 0",
+    "0 → 1: M = X, N = 0; 1 → 0: M = 1, N = X",
+    "0 → 1: M = 1, N = X; 1 → 0: M = X, N = 0"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Change 0 → 1 with Q = 0: 00 gives 0 and 01 keeps 0, so both fail. 10 toggles to 1 and 11 sets 1, so both work. This means M = 1 and N = X.\nChange 1 → 0 with Q = 1: 00 gives 0 and 10 toggles to 0, so both work. 01 keeps 1 and 11 sets 1, so both fail. This means M = X and N = 0.\nThe characteristic equation is Q⁺ = MQ′ + NQ. When Q = 0 only M matters, and when Q = 1 only N matters.\nThe option with fixed values lists one working input for each change, but it misses the free choice and so is not the full requirement. The other two mix up the roles of M and N."
+  },
+  {
+   "topic": "sequential-circuits",
+   "type": "one",
+   "q": "Three D flip-flops share a clock, with D₂ = Q₁, D₁ = Q₀, and D₀ = (Q₂ ⊕ Q₁)′. The circuit normally starts at Q₂Q₁Q₀ = 000. Electrical noise puts it into state 111. What happens at the following clock pulses?",
+   "options": [
+    "It returns to 000 at the next pulse.",
+    "It stays in 111 until it is reset.",
+    "It passes through 110 and then joins the normal cycle.",
+    "It alternates between 111 and 011."
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "At 111: D₂ = Q₁ = 1, D₁ = Q₀ = 1, and D₀ = (1 ⊕ 1)′ = 1. The next state is 111 again. So the circuit is locked in this state.\nThe normal cycle from 000 is 000, 001, 011, 110, 101, 010, 100, and back to 000. It has 7 states and never contains 111.\nThe next state of 111 is unique, so it cannot be 000, 110, or 011. A safe design must detect 111 and force the circuit back into the cycle."
+  },
+  {
+   "topic": "k-maps",
+   "type": "many",
+   "q": "F(A, B, C, D) = Σm(1, 4, 5, 6, 7, 9, 11, 15), with A as the most significant bit. Which statements are true?",
+   "options": [
+    "A′B is an essential prime implicant.",
+    "The minimal sum of products has 3 terms and 8 literals.",
+    "B′C′D is an essential prime implicant.",
+    "There is exactly one minimal sum of products."
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "Groups: 4, 5, 6, 7 form A′B. The other prime implicants are pairs: {1, 5} = A′C′D, {1, 9} = B′C′D, {9, 11} = AB′D, {11, 15} = ACD, {7, 15} = BCD.\nCells 4 and 6 are covered only by A′B, so it is essential.\nThe cells 1, 9, 11, 15 are left. Two pairs can cover them only as {1, 9} and {11, 15}. So F = A′B + B′C′D + ACD is the only minimal form, with 2 + 3 + 3 = 8 literals.\nB′C′D is used in the minimal form but is not essential. Cell 1 is also covered by A′C′D, and cell 9 is also covered by AB′D."
+  },
+  {
+   "topic": "logic-gates",
+   "type": "many",
+   "q": "You may use any number of copies of one three-input gate, but no constants 0 or 1. Inputs may be tied together. Which gates can build every Boolean function of two variables?",
+   "options": [
+    "f = A′B′ + B′C′ + A′C′",
+    "f = A′B′ + C′",
+    "f = A′ + BC",
+    "f = A′(B′ + C′)"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Tie all inputs together first. To get NOT, the gate must give f(0, 0, 0) = 1 and f(1, 1, 1) = 0.\nA′ + BC gives f(1, 1, 1) = 1. So it can never turn an all-1 input into 0, and it fails.\nA′B′ + B′C′ + A′C′ gives NOT, but it is self-dual: complementing all inputs always complements the output. Every circuit made of self-dual gates is self-dual. AND is not, so this gate fails.\nA′B′ + C′ with A = B = x and C = y gives x′ + y′, which is NAND. NAND is complete.\nA′(B′ + C′) with A = x and B = C = y gives x′y′, which is NOR. NOR is complete."
+  },
+  {
+   "topic": "circuit-hazards",
+   "type": "many",
+   "q": "F = AB + A′C + B′C′ is built directly as three AND gates and one OR gate. The complemented inputs come from inverters with a delay. States are written ABC. For which single-input changes does a static-1 hazard exist, meaning that the output should stay 1 but may briefly drop to 0?",
+   "options": [
+    "001 ↔ 011",
+    "111 ↔ 011",
+    "110 ↔ 100",
+    "000 ↔ 001"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "A static-1 hazard exists when both states give 1 but no single product term covers both.\n111 ↔ 011: AB covers 111 and A′C covers 011. No term covers both, so there is a hazard. The term BC would fix it.\n110 ↔ 100: AB covers 110 and B′C′ covers 100. No common term, so there is a hazard. The term AC′ would fix it.\n000 ↔ 001: B′C′ covers 000 and A′C covers 001. No common term, so there is a hazard. The term A′B′ would fix it.\n001 ↔ 011: both states have A = 0 and C = 1, so A′C covers both and stays 1. No hazard."
+  },
+  {
+   "topic": "finite-state-machine-design",
+   "type": "many",
+   "q": "A Mealy machine has this table. Each entry is next state / output.\n\nState  input 0  input 1\nA      B / 0    C / 0\nB      D / 0    E / 1\nC      F / 0    E / 1\nD      A / 0    B / 1\nE      C / 0    B / 0\nF      A / 0    C / 1\n\nWhich pairs of states are equivalent?",
+   "options": [
+    "A and E",
+    "B and D",
+    "D and F",
+    "B and C"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Group the states by output first: {A, E} give 0, 0 and {B, C, D, F} give 0, 1.\nNow look at the next groups. For input 0, B and C go to D and F, which are in the second group. But D and F go to A, which is in the first group. So split: {B, C} and {D, F}.\nCheck again with the groups {A, E}, {B, C}, {D, F}.\nA goes to B, C and E goes to C, B: the same groups.\nB goes to D, E and C goes to F, E: the same groups.\nD goes to A, B and F goes to A, C: the same groups.\nNothing splits further. So A = E, B = C, and D = F. B and D are not equivalent. The input 0, 1 gives the outputs 0, 1 from B and 0, 0 from D."
+  },
+  {
+   "topic": "number-systems",
+   "type": "many",
+   "q": "x is an 8-bit pattern read as a two's complement number. Which statements are true for all 256 patterns?",
+   "options": [
+    "Inverting all bits gives the number −x − 1.",
+    "Inverting all bits and adding 1, kept in 8 bits, gives the number −x.",
+    "Adding eight 0 bits on the left gives a 16-bit number with the same value.",
+    "Shifting right by one place and copying the sign bit gives x/2, rounded down."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "A pattern and its inverse add up to 11111111, which is −1. So the inverse is −1 − x, and the first statement holds.\nDropping the last bit b₀ gives (x − b₀)/2, because the copied sign bit keeps the weights right. That is x/2 rounded down, also for negative x: −5 becomes −3.\nThe second statement fails for x = −128. Its pattern 10000000 inverts to 01111111, and adding 1 gives 10000000 again. The number +128 does not fit.\nThe third statement fails for every negative x. 11111111 is −1, but 0000000011111111 is 255. The sign bit must be copied instead."
+  },
+  {
+   "topic": "multiplexers-decoders",
+   "type": "many",
+   "q": "Inputs are available only in uncomplemented form, along with the constants 0 and 1. No other gates may be used beyond those named. Which statements are true?",
+   "options": [
+    "One 4-to-1 multiplexer can produce A ⊕ B ⊕ C.",
+    "One 4-to-1 multiplexer can produce AB + BC + AC.",
+    "Two 2-to-1 multiplexers can produce A ⊕ B.",
+    "One 2-to-1 multiplexer can produce A′ + B."
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": "AB + BC + AC with select lines A and B: the data inputs are 0, C, C, 1. All are available, so this works.\nA ⊕ B needs B′ when A = 1. One multiplexer makes B′ (select B, inputs 1 and 0). The second selects B or B′ with A. So two are enough.\nA′ + B: select with A. For A = 0 the input is 1, and for A = 1 it is B. One is enough.\nA ⊕ B ⊕ C with any two variables on the select lines needs the third variable and its complement as data. The complement is not available, so one multiplexer is not enough."
   }
  ],
  "links": {
@@ -2134,5 +2679,87 @@
     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/sequential-circuit-timing-6-52-/"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Two's complement range and value",
+   "text": "With n bits the range is −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. The top bit has weight −2ⁿ⁻¹ and all others have positive weights. Trap: −2ⁿ⁻¹ has no positive partner, so negating it gives the same pattern again."
+  },
+  {
+   "title": "Signed overflow test",
+   "text": "In two's complement addition, V = Cᵢₙ ⊕ Cₒᵤₜ of the sign bit. The sum has overflowed when two numbers of the same sign give a result of the other sign. Trap: the carry out alone shows unsigned overflow, not signed overflow."
+  },
+  {
+   "title": "IEEE 754 single precision",
+   "text": "Value = (−1)ˢ × 1.f × 2^(e − 127), with an 8-bit exponent field e from 1 to 254 and 23 fraction bits f. e = 0 means zero or subnormal, 0.f × 2⁻¹²⁶. e = 255 means infinity or NaN. Trap: do not forget the hidden 1."
+  },
+  {
+   "title": "Spacing of floating-point numbers",
+   "text": "Between 2ᴱ and 2ᴱ⁺¹, neighboring numbers with t fraction bits differ by 2^(E − t). Each such interval holds 2ᵗ numbers. Integers are exact up to 2ᵗ⁺¹. Trap: the spacing grows with the size of the number. It is not constant."
+  },
+  {
+   "title": "Absorption and consensus",
+   "text": "A + AB = A. A + A′B = A + B. AB + A′C + BC = AB + A′C. The dual forms swap AND with OR. Here A, B, C stand for any expressions. Trap: in consensus, the term you drop must be the product of the two remaining partners."
+  },
+  {
+   "title": "De Morgan's laws",
+   "text": "(A + B + …)′ = A′B′… and (AB…)′ = A′ + B′ + …. So a NAND is an OR of complements, and a NOR is an AND of complements. Trap: when complementing a whole expression, keep the original grouping by writing brackets first."
+  },
+  {
+   "title": "Counting Boolean functions",
+   "text": "For n variables there are 2^(2ⁿ) functions, 2^(2ⁿ⁻¹) self-dual ones, and 2ⁿ⁺¹ fully symmetric ones. Method: count the independent groups of rows and raise 2 to that number. Trap: 2ⁿ is the number of rows, not of functions."
+  },
+  {
+   "title": "Functional completeness test",
+   "text": "A set of gates without constants is complete exactly when, for each of these five classes, some gate lies outside it: preserves 0, preserves 1, monotone, self-dual, linear (XOR form). Trap: if constant inputs are allowed, the conditions are easier to meet."
+  },
+  {
+   "title": "Prime and essential implicants",
+   "text": "A prime implicant is a K-map group that cannot be doubled. It is essential if it alone covers some 1. A group of 2ᵏ cells in n variables has n − k literals. Trap: a don't-care cell covered by one group only does not make it essential."
+  },
+  {
+   "title": "Gate counts with 2-input NAND",
+   "text": "NOT 1, AND 2, OR 3, XOR 4, XNOR 5, half adder 5, full adder 9. With NOR gates: NOT 1, OR 2, AND 3, XNOR 4, XOR 5. These assume that only uncomplemented inputs are available. Trap: complemented inputs lower the counts."
+  },
+  {
+   "title": "Multiplexer and decoder sizes",
+   "text": "A 2ⁿ-to-1 multiplexer needs 2ⁿ − 1 two-to-one multiplexers. It implements any function of n variables from constants, or n + 1 variables with one variable and its complement on the data inputs. Trap: a decoder needs one OR gate per output function."
+  },
+  {
+   "title": "Carry look-ahead",
+   "text": "Gᵢ = AᵢBᵢ, Pᵢ = Aᵢ ⊕ Bᵢ, Cᵢ₊₁ = Gᵢ + PᵢCᵢ, Sᵢ = Pᵢ ⊕ Cᵢ. For example C₂ = G₁ + P₁G₀ + P₁P₀C₀. The carries need two gate levels after P and G. Trap: P may be an OR for carries, but the sum needs XOR."
+  },
+  {
+   "title": "Flip-flop characteristic equations",
+   "text": "Q⁺ is the next state. SR: S + R′Q with SR = 0. D: D. JK: JQ′ + K′Q. T: T ⊕ Q. Trap: for JK the second term uses K complemented."
+  },
+  {
+   "title": "Flip-flop excitation table",
+   "text": "For Q → Q⁺ = 00, 01, 10, 11, the inputs are JK = 0X, 1X, X1, X0. SR = 0X, 10, 01, X0. T = 0, 1, 1, 0. D = Q⁺. X means \"either value\". Trap: use these tables to design a circuit, and characteristic equations to analyze one."
+  },
+  {
+   "title": "Clock period and hold check",
+   "text": "T ≥ t_cq + t_logic(max) + t_setup − skew, and t_cq + t_logic(min) ≥ t_hold + skew. Skew is the capture clock arrival minus the launch clock arrival. Trap: a slower clock never repairs a hold violation, because T is not in that condition."
+  },
+  {
+   "title": "States in counters",
+   "text": "With n flip-flops: binary 2ⁿ states, ring n, Johnson 2n, and at most 2ⁿ − 1 for a linear feedback register. A mod-N counter needs ⌈log₂ N⌉ flip-flops and divides the frequency by N. Trap: cascaded counters multiply their moduli."
+  },
+  {
+   "title": "Synchronous and asynchronous clear",
+   "text": "To count 0 to N − 1, detect state N if the clear is asynchronous and state N − 1 if it is synchronous. An asynchronous clear acts at once, and a synchronous one waits for the clock edge. Trap: mixing them up gives N + 1 or N − 1 states."
+  },
+  {
+   "title": "Mealy and Moore machines",
+   "text": "Moore: the output depends on the state only. Mealy: it depends on the state and the input. To detect an overlapping pattern of length n, Mealy needs n states and Moore needs n + 1. Trap: the Moore output appears one clock later."
+  },
+  {
+   "title": "Booth recoding",
+   "text": "Digit i of the multiplier becomes bᵢ₋₁ − bᵢ with b₋₁ = 0, giving −1, 0, or 1. Radix 4 takes bits in pairs: −2bᵢ₊₁ + bᵢ + bᵢ₋₁, so n bits need n/2 steps for even n. Trap: alternating bits make simple Booth slow."
+  },
+  {
+   "title": "Memory expansion",
+   "text": "To build W words of B bits from chips with w words of b bits, use (W/w) · (B/b) chips. log₂(W/w) address lines go to a decoder that selects a row of chips. Trap: more bits per word means chips side by side, with no extra address lines."
+  }
+ ]
 }

@@ -1014,7 +1014,7 @@
    "title": "Propositional Logic",
    "summary": "Statements that are true or false, the connectives that combine them, and the rules for deriving new truths.",
    "level": "beginner",
-   "minutes": 15
+   "minutes": 22
   },
   {
    "slug": "first-order-logic",
@@ -1022,7 +1022,7 @@
    "title": "First-Order Logic",
    "summary": "Logic with predicates and quantifiers, able to talk about all objects or some object in a domain.",
    "level": "intermediate",
-   "minutes": 15
+   "minutes": 19
   },
   {
    "slug": "sets-relations",
@@ -1030,7 +1030,7 @@
    "title": "Sets and Relations",
    "summary": "Collections of distinct objects, and relations that say which pairs of objects are connected.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "math-functions",
@@ -1038,7 +1038,7 @@
    "title": "Functions (Mathematics)",
    "summary": "Rules that give every input exactly one output, classified as injective, surjective, or bijective.",
    "level": "beginner",
-   "minutes": 15
+   "minutes": 22
   },
   {
    "slug": "partial-orders",
@@ -1046,7 +1046,7 @@
    "title": "Partial Orders and Lattices",
    "summary": "Orderings in which some pairs cannot be compared, and the special ones where every pair has a join and a meet.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "monoids-groups",
@@ -1054,7 +1054,7 @@
    "title": "Monoids and Groups",
    "summary": "Sets with one operation, ranked by which laws hold: associativity, identity, inverses, commutativity.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "graph-theory",
@@ -1062,7 +1062,7 @@
    "title": "Graph Theory Basics",
    "summary": "Vertices, edges, and degrees, with the counting facts that constrain every graph.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "graph-connectivity",
@@ -1070,7 +1070,7 @@
    "title": "Graph Connectivity",
    "summary": "Which vertices can reach each other, what breaks the graph apart, and when a single tour covers it.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "graph-matching",
@@ -1078,7 +1078,7 @@
    "title": "Matching in Graphs",
    "summary": "Choosing edges that share no endpoints, as when pairing workers with jobs.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "graph-coloring",
@@ -1086,7 +1086,7 @@
    "title": "Graph Coloring",
    "summary": "Assigning colors so neighbors differ, using as few colors as possible.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "counting",
@@ -1094,7 +1094,7 @@
    "title": "Counting and Combinatorics",
    "summary": "Permutations, combinations, pigeonhole, and inclusion–exclusion for counting without listing.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "recurrence-relations",
@@ -1102,7 +1102,7 @@
    "title": "Recurrence Relations",
    "summary": "Sequences defined by earlier terms, and how to turn them into closed forms.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "generating-functions",
@@ -1110,7 +1110,7 @@
    "title": "Generating Functions",
    "summary": "Packing a whole sequence into the coefficients of one power series.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "nested-quantifiers",
@@ -1150,7 +1150,7 @@
    "title": "Inclusion–Exclusion",
    "summary": "Count a union by adding the sets, subtracting the overlaps, and adding back what was removed twice.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "permutations-combinations",
@@ -1166,7 +1166,7 @@
    "title": "Modular Arithmetic",
    "summary": "Arithmetic that keeps only remainders, where numbers wrap around like the hours on a clock.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "extended-euclid",
@@ -1190,7 +1190,7 @@
    "title": "The Chinese Remainder Theorem",
    "summary": "Remainders for coprime moduli pin down one number, up to the product of the moduli.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "counting-trees",
@@ -1254,7 +1254,7 @@
    "title": "Matrices",
    "summary": "Rectangular arrays of numbers that represent linear maps, with rank as the key measure.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "determinants",
@@ -1262,7 +1262,7 @@
    "title": "Determinants",
    "summary": "One number that tells whether a square matrix can be inverted and how it scales volume.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "linear-equations",
@@ -1270,7 +1270,7 @@
    "title": "Systems of Linear Equations",
    "summary": "When Ax = b has no solution, one solution, or infinitely many, and how to find it.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "lu-decomposition",
@@ -1278,7 +1278,7 @@
    "title": "LU Decomposition",
    "summary": "Factor a matrix into lower and upper triangles so repeated solves become cheap.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "eigenvalues",
@@ -1286,7 +1286,7 @@
    "title": "Eigenvalues and Eigenvectors",
    "summary": "Directions a matrix only stretches, and the stretch factors.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "limits-continuity",
@@ -1294,7 +1294,7 @@
    "title": "Limits, Continuity, and Differentiability",
    "summary": "What a function approaches, whether it has breaks, and whether it has a slope.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "maxima-minima",
@@ -1302,7 +1302,7 @@
    "title": "Maxima, Minima, and the Mean Value Theorem",
    "summary": "Finding peaks and valleys with derivatives, and the theorem linking average and instantaneous slope.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "integration",
@@ -1310,7 +1310,7 @@
    "title": "Integration",
    "summary": "Accumulating infinitely many small pieces, and the theorem that ties it to derivatives.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "conditional-probability",
@@ -1318,7 +1318,7 @@
    "title": "Conditional Probability and Bayes' Theorem",
    "summary": "Updating probabilities when you learn something, and reversing the direction of a condition.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "random-variables",
@@ -1326,7 +1326,7 @@
    "title": "Random Variables",
    "summary": "Numbers attached to random outcomes, summarized by expectation and variance.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "probability-distributions",
@@ -1334,7 +1334,7 @@
    "title": "Probability Distributions",
    "summary": "The uniform, binomial, Poisson, exponential, and normal patterns that keep recurring.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "statistics",
@@ -1342,7 +1342,7 @@
    "title": "Mean, Median, Mode, and Standard Deviation",
    "summary": "Summaries of a data set: where its center is and how spread out it is.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 15
   },
   {
    "slug": "vector-spaces",
@@ -1382,7 +1382,7 @@
    "title": "Positive Definite Matrices and Quadratic Forms",
    "summary": "Symmetric matrices whose quadratic form is always positive, shaped like an upward bowl.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "derivatives",
@@ -1438,7 +1438,7 @@
    "title": "Joint Distributions, Covariance, and Correlation",
    "summary": "How two random quantities behave together, and a single number for how strongly they move together.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "hypothesis-testing",
@@ -1462,7 +1462,7 @@
    "title": "Markov Chains",
    "summary": "Random movement between states where only the current state affects what happens next.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "information-entropy",
@@ -1566,7 +1566,7 @@
    "title": "Number Representation",
    "summary": "Binary, octal, and hexadecimal, and how two's complement stores negative integers.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "floating-point",
@@ -1574,7 +1574,7 @@
    "title": "Floating-Point Representation",
    "summary": "Scientific notation in binary: a sign, an exponent, and a fraction, as set out in IEEE 754.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "boolean-algebra",
@@ -1582,7 +1582,7 @@
    "title": "Boolean Algebra",
    "summary": "Algebra on two values, used to simplify logic before it becomes hardware.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "logic-gates",
@@ -1590,7 +1590,7 @@
    "title": "Logic Gates",
    "summary": "The physical building blocks AND, OR, NOT, NAND, NOR, XOR, and XNOR.",
    "level": "beginner",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "k-maps",
@@ -1598,7 +1598,7 @@
    "title": "Karnaugh Maps and Minimization",
    "summary": "A picture of the truth table in which adjacent 1s merge into simpler terms.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "combinational-circuits",
@@ -1606,7 +1606,7 @@
    "title": "Combinational Circuits",
    "summary": "Adders, multiplexers, and decoders: circuits whose output depends only on the present input.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "flip-flops",
@@ -1614,7 +1614,7 @@
    "title": "Latches and Flip-Flops",
    "summary": "Circuits with feedback that remember a single bit.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "sequential-circuits",
@@ -1622,7 +1622,7 @@
    "title": "Sequential Circuits and State Machines",
    "summary": "Logic plus memory: the output depends on the input and on what happened before.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "counters-registers",
@@ -1630,7 +1630,7 @@
    "title": "Counters and Registers",
    "summary": "Flip-flops grouped to hold a word, shift it, or step through a sequence.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "binary-multiplication",
@@ -1638,7 +1638,7 @@
    "title": "Binary Multiplication and Booth's Algorithm",
    "summary": "How hardware multiplies with shifts and adds, and how Booth's method handles signs.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "logic-timing",
@@ -1654,7 +1654,7 @@
    "title": "Complements and Signed Arithmetic",
    "summary": "How two's complement lets one adder handle both addition and subtraction, and how to spot overflow.",
    "level": "beginner",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "adders-subtractors",
@@ -1662,7 +1662,7 @@
    "title": "Adders and Subtractors",
    "summary": "Building a circuit that adds whole words, turning it into a subtractor, and making its carries fast.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 16
   },
   {
    "slug": "multiplexers-decoders",
@@ -1670,7 +1670,7 @@
    "title": "Multiplexers, Decoders, and Encoders",
    "summary": "The circuits that choose one signal from many, or switch on one line out of many.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "synchronous-counter-design",
@@ -1678,7 +1678,7 @@
    "title": "Designing a Synchronous Counter",
    "summary": "A step-by-step method for building a counter that follows any sequence you choose.",
    "level": "intermediate",
-   "minutes": 13
+   "minutes": 16
   },
   {
    "slug": "finite-state-machine-design",
@@ -1686,7 +1686,7 @@
    "title": "Designing Finite State Machines: Mealy and Moore",
    "summary": "Turning a behavior described in words into states, tables, and a working circuit.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "setup-hold-timing",
@@ -1694,7 +1694,7 @@
    "title": "Clock Timing: Setup, Hold, and Metastability",
    "summary": "The timing rules that decide how fast a circuit can be clocked and when it fails.",
    "level": "advanced",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "circuit-hazards",
@@ -1702,7 +1702,7 @@
    "title": "Hazards and Glitches in Logic Circuits",
    "summary": "Why a correct circuit can flash a wrong value for a moment, and how to prevent it.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 15
   },
   {
    "slug": "programmable-logic",
@@ -1734,7 +1734,7 @@
    "title": "Machine Instructions",
    "summary": "The operations a processor understands, and how their fields are packed into bits.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "addressing-modes",
@@ -1742,7 +1742,7 @@
    "title": "Addressing Modes",
    "summary": "The ways an instruction can say where its operand is.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "alu-datapath",
@@ -1750,7 +1750,7 @@
    "title": "ALU and Datapath",
    "summary": "The arithmetic unit, registers, and buses through which an instruction's data flows.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "control-unit",
@@ -1758,7 +1758,7 @@
    "title": "Control Unit",
    "summary": "The part that turns an instruction into the timed signals that steer the datapath.",
    "level": "intermediate",
-   "minutes": 11
+   "minutes": 15
   },
   {
    "slug": "instruction-pipelining",
@@ -1766,7 +1766,7 @@
    "title": "Instruction Pipelining",
    "summary": "Overlapping instructions like work on an assembly line, to finish one per cycle.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "pipeline-hazards",
@@ -1774,7 +1774,7 @@
    "title": "Pipeline Hazards",
    "summary": "Situations that stop the next instruction from proceeding: resource, data, and control conflicts.",
    "level": "advanced",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "memory-hierarchy",
@@ -1782,7 +1782,7 @@
    "title": "Memory Hierarchy",
    "summary": "Small fast storage in front of large slow storage, made effective by locality.",
    "level": "beginner",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "cache-memory",
@@ -1790,7 +1790,7 @@
    "title": "Cache Memory and Mapping",
    "summary": "How an address is split into tag, index, and offset, and where a block may live.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 24
   },
   {
    "slug": "cache-writes",
@@ -1798,7 +1798,7 @@
    "title": "Cache Write Policies",
    "summary": "When a store reaches main memory: at once, or only when the block is evicted.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 18
   },
   {
    "slug": "io-interface",
@@ -1806,7 +1806,7 @@
    "title": "I/O Interface: Polling, Interrupts, and DMA",
    "summary": "Three ways to move data between devices and memory, each taking less of the processor's time.",
    "level": "intermediate",
-   "minutes": 14
+   "minutes": 21
   },
   {
    "slug": "cpu-performance",
@@ -1814,7 +1814,7 @@
    "title": "The CPU Performance Equation",
    "summary": "Working out how long a program takes from its instructions, cycles, and clock speed.",
    "level": "beginner",
-   "minutes": 18
+   "minutes": 24
   },
   {
    "slug": "branch-prediction",
@@ -1822,7 +1822,7 @@
    "title": "Branch Prediction",
    "summary": "Guessing which way a branch will go, so that the pipeline does not have to wait.",
    "level": "intermediate",
-   "minutes": 18
+   "minutes": 21
   },
   {
    "slug": "cache-coherence",
@@ -1830,7 +1830,7 @@
    "title": "Cache Coherence and the MESI Protocol",
    "summary": "Keeping the copies of one memory block in many caches in agreement.",
    "level": "advanced",
-   "minutes": 18
+   "minutes": 21
   },
   {
    "slug": "memory-interfacing",
@@ -1862,7 +1862,7 @@
    "title": "Cache Performance and Average Access Time",
    "summary": "Measuring how much a cache helps, and choosing changes that reduce waiting.",
    "level": "intermediate",
-   "minutes": 12
+   "minutes": 18
   },
   {
    "slug": "superscalar-execution",
@@ -7286,10 +7286,10 @@
   "languages": 31,
   "oop": 38,
   "dsa": 145,
-  "discrete-math": 73,
-  "engineering-math": 90,
-  "digital-logic": 50,
-  "architecture": 59,
+  "discrete-math": 97,
+  "engineering-math": 114,
+  "digital-logic": 74,
+  "architecture": 83,
   "embedded": 12,
   "theory": 51,
   "compilers": 51,

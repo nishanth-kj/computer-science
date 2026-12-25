@@ -50,6 +50,33 @@
      "a": "Zero, because det A = det(−Aᵀ) = (−1)ⁿ det A with n odd.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the inverse of A = [[2, 1], [5, 3]] and use it to solve Ax = b with b = (4, 11)."
+    },
+    {
+     "type": "p",
+     "text": "For a 2 × 2 matrix, swap the diagonal entries, negate the other two, and divide by the determinant. Here det A = 2·3 − 1·5 = 1, so A⁻¹ = [[3, −1], [−5, 2]]."
+    },
+    {
+     "type": "p",
+     "text": "Check: row 1 of A times column 1 of A⁻¹ is 6 − 5 = 1, and times column 2 it is −2 + 2 = 0. That matches the identity."
+    },
+    {
+     "type": "p",
+     "text": "Now x = A⁻¹b = (3·4 − 11, −5·4 + 2·11) = (1, 2)."
+    },
+    {
+     "type": "p",
+     "text": "Substitute back: 2 + 2 = 4 and 5 + 6 = 11. Order matters: b stands on the right of A⁻¹."
+    }
    ]
   },
   {
@@ -103,6 +130,33 @@
      "q": "What does det A = 0 say about Ax = 0?",
      "a": "It has infinitely many solutions, not only x = 0.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compute the determinant of the matrix with rows (0, 2, 1), (3, 6, 9), and (2, 5, 8) by elimination."
+    },
+    {
+     "type": "p",
+     "text": "The top left entry is 0, so swap rows 1 and 2. A swap changes the sign, so remember a factor −1."
+    },
+    {
+     "type": "p",
+     "text": "Take 3 out of the new first row (3, 6, 9): the factor is now −3 and the row is (1, 2, 3). Subtract 2 times this row from the last row: (0, 1, 2). The value does not change."
+    },
+    {
+     "type": "p",
+     "text": "Subtract half of row 2 from the last row: (0, 0, 1.5). The matrix is triangular with diagonal 1, 2, 1.5, whose product is 3."
+    },
+    {
+     "type": "p",
+     "text": "The determinant is −3 · 3 = −9. Most errors come from forgetting the swap or the factor."
     }
    ]
   },
@@ -159,6 +213,33 @@
      "a": "It is always consistent, with 2 free variables, so it has infinitely many solutions.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Solve x + 2y − z = 3, 2x + 4y + z = 9, and 3x + 6y = 12."
+    },
+    {
+     "type": "p",
+     "text": "Eliminate x with equation 1. Equation 2 becomes 3z = 3, and equation 3 becomes 3z = 3 too. So the third equation adds nothing new."
+    },
+    {
+     "type": "p",
+     "text": "Two pivots remain, for x and z. Both ranks are 2, with 3 unknowns. So there is 1 free variable, y."
+    },
+    {
+     "type": "p",
+     "text": "Set y = t. Then z = 1 and x = 3 − 2t + 1 = 4 − 2t. The solutions are (4, 0, 1) + t(−2, 1, 0)."
+    },
+    {
+     "type": "p",
+     "text": "The first part solves the system. The second part solves Ax = 0. Every solution set of Ax = b has this shape."
+    }
    ]
   },
   {
@@ -210,6 +291,33 @@
      "q": "What are the costs of factorizing and solving?",
      "a": "O(n³) to factorize once and O(n²) for each solve.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Use A = LU to solve Ax = b, with A = [[2, 1], [6, 8]], L = [[1, 0], [3, 1]], U = [[2, 1], [0, 5]], and b = (5, 25)."
+    },
+    {
+     "type": "p",
+     "text": "Write Ux = y. Then Ly = b, which is solved from the top down. Row 1 gives y₁ = 5. Row 2 gives 15 + y₂ = 25, so y₂ = 10."
+    },
+    {
+     "type": "p",
+     "text": "Now solve Ux = y from the bottom up. Row 2 gives 5x₂ = 10, so x₂ = 2. Row 1 gives 2x₁ + 2 = 5, so x₁ = 1.5."
+    },
+    {
+     "type": "p",
+     "text": "Check: 6·1.5 + 8·2 = 25."
+    },
+    {
+     "type": "p",
+     "text": "For b = (4, 17), L and U stay the same. We get y = (4, 5) and x = (1.5, 1). One costly elimination served both."
     }
    ]
   },
@@ -264,6 +372,33 @@
      "a": "(1·2·3)² = 36.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compute A⁵ for A = [[4, 1], [2, 3]] without five multiplications. Its eigenvalues are 2 and 5."
+    },
+    {
+     "type": "p",
+     "text": "By Cayley–Hamilton, A⁵ = pA + qI for some numbers p and q. Each eigenvalue obeys the same relation: λ⁵ = pλ + q."
+    },
+    {
+     "type": "p",
+     "text": "So 3125 = 5p + q and 32 = 2p + q. Subtract: 3093 = 3p, so p = 1031. Then q = −2030."
+    },
+    {
+     "type": "p",
+     "text": "So A⁵ = 1031A − 2030I. The entries are 4·1031 − 2030 = 2094 and 1031 in the first row, then 2062 and 3·1031 − 2030 = 1063 in the second."
+    },
+    {
+     "type": "p",
+     "text": "Check with the trace: 2094 + 1063 = 3157, and 5⁵ + 2⁵ = 3125 + 32 = 3157. They match."
+    }
    ]
   },
   {
@@ -315,6 +450,29 @@
      "q": "What is lim n→∞ of (log n)/n?",
      "a": "Zero: any positive power of n grows faster than log n.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Choose a and b so that f is continuous and differentiable at x = 1, where f(x) = x² + a for x ≤ 1 and f(x) = bx + 2 for x > 1."
+    },
+    {
+     "type": "p",
+     "text": "Continuity first. The left value is 1 + a and the right limit is b + 2. They must agree, so a = b + 1."
+    },
+    {
+     "type": "p",
+     "text": "Now the slopes. The left one is 2x = 2. The right one is b. So b = 2, and then a = 3. Both pieces now give 4 at x = 1."
+    },
+    {
+     "type": "p",
+     "text": "Now match only the slopes, with b = 2, a = 0. The left value is 1 and the right limit is 4. The graph jumps, so f has no derivative there. Check continuity first."
     }
    ]
   },
@@ -369,6 +527,33 @@
      "a": "f is strictly increasing there, which follows from the mean value theorem.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A box with an open top is made from a 12 by 12 sheet. Cut a square of side x from each corner and fold. Which x gives the most volume?"
+    },
+    {
+     "type": "p",
+     "text": "The base has side 12 − 2x and the height is x, so V = x(12 − 2x)², with 0 ≤ x ≤ 6."
+    },
+    {
+     "type": "p",
+     "text": "Differentiate with the product rule: V′ = (12 − 2x)² − 4x(12 − 2x), which factors as (12 − 2x)(12 − 6x). It is zero at x = 6 and x = 2."
+    },
+    {
+     "type": "p",
+     "text": "At x = 0 and x = 6, V = 0. At x = 2, V = 2 · 8² = 128."
+    },
+    {
+     "type": "p",
+     "text": "The best cut is 2, with volume 128. The limits on x were part of the problem."
+    }
    ]
   },
   {
@@ -420,6 +605,33 @@
      "q": "How does an integral show that the harmonic sum grows like log n?",
      "a": "1/x is decreasing, so ln(n + 1) ≤ Hₙ ≤ 1 + ln n.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the area between the line y = x + 2 and the curve y = x²."
+    },
+    {
+     "type": "p",
+     "text": "First find where they meet: x² = x + 2 has the solutions −1 and 2."
+    },
+    {
+     "type": "p",
+     "text": "Decide which graph is on top. At x = 0 the line is at 2 and the curve is at 0, so the line is on top."
+    },
+    {
+     "type": "p",
+     "text": "Integrate top minus bottom: ∫ (x + 2 − x²) dx = x²/2 + 2x − x³/3. At x = 2 this is 2 + 4 − 8/3 = 10/3. At x = −1 it is 1/2 − 2 + 1/3 = −7/6."
+    },
+    {
+     "type": "p",
+     "text": "The area is 10/3 + 7/6 = 27/6 = 4.5. The wrong order would give −4.5, and an area cannot be negative."
     }
    ]
   },
@@ -475,6 +687,33 @@
      "a": "Ignoring the prior probability when interpreting evidence, for example taking a positive test as near certainty for a rare condition.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A message is spam with probability 0.4. The word \"offer\" appears in 50% of spam and 10% of other mail. The word \"free\" appears in 60% of spam and 5% of other mail. Within each type, assume the two words appear independently. A message has both words. Is it spam?"
+    },
+    {
+     "type": "p",
+     "text": "Multiply along each branch. Spam: 0.4 · 0.5 · 0.6 = 0.12. Not spam: 0.6 · 0.1 · 0.05 = 0.003."
+    },
+    {
+     "type": "p",
+     "text": "Divide by the total: 0.12 / 0.123 ≈ 0.976."
+    },
+    {
+     "type": "p",
+     "text": "With only \"offer\", the numbers are 0.20 and 0.06, so the probability is 0.20 / 0.26 ≈ 0.77. The second word raised it from 77% to about 98%."
+    },
+    {
+     "type": "p",
+     "text": "The words are independent only within each type. Over all mail they are linked, because both suggest spam."
+    }
    ]
   },
   {
@@ -529,6 +768,33 @@
      "a": "Yes. Only its integral is a probability. The uniform density on [0, 0.5] is 2.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "X is the number of heads in 2 fair tosses. A game pays Y = X². Find the mean and variance of Y."
+    },
+    {
+     "type": "p",
+     "text": "The values of X are 0, 1, 2 with probabilities 1/4, 1/2, 1/4. So Y takes the values 0, 1, 4 with the same probabilities."
+    },
+    {
+     "type": "p",
+     "text": "Mean: E[Y] = 0 + 1/2 + 4/4 = 1.5. Note that E[X] = 1, so E[X²] is not (E[X])². The difference, 0.5, is exactly Var(X)."
+    },
+    {
+     "type": "p",
+     "text": "Variance: E[Y²] = 0 + 1/2 + 16/4 = 4.5. So Var(Y) = 4.5 − 1.5² = 2.25, and the standard deviation is 1.5."
+    },
+    {
+     "type": "p",
+     "text": "If each play costs 2, the average result is 1.5 − 2 = −0.5. The cost shifts the mean but leaves the variance at 2.25."
+    }
    ]
   },
   {
@@ -582,6 +848,29 @@
      "a": "When n is large and p is small, with λ = np.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A page has 200 links, and each is broken with probability 0.01, independently. What is the chance of at least 2 broken links?"
+    },
+    {
+     "type": "p",
+     "text": "The exact model is binomial with n = 200 and p = 0.01. P(0) = 0.99²⁰⁰ ≈ 0.1340. P(1) = 200 · 0.01 · 0.99¹⁹⁹ ≈ 0.2707. So P(at least 2) ≈ 1 − 0.4047 = 0.5953."
+    },
+    {
+     "type": "p",
+     "text": "With many trials and a small p, a Poisson model with λ = np = 2 is close. P(0) = e⁻² ≈ 0.1353 and P(1) = 2e⁻² ≈ 0.2707. So P(at least 2) ≈ 0.5940."
+    },
+    {
+     "type": "p",
+     "text": "The two answers differ by about 0.001. The Poisson form needs only the mean, so it is easier by hand. It works because p is small. With p = 0.4 the match would be poor."
+    }
    ]
   },
   {
@@ -632,6 +921,29 @@
      "q": "If every value in a data set is equal, what is the standard deviation?",
      "a": "Zero.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the standard deviation of 4, 8, 6, 5, 7 in two ways."
+    },
+    {
+     "type": "p",
+     "text": "The sum is 30, so the mean is 6. The deviations are −2, 2, 0, −1, 1. Their squares are 4, 4, 0, 1, 1, with sum 10. If these are all the values, the variance is 10/5 = 2 and the standard deviation is about 1.41. For a sample, divide by 4 instead: 2.5 and about 1.58."
+    },
+    {
+     "type": "p",
+     "text": "The shortcut uses squares: 16 + 64 + 36 + 25 + 49 = 190, and 190/5 − 6² = 38 − 36 = 2. It agrees."
+    },
+    {
+     "type": "p",
+     "text": "Now a sixth value, 12, arrives. The sum becomes 42, the mean 7, and the sum of squares 334. The variance is 334/6 − 49 ≈ 6.67. Two running totals were enough."
     }
    ]
   },
@@ -3628,6 +3940,315 @@
     2
    ],
    "solution": "A larger likelihood always has a larger logarithm, so both peak at the same parameter."
+  },
+  {
+   "topic": "matrices",
+   "type": "number",
+   "q": "I is the 3 × 3 identity matrix, u = (1, 2, 3)ᵀ and v = (1, 0, 1)ᵀ are column vectors, and A = I + uvᵀ. What is the sum of all nine entries of A⁻¹? Give one decimal place.",
+   "answer": [
+    0.595,
+    0.605
+   ],
+   "solution": "Look for an inverse of the form I − c·uvᵀ.\n(I + uvᵀ)(I − c·uvᵀ) = I + uvᵀ − c·uvᵀ − c·u(vᵀu)vᵀ. The number vᵀu is 1 + 0 + 3 = 4.\nSo we need 1 − c − 4c = 0, which gives c = 1/5. Hence A⁻¹ = I − uvᵀ/5.\nThe sum of the entries of I is 3. The sum of the entries of uvᵀ is (1 + 2 + 3)(1 + 0 + 1) = 12.\nThe answer is 3 − 12/5 = 0.6."
+  },
+  {
+   "topic": "determinants",
+   "type": "number",
+   "q": "A 6 × 6 matrix has 3 in every diagonal position, 1 in every position just above the diagonal, 2 in every position just below the diagonal, and 0 everywhere else. What is its determinant?",
+   "answer": [
+    127,
+    127
+   ],
+   "solution": "Let Dₙ be the determinant of the n × n matrix with this pattern. Expand along the first row. The entry 3 leaves the same pattern of size n − 1. The entry 1 leaves a matrix whose first column has a single 2, and removing it gives size n − 2.\nSo Dₙ = 3Dₙ₋₁ − (1 · 2)Dₙ₋₂, with D₁ = 3 and D₂ = 9 − 2 = 7.\nD₃ = 21 − 6 = 15. D₄ = 45 − 14 = 31. D₅ = 93 − 30 = 63. D₆ = 189 − 62 = 127.\nThe pattern is Dₙ = 2ⁿ⁺¹ − 1."
+  },
+  {
+   "topic": "linear-equations",
+   "type": "number",
+   "q": "For which value of k does this system have infinitely many solutions?\n\nx + ky + z = 1\nkx + y + z = 1\nx + y + kz = −2",
+   "answer": [
+    -2,
+    -2
+   ],
+   "solution": "A unique solution is ruled out only when the determinant of the coefficients is 0.\ndet = 1(k − 1) − k(k² − 1) + 1(k − 1) = −k³ + 3k − 2 = −(k − 1)²(k + 2). So k = 1 or k = −2.\nk = 1: all three left sides become x + y + z, but the right sides are 1, 1, and −2. There is no solution.\nk = −2: each column of coefficients adds up to 0, so adding the three equations gives 0 on the left. The right side is 1 + 1 − 2 = 0, so the equations agree. The rank is 2 with 3 unknowns, so there are infinitely many solutions.\nThe answer is k = −2."
+  },
+  {
+   "topic": "eigenvalues",
+   "type": "number",
+   "q": "A 3 × 3 matrix A has real eigenvalues, trace 2, and determinant −6. The trace of A² is 14. What is det(A² + I)?",
+   "answer": [
+    100,
+    100
+   ],
+   "solution": "Let the eigenvalues be a, b, c. Then a + b + c = 2, abc = −6, and a² + b² + c² = 14.\n(a + b + c)² = 14 + 2(ab + bc + ca), so ab + bc + ca = (4 − 14)/2 = −5.\nThe characteristic equation is λ³ − 2λ² − 5λ + 6 = 0. λ = 1 is a root, and the rest is λ² − λ − 6 = (λ − 3)(λ + 2). The eigenvalues are 1, 3, and −2.\nA² + I has eigenvalues λ² + 1, which are 2, 10, and 5. The determinant is their product: 100."
+  },
+  {
+   "topic": "limits-continuity",
+   "type": "number",
+   "q": "What is the limit of (e^(x²) − cos 2x) / (x sin x) as x → 0?",
+   "answer": [
+    3,
+    3
+   ],
+   "solution": "Both parts tend to 0, so expand each to the first term that does not cancel.\ne^(x²) = 1 + x² + …. cos 2x = 1 − (2x)²/2 + … = 1 − 2x² + ….\nThe top is (1 + x²) − (1 − 2x²) = 3x² plus terms of order x⁴.\nThe bottom is x(x − x³/6 + …) = x² plus terms of order x⁴.\nThe ratio tends to 3x²/x² = 3.\nA common mistake is to write cos 2x ≈ 1 − x²/2, which forgets to square the 2."
+  },
+  {
+   "topic": "maxima-minima",
+   "type": "number",
+   "q": "Let f(x) = |x − 1| + |x − 4| + x²/4 on the interval [0, 6]. What is the maximum value of f minus the minimum value of f? Give two decimal places.",
+   "answer": [
+    12.745,
+    12.755
+   ],
+   "solution": "Remove the absolute values piece by piece.\n0 ≤ x ≤ 1: f = 5 − 2x + x²/4, with slope −2 + x/2 < 0. So f falls.\n1 ≤ x ≤ 4: f = 3 + x²/4, with slope x/2 > 0. So f rises.\n4 ≤ x ≤ 6: f = 2x − 5 + x²/4, also rising.\nSo the minimum is at the corner x = 1, where f′ does not exist: f(1) = 3.25.\nThe maximum is at an endpoint: f(0) = 5 and f(6) = 5 + 2 + 9 = 16. It is 16.\nThe difference is 16 − 3.25 = 12.75. Looking only for f′ = 0 would miss the minimum."
+  },
+  {
+   "topic": "integration",
+   "type": "number",
+   "q": "What is the value of ∫ from 0 to 3 of |x² − 3x + 2| dx? Round to two decimal places.",
+   "answer": [
+    1.825,
+    1.84
+   ],
+   "solution": "Factor the inside: (x − 1)(x − 2). It is positive on [0, 1], negative on [1, 2], and positive on [2, 3].\nAn antiderivative is F(x) = x³/3 − 3x²/2 + 2x. F(0) = 0. F(1) = 1/3 − 3/2 + 2 = 5/6. F(2) = 8/3 − 6 + 4 = 2/3. F(3) = 9 − 27/2 + 6 = 3/2.\nThe pieces are F(1) − F(0) = 5/6, −(F(2) − F(1)) = 1/6, and F(3) − F(2) = 5/6.\nThe total is 11/6 ≈ 1.83. Without the absolute value the integral would be 3/2, which is too small because the middle piece cancels."
+  },
+  {
+   "topic": "conditional-probability",
+   "type": "number",
+   "q": "Bag 1 has 4 red balls and 1 blue ball. Bag 2 has 2 red balls and 3 blue balls. A bag is chosen at random, each with probability 1/2. Two balls are drawn from it one after the other, without putting the first one back. The first ball is red. What is the probability that the second ball is also red? Round to two decimal places.",
+   "answer": [
+    0.575,
+    0.59
+   ],
+   "solution": "Use P(second red | first red) = P(both red) / P(first red), and split by bag.\nP(first red) = (1/2)(4/5) + (1/2)(2/5) = 0.6.\nP(both red) = (1/2)(4/5 · 3/4) + (1/2)(2/5 · 1/4) = 0.30 + 0.05 = 0.35.\nThe answer is 0.35/0.6 = 7/12 ≈ 0.58.\nAveraging 3/4 and 1/4 to get 0.5 is wrong. Seeing a red ball makes bag 1 more likely, with probability 0.4/0.6 = 2/3."
+  },
+  {
+   "topic": "random-variables",
+   "type": "number",
+   "q": "A biased coin lands heads with probability 0.3. It is tossed 10 times, independently. A run is a longest possible block of equal results, so HHTTTH has 3 runs. What is the expected number of runs in the 10 tosses? Give two decimal places.",
+   "answer": [
+    4.775,
+    4.785
+   ],
+   "solution": "The first toss always starts a run. Each later toss starts a new run exactly when it differs from the toss before it.\nLet Xᵢ = 1 if toss i differs from toss i − 1, for i = 2 to 10. Then E[Xᵢ] = P(HT) + P(TH) = 0.3 · 0.7 + 0.7 · 0.3 = 0.42.\nBy linearity of expectation, E[runs] = 1 + 9 · 0.42 = 4.78.\nNeighboring Xᵢ values are dependent, but linearity does not need independence."
+  },
+  {
+   "topic": "probability-distributions",
+   "type": "number",
+   "q": "Messages arrive as a Poisson process with an average of 6 per hour. Each message is urgent with probability 1/3, independently of everything else. What is the probability that in one hour exactly 2 urgent messages arrive and at most 1 message that is not urgent arrives? Round to three decimal places.",
+   "answer": [
+    0.0245,
+    0.0252
+   ],
+   "solution": "When the events of a Poisson process are sorted at random into two types, the counts of each type are independent Poisson variables.\nUrgent: mean 6 · 1/3 = 2. Not urgent: mean 6 · 2/3 = 4.\nP(2 urgent) = e⁻² · 2²/2! = 2e⁻² ≈ 0.27067.\nP(at most 1 not urgent) = e⁻⁴(1 + 4) = 5e⁻⁴ ≈ 0.09158.\nMultiply: 10e⁻⁶ ≈ 0.02479, which rounds to 0.025."
+  },
+  {
+   "topic": "markov-chains",
+   "type": "number",
+   "q": "A job is in state A, B, or C and moves once per minute. From A it stays in A with probability 0.5 and moves to B with probability 0.5. From B it returns to A with probability 0.4 and moves to C with probability 0.6. C is the end. Starting in A, what is the expected number of minutes until the job reaches C?",
+   "answer": [
+    5,
+    5
+   ],
+   "solution": "Let a and b be the expected times to reach C from A and from B. Each move costs 1 minute.\na = 1 + 0.5a + 0.5b, which gives a = 2 + b.\nb = 1 + 0.4a + 0.6 · 0 = 1 + 0.4a.\nSubstitute: a = 2 + 1 + 0.4a, so 0.6a = 3 and a = 5. Then b = 3.\nCheck the first equation: 1 + 2.5 + 1.5 = 5.\nAdding the single waiting times 1/0.5 and 1/0.6 would ignore the returns from B to A."
+  },
+  {
+   "topic": "joint-distributions",
+   "type": "number",
+   "q": "X and Y have the joint density f(x, y) = cxy for 0 < x < y < 1, and 0 elsewhere. What is P(X + Y < 1)? Round to two decimal places.",
+   "answer": [
+    0.16,
+    0.17
+   ],
+   "solution": "Find c first. ∫₀¹ ∫₀ʸ cxy dx dy = ∫₀¹ c·y³/2 dy = c/8, which must be 1. So c = 8.\nNow find the region: x < y and y < 1 − x. This needs x < 1 − x, so x runs from 0 to 1/2 and y runs from x to 1 − x.\nThe inner integral is ∫ 8xy dy = 4x((1 − x)² − x²) = 4x(1 − 2x).\nThe outer integral is ∫ (4x − 8x²) dx from 0 to 1/2 = 2 · 1/4 − (8/3) · 1/8 = 1/2 − 1/3 = 1/6 ≈ 0.17.\nLetting x run up to 1 is the usual mistake."
+  },
+  {
+   "topic": "lu-decomposition",
+   "type": "one",
+   "q": "Gaussian elimination with partial pivoting is applied to the matrix with rows (1, 5, 2), (4, 4, 8), and (2, 3, 7). In each column, the remaining row with the largest absolute value in that column is moved up. What are the diagonal of U, in order, and det A?",
+   "options": [
+    "Diagonal 1, −16, 3 and det A = −48",
+    "Diagonal 4, 4, 3 and det A = 48",
+    "Diagonal 4, 1, −12 and det A = −48",
+    "Diagonal 4, 4, 3 and det A = −48"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Column 1: the largest entry is 4, so swap rows 1 and 2. This is one swap.\nSubtract 1/4 of (4, 4, 8) from (1, 5, 2): (0, 4, 0). Subtract 1/2 of it from (2, 3, 7): (0, 1, 3).\nColumn 2: 4 is larger than 1, so no swap. Subtract 1/4 of (0, 4, 0) from (0, 1, 3): (0, 0, 3).\nThe diagonal of U is 4, 4, 3 with product 48. One swap changes the sign, so det A = −48.\nDiagonal 1, −16, 3 comes from elimination without any swap. Diagonal 4, 1, −12 takes the smaller pivot in column 2. The option with +48 forgets the sign change."
+  },
+  {
+   "topic": "eigenvalues",
+   "type": "one",
+   "q": "A real matrix A has the rows (2, a, b), (0, 2, c), and (0, 0, 3). For which values of a, b, and c is A diagonalizable?",
+   "options": [
+    "Only when a = b = c = 0",
+    "Exactly when a = 0, for any b and c",
+    "Never, because the eigenvalue 2 is repeated",
+    "Exactly when b = c = 0, for any a"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "A is triangular, so its eigenvalues are 2, 2, and 3. The eigenvalue 3 always supplies one eigenvector. We need two independent eigenvectors for λ = 2.\nA − 2I has the rows (0, a, b), (0, 0, c), and (0, 0, 1). Its null space has dimension 3 − rank, so the rank must be 1.\nThe last row is not zero. The second row is a multiple of it. The first row is a multiple of it exactly when a = 0.\nSo a = 0 is the exact condition. b and c do not matter, so asking for all three to be 0 is too strict, and b = c = 0 with a ≠ 0 fails. A repeated eigenvalue is a warning, not a proof of failure."
+  },
+  {
+   "topic": "limits-continuity",
+   "type": "one",
+   "q": "Let f(x) = |x|³ for all real x. How many times can f be differentiated at x = 0?",
+   "options": [
+    "It is not differentiable there.",
+    "Once, but not twice.",
+    "Twice, but not three times.",
+    "Any number of times, since f(x) = x³ near 0."
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Write f(x) = x³ for x ≥ 0 and f(x) = −x³ for x < 0.\nFirst derivative: 3x² on the right and −3x² on the left. At 0 both give 0, so f′(x) = 3x|x|.\nSecond derivative: 6x on the right and −6x on the left. At 0 both give 0, so f″(x) = 6|x|.\nThird derivative at 0: the slope of 6|x| is 6 from the right and −6 from the left. They differ, so it does not exist.\nSo f can be differentiated twice there. The claim f(x) = x³ near 0 is true only on the right side."
+  },
+  {
+   "topic": "conditional-probability",
+   "type": "one",
+   "q": "A fair coin is tossed three times. A means \"tosses 1 and 2 are equal\", B means \"tosses 2 and 3 are equal\", and C means \"tosses 1 and 3 are equal\". Which statement is true?",
+   "options": [
+    "Every pair is independent, but the three together are not.",
+    "All three are mutually independent, and so is every pair.",
+    "No two of the events are independent.",
+    "A and B are independent, but C depends on each of them taken alone."
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "There are 8 equally likely results. Each event has probability 1/2.\nAny two of the events together mean that all three tosses are equal: HHH or TTT, with probability 2/8 = 1/4. That equals 1/2 · 1/2, so every pair is independent. This rules out the two options that deny independence for some pair.\nMutual independence also needs P(A ∩ B ∩ C) = 1/8. But A and B together force C, so the probability is 1/4. The three events are not mutually independent."
+  },
+  {
+   "topic": "positive-definite-matrices",
+   "type": "one",
+   "q": "For which real k is the symmetric matrix with rows (1, k, 0), (k, 4, k), and (0, k, 1) positive definite?",
+   "options": [
+    "|k| < 2",
+    "k < √2",
+    "|k| ≤ √2",
+    "|k| < √2"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "A symmetric matrix is positive definite exactly when all leading principal minors are positive.\nFirst minor: 1 > 0.\nSecond minor: 1 · 4 − k² > 0, so |k| < 2.\nThird minor, the determinant: 1(4 − k²) − k(k − 0) = 4 − 2k² > 0, so k² < 2.\nAll three hold exactly when |k| < √2.\n|k| < 2 stops after the second minor. k < √2 forgets large negative values, such as k = −3. At |k| = √2 the determinant is 0, so the matrix is only positive semidefinite."
+  },
+  {
+   "topic": "probability-distributions",
+   "type": "one",
+   "q": "U is uniform on (0, 1), and X = −2 ln(1 − U). What is the distribution of X?",
+   "options": [
+    "Exponential with rate 2, so its mean is 1/2",
+    "Uniform on (0, 2)",
+    "Exponential with rate 1/2, so its mean is 2",
+    "Normal with mean 0 and variance 4"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "Find P(X ≤ x) for x > 0.\n−2 ln(1 − U) ≤ x means ln(1 − U) ≥ −x/2, so U ≤ 1 − e^(−x/2).\nBecause U is uniform, this probability is 1 − e^(−x/2). That is the distribution function of an exponential variable with rate 1/2 and mean 2.\nThe rate 2 comes from reading the factor 2 as the rate, but it stretches the values and so doubles the mean. X has no upper limit, so it is not uniform on (0, 2). X is never negative, so it is not normal with mean 0."
+  },
+  {
+   "topic": "matrices",
+   "type": "many",
+   "q": "A is a real 3 × 3 matrix with A² = A. A is not the zero matrix and not the identity. Which statements must be true?",
+   "options": [
+    "A is singular.",
+    "A + I is singular.",
+    "(I − A)² = I − A",
+    "The trace of A equals the rank of A."
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Singular: if A had an inverse, multiplying A² = A by it would give A = I, which is excluded.\n(I − A)² = I − 2A + A² = I − 2A + A = I − A, so the third statement holds.\nTrace: if Av = λv, then λ² = λ, so each eigenvalue is 0 or 1. Such a matrix is diagonalizable, because every v equals Av + (v − Av), a sum of vectors from the two eigenspaces. So the rank is the number of eigenvalues equal to 1, which is also their sum, the trace.\nA + I has eigenvalues 1 or 2, never 0. So it is invertible, and the second statement is false."
+  },
+  {
+   "topic": "linear-equations",
+   "type": "many",
+   "q": "A is a real 4 × 6 matrix of rank 4. Which statements must be true?",
+   "options": [
+    "Ax = b has a solution for every b with 4 entries.",
+    "AᵀA is invertible.",
+    "Ax = 0 has only the zero solution.",
+    "AAᵀ is invertible."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "The rank 4 equals the number of rows. So the columns span all of 4-dimensional space, and every b can be reached. The first statement holds.\nBy rank–nullity, the null space has dimension 6 − 4 = 2. So Ax = 0 has infinitely many solutions.\nFor real matrices, rank(AAᵀ) = rank(AᵀA) = rank A = 4.\nAAᵀ is 4 × 4 with rank 4, so it is invertible.\nAᵀA is 6 × 6 with rank 4, so it is singular."
+  },
+  {
+   "topic": "maxima-minima",
+   "type": "many",
+   "q": "f is continuous on [0, 1] and differentiable on (0, 1), with f(0) = 0 and f(1) = 1. Which statements must be true?",
+   "options": [
+    "Some c in (0, 1) has f′(c) = 1.",
+    "Some c in (0, 1) has f(c) = 1 − c.",
+    "f(x) ≤ 1 for every x in [0, 1].",
+    "Some c in (0, 1) has f′(c) = 2c."
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "First: the mean value theorem gives f′(c) = (1 − 0)/(1 − 0) = 1.\nSecond: let g(x) = f(x) + x − 1. Then g(0) = −1 and g(1) = 1. By the intermediate value theorem g is 0 somewhere in between.\nFourth: let h(x) = f(x) − x². Then h(0) = 0 and h(1) = 0. By Rolle's theorem h′(c) = f′(c) − 2c = 0 for some c.\nThird: the end values do not limit the middle. f(x) = 3x − 2x² satisfies every condition, and f(0.75) = 1.125 is greater than 1."
+  },
+  {
+   "topic": "random-variables",
+   "type": "many",
+   "q": "X and Y are independent random variables with the same distribution. They take only positive values and have a finite, non-zero variance. Which statements must be true?",
+   "options": [
+    "E[X/Y] = 1",
+    "E[X²] > (E[X])²",
+    "Cov(X + Y, X − Y) = 0",
+    "X + Y and X − Y are independent."
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "E[X²] − (E[X])² is Var(X), which is greater than 0. So the second statement holds.\nCov(X + Y, X − Y) = Var X − Cov(X, Y) + Cov(Y, X) − Var Y = Var X − Var Y = 0, since the variances are equal.\nTest the others with X and Y equal to 1 or 2, each with probability 1/2. E[X/Y] = (1 + 1/2 + 2 + 1)/4 = 1.125, not 1. In general E[1/Y] is not 1/E[Y].\nIf X + Y = 2, then X = Y = 1 and X − Y must be 0. If X + Y = 3, then X − Y is 1 or −1. So the two are dependent, although their covariance is 0."
+  },
+  {
+   "topic": "probability-distributions",
+   "type": "many",
+   "q": "A server answers each request correctly with probability 1/4, independently. X is the number of requests up to and including the first correct answer. Which statements are true?",
+   "options": [
+    "P(X > 3) = 27/64",
+    "The smallest n with P(X ≤ n) ≥ 1/2 is 4.",
+    "P(X > 5 | X > 2) = P(X > 3)",
+    "The variance of X is 12."
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "X is geometric with p = 1/4.\nX > 3 means that the first three answers are wrong: (3/4)³ = 27/64.\nThe geometric distribution is memoryless. P(X > 5)/P(X > 2) = (3/4)⁵/(3/4)² = (3/4)³ = P(X > 3).\nThe variance is (1 − p)/p² = (3/4)/(1/16) = 12.\nFor the second statement, P(X ≤ 2) = 1 − 9/16 = 7/16, which is less than 1/2. P(X ≤ 3) = 1 − 27/64 = 37/64, which is more. So the smallest n is 3. The value 4 is the mean, not the median."
+  },
+  {
+   "topic": "eigenvalues",
+   "type": "many",
+   "q": "A real symmetric 3 × 3 matrix A has the characteristic polynomial λ³ − 7λ + 6. Which statements must be true?",
+   "options": [
+    "A is positive definite.",
+    "A³ = 7A − 6I",
+    "A + 2I is singular.",
+    "The trace of A² is 14."
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Factor: λ = 1 is a root, and λ³ − 7λ + 6 = (λ − 1)(λ² + λ − 6) = (λ − 1)(λ − 2)(λ + 3). The eigenvalues are 1, 2, and −3.\nCayley–Hamilton: A satisfies its own equation, so A³ − 7A + 6I = 0, which is the second statement.\nA² has eigenvalues 1, 4, and 9, so its trace is 14.\nA positive definite matrix needs all eigenvalues positive, but −3 is negative.\nA + 2I has eigenvalues 3, 4, and −1. None is 0, so it is invertible. A + 3I would be singular."
   }
  ],
  "links": {
@@ -4095,5 +4716,87 @@
     "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-15-linear-programming-lp-reductions-simplex/"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Rank–nullity theorem",
+   "text": "For an m × n matrix A, rank A + nullity A = n, where nullity is the dimension of the solutions of Ax = 0. Also, rank A = rank Aᵀ = rank AᵀA for real A. Trap: n is the number of columns, not rows."
+  },
+  {
+   "title": "Consistency of Ax = b",
+   "text": "With n unknowns: no solution if rank A < rank [A | b], one solution if both ranks equal n, and infinitely many if both are equal but less than n. Trap: det A = 0 rules out a unique solution, but it does not decide between none and infinitely many."
+  },
+  {
+   "title": "Determinant rules",
+   "text": "For n × n matrices: det(AB) = det A · det B, det(kA) = kⁿ det A, det(A⁻¹) = 1/det A, and det(adj A) = (det A)ⁿ⁻¹. A row swap changes the sign. Trap: det(A + B) is not det A + det B in general."
+  },
+  {
+   "title": "Eigenvalue sums and products",
+   "text": "The sum of the eigenvalues is the trace and their product is the determinant, counted with multiplicity. A polynomial p(A) has eigenvalues p(λ). Trap: the eigenvalues of A + B are not sums of eigenvalues in general, but those of A + cI are λ + c."
+  },
+  {
+   "title": "Cayley–Hamilton theorem",
+   "text": "A square matrix satisfies its own characteristic equation. For a 2 × 2 matrix: A² − (tr A)A + (det A)I = 0. Use it to reduce high powers or find A⁻¹. Trap: the constant term must be multiplied by I."
+  },
+  {
+   "title": "Diagonalizability test",
+   "text": "An n × n matrix is diagonalizable exactly when, for each eigenvalue, the dimension of the null space of A − λI equals its multiplicity. Distinct eigenvalues or a real symmetric A are enough. Trap: a repeated eigenvalue does not by itself prevent it. The identity matrix is diagonal."
+  },
+  {
+   "title": "Positive definite test",
+   "text": "A real symmetric A is positive definite when xᵀAx > 0 for all x ≠ 0. Equivalent tests: all eigenvalues are positive, or all leading principal minors are positive. Trap: positive entries are not enough, as [[1, 2], [2, 1]] shows."
+  },
+  {
+   "title": "L'Hôpital's rule and 1^∞",
+   "text": "For 0/0 or ∞/∞, lim f/g = lim f′/g′ if the second limit exists. For the form 1^∞, lim fᵍ = e^(lim g(f − 1)). Trap: check the form before every use. The derivative of the quotient f/g is not what is needed."
+  },
+  {
+   "title": "Taylor series to remember",
+   "text": "Around 0: eˣ = 1 + x + x²/2! + …, sin x = x − x³/3! + …, cos x = 1 − x²/2! + …, ln(1 + x) = x − x²/2 + …, valid for −1 < x ≤ 1. Trap: keep enough terms, because the leading terms may cancel."
+  },
+  {
+   "title": "Mean value theorem",
+   "text": "If f is continuous on [a, b] and differentiable on (a, b), some c in (a, b) has f′(c) = (f(b) − f(a))/(b − a). Rolle's theorem is the case f(a) = f(b). Trap: both conditions are needed. |x| on [−1, 1] fails."
+  },
+  {
+   "title": "Second derivative tests",
+   "text": "At a critical point in one variable: f″ > 0 is a minimum and f″ < 0 a maximum. In two variables use D = fₓₓf_yy − fₓ_y²: D > 0 with fₓₓ > 0 is a minimum, and D < 0 is a saddle. Trap: zero means no conclusion."
+  },
+  {
+   "title": "Integration symmetry",
+   "text": "∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b − x) dx for any integrable f. On [−a, a], odd functions give 0 and even functions give twice the integral over [0, a]. Trap: split absolute values at their zeros before integrating."
+  },
+  {
+   "title": "Leibniz rule",
+   "text": "d/dx ∫ f(t) dt from a(x) to b(x) equals f(b(x)) · b′(x) − f(a(x)) · a′(x), for continuous f and differentiable limits. Trap: forgetting the factor b′(x), or the minus sign for the lower limit."
+  },
+  {
+   "title": "Bayes' theorem",
+   "text": "P(Bᵢ | A) = P(A | Bᵢ)P(Bᵢ) / Σ P(A | Bⱼ)P(Bⱼ), where the Bⱼ are disjoint and cover every case, and P(A) > 0. Trap: P(A | B) and P(B | A) are different numbers, and a rare cause can stay unlikely after strong evidence."
+  },
+  {
+   "title": "Variance and covariance",
+   "text": "Var(aX + bY + c) = a²Var X + b²Var Y + 2ab Cov(X, Y), with Cov(X, Y) = E[XY] − E[X]E[Y]. Independence gives Cov = 0. Trap: zero covariance does not prove independence, and Var(X − Y) adds the variances when X and Y are independent."
+  },
+  {
+   "title": "Binomial and geometric",
+   "text": "Binomial(n, p): P(k) = C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ, mean np, variance np(1 − p). Geometric, counting trials to the first success: P(k) = (1 − p)ᵏ⁻¹p, mean 1/p, variance (1 − p)/p². Trap: some books count failures, so the mean becomes (1 − p)/p."
+  },
+  {
+   "title": "Poisson and exponential",
+   "text": "Poisson(λ): P(k) = e^(−λ)λᵏ/k!, mean and variance λ. The gaps between events are exponential with P(T > t) = e^(−λt), mean 1/λ, variance 1/λ². Trap: scale λ to the interval. A rate of 6 per hour is 1 per 10 minutes."
+  },
+  {
+   "title": "Memoryless property",
+   "text": "For an exponential X, P(X > s + t | X > s) = P(X > t) for all s, t ≥ 0. The geometric distribution has the same property for whole numbers. Trap: a normal or uniform lifetime does not have it, so age matters there."
+  },
+  {
+   "title": "Uniform and normal",
+   "text": "Uniform on [a, b]: mean (a + b)/2, variance (b − a)²/12. Normal(μ, σ²): standardize with Z = (X − μ)/σ. Sums of independent normals are normal, and variances add. Trap: divide by σ, not σ². Standard deviations do not add."
+  },
+  {
+   "title": "Expected value from tails",
+   "text": "For X with values 0, 1, 2, …, E[X] = Σ P(X ≥ k) over k ≥ 1. For a continuous X ≥ 0, E[X] = ∫₀^∞ P(X > x) dx. This is quick for minimums and maximums. Trap: it needs X to be non-negative."
+  }
+ ]
 }

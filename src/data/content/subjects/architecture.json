@@ -52,6 +52,33 @@
      "a": "Instructions are uniform and only loads and stores touch data memory, so each stage has predictable work.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compute X = (A + B) × (C − D) on two machine styles. All five variables are in memory."
+    },
+    {
+     "type": "p",
+     "text": "Stack machine: PUSH A, PUSH B, ADD, PUSH C, PUSH D, SUB, MUL, POP X. That is 8 instructions. ADD, SUB, and MUL name no operands. They use the top of the stack."
+    },
+    {
+     "type": "p",
+     "text": "Load-store machine: 4 loads, then ADD, SUB, MUL on registers, then 1 store. That is also 8 instructions."
+    },
+    {
+     "type": "p",
+     "text": "Now compare the size. Let an opcode take 1 byte and an address 2. The stack code needs 15 + 3 = 18 bytes. With fixed 4-byte instructions the load-store code needs 32 bytes."
+    },
+    {
+     "type": "p",
+     "text": "Both make 5 data accesses. If A + B is needed again, the register machine still holds it. The stack machine must recompute it."
+    }
    ]
   },
   {
@@ -105,6 +132,41 @@
      "q": "Which modes help relocation?",
      "a": "PC-relative and base-register addressing, since moving the program does not alter the offsets.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "The address field of LOAD R5 holds 300. Register R1 holds 100. Memory holds M[300] = 400, M[400] = 700, and M[100] = 250. What is loaded in each mode?"
+    },
+    {
+     "type": "p",
+     "text": "Immediate: the field is the operand, so R5 = 300. No data access."
+    },
+    {
+     "type": "p",
+     "text": "Direct: the field is the address, so R5 = M[300] = 400. One access."
+    },
+    {
+     "type": "p",
+     "text": "Memory indirect: M[300] = 400 is the address, so R5 = M[400] = 700. Two accesses."
+    },
+    {
+     "type": "p",
+     "text": "Register indirect through R1: R5 = M[100] = 250. One access."
+    },
+    {
+     "type": "p",
+     "text": "Indexed with R1: the address is 300 + 100 = 400, so R5 = M[400] = 700. One access."
+    },
+    {
+     "type": "p",
+     "text": "Indirect and indexed gave the same value here, but indexed used one access fewer. The mode, not the field, decides what the number 300 means."
     }
    ]
   },
@@ -161,6 +223,29 @@
      "a": "It adds the two's complement: invert the second operand and set the carry-in to 1.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "List the steps for ADD R1, (R2) on a datapath with one internal bus. It means R1 ← R1 + M[R2]. The ALU has a holding register Y on one input and Z on its output."
+    },
+    {
+     "type": "p",
+     "text": "1. MAR ← PC, start the read, Z ← PC + 4.\n2. PC ← Z, wait for memory.\n3. IR ← MDR.\n4. MAR ← R2, start the read.\n5. Y ← R1, wait for memory.\n6. Z ← Y + MDR.\n7. R1 ← Z."
+    },
+    {
+     "type": "p",
+     "text": "The bus carries one value per step, so Y holds one operand while the other arrives. The result cannot use the bus in the same step, so Z holds it."
+    },
+    {
+     "type": "p",
+     "text": "It takes 7 steps if memory answers in one. Every instruction shares steps 1 to 3."
+    }
    ]
   },
   {
@@ -212,6 +297,29 @@
      "q": "Why can vertical microcode be slower?",
      "a": "The encoded fields must pass through decoders, and fewer operations can be specified per step.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Derive the hardwired logic for one control signal. The signal Zout, which puts register Z on the bus, is needed here: step T2 of every instruction, step T7 of ADD, step T6 of a jump, and step T6 of a branch when the zero flag is 1."
+    },
+    {
+     "type": "p",
+     "text": "Write one AND term for each case and combine them with OR: Zout = T2 + T7·ADD + T6·JMP + T6·BRZ·Zero."
+    },
+    {
+     "type": "p",
+     "text": "Test it. In T6 of a branch with Zero = 0, the terms give 0 + 0 + 0 + 0, so the signal stays off and the PC does not change. With Zero = 1 the last term is 1."
+    },
+    {
+     "type": "p",
+     "text": "A new instruction would change this circuit. In a microprogrammed unit, it would only add words to the control store."
     }
    ]
   },
@@ -267,6 +375,29 @@
      "a": "No. It improves throughput.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A 4-stage pipeline has IF, ID, EX, and WB. Every stage takes 1 cycle, but a multiply needs 3 in EX. Run I1 ADD, I2 MUL, I3 ADD, I4 ADD, with no data dependencies."
+    },
+    {
+     "type": "p",
+     "text": "I1: IF 1, ID 2, EX 3, WB 4.\nI2: IF 2, ID 3, EX 4 to 6, WB 7.\nI3: IF 3, ID 4, then it waits because EX is busy. EX 7, WB 8.\nI4: IF 4, ID 7, EX 8, WB 9. It could not enter ID before I3 left."
+    },
+    {
+     "type": "p",
+     "text": "Without the multiply, the total would be 4 + 4 − 1 = 7 cycles. The 2 extra cycles delay everything behind it, giving 9."
+    },
+    {
+     "type": "p",
+     "text": "This is a structural hazard: two instructions need the same unit. A pipelined multiplier would avoid it."
+    }
    ]
   },
   {
@@ -319,6 +450,33 @@
      "q": "What does register renaming fix?",
      "a": "False dependencies (WAR and WAW), by giving each write its own physical register.",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Time this code on the five-stage pipeline (IF, ID, EX, MEM, WB). A register can be written and then read in the same cycle."
+    },
+    {
+     "type": "p",
+     "text": "I1: LOAD R1. I2: ADD R2, R1, R3. I3: SUB R4, R2, R5."
+    },
+    {
+     "type": "p",
+     "text": "Without forwarding, I2 reads R1 when I1 is in WB, in cycle 5. So I2 has WB in cycle 8. I3 reads R2 then and finishes in cycle 11. An ideal pipeline needs 7 cycles, so 4 are stalls."
+    },
+    {
+     "type": "p",
+     "text": "With forwarding, the loaded value leaves MEM at the end of cycle 4. I2 uses it in EX in cycle 5, one stall later than ideal. The ADD result goes straight to I3, with no stall. The total is 8 cycles."
+    },
+    {
+     "type": "p",
+     "text": "Forwarding removed 3 of the 4 stalls. The load stall remains."
     }
    ]
   },
@@ -373,6 +531,33 @@
      "q": "Name the two kinds of locality.",
      "a": "Temporal, where recently used items are used again, and spatial, where nearby items are used soon.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Does memory interleaving help? A cache block has 8 words. Sending an address takes 1 cycle, reading a word takes 20 cycles, and moving a word over the bus takes 1 cycle."
+    },
+    {
+     "type": "p",
+     "text": "One bank: the penalty is 1 + 8 × 20 + 8 × 1 = 169 cycles."
+    },
+    {
+     "type": "p",
+     "text": "Four banks: four words are read at the same time. Two rounds are needed, so 1 + 2 × 20 + 8 × 1 = 49 cycles."
+    },
+    {
+     "type": "p",
+     "text": "Now suppose 3% of accesses miss and a hit takes 1 cycle. The average is 1 + 0.03 × 169 = 6.07 cycles with one bank and 1 + 0.03 × 49 = 2.47 with four."
+    },
+    {
+     "type": "p",
+     "text": "The miss rate did not change. Only the penalty fell, yet accesses became about 2.5 times faster."
     }
    ]
   },
@@ -430,6 +615,33 @@
      "a": "Zero. Each access evicts the other. A 2-way cache would hold both.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Trace a direct-mapped cache with 4 lines, starting empty, for the block numbers 0, 4, 0, 5, 1, 5, 0. The line is the block number modulo 4."
+    },
+    {
+     "type": "p",
+     "text": "0 → line 0, miss.\n4 → line 0, miss, replaces 0.\n0 → line 0, miss, replaces 4.\n5 → line 1, miss.\n1 → line 1, miss, replaces 5.\n5 → line 1, miss, replaces 1.\n0 → line 0, hit."
+    },
+    {
+     "type": "p",
+     "text": "That is 6 misses, while lines 2 and 3 stay empty."
+    },
+    {
+     "type": "p",
+     "text": "Now use 2 sets of 2 lines with LRU. Blocks 0 and 4 share set 0 and both fit. Blocks 5 and 1 share set 1 and both fit. Only the first uses miss: 4 misses."
+    },
+    {
+     "type": "p",
+     "text": "The two extra misses came from conflicts, not lack of space."
+    }
    ]
   },
   {
@@ -482,6 +694,29 @@
      "q": "Why does false sharing hurt performance?",
      "a": "Two cores write different variables in the same block, so the block bounces between their caches even though no data is shared.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Compare the memory traffic of two write policies for 1000 accesses. 700 are reads and 300 are writes. The miss rate is 4% for both. A block has 32 bytes and a write sends 4 bytes."
+    },
+    {
+     "type": "p",
+     "text": "Write-back with write-allocate: 1000 × 0.04 = 40 misses, and each fetches 32 bytes, which is 1280 bytes. If half of the replaced blocks are dirty, 20 blocks go back, which is 640 bytes. The total is 1920 bytes."
+    },
+    {
+     "type": "p",
+     "text": "Write-through without write-allocate: only the read misses fetch blocks. 700 × 0.04 × 32 = 896 bytes. All 300 writes go to memory, which is 1200 bytes. The total is 2096 bytes."
+    },
+    {
+     "type": "p",
+     "text": "The two are close here. If the program wrote to the same words more often, only the write-through traffic would grow."
     }
    ]
   },
@@ -537,6 +772,29 @@
      "q": "When can polling beat interrupts?",
      "a": "When events arrive so fast that interrupt overhead exceeds the time spent checking.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "A processor runs at 500 MHz. Checking a device once by polling costs 400 cycles. How much time does polling need?"
+    },
+    {
+     "type": "p",
+     "text": "A mouse is polled 30 times per second: 30 × 400 = 12,000 cycles per second. Divided by 500 million, that is 0.0024%. It does not matter."
+    },
+    {
+     "type": "p",
+     "text": "A disk sends 8 MB/s in 16-byte pieces, where 1 MB is one million bytes. No piece may be lost, so it must be polled 500,000 times per second. That needs 200 million cycles, or 40% of the processor. This holds even while the disk is idle."
+    },
+    {
+     "type": "p",
+     "text": "Interrupts would cost nothing while the disk is idle. DMA would also remove most of the work during a transfer. So the data rate decides which method fits."
     }
    ]
   },
@@ -2127,6 +2385,314 @@
     256
    ],
    "solution": "Reach = entries * page size = 128 * 2 MB = 256 MB."
+  },
+  {
+   "topic": "machine-instructions",
+   "type": "number",
+   "q": "A machine has 16-bit instructions and 8 registers. Type X instructions have one register and an 8-bit constant. Type Y instructions have three registers. Type Z instructions have two registers. All other bits form the opcode. The machine has 20 type X and 30 type Y instructions. Using expanding opcodes, what is the largest possible number of type Z instructions?",
+   "answer": [
+    144,
+    144
+   ],
+   "solution": "A register field needs 3 bits, because 2³ = 8. Count how many of the 2¹⁶ = 65,536 bit patterns each instruction uses up.\nType X: 3 + 8 = 11 operand bits, so each uses 2¹¹ = 2048 patterns. 20 of them use 40,960.\nType Y: 9 operand bits, so each uses 512 patterns. 30 of them use 15,360.\nLeft over: 65,536 − 40,960 − 15,360 = 9216 patterns.\nType Z: 6 operand bits, so each uses 64 patterns. 9216/64 = 144.\nLarger formats are placed first and block sizes are powers of two, so nothing is wasted between them."
+  },
+  {
+   "topic": "addressing-modes",
+   "type": "number",
+   "q": "Memory is byte-addressable, and each instruction and each data word has 4 bytes and takes one memory access. R1 = 1000 and R2 = 0 at the start. Memory holds M[1000] = 1008, M[1004] = 7, M[1008] = 1016, M[1012] = 5, M[1016] = 0, M[1020] = 9.\n\nLoop: LOAD R3, 4(R1)\n      ADD R2, R2, R3\n      LOAD R1, 0(R1)\n      BNZ R1, Loop\n      STORE R2, 2000(R0)\n\nBNZ jumps if R1 is not 0, and R0 always holds 0. How many memory accesses, counting instruction fetches and data, are made in total?",
+   "answer": [
+    20,
+    20
+   ],
+   "solution": "The code follows a linked list. Offset 0 of each node holds the address of the next node, and offset 4 holds a value.\nPass 1: R1 = 1000. R3 = M[1004] = 7, and R1 becomes M[1000] = 1008.\nPass 2: R3 = M[1012] = 5, and R1 becomes M[1008] = 1016.\nPass 3: R3 = M[1020] = 9, and R1 becomes M[1016] = 0. The loop ends with R2 = 21.\nEach pass fetches 4 instructions and reads 2 data words: 6 accesses. Three passes make 18.\nSTORE adds 1 fetch and 1 write: 2 accesses.\nThe total is 18 + 2 = 20."
+  },
+  {
+   "topic": "alu-datapath",
+   "type": "number",
+   "q": "The five steps of an instruction take 220, 120, 180, 240, and 100 ps. Every clock period also needs 20 ps for the registers. In the single-cycle design, one clock period covers all five steps. In the multi-cycle design, one period covers one step. Loads (25% of instructions) take 5 cycles, stores (10%) take 4, ALU instructions (50%) take 4, and branches (15%) take 3. What is the average instruction time of the multi-cycle design divided by that of the single-cycle design? Round to two decimal places.",
+   "answer": [
+    1.205,
+    1.215
+   ],
+   "solution": "Single-cycle: 220 + 120 + 180 + 240 + 100 + 20 = 880 ps per instruction.\nMulti-cycle clock: the slowest step is 240 ps, plus 20 ps gives 260 ps.\nAverage cycles: 0.25 · 5 + 0.10 · 4 + 0.50 · 4 + 0.15 · 3 = 1.25 + 0.40 + 2.00 + 0.45 = 4.10.\nAverage time: 4.10 · 260 = 1066 ps.\nThe ratio is 1066/880 ≈ 1.21. The multi-cycle design is slower here. The steps are not balanced, and the register time is paid in every cycle."
+  },
+  {
+   "topic": "control-unit",
+   "type": "number",
+   "q": "A control store has 2048 microinstructions of 100 bits each, but only 200 different 100-bit words occur among them. A designer uses two levels instead. The first level has 2048 entries, and each holds only the number of a word in the second level. The second level holds the 200 different words. How many bits are saved in total?",
+   "answer": [
+    168416,
+    168416
+   ],
+   "solution": "One level: 2048 · 100 = 204,800 bits.\nTwo levels: a number that selects one of 200 words needs ⌈log₂ 200⌉ = 8 bits, because 2⁷ = 128 < 200 ≤ 256.\nFirst level: 2048 · 8 = 16,384 bits. Second level: 200 · 100 = 20,000 bits. Together 36,384 bits.\nSaved: 204,800 − 36,384 = 168,416 bits.\nThe price is an extra memory access for each microinstruction. This idea is called nanoprogramming."
+  },
+  {
+   "topic": "pipeline-hazards",
+   "type": "number",
+   "q": "A five-stage pipeline (IF, ID, EX, MEM, WB) issues one instruction per cycle in order. A register can be written and then read in ID within the same cycle.\n\nI1: LOAD R1, 0(R9)\nI2: ADD R2, R1, R8\nI3: SUB R3, R2, R1\nI4: AND R4, R8, R9\nI5: OR R5, R3, R4\nI6: STORE R5, 4(R9)\n\nHow many fewer cycles does the whole sequence take with full forwarding than with no forwarding?",
+   "answer": [
+    7,
+    7
+   ],
+   "solution": "Without forwarding, an instruction must have its ID in or after the cycle in which the instruction it depends on has WB. WB comes 3 cycles after ID.\nI1: ID 2, WB 5. I2 needs R1: ID 5, WB 8. I3 needs R2: ID 8, WB 11. I4 needs nothing: ID 9, WB 12. I5 needs R3 (11) and R4 (12): ID 12, WB 15. I6 needs R5: ID 15, WB 18. The total is 18 cycles.\nWith forwarding, 6 instructions need 5 + 5 = 10 cycles, plus stalls. Only a load followed at once by its use stalls: I1 to I2 costs 1 cycle. All other results come from the ALU and are forwarded in time. The total is 11 cycles.\nThe difference is 18 − 11 = 7."
+  },
+  {
+   "topic": "instruction-pipelining",
+   "type": "number",
+   "q": "Design P has 5 stages and a clock period of 1.0 ns. Design Q has 8 stages and a clock period of 0.7 ns. Both have a CPI of 1 without stalls and run the same long program. 20% of the instructions are branches, and every branch costs 2 stall cycles in P and 4 in Q. 10% of the instructions are loads whose result is used at once, and each costs 1 stall cycle in P and 2 in Q. How many times as fast as P is Q? Round to two decimal places.",
+   "answer": [
+    1.065,
+    1.075
+   ],
+   "solution": "P: CPI = 1 + 0.2 · 2 + 0.1 · 1 = 1.5. Time per instruction = 1.5 · 1.0 = 1.5 ns.\nQ: CPI = 1 + 0.2 · 4 + 0.1 · 2 = 2.0. Time per instruction = 2.0 · 0.7 = 1.4 ns.\nThe speedup is 1.5/1.4 ≈ 1.07.\nThe clock alone suggests 1/0.7 ≈ 1.43. Most of that gain is lost, because a deeper pipeline loses more cycles on each stall."
+  },
+  {
+   "topic": "memory-hierarchy",
+   "type": "number",
+   "q": "A processor has a CPI of 1.2 when every memory access hits in the first-level caches. The instruction cache has a miss rate of 2%, and the data cache has a miss rate of 5%. 30% of the instructions are loads or stores. Every miss costs 80 cycles, and misses never overlap. How many times as fast would the processor be if no access ever missed? Round to two decimal places.",
+   "answer": [
+    3.325,
+    3.34
+   ],
+   "solution": "Work out the stall cycles per instruction.\nInstruction fetches: every instruction makes one, so 1 · 0.02 · 80 = 1.6 cycles.\nData accesses: 0.30 · 0.05 · 80 = 1.2 cycles.\nReal CPI = 1.2 + 1.6 + 1.2 = 4.0.\nThe instruction count and the clock do not change, so the speedup is 4.0/1.2 ≈ 3.33.\nLeaving out the instruction fetches would give 2.4/1.2 = 2, which is far too low."
+  },
+  {
+   "topic": "cache-performance",
+   "type": "number",
+   "q": "An array int A[32][64] of 4-byte integers is stored row by row, starting at address 0. A direct-mapped cache holds 1024 bytes in 16-byte blocks and is empty at the start. The program first reads all elements row by row. Then it reads all elements again, column by column: A[0][0], A[1][0], A[2][0], and so on. How many cache misses occur in total?",
+   "answer": [
+    2560,
+    2560
+   ],
+   "solution": "A block holds 4 integers, and the cache has 1024/16 = 64 lines. The array has 2048 integers, or 8192 bytes, which is 8 times the cache.\nRow by row: each block is loaded once and gives 1 miss and 3 hits. 2048/4 = 512 misses.\nColumn by column: a row has 256 bytes, or 16 blocks. A[i][j] and A[i + 4][j] are 64 blocks apart, so they use the same line. One column touches 32 rows but only 4 different lines, so each line is reused by 8 rows.\nWhen the program returns to a row for the next column, its block has been replaced. Every one of the 2048 reads misses. At the start of this pass, the cache holds rows 28 to 31, and these are replaced before they are read.\nTotal: 512 + 2048 = 2560."
+  },
+  {
+   "topic": "cache-memory",
+   "type": "number",
+   "q": "A loop reads the memory blocks 0, 1, 2, …, 9 in this order and runs 20 times. Cache F is fully associative with 8 blocks and LRU replacement. Cache D is direct-mapped with 8 blocks. Both are empty at the start. How many more misses does F have than D?",
+   "answer": [
+    114,
+    114
+   ],
+   "solution": "Cache F: the loop needs 10 blocks and only 8 fit. When a block is needed again, 9 other blocks have been used since, so LRU has already removed it. Every access misses: 20 · 10 = 200.\nCache D: the line is the block number modulo 8. Blocks 0 and 8 share line 0, and blocks 1 and 9 share line 1. Blocks 2 to 7 have their own lines.\nThe first pass has 10 misses. In each later pass, blocks 0, 8, 1, and 9 miss, because each one replaced its partner. Blocks 2 to 7 hit. That is 4 misses in each of 19 passes: 76.\nD has 10 + 76 = 86 misses.\nThe difference is 200 − 86 = 114. More associativity does not always mean fewer misses."
+  },
+  {
+   "topic": "cache-writes",
+   "type": "number",
+   "q": "An array of 512 four-byte integers starts at address 0. A program makes 3 full passes over it. In each pass it reads each element, adds 1, and writes it back. The data cache holds 4096 bytes in 32-byte blocks, is 2-way set associative with LRU, and is empty at the start. Design T uses write-through, and each write sends 4 bytes to memory. Design B uses write-back with write-allocate, and all dirty blocks are written to memory at the end. How many more bytes are moved between cache and memory in design T than in design B?",
+   "answer": [
+    4096,
+    4096
+   ],
+   "solution": "The array has 2048 bytes, or 64 blocks. It fits into the 4096-byte cache, and its blocks map evenly to the 64 sets, so nothing is replaced. Each element is read before it is written, so writes always hit.\nBoth designs load each block once: 64 · 32 = 2048 bytes.\nDesign T also sends every write: 3 · 512 · 4 = 6144 bytes. The total is 8192 bytes.\nDesign B also writes each dirty block once, at the end: 64 · 32 = 2048 bytes. The total is 4096 bytes.\nThe difference is 8192 − 4096 = 4096 bytes."
+  },
+  {
+   "topic": "io-interface",
+   "type": "number",
+   "q": "A device sends 20,000,000 bytes per second to memory by DMA, in blocks of 8000 bytes. For each block, the processor spends 1500 cycles to set up the transfer and 2500 cycles on the interrupt at the end. During a transfer, the DMA controller also takes 1 processor cycle for every 8 bytes moved. The processor runs at 2 GHz. What percentage of its cycles is lost because of this device? Give three decimal places.",
+   "answer": [
+    0.6245,
+    0.6255
+   ],
+   "solution": "Blocks per second: 20,000,000/8000 = 2500.\nSetup and interrupt: 2500 · (1500 + 2500) = 10,000,000 cycles per second.\nTaken cycles: 20,000,000/8 = 2,500,000 cycles per second.\nTogether 12,500,000 cycles per second are lost.\nThe share is 12,500,000/2,000,000,000 = 0.00625, which is 0.625%.\nThe cost per block falls if the blocks are larger. The taken cycles depend only on the data rate."
+  },
+  {
+   "topic": "branch-prediction",
+   "type": "number",
+   "q": "One branch follows the pattern T N N T again and again, where T means taken and N means not taken. It runs 40 times (10 full patterns). Predictor 1 is a 1-bit predictor that starts at \"taken\" and always predicts the last result. Predictor 2 is a 2-bit saturating counter that starts at 3. It predicts taken for 2 or 3, adds 1 for a taken branch (up to 3), and subtracts 1 otherwise (down to 0). How many more wrong predictions does predictor 2 make than predictor 1?",
+   "answer": [
+    10,
+    10
+   ],
+   "solution": "Predictor 1: before each pattern the last result was T, or the start value is T.\nT: right. N: wrong. N: right. T: wrong. That is 2 wrong per pattern, or 20 in total.\nPredictor 2, starting at 3:\nT: predicts taken, right, stays 3. N: predicts taken, wrong, goes to 2. N: predicts taken, wrong, goes to 1. T: predicts not taken, wrong, goes to 2. That is 3 wrong.\nThe next pattern starts at 2. T: right, goes to 3. N: wrong, 2. N: wrong, 1. T: wrong, 2. Again 3 wrong, and it repeats.\nThe total is 30.\nThe difference is 30 − 20 = 10. The 2-bit counter is good at ignoring one odd result, but it reacts too slowly here."
+  },
+  {
+   "topic": "addressing-modes",
+   "type": "one",
+   "q": "Register R1 holds 100. Memory holds M[100] = 200, M[108] = 300, M[200] = 40, M[208] = 50, and M[300] = 60. Mode P adds the constant 8 to R1 and then goes through memory indirectly. Mode Q goes indirectly through R1 first and then adds 8 to the address found there. Which operands do P and Q fetch?",
+   "options": [
+    "P: 300, Q: 208",
+    "P: 60, Q: 50",
+    "P: 50, Q: 60",
+    "P: 60, Q: 48"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Mode P: R1 + 8 = 108. M[108] = 300 is the address of the operand, so the operand is M[300] = 60.\nMode Q: M[100] = 200 is an address. Adding 8 gives 208, so the operand is M[208] = 50.\n300 and 208 are the operand addresses, not the operands. The pair 50 and 60 swaps the two modes. The value 48 comes from adding 8 to the data in M[200] instead of to the address."
+  },
+  {
+   "topic": "pipeline-hazards",
+   "type": "one",
+   "q": "A processor has one branch delay slot: the instruction right after a branch is always executed, whether or not the branch is taken. The compiler wants to move one instruction from before the branch into the slot without changing the result.\n\nI1: ADD R1, R2, R3\nI2: SUB R4, R1, R5\nI3: OR R6, R7, R8\nI4: AND R9, R6, R1\nI5: BEQ R4, R0, Label\n\nIn each instruction, the first register of I1 to I4 is the destination. BEQ compares R4 with R0. Which instruction can be moved?",
+   "options": [
+    "I1",
+    "I2",
+    "I3",
+    "I4"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "An instruction can move below the others only if none of the later ones, including the branch, needs its result, and none of them overwrites its sources or its destination.\nI4 writes R9. The branch reads R4 and R0, so I4 can move into the slot.\nI1 writes R1, which I2 and I4 read. I2 writes R4, which the branch tests. I3 writes R6, which I4 reads.\nMoving any of these three would give a later instruction an old value."
+  },
+  {
+   "topic": "cache-memory",
+   "type": "one",
+   "q": "A cache keeps its total data size and its block size, but its associativity rises from 2-way to 8-way. Addresses keep their length. What changes?",
+   "options": [
+    "The tag grows by 2 bits, and 8 tags are compared per access.",
+    "The tag shrinks by 2 bits, and 8 tags are compared per access.",
+    "The index grows by 2 bits, and 2 tags are compared per access.",
+    "The offset shrinks by 2 bits, and the tag grows by 2 bits."
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Sets = capacity / (block size × ways). The number of ways grows by a factor of 4, so the number of sets falls by a factor of 4. The index loses log₂ 4 = 2 bits.\nThe offset depends only on the block size, so it stays the same. That rules out the last option.\nThe address length is fixed, so the 2 bits lost by the index go to the tag. The tag grows by 2 bits.\nA set now has 8 blocks, and the wanted block can be in any of them. So 8 tags are compared at the same time."
+  },
+  {
+   "topic": "instruction-pipelining",
+   "type": "one",
+   "q": "A pipeline has stage delays of 3, 8, 4, 6, and 5 ns, and each pipeline register adds 1 ns. There are no stalls. Which single change gives the highest rate of finished instructions in a long run?",
+   "options": [
+    "Use registers that add no delay at all",
+    "Split the 6 ns stage into two stages of 3 ns",
+    "Split the 8 ns stage into two stages of 4 ns",
+    "Speed up the 8 ns stage to 6.5 ns"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "In a long run one instruction finishes per clock cycle, so only the clock period matters. It is the slowest stage plus the register delay: 8 + 1 = 9 ns now.\nRegisters without delay: 8 ns.\nSplitting the 6 ns stage: the 8 ns stage still sets the clock, so 9 ns.\nSplitting the 8 ns stage: the slowest stage is now 6 ns, so 7 ns.\nSpeeding it up to 6.5 ns: 7.5 ns.\nThe shortest period is 7 ns. The extra stage adds one cycle at the start, which does not matter in a long run."
+  },
+  {
+   "topic": "cache-coherence",
+   "type": "one",
+   "q": "Three processors P1, P2, and P3 use the MESI protocol. At the start no cache holds block B. These accesses to B happen in order: P1 reads, P2 reads, P2 writes, P3 reads, P3 writes, P1 reads. What are the states of B in P1, P2, and P3 at the end?",
+   "options": [
+    "Shared, Shared, Shared",
+    "Exclusive, Invalid, Invalid",
+    "Shared, Invalid, Modified",
+    "Shared, Invalid, Shared"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "States are listed as P1, P2, P3.\nP1 reads: no other copy exists: E, I, I.\nP2 reads: S, S, I.\nP2 writes: the other copy is invalidated: I, M, I.\nP3 reads: P2 supplies the block and memory is updated: I, S, S.\nP3 writes: P2's copy is invalidated: I, I, M.\nP1 reads: P3 supplies the block and drops to Shared: S, I, S.\nP2 has no copy, because P3's write removed it and P2 did not read again. A Modified copy cannot exist next to a Shared one, and P1 cannot be Exclusive while P3 holds the block."
+  },
+  {
+   "topic": "cpu-performance",
+   "type": "one",
+   "q": "Only one of these four improvements can be chosen. Each percentage is a share of the program's present run time. Which one makes the program fastest?",
+   "options": [
+    "40% of the time runs 10 times as fast.",
+    "50% of the time runs 4 times as fast.",
+    "70% of the time runs 2 times as fast.",
+    "90% of the time runs 1.5 times as fast."
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "By Amdahl's law, the new time is (1 − f) + f/s of the old time.\n40% at 10 times: 0.60 + 0.04 = 0.64.\n50% at 4 times: 0.50 + 0.125 = 0.625.\n70% at 2 times: 0.30 + 0.35 = 0.65.\n90% at 1.5 times: 0.10 + 0.60 = 0.70.\nThe smallest value is 0.625, a speedup of 1.6. The largest factor and the largest share both lose, because only the product of the two effects counts."
+  },
+  {
+   "topic": "pipeline-hazards",
+   "type": "many",
+   "q": "A five-stage pipeline (IF, ID, EX, MEM, WB) has full forwarding. A load has its data at the end of MEM. All other results are ready at the end of EX. Every instruction needs its source registers at the start of EX. In which sequences does at least one stall occur?",
+   "options": [
+    "LOAD R1, 0(R2) then ADD R3, R1, R4",
+    "ADD R1, R2, R3 then SUB R4, R1, R1",
+    "LOAD R1, 0(R2) then ADD R5, R6, R7 then ADD R3, R1, R4",
+    "LOAD R1, 0(R2) then LOAD R3, 0(R1)"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "A load right before the instruction that uses its value always costs one stall. The value is ready at the end of the cycle in which the next instruction wants to start EX.\nThe first sequence is exactly this case.\nIn the last sequence, the second load needs R1 in EX to compute its address. So it also stalls.\nIn the second sequence, the ADD result is ready at the end of EX and goes straight to the next EX. No stall, even though R1 is used twice.\nIn the third sequence, the instruction in between uses up the waiting cycle, so the loaded value arrives in time."
+  },
+  {
+   "topic": "cache-memory",
+   "type": "many",
+   "q": "A direct-mapped cache has 256 lines of 64 bytes, and memory is byte-addressable. Which of these hexadecimal addresses use the same cache line as address 12340?",
+   "options": [
+    "16340",
+    "12370",
+    "12B40",
+    "0A37F"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "The offset has 6 bits, because 2⁶ = 64. The line number has the next 8 bits, because 2⁸ = 256. So the line is ⌊address/64⌋ mod 256, which depends only on the lowest 14 bits.\nTake each address modulo 4000 (hexadecimal, which is 2¹⁴), then divide by 40 (hexadecimal, which is 64).\n12340: 2340, line 8D.\n16340: 2340, line 8D. Same line, different tag.\n12370: 2370, line 8D. This is even the same block, with another offset.\n12B40: 2B40, line AD. Different.\n0A37F: 237F, line 8D. Same line, last byte of its block."
+  },
+  {
+   "topic": "cache-performance",
+   "type": "many",
+   "q": "Which statements are true for every sequence of memory reads? All caches start empty, and \"larger\" means that the data size grows while the block size stays the same.",
+   "options": [
+    "Making a fully associative LRU cache larger never increases its number of misses.",
+    "Going from direct-mapped to 2-way LRU at the same size and block size never increases the number of misses.",
+    "The number of compulsory misses does not depend on the cache size.",
+    "Doubling the block size at the same cache size never increases the number of misses."
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "A fully associative LRU cache holds the most recently used blocks. A larger one always contains everything the smaller one does, so it cannot miss more often.\nA compulsory miss is the first use of a block. The sequence and the block size decide how many there are, not the cache size.\n2-way can be worse. With 4 lines, take the block sequence 0, 2, 4 repeated. In 2-way all three share one set of 2, so LRU misses every time. Direct-mapped, block 2 has its own line and keeps hitting.\nLarger blocks can hurt. With 2 lines of 1 word, the words 0 and 3 repeated both stay in the cache. With one line of 2 words, they replace each other every time."
+  },
+  {
+   "topic": "machine-instructions",
+   "type": "many",
+   "q": "The 32-bit value 1234ABCD (hexadecimal) is stored as one word at byte address 100. Machine L is little-endian and machine G is big-endian. Both are byte-addressable. Which statements are true?",
+   "options": [
+    "On G, loading the 16-bit value at address 102 gives ABCD.",
+    "On L, loading the 16-bit value at address 102 gives 1234.",
+    "The byte at address 101 is the same on L and G.",
+    "On L, loading the byte at address 103 as a signed number gives 18."
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": "Write out the bytes at addresses 100, 101, 102, 103.\nG stores the most significant byte first: 12, 34, AB, CD.\nL stores the least significant byte first: CD, AB, 34, 12.\nG at 102: bytes AB, CD, read with the high byte first: ABCD.\nL at 102: bytes 34, 12, read with the low byte first: 1234.\nByte 103 on L is 12 in hexadecimal. Its sign bit is 0, so it is +18.\nByte 101 is AB on L but 34 on G, so the third statement is false."
+  },
+  {
+   "topic": "io-interface",
+   "type": "many",
+   "q": "A device produces 100,000 bytes per second. Which statements are true? The percentages are shares of the processor's time.",
+   "options": [
+    "One interrupt per byte at 5 µs each uses 50% of the processor.",
+    "DMA with 1000-byte blocks and 20 µs of processor work per block uses 2% of the processor.",
+    "If the interrupt for each byte needs 12 µs, the processor cannot keep up with the device.",
+    "One interrupt per 16 bytes at 5 µs each uses more than 5% of the processor."
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "The share is events per second times the time per event.\nOne interrupt per byte: 100,000 · 5 µs = 0.5 s of work in each second, which is 50%.\nAt 12 µs per byte: 100,000 · 12 µs = 1.2 s of work in each second. That is impossible, so data is lost.\nDMA: 100,000/1000 = 100 blocks per second. 100 · 20 µs = 0.002 s, which is 0.2%, not 2%.\nOne interrupt per 16 bytes: 6250 per second. 6250 · 5 µs = 0.03125 s, which is about 3.1%, less than 5%."
+  },
+  {
+   "topic": "cpu-performance",
+   "type": "many",
+   "q": "Two processors run the same source program, compiled for each of them. P runs at 2 GHz with a CPI of 2.0 and executes 4 × 10⁹ instructions. Q runs at 3 GHz with a CPI of 1.5 and executes 7 × 10⁹ instructions. MIPS means millions of instructions per second. Which statements are true?",
+   "options": [
+    "The MIPS rating of Q is twice that of P.",
+    "Q finishes the program in half the time that P needs.",
+    "If the CPI of P fell to 1.7, P would finish before Q.",
+    "P would need a clock of at least 2.5 GHz to finish as early as Q."
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Time = instructions · CPI / clock rate.\nP: 4 · 2.0/2 = 4.0 s. Q: 7 · 1.5/3 = 3.5 s.\nMIPS: P has 2000/2.0 = 1000, and Q has 3000/1.5 = 2000. So Q has twice the rating.\nBut Q needs 3.5 s against 4.0 s, which is far from half. Q executes many more instructions, so the MIPS rating misleads.\nP with a CPI of 1.7: 4 · 1.7/2 = 3.4 s, which beats 3.5 s.\nThe clock P needs: 4 · 2.0/3.5 ≈ 2.29 GHz. So 2.5 GHz is more than necessary."
   }
  ],
  "links": {
@@ -2333,5 +2899,83 @@
     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/memory-technologies-4-16-/"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "CPU time",
+   "text": "Time = instruction count × CPI × clock period = instruction count × CPI / clock rate. CPI is the average number of cycles per instruction, weighted by how often each type occurs. Trap: MIPS = clock rate / (CPI × 10⁶) can rise while the program gets slower."
+  },
+  {
+   "title": "Amdahl's law",
+   "text": "Speedup = 1 / ((1 − f) + f/s), where f is the fraction of the original time that is improved and s is its speedup. The limit is 1/(1 − f). Trap: f is a fraction of time, not of instructions."
+  },
+  {
+   "title": "Expanding opcodes",
+   "text": "In an n-bit instruction, an instruction with a total of a operand bits uses 2ᵃ of the 2ⁿ patterns. A set of formats is possible when the sum of these uses is at most 2ⁿ. Trap: leftover patterns are shared by all shorter formats."
+  },
+  {
+   "title": "PC-relative target",
+   "text": "Target = address of the next instruction + offset. If the offset counts instructions, multiply it by the instruction length first. Trap: in most machines the PC has already moved past the branch when the offset is added, so backward offsets include that step."
+  },
+  {
+   "title": "Pipeline time",
+   "text": "n instructions on k stages take (k + n − 1 + stalls) × clock period. The period is the slowest stage plus the register delay. Trap: the unpipelined time is the sum of the stage delays, without the register delays."
+  },
+  {
+   "title": "Pipeline speedup",
+   "text": "Speedup = unpipelined time per instruction / (CPI × pipelined clock period), with CPI = 1 + stalls per instruction. With k balanced stages and no overhead it is k / CPI. Trap: use the average stalls over all instructions, not just over the branches."
+  },
+  {
+   "title": "Five-stage stall counts",
+   "text": "For a dependent instruction right behind: no forwarding costs 2 stalls if a register can be written and read in one cycle, and 3 if not. With full forwarding an ALU result costs 0 and a load costs 1. Trap: an instruction in between removes one stall."
+  },
+  {
+   "title": "Data dependency types",
+   "text": "RAW: read after write, a true dependency. WAR: write after read. WAW: write after write. Register renaming removes WAR and WAW but not RAW. Trap: a dependency is a property of the program. A hazard depends on the pipeline."
+  },
+  {
+   "title": "Average memory access time",
+   "text": "AMAT = hit time + miss rate × miss penalty. For two levels: H₁ + m₁(H₂ + m₂ × M), where m₂ is the local miss rate of level 2. Trap: the global miss rate of level 2 is m₁ × m₂. Do not multiply by m₁ again."
+  },
+  {
+   "title": "Memory stall cycles",
+   "text": "CPI = base CPI + accesses per instruction × miss rate × miss penalty. Each instruction makes 1 fetch plus its loads and stores. Trap: leaving out the instruction fetch, or using the penalty in ns instead of cycles."
+  },
+  {
+   "title": "Cache address split",
+   "text": "Offset = log₂(block size), index = log₂(sets), tag = the remaining address bits. Sets = capacity / (block size × ways). Trap: capacity counts data only. Tag, valid, and dirty bits are extra. A fully associative cache has no index bits."
+  },
+  {
+   "title": "Mapping an address",
+   "text": "Block number = ⌊address / block size⌋, set = block number mod number of sets, tag = ⌊block number / sets⌋. Trap: divide the byte address by the block size before taking the modulus."
+  },
+  {
+   "title": "Three kinds of misses",
+   "text": "Compulsory: the first use of a block. Capacity: the extra misses of a fully associative LRU cache of the same size. Conflict: the rest, caused by limited associativity. Trap: LRU on a loop slightly larger than the cache can miss every time."
+  },
+  {
+   "title": "Write policies",
+   "text": "Write-back sends a dirty block to memory only when it is replaced. Write-through sends every write at once. Miss cost with write-back = fetch + fraction dirty × write back. Trap: write-through never needs dirty bits, but it needs a write buffer to be fast."
+  },
+  {
+   "title": "Interleaved memory",
+   "text": "Block fetch time = address time + ⌈words / banks⌉ × access time + words × transfer time, for a bus that is one word wide and sends the address once. Trap: banks overlap the access time only. The words still cross the bus one by one."
+  },
+  {
+   "title": "Control word sizes",
+   "text": "Horizontal: one bit per signal. Vertical: ⌈log₂(k + 1)⌉ bits for each group of k signals of which at most one is active. Control store size = number of words × word length. Trap: the +1 stands for \"no signal\". Address and condition fields are extra."
+  },
+  {
+   "title": "Interrupt and DMA load",
+   "text": "CPU share = events per second × time per event. For interrupts, events = data rate / bytes per interrupt. For DMA, use blocks per second × (setup + finish time), plus any stolen cycles. Trap: DMA is not free. It also uses the bus."
+  },
+  {
+   "title": "Branch cost",
+   "text": "Extra CPI = branch fraction × misprediction rate × penalty. A 1-bit predictor misses twice per run of a repeated loop, and a 2-bit counter usually once. Trap: the penalty is the number of lost cycles, not the depth of the pipeline."
+  },
+  {
+   "title": "MESI states",
+   "text": "Modified: only copy, changed. Exclusive: only copy, same as memory. Shared: others may hold it too, same as memory. Invalid: no usable copy. A write needs M, and moving from S to M invalidates the other copies. Trap: E to M needs no bus message."
+  }
+ ]
 }

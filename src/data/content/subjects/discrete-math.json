@@ -51,6 +51,29 @@
      "a": "Show that their truth tables match, or transform one into the other with known equivalences. Either way, p ↔ q must be a tautology.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Test an argument for validity. Premises: p → q, r → ¬q, r ∨ s, and p. Claimed conclusion: s."
+    },
+    {
+     "type": "p",
+     "text": "Work forward one rule at a time. From p and p → q, modus ponens gives q. The contrapositive of r → ¬q is q → ¬r. Since q holds, ¬r holds. From r ∨ s and ¬r, only s can make the OR true, so s follows."
+    },
+    {
+     "type": "p",
+     "text": "Now drop the premise p. Set p, q, and s false and r true. All the premises left are true, yet s is false. So this argument is not valid."
+    },
+    {
+     "type": "p",
+     "text": "A proof shows validity. One counterexample row shows invalidity."
+    }
    ]
   },
   {
@@ -103,6 +126,25 @@
      "q": "Does ∀x (P(x) ∨ Q(x)) imply ∀x P(x) ∨ ∀x Q(x)?",
      "a": "No. Over the integers every number is even or odd, yet neither \"all are even\" nor \"all are odd\" is true.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Translate and negate this rule: \"Every server has a backup that is online.\" Let B(x, y) mean \"y is a backup of x\" and O(y) mean \"y is online\". The rule is ∀x ∃y (B(x, y) ∧ O(y))."
+    },
+    {
+     "type": "p",
+     "text": "Negate it by moving ¬ inward. ∀x becomes ∃x, ∃y becomes ∀y, and De Morgan turns the AND into an OR: ∃x ∀y (¬B(x, y) ∨ ¬O(y)). This is the same as ∃x ∀y (B(x, y) → ¬O(y))."
+    },
+    {
+     "type": "p",
+     "text": "Check on data. Servers are 1, 2, 3. The backups are 1→2, 2→3, and 3→1. Only 1 and 2 are online. Server 1 has backup 2, which is online. Server 2 has only backup 3, which is offline. So x = 2 makes the negation true, and the rule is false."
     }
    ]
   },
@@ -158,6 +200,25 @@
      "a": "The 3 diagonal pairs are forced and the other 6 are free, giving 2⁶ = 64.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Find the transitive closure of R = {(1, 2), (2, 3), (3, 1), (4, 3)} on {1, 2, 3, 4}. This is the smallest transitive relation containing R."
+    },
+    {
+     "type": "p",
+     "text": "A pair (a, b) belongs to it when b can be reached from a by one or more arrows. From 1 we go to 2, then 3, then back to 1, so 1 reaches 1, 2, and 3. The same cycle serves 2 and 3. From 4 we go to 3 and around the cycle, so 4 also reaches 1, 2, and 3. Nothing reaches 4."
+    },
+    {
+     "type": "p",
+     "text": "Each of the 4 elements reaches 3 targets, so the closure has 4 × 3 = 12 pairs. It contains (1, 1) but not (4, 4). So a transitive closure need not be reflexive."
+    }
    ]
   },
   {
@@ -211,6 +272,33 @@
      "q": "When does f have an inverse?",
      "a": "When it is both one-to-one and onto.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Let f(x) = 3x + 2 on the set {0, 1, …, 6}, with the result taken modulo 7. Is f a bijection, and what is its inverse?"
+    },
+    {
+     "type": "p",
+     "text": "The outputs for x = 0 to 6 are 2, 5, 1, 4, 0, 3, 6. Each value appears once, so f is a bijection."
+    },
+    {
+     "type": "p",
+     "text": "To invert it, solve y = 3x + 2 for x. The inverse of 3 is 5, because 3 · 5 = 15 leaves remainder 1. So x = 5(y − 2), which is 5y + 4 modulo 7."
+    },
+    {
+     "type": "p",
+     "text": "Check: f(3) = 4, and 5·4 + 4 = 24, or 3."
+    },
+    {
+     "type": "p",
+     "text": "Modulo 6 the factor 3 has no inverse. There f(0) = f(2) = 2, so the formula is not injective."
     }
    ]
   },
@@ -266,6 +354,33 @@
      "a": "Yes. For any pair the larger is the join and the smaller is the meet.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Order {2, 3, 4, 6, 8, 12, 24} by divisibility and describe it."
+    },
+    {
+     "type": "p",
+     "text": "Draw only direct steps: 2–4, 2–6, 3–6, 4–8, 4–12, 6–12, 8–24, and 12–24. The Hasse diagram has 8 edges. It omits 2–8, which follows from 2–4 and 4–8."
+    },
+    {
+     "type": "p",
+     "text": "The minimal elements are 2 and 3, since nothing in the set divides them. There are two of them, so there is no least element. The element 24 lies above everything, so it is the greatest."
+    },
+    {
+     "type": "p",
+     "text": "A longest chain is 2, 4, 8, 24. The pair 8 and 12 cannot be compared."
+    },
+    {
+     "type": "p",
+     "text": "The upper bounds of 2 and 3 are 6, 12, and 24, so their join is 6. They have no lower bound in the set, so they have no meet. This poset is therefore not a lattice."
+    }
    ]
   },
   {
@@ -318,6 +433,29 @@
      "q": "A group has 15 elements. What subgroup orders are possible?",
      "a": "Only divisors of 15: 1, 3, 5, and 15.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Study the numbers from 1 to 14 that share no factor with 15, under multiplication modulo 15: {1, 2, 4, 7, 8, 11, 13, 14}. This is a group of 8 elements."
+    },
+    {
+     "type": "p",
+     "text": "The order of 2 is the first power that gives 1. The powers are 2, 4, 8, 1, so the order is 4. The powers of 7 are 7, 4, 13, 1, again order 4. For 14, the square is 196, which leaves 1, so the order is 2."
+    },
+    {
+     "type": "p",
+     "text": "Checking the rest gives order 4 for 8 and 13, and order 2 for 4 and 11. All these orders divide 8. No element has order 8, so the group is not cyclic."
+    },
+    {
+     "type": "p",
+     "text": "So a divisor of the group order is a possible element order, not a promised one."
     }
    ]
   },
@@ -374,6 +512,25 @@
      "a": "n − k, since each tree has one edge fewer than its vertices.",
      "level": "beginner"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Can (5, 4, 3, 3, 2, 1) be the degrees of a simple graph on six vertices? The sum is 18, which is even, so the handshaking test passes. That test alone is not enough."
+    },
+    {
+     "type": "p",
+     "text": "Use the Havel–Hakimi method. Remove the largest degree d and subtract 1 from the next d entries. Removing 5 gives (3, 2, 2, 1, 0). Removing 3 gives (1, 1, 0, 0). Removing 1 gives (0, 0, 0). All zeros means a graph exists. It has 18 / 2 = 9 edges."
+    },
+    {
+     "type": "p",
+     "text": "Now try (5, 5, 3, 2, 2, 1), whose sum is also 18. Removing 5 gives (4, 2, 1, 1, 0). Removing 4 gives (1, 0, 0, −1). A negative degree is impossible, so no simple graph exists."
+    }
    ]
   },
   {
@@ -427,6 +584,33 @@
      "q": "How many components can a graph with n vertices and k edges have at least?",
      "a": "At least n − k when that is positive, since each edge can merge at most two components.",
      "level": "intermediate"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Two triangles share one vertex: edges 1–2, 2–3, 1–3 and 3–4, 4–5, 3–5. How easy is it to disconnect this graph?"
+    },
+    {
+     "type": "p",
+     "text": "Remove vertex 3. The parts {1, 2} and {4, 5} separate, so vertex 3 is a cut vertex and the vertex connectivity is 1."
+    },
+    {
+     "type": "p",
+     "text": "Now remove edges. Every edge lies on a triangle, so no edge is a bridge and one removal never disconnects the graph. Removing 1–2 and 1–3 isolates vertex 1. So the edge connectivity is 2, which equals the minimum degree."
+    },
+    {
+     "type": "p",
+     "text": "The degrees are 2, 2, 4, 2, 2, all even, so an Euler circuit exists: 3–1–2–3–4–5–3. It uses all 6 edges once."
+    },
+    {
+     "type": "p",
+     "text": "This shows that vertex connectivity can be strictly smaller than edge connectivity. Having no bridge does not mean having no cut vertex."
     }
    ]
   },
@@ -482,6 +666,29 @@
      "a": "No. The three workers have only two neighbors, which violates Hall's condition.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Four workers and the tasks they can do: a: 1, 2. b: 1. c: 2, 3. d: 3, 4. Assign one task to each worker."
+    },
+    {
+     "type": "p",
+     "text": "Start greedily. Give a task 1. Worker b can only do task 1, which is taken, so b is stuck. Look for an augmenting path, which alternates between unused and used edges: b–1–a–2. Task 2 is free. Flip the path: b takes 1 and a takes 2."
+    },
+    {
+     "type": "p",
+     "text": "Then c takes 3 and d takes 4. All four are matched."
+    },
+    {
+     "type": "p",
+     "text": "Now suppose task 4 is removed. The workers {a, b, c, d} together have only the tasks {1, 2, 3}. Four workers with three neighbors break Hall's condition. The best possible matching has size 3, and no search can do better."
+    }
    ]
   },
   {
@@ -536,6 +743,33 @@
      "a": "3 · 2³ = 24.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Greedy coloring gives each vertex, in order, the lowest color that no colored neighbor has. The order matters."
+    },
+    {
+     "type": "p",
+     "text": "Take vertices a1, a2, a3 and b1, b2, b3. Join each a to each b except the one with the same number."
+    },
+    {
+     "type": "p",
+     "text": "Order 1: a1, b1, a2, b2, a3, b3. The vertices a1 and b1 are not joined, so both get color 1. Then a2 touches b1 and gets 2, and b2 touches a1 and gets 2. In the same way a3 and b3 get 3. Greedy uses 3 colors."
+    },
+    {
+     "type": "p",
+     "text": "Order 2: all a vertices, then all b vertices. They get 1 and 2. Greedy uses 2 colors."
+    },
+    {
+     "type": "p",
+     "text": "The graph is bipartite, so χ = 2. The first order wasted a color."
+    }
    ]
   },
   {
@@ -589,6 +823,33 @@
      "q": "How many distinct arrangements does LEVEL have?",
      "a": "5!/(2!·2!) = 30.",
      "level": "beginner"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "How many arrangements of the letters in LEVEL keep the two Es apart?"
+    },
+    {
+     "type": "p",
+     "text": "First count all arrangements. There are 5 letters with L twice and E twice: 5! / (2! · 2!) = 120 / 4 = 30."
+    },
+    {
+     "type": "p",
+     "text": "Next count the arrangements to reject. Glue the two Es into one block. We now arrange the block, L, V, L, which is 4 items with L twice: 4! / 2! = 12. So 30 − 12 = 18 arrangements keep the Es apart."
+    },
+    {
+     "type": "p",
+     "text": "Check with the gap method. Arrange L, V, L in 3 ways. They create 4 gaps: before, between, and after. Choose 2 different gaps for the Es: C(4, 2) = 6. Then 3 · 6 = 18."
+    },
+    {
+     "type": "p",
+     "text": "Both methods agree. Counting in two ways guards against double counting."
     }
    ]
   },
@@ -646,6 +907,33 @@
      "a": "T(n) = 2T(n − 1) + 1 with T(1) = 1, which solves to 2ⁿ − 1.",
      "level": "intermediate"
     }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Solve aₙ = 2aₙ₋₁ + 3n with a₀ = 1."
+    },
+    {
+     "type": "p",
+     "text": "The homogeneous part aₙ = 2aₙ₋₁ has the solution A · 2ⁿ. The extra term 3n is a line, so try the particular solution pₙ = cn + d."
+    },
+    {
+     "type": "p",
+     "text": "Substitute: cn + d = (2c + 3)n + (2d − 2c). Matching the parts gives c = 2c + 3, so c = −3, and d = 2c = −6."
+    },
+    {
+     "type": "p",
+     "text": "The full solution is aₙ = A·2ⁿ − 3n − 6. Only now use the start value: 1 = A − 6, so A = 7."
+    },
+    {
+     "type": "p",
+     "text": "Check: the formula 7·2ⁿ − 3n − 6 gives a₁ = 5 and a₂ = 16. The rule gives 2 + 3 = 5 and 10 + 6 = 16. They agree."
+    }
    ]
   },
   {
@@ -699,6 +987,33 @@
      "q": "What is the generating function for choosing any number of items of one type in pairs?",
      "a": "1 + x² + x⁴ + … = 1/(1 − x²).",
      "level": "advanced"
+    }
+   ],
+   "extra": [
+    {
+     "type": "h3",
+     "id": "worked-example",
+     "text": "Worked example"
+    },
+    {
+     "type": "p",
+     "text": "Solve aₙ = 3aₙ₋₁ + 2 with a₀ = 1 by using a generating function G(x) = Σ aₙxⁿ."
+    },
+    {
+     "type": "p",
+     "text": "Multiply the rule by xⁿ and add over n ≥ 1. The left side is G − 1. On the right, 3aₙ₋₁ gives 3xG, and the 2 gives 2x/(1−x)."
+    },
+    {
+     "type": "p",
+     "text": "Collect G: G(1−3x) = 1 + 2x/(1−x) = (1+x)/(1−x). Hence G = (1+x)/((1−x)(1−3x))."
+    },
+    {
+     "type": "p",
+     "text": "Split into partial fractions: G = −1/(1−x) + 2/(1−3x)."
+    },
+    {
+     "type": "p",
+     "text": "Expand each part: aₙ = 2·3ⁿ − 1. The first terms are 1, 5, 17, and the rule agrees: 3·5 + 2 = 17. The recurrence has become one line of algebra."
     }
    ]
   },
@@ -2797,6 +3112,313 @@
     29
    ],
    "solution": "2^7 = 128, and 128 - 3 x 33 = 29."
+  },
+  {
+   "topic": "propositional-logic",
+   "type": "number",
+   "q": "Five conditions p, q, r, s, t are each true or false. How many of the 32 assignments satisfy all four of these rules?\n\np → q\nr → q\nr → s\ns ∨ t",
+   "answer": [
+    13,
+    13
+   ],
+   "solution": "Split on q, because two rules point to it.\nCase q false: p → q forces p false and r → q forces r false. Then r → s holds. Only s ∨ t remains, which has 3 solutions. That gives 3 assignments.\nCase q true: the first two rules hold, so p is free (2 choices). Count (r, s, t) with r → s and s ∨ t. If s is true, r and t are free: 4 ways. If s is false, r must be false and t must be true: 1 way. That is 5 ways, so 2 · 5 = 10 assignments.\nTotal: 3 + 10 = 13."
+  },
+  {
+   "topic": "sets-relations",
+   "type": "number",
+   "q": "How many equivalence relations on {1, 2, 3, 4, 5, 6} relate 1 to 2 but do not relate 1 to 3?",
+   "answer": [
+    37,
+    37
+   ],
+   "solution": "Equivalence relations correspond to partitions into blocks, counted by the Bell numbers: B₄ = 15 and B₅ = 52.\n1 and 2 share a block, so glue them into one item. There are now 5 items: {1, 2}, 3, 4, 5, 6. These have B₅ = 52 partitions.\nRemove the partitions where 3 is in the same block as {1, 2}. Glue 3 on as well, leaving 4 items and B₄ = 15 partitions.\nThe answer is 52 − 15 = 37."
+  },
+  {
+   "topic": "math-functions",
+   "type": "number",
+   "q": "How many functions from {1, 2, 3, 4, 5, 6} onto {a, b, c, d} satisfy f(1) ≠ f(2)?",
+   "answer": [
+    1320,
+    1320
+   ],
+   "solution": "\"Onto\" means that every target element is used. Count all onto functions, then subtract those with f(1) = f(2).\nOnto functions from 6 to 4 elements, by inclusion–exclusion: 4⁶ − 4 · 3⁶ + 6 · 2⁶ − 4 · 1⁶ = 4096 − 2916 + 384 − 4 = 1560.\nIf f(1) = f(2), glue 1 and 2 into one element. This leaves onto functions from 5 to 4 elements: 4⁵ − 4 · 3⁵ + 6 · 2⁵ − 4 = 1024 − 972 + 192 − 4 = 240.\nThe answer is 1560 − 240 = 1320."
+  },
+  {
+   "topic": "partial-orders",
+   "type": "number",
+   "q": "The positive divisors of 60 are ordered by divisibility. How many unordered pairs of different divisors are not comparable?",
+   "answer": [
+    24,
+    24
+   ],
+   "solution": "60 = 2² · 3 · 5 has 3 · 2 · 2 = 12 divisors, so there are C(12, 2) = 66 unordered pairs.\nCount the ordered pairs (a, b) with a dividing b. For each prime, the exponent in a must be at most the exponent in b. For 2 the exponents run from 0 to 2: 6 choices. For 3 and for 5 they run from 0 to 1: 3 choices each. The product is 6 · 3 · 3 = 54.\nThis includes the 12 pairs with a = b. So 54 − 12 = 42 pairs of different divisors are comparable.\nNot comparable: 66 − 42 = 24."
+  },
+  {
+   "topic": "monoids-groups",
+   "type": "number",
+   "q": "The group Z₂₄ × Z₁₈ uses componentwise addition, modulo 24 in the first place and modulo 18 in the second. How many of its elements have order exactly 12?",
+   "answer": [
+    32,
+    32
+   ],
+   "solution": "The order of (a, b) is the lcm of the orders of a and b. In Zₙ, the number of elements whose order divides d is gcd(n, d).\nSo the number of pairs whose order divides d is gcd(24, d) · gcd(18, d):\nd = 12: 12 · 6 = 72. d = 6: 6 · 6 = 36. d = 4: 4 · 2 = 8. d = 2: 2 · 2 = 4.\nAn order that divides 12 but is not 12 must divide 6 or 4. Orders that divide both must divide 2. By inclusion–exclusion, 36 + 8 − 4 = 40 elements are excluded.\nThe answer is 72 − 40 = 32."
+  },
+  {
+   "topic": "graph-theory",
+   "type": "number",
+   "q": "How many simple graphs on the labeled vertices 1, 2, 3, 4, 5, 6 have an odd degree at every vertex?",
+   "answer": [
+    1024,
+    1024
+   ],
+   "solution": "Choose the edges among vertices 1 to 5 freely. There are C(5, 2) = 10 possible edges, so 2¹⁰ choices.\nNow vertex 6 has no freedom. Each of the vertices 1 to 5 must end with an odd degree. If its degree is even so far, it must be joined to 6. If it is odd, it must not be.\nCheck vertex 6. The degrees of all six vertices add up to an even number. Five odd degrees add up to an odd number, so the degree of vertex 6 is odd automatically.\nEvery free choice gives exactly one valid graph: 2¹⁰ = 1024."
+  },
+  {
+   "topic": "graph-connectivity",
+   "type": "number",
+   "q": "How many simple graphs on the labeled vertices 1, 2, 3, 4, 5 are connected?",
+   "answer": [
+    728,
+    728
+   ],
+   "solution": "Let Cₙ be the number of connected labeled graphs on n vertices. Count disconnected graphs by the size k of the component that contains vertex 1. Choose its other k − 1 vertices, connect them in Cₖ ways, and draw anything on the other n − k vertices.\nC₁ = 1 and C₂ = 1.\nC₃ = 8 − (1 · 1 · 2 + 2 · 1 · 1) = 4.\nC₄ = 64 − (1 · 1 · 8 + 3 · 1 · 2 + 3 · 4 · 1) = 64 − 26 = 38.\nFor n = 5 there are 2¹⁰ = 1024 graphs. Disconnected: k = 1: 1 · 1 · 64 = 64. k = 2: 4 · 1 · 8 = 32. k = 3: 6 · 4 · 2 = 48. k = 4: 4 · 38 · 1 = 152. The sum is 296.\nC₅ = 1024 − 296 = 728."
+  },
+  {
+   "topic": "graph-matching",
+   "type": "number",
+   "q": "The complete bipartite graph K₅,₅ has sides {a₁, …, a₅} and {b₁, …, b₅}. The edges a₁b₁, a₂b₂, and a₁b₂ are deleted. How many perfect matchings remain?",
+   "answer": [
+    54,
+    54
+   ],
+   "solution": "A perfect matching assigns a different b to each a. Vertex a₁ can no longer use b₁ or b₂, and a₂ can no longer use b₂.\na₁ must choose from b₃, b₄, b₅: 3 choices.\na₂ may choose anything except b₂ and the vertex a₁ took. That leaves 5 − 2 = 3 choices.\nThe other three a vertices have no limits: 3! = 6 ways.\nTotal: 3 · 3 · 6 = 54.\nTreating the three deletions as independent and subtracting 3 · 4! from 5! would be wrong, because some matchings would use two of the deleted edges."
+  },
+  {
+   "topic": "graph-coloring",
+   "type": "number",
+   "q": "A graph has a cycle of 6 labeled vertices plus a hub that is joined to all 6. In how many ways can its 7 vertices be properly colored if 5 colors are available and not all of them have to be used?",
+   "answer": [
+    3660,
+    3660
+   ],
+   "solution": "Color the hub first: 5 choices. The hub touches every cycle vertex, so its color cannot appear on the cycle. The cycle is colored with the other 4 colors.\nA cycle of n vertices has (k − 1)ⁿ + (−1)ⁿ(k − 1) proper colorings with k colors. For n = 6 and k = 4 this is 3⁶ + 3 = 729 + 3 = 732.\nTotal: 5 · 732 = 3660."
+  },
+  {
+   "topic": "inclusion-exclusion",
+   "type": "number",
+   "q": "How many arrangements of the letters A, A, B, B, C, C, D have no two equal letters next to each other? Equal letters are identical.",
+   "answer": [
+    246,
+    246
+   ],
+   "solution": "Without limits there are 7!/(2! · 2! · 2!) = 5040/8 = 630 arrangements.\nGlue chosen equal pairs into blocks and apply inclusion–exclusion.\nOne pair glued: 6 items with two other pairs: 6!/(2! · 2!) = 180. There are 3 choices, giving 540.\nTwo pairs glued: 5 items with one other pair: 5!/2! = 60. There are 3 choices, giving 180.\nThree pairs glued: 4 different items: 4! = 24.\nThe answer is 630 − 540 + 180 − 24 = 246."
+  },
+  {
+   "topic": "recurrence-relations",
+   "type": "number",
+   "q": "Let a₀ = 1, a₁ = 3, and aₙ = 3aₙ₋₁ − 2aₙ₋₂ + 4 for n ≥ 2. What is a₁₀?",
+   "answer": [
+    6099,
+    6099
+   ],
+   "solution": "Homogeneous part: r² − 3r + 2 = 0 has the roots 1 and 2, so it is A + B · 2ⁿ.\nThe extra term 4 is a constant, and a constant already solves the homogeneous part because 1 is a root. So try pₙ = cn.\ncn = 3c(n − 1) − 2c(n − 2) + 4 = cn + c + 4, so c = −4.\nFull solution: aₙ = A + B · 2ⁿ − 4n. Start values: A + B = 1, and A + 2B − 4 = 3. So B = 6 and A = −5.\na₁₀ = −5 + 6 · 1024 − 40 = 6099.\nCheck: the formula gives a₂ = −5 + 24 − 8 = 11, and the rule gives 9 − 2 + 4 = 11."
+  },
+  {
+   "topic": "chinese-remainder",
+   "type": "number",
+   "q": "How many integers x with 1 ≤ x ≤ 600 make x² − 1 divisible by 120?",
+   "answer": [
+    80,
+    80
+   ],
+   "solution": "Factor 120 = 8 · 3 · 5. These parts share no factor, so solve x² ≡ 1 for each part and combine.\nModulo 8: x = 1, 3, 5, 7 all work, because every odd square leaves remainder 1. That is 4 solutions.\nModulo 3: x = 1, 2. That is 2 solutions.\nModulo 5: x = 1, 4. That is 2 solutions.\nBy the Chinese remainder theorem, each combination gives exactly one x modulo 120: 4 · 2 · 2 = 16 solutions.\nThe range 1 to 600 is exactly 5 full blocks of 120, so there are 5 · 16 = 80. The usual mistake is to assume that only ±1 work modulo 8."
+  },
+  {
+   "topic": "first-order-logic",
+   "type": "one",
+   "q": "Which formula is true exactly when the predicate P holds for one and only one element of a non-empty domain?",
+   "options": [
+    "∃x P(x) ∧ ∀x ∀y (P(x) → x = y)",
+    "∃x ∀y (P(y) → y = x)",
+    "∃x ∀y (P(y) ↔ y = x)",
+    "∃x (P(x) → ∀y (P(y) → y = x))"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": "\"Exactly one\" means that some x has P, and nothing else does.\nIn ∃x ∀y (P(y) ↔ y = x), taking y = x gives P(x), and any other y must fail P. This is exactly one.\n∃x ∀y (P(y) → y = x) is also true when P holds for nothing, so it means \"at most one\".\n∃x P(x) ∧ ∀x ∀y (P(x) → x = y) says that an element with P equals every element of the domain. It fails for one element with P in a domain of two.\nIn the formula with P(x) → …, any x without P makes the implication true. So it can hold when P is true for two elements."
+  },
+  {
+   "topic": "partial-orders",
+   "type": "one",
+   "q": "Take all subsets of {1, 2, 3, 4} except those with exactly 2 elements, ordered by inclusion. Which statement about this poset is true?",
+   "options": [
+    "It is a lattice with a least and a greatest element, but it is not distributive.",
+    "It has a least and a greatest element, but it is not a lattice.",
+    "It is a Boolean algebra.",
+    "It has no least element."
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "The empty set lies below everything and {1, 2, 3, 4} lies above everything, so both extreme elements exist. This rules out \"no least element\".\nNow look for the join of {1} and {2}. The upper bounds in this poset are {1, 2, 3}, {1, 2, 4}, and {1, 2, 3, 4}. The first two are both minimal and cannot be compared, so there is no least upper bound.\nOne pair without a join is enough: the poset is not a lattice. A Boolean algebra and a distributive lattice must both be lattices first, so those options fail too."
+  },
+  {
+   "topic": "monoids-groups",
+   "type": "one",
+   "q": "On the real numbers other than −1, define a ∗ b = a + b + ab. This is a group operation. Which x satisfies 2 ∗ x ∗ 3 = 5?",
+   "options": [
+    "5/12",
+    "1/2",
+    "−7/12",
+    "−1/2"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "Notice that 1 + (a ∗ b) = 1 + a + b + ab = (1 + a)(1 + b). So adding 1 turns ∗ into ordinary multiplication.\nApply this to the equation: (1 + 2)(1 + x)(1 + 3) = 1 + 5, so 12(1 + x) = 6.\nThen 1 + x = 1/2 and x = −1/2.\nCheck: 2 ∗ (−1/2) = 2 − 1/2 − 1 = 1/2, and 1/2 ∗ 3 = 1/2 + 3 + 3/2 = 5.\nThe value 1/2 forgets to subtract 1 at the end. The value −7/12 comes from using 5 in place of 1 + 5. The value 5/12 makes both mistakes."
+  },
+  {
+   "topic": "graph-connectivity",
+   "type": "one",
+   "q": "A simple bipartite graph has 10 vertices and is not connected. What is the largest number of edges it can have?",
+   "options": [
+    "20",
+    "16",
+    "24",
+    "25"
+   ],
+   "answer": [
+    0
+   ],
+   "solution": "Let one component use k vertices and the rest use 10 − k. No edge joins the two groups.\nA bipartite graph on m vertices has at most ⌊m²/4⌋ edges, reached with sides as equal as possible.\nk = 1: 0 + ⌊81/4⌋ = 20. k = 2: 1 + 16 = 17. k = 3: 2 + 12 = 14. k = 4: 4 + 9 = 13. k = 5: 6 + 6 = 12.\nThe best is one isolated vertex plus K₄,₅ with 20 edges.\n25 is the maximum for K₅,₅, which is connected. 24 is K₅,₅ with one edge missing, still connected. 16 is K₄,₄ plus two isolated vertices, which is not the best choice."
+  },
+  {
+   "topic": "propositional-logic",
+   "type": "one",
+   "q": "These premises are given: p → q, q → s, s → u, t, and r → ¬t. Which conclusion must be true whenever all the premises are true?",
+   "options": [
+    "(s ∨ t ∨ u) → p",
+    "s → q",
+    "p ∨ r",
+    "p → (u ∧ ¬r)"
+   ],
+   "answer": [
+    3
+   ],
+   "solution": "From t and r → ¬t, the contrapositive gives ¬r. So r is false in every case.\nFrom p → q → s → u, chaining gives p → u. Together these give p → (u ∧ ¬r).\nTest the others with one assignment that satisfies all the premises. Take p, q, r false and s, u, t true. Then (s ∨ t ∨ u) → p is false and s → q is false. Also p ∨ r is false.\nThe first two reverse the direction of a known implication, and a converse does not follow from the original statement."
+  },
+  {
+   "topic": "generating-functions",
+   "type": "one",
+   "q": "Let a₀ = 2, a₁ = 1, and aₙ = 2aₙ₋₁ + 3aₙ₋₂ for n ≥ 2. Which function equals Σ aₙxⁿ, summed over n ≥ 0?",
+   "options": [
+    "(2 + x)/(1 − 2x − 3x²)",
+    "(2 − 3x)/(1 − 2x − 3x²)",
+    "(2 − 3x)/(1 + 2x + 3x²)",
+    "(2 + 5x)/(1 − 2x − 3x²)"
+   ],
+   "answer": [
+    1
+   ],
+   "solution": "Let G = Σ aₙxⁿ. Form G − 2xG − 3x²G. For every n ≥ 2 the coefficient is aₙ − 2aₙ₋₁ − 3aₙ₋₂ = 0.\nOnly two terms remain. The constant is a₀ = 2. The coefficient of x is a₁ − 2a₀ = 1 − 4 = −3.\nSo G = (2 − 3x)/(1 − 2x − 3x²).\nThe numerator 2 + x puts a₁ in directly and forgets the −2a₀. The numerator 2 + 5x adds 2a₀ instead of subtracting it. The denominator 1 + 2x + 3x² belongs to a recurrence with the opposite signs."
+  },
+  {
+   "topic": "sets-relations",
+   "type": "many",
+   "q": "R and S are relations on the same non-empty finite set A. R∘S contains (a, c) when some b has (a, b) in R and (b, c) in S. Which statements are always true?",
+   "options": [
+    "If R is transitive, then R∘R ⊆ R.",
+    "If R and S are transitive, then R∘S is transitive.",
+    "If R is symmetric and transitive, and every element is related to at least one element, then R is reflexive.",
+    "If R and S are antisymmetric, then R ∪ S is antisymmetric."
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "R∘R ⊆ R is just the definition of transitive: (a, b) and (b, c) in R give (a, c) in R.\nFor symmetric and transitive R, take any a and some b with (a, b) in R. Symmetry gives (b, a), and transitivity gives (a, a). So R is reflexive.\nComposition can break transitivity. Let R = {(1, 2), (3, 5)} and S = {(2, 3), (5, 4)}. Each is transitive. R∘S = {(1, 3), (3, 4)}, but (1, 4) is missing.\nFor the union, R = {(1, 2)} and S = {(2, 1)} are each antisymmetric, but the union contains both directions between 1 and 2."
+  },
+  {
+   "topic": "graph-theory",
+   "type": "many",
+   "q": "G is any simple graph on 6 vertices, and G′ is its complement (it has exactly the edges that G lacks). Which statements are always true?",
+   "options": [
+    "At least one of G and G′ is connected.",
+    "At least one of G and G′ has a Hamilton cycle.",
+    "At least one of G and G′ contains a triangle.",
+    "G is not isomorphic to G′."
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Connected: if G is not connected, two vertices in different parts are joined in G′, and two in the same part both join a vertex of another part. So G′ is connected.\nTriangle: pick a vertex v. Among its 5 pairs, at least 3 lie in the same graph, say in G, going to x, y, z. If any two of x, y, z are joined in G, that makes a triangle with v. If none are, then x, y, z form a triangle in G′.\nNot isomorphic: isomorphic graphs have equal edge counts, but the 15 possible edges cannot be split into two equal halves.\nHamilton cycle fails. Let G be one vertex joined to the other five. G has no cycle, and in G′ that vertex is isolated."
+  },
+  {
+   "topic": "graph-coloring",
+   "type": "many",
+   "q": "Which of these graphs have chromatic number exactly 3?",
+   "options": [
+    "A 7-cycle plus a hub joined to all 7 of its vertices",
+    "The Petersen graph: an outer 5-cycle, five spokes, and an inner star-shaped 5-cycle",
+    "K₂,₂,₂: six vertices in three pairs, with every two vertices joined unless they form a pair",
+    "K₅ with one edge removed"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "Petersen graph: it contains a 5-cycle, which is odd, so 2 colors fail. Color the outer cycle 1, 2, 1, 2, 3. The inner vertices can then be colored 2, 1, 3, 3, 2 in the same positions, so 3 colors are enough.\nK₂,₂,₂: give each pair its own color, which uses 3. It contains a triangle, so fewer is impossible.\nThe wheel with a 7-cycle: the odd cycle needs 3 colors, and the hub touches all of them, so χ = 4.\nK₅ minus an edge: four vertices are still all joined to each other, because only one end of the missing edge is among them. That K₄ needs 4 colors."
+  },
+  {
+   "topic": "math-functions",
+   "type": "many",
+   "q": "f is any function from a finite set A to a finite set B. S and T are subsets of A, and U and V are subsets of B. f(S) is the set of images of S, and f⁻¹(U) is the set of all x in A with f(x) in U. Which statements are always true?",
+   "options": [
+    "f(S ∩ T) = f(S) ∩ f(T)",
+    "f⁻¹(f(S)) = S",
+    "f(S ∪ T) = f(S) ∪ f(T)",
+    "f⁻¹(U ∩ V) = f⁻¹(U) ∩ f⁻¹(V)"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": "Unions: an element is an image of S ∪ T exactly when it is an image of something in S or something in T. So the third statement holds.\nPreimages: x is in f⁻¹(U ∩ V) exactly when f(x) is in both U and V. So the fourth holds.\nThe other two need f to be injective. Let f(1) = f(2) = b, S = {1}, and T = {2}. Then f(S ∩ T) is empty, but f(S) ∩ f(T) = {b}. Also f⁻¹(f(S)) = {1, 2}, which is larger than S."
+  },
+  {
+   "topic": "modular-arithmetic",
+   "type": "many",
+   "q": "Which statements are true for every positive integer n?",
+   "options": [
+    "n³ − n is divisible by 24.",
+    "n⁵ − n is divisible by 30.",
+    "n² + 1 is not divisible by 3.",
+    "n⁶ − 1 is divisible by 7."
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": "n⁵ − n: by Fermat's little theorem it is divisible by 5. It also equals n(n − 1)(n + 1)(n² + 1), and three neighbors in a row contain a multiple of 2 and a multiple of 3. So it is divisible by 2 · 3 · 5 = 30.\nn² + 1: a square leaves remainder 0 or 1 when divided by 3, so n² + 1 leaves 1 or 2, never 0.\nn³ − n fails at n = 2, where it is 6. It is divisible by 24 only for some n, such as every odd n.\nn⁶ − 1 fails at n = 7. Fermat's theorem needs n to share no factor with 7."
+  },
+  {
+   "topic": "monoids-groups",
+   "type": "many",
+   "q": "G is a cyclic group with 24 elements. Which statements are true?",
+   "options": [
+    "Exactly 8 elements generate G.",
+    "Exactly 6 elements have order 6.",
+    "The product of all 24 elements is the identity.",
+    "G has exactly 8 subgroups."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "Generators: there are φ(24) = 24 · (1/2) · (2/3) = 8 of them.\nSubgroups: a cyclic group has exactly one subgroup for each divisor of its order. The divisors of 24 are 1, 2, 3, 4, 6, 8, 12, and 24, so there are 8.\nOrder 6: a cyclic group has φ(6) = 2 elements of order 6, not 6. Six is the number of elements whose order divides 6.\nProduct: write the elements as a⁰ to a²³. The exponents add up to 276, and 276 = 11 · 24 + 12. So the product is a¹², the element of order 2, not the identity."
   }
  ],
  "links": {
@@ -3187,5 +3809,91 @@
     "url": "https://cp-algorithms.com/graph/euler_path.html"
    }
   ]
- }
+ },
+ "formulas": [
+  {
+   "title": "Implication and its forms",
+   "text": "p → q ≡ ¬p ∨ q ≡ ¬q → ¬p. Its negation is p ∧ ¬q. The converse q → p and inverse ¬p → ¬q are equivalent to each other, not to p → q. Trap: the negation of an implication is an AND, not another implication."
+  },
+  {
+   "title": "Quantifier distribution",
+   "text": "∀x (P ∧ Q) ≡ ∀x P ∧ ∀x Q and ∃x (P ∨ Q) ≡ ∃x P ∨ ∃x Q. Only one direction holds for the others: ∀x P ∨ ∀x Q implies ∀x (P ∨ Q), and ∃x (P ∧ Q) implies ∃x P ∧ ∃x Q. Trap: assuming the reverse directions."
+  },
+  {
+   "title": "Counting relations on n elements",
+   "text": "All: 2^(n²). Reflexive: 2^(n² − n). Symmetric: 2^(n(n + 1)/2). Reflexive and symmetric: 2^(n(n − 1)/2). Antisymmetric: 2ⁿ · 3^(n(n − 1)/2). Trap: antisymmetric is not the opposite of symmetric. The equality relation has both properties."
+  },
+  {
+   "title": "Bell numbers",
+   "text": "B₀ = 1 and Bₙ₊₁ = Σ C(n, k)Bₖ for k = 0 to n, giving 1, 1, 2, 5, 15, 52, 203. Bₙ counts the partitions of n distinct items, which equals the number of equivalence relations on them. Trap: the items are distinct and the blocks have no labels."
+  },
+  {
+   "title": "Counting functions",
+   "text": "From m elements to n elements: nᵐ functions, n!/(n − m)! injections if m ≤ n, and Σ (−1)ⁱ C(n, i)(n − i)ᵐ surjections, for i = 0 to n. Trap: the base is the size of the target set and the exponent is the size of the source set."
+  },
+  {
+   "title": "Lattice test",
+   "text": "A poset is a lattice when every pair has a least upper bound (join) and a greatest lower bound (meet). A finite lattice always has a least and a greatest element. Trap: having both of these elements does not make a poset a lattice."
+  },
+  {
+   "title": "Divisor lattice",
+   "text": "Divisors of n under divisibility: join = lcm, meet = gcd. It is always distributive. It is a Boolean algebra exactly when no prime squared divides n, and then it has 2ᵏ elements for k primes. Trap: a count of 2ᵏ divisors is not enough, as n = 8 shows."
+  },
+  {
+   "title": "Lagrange's theorem",
+   "text": "In a finite group G, the order of each subgroup and of each element divides |G|. So a^|G| = e for every a. Trap: the converse fails. A divisor of |G| need not be the order of any element or subgroup."
+  },
+  {
+   "title": "Cyclic group counts",
+   "text": "A cyclic group of order n has exactly one subgroup for each divisor d of n, and φ(d) elements of order d. The element aᵏ has order n / gcd(n, k), where a is a generator. Trap: these counts do not apply to groups that are not cyclic."
+  },
+  {
+   "title": "Handshaking lemma",
+   "text": "The degrees of an undirected graph add up to 2E, where E is the number of edges. So the number of odd-degree vertices is even. In a directed graph, in-degrees and out-degrees each add up to E. Trap: a self-loop adds 2 to a degree."
+  },
+  {
+   "title": "Euler's planar formula",
+   "text": "V − E + F = 1 + C for a planar drawing with C connected parts; F includes the outer face. For a simple connected planar graph with V ≥ 3, E ≤ 3V − 6, or E ≤ 2V − 4 if it has no triangles. Trap: passing the bound does not prove that a graph is planar."
+  },
+  {
+   "title": "Edges and connectivity",
+   "text": "A connected graph on n vertices has at least n − 1 edges. A simple graph with k components has at most (n − k)(n − k + 1)/2 edges. More than (n − 1)(n − 2)/2 edges forces a connected graph. Trap: having n − 1 edges alone does not force it."
+  },
+  {
+   "title": "Euler and Hamilton conditions",
+   "text": "A connected graph has an Euler circuit exactly when all degrees are even, and an open Euler path when exactly two are odd. Dirac: n ≥ 3 and all degrees ≥ n/2 give a Hamilton cycle. Trap: Dirac's condition is sufficient only. C₆ fails it but has the cycle."
+  },
+  {
+   "title": "Hall's theorem",
+   "text": "A bipartite graph with sides X and Y has a matching covering X exactly when |N(S)| ≥ |S| for every subset S of X, where N(S) is the set of neighbors of S. Trap: checking only single vertices or only the whole of X is not enough."
+  },
+  {
+   "title": "Chromatic polynomials",
+   "text": "Colorings with at most k colors: tree k(k − 1)ⁿ⁻¹, complete graph k(k − 1)…(k − n + 1), cycle (k − 1)ⁿ + (−1)ⁿ(k − 1). For any edge e, P(G) = P(G − e) − P(G / e), where G / e merges its ends. Trap: these vertices are labeled."
+  },
+  {
+   "title": "Cayley's formula",
+   "text": "There are nⁿ⁻² trees on n labeled vertices. This is also the number of spanning trees of the complete graph Kₙ. In these trees, vertex i has degree dᵢ in (n − 2)!/Π(dᵢ − 1)! of them. Trap: the formula does not count unlabeled shapes."
+  },
+  {
+   "title": "Stars and bars",
+   "text": "x₁ + … + xₖ = n has C(n + k − 1, k − 1) solutions with every xᵢ ≥ 0, and C(n − 1, k − 1) with every xᵢ ≥ 1. The items are identical and the boxes are distinct. For upper limits, subtract with inclusion–exclusion. Trap: using it for distinct items."
+  },
+  {
+   "title": "Derangements",
+   "text": "Dₙ = n! Σ (−1)ᵏ/k! for k = 0 to n, which is the integer nearest to n!/e for n ≥ 1. Values: 1, 0, 1, 2, 9, 44, 265 from n = 0. Exactly k fixed points: C(n, k)Dₙ₋ₖ. Trap: exactly n − 1 fixed points is impossible."
+  },
+  {
+   "title": "Linear recurrences",
+   "text": "For aₙ = c₁aₙ₋₁ + c₂aₙ₋₂, solve r² = c₁r + c₂. Distinct roots: Ar₁ⁿ + Br₂ⁿ. Double root: (A + Bn)rⁿ. For an extra term sⁿ, try Csⁿ, times n for each time s is a root. Trap: fit the start values only after adding the particular part."
+  },
+  {
+   "title": "Negative binomial series",
+   "text": "1/(1 − x)ᵏ = Σ C(n + k − 1, k − 1)xⁿ for a positive integer k. The coefficient counts ways to split n identical items among k distinct boxes. For limits, multiply by (1 − xᵐ) factors first. Trap: it is k − 1, not k, in the lower position."
+  },
+  {
+   "title": "Euler's theorem",
+   "text": "a^φ(n) ≡ 1 (mod n) when gcd(a, n) = 1. Here φ(n) = n Π(1 − 1/p) over the distinct primes p dividing n. So exponents can be reduced modulo φ(n). Trap: this reduction is not valid in general when a and n share a factor."
+  }
+ ]
 }
