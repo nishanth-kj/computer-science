@@ -54,6 +54,7 @@ const ICONS = {
   arrow: LucideArrowRight,
   "arrow-right": LucideArrowRight,
   "arrow-up-right": LucideArrowUpRight,
+  "chevron-right": LucideChevronRight,
   "calendar-days": LucideCalendarDays,
   binary: LucideBinary,
   book: LucideBookOpen,
