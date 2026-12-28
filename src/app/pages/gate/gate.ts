@@ -1,7 +1,7 @@
 import { Component, computed, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { Icon } from "@/app/components/ui/icon";
-import { SECTIONS, getSectionTopics, topicHref } from "@/lib/content";
+import { getSectionTopics, topicHref } from "@/lib/content";
 import type { SectionId } from "@/lib/content/types";
 
 type GateSubject = { id: SectionId; name: string; weight: string; hours: number; topics: string[]; href: string };
@@ -92,10 +92,9 @@ export class GatePage {
     return section ? topicHref(section.slug) : subject.href;
   }
   startSubject(subject: GateSubject) { this.selectedSubject.set(subject); }
-  openExternal(url: string) { window.open(url, "_blank", "noopener,noreferrer"); }
   readonly resources = [
     { name: "GATE 2027 official website", url: "https://gate2027.iitg.ac.in/", note: "Official exam notices, dates, syllabus and information brochure. Verify the active organising institute." },
-    { name: "GATE previous papers – official archive", url: "https://gate2025.iitr.ac.in/question-papers.html", note: "Official question papers and answer keys archive; availability and current links can change." },
+    { name: "GATE 2025 question papers archive", url: "https://gate2025.iitr.ac.in/question-papers.html", note: "Official archive from the 2025 organising institute. Use the active GATE 2027 portal for current notices." },
     { name: "NPTEL", url: "https://nptel.ac.in/", note: "University-level lectures for core engineering and computer science subjects." },
     { name: "GATE Overflow", url: "https://gateoverflow.in/", note: "Community discussion and solutions for previous GATE questions. Cross-check disputed answers." },
   ];
