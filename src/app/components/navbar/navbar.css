@@ -11,3 +11,14 @@
   background: color-mix(in oklab, var(--bg) 90%, transparent);
   backdrop-filter: blur(8px);
 }
+
+.gate-nav-link {
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: .35rem .65rem;
+  color: var(--fg);
+  font: 650 .72rem var(--font-mono);
+  text-decoration: none;
+}
+.gate-nav-link:hover { background: var(--surface-2); }
