@@ -44,7 +44,6 @@ export class GatePage {
   readonly completedTopics = signal<string[]>(this.readCompleted());
   readonly examDate = signal("2027-02-07");
   readonly dailyHours = signal(2);
-  readonly weakAreas = signal<string[]>([]);
   readonly filteredSubjects = computed(() => {
     const q = this.query().trim().toLowerCase();
     if (!q) return SUBJECTS;
@@ -54,7 +53,7 @@ export class GatePage {
   readonly progress = computed(() => Math.round(this.completedCount() / SUBJECTS.reduce((n, s) => n + s.topics.length, 0) * 100));
   readonly doneTasks = computed(() => this.tasks().filter(t => t.done).length);
   readonly totalHours = computed(() => SUBJECTS.reduce((n, s) => n + s.hours, 0));
-  readonly today = new Date().toISOString().slice(0, 10);
+  readonly today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
   readonly daysLeft = computed(() => Math.max(0, Math.ceil((new Date(this.examDate() + "T00:00:00").getTime() - new Date(this.today + "T00:00:00").getTime()) / 86400000)));
   readonly topicCount = computed(() => SUBJECTS.reduce((n, s) => n + s.topics.length, 0));
 
@@ -93,7 +92,7 @@ export class GatePage {
   }
   startSubject(subject: GateSubject) { this.selectedSubject.set(subject); }
   readonly resources = [
-    { name: "GATE 2027 official website", url: "https://gate2027.iitg.ac.in/", note: "Official exam notices, dates, syllabus and information brochure. Verify the active organising institute." },
+    { name: "GATE 2027 official website", url: "https://gate2027.iitm.ac.in/", note: "Official IIT Madras GATE 2027 portal. The syllabus has been revised; confirm the CS paper syllabus here." },
     { name: "GATE 2027 official mock tests", url: "https://gate2027.iitm.ac.in/mock-test-links", note: "Official mock test links and paper-specific exam interface practice." },
     { name: "NPTEL", url: "https://nptel.ac.in/", note: "University-level lectures for core engineering and computer science subjects." },
     { name: "GATE Overflow", url: "https://gateoverflow.in/", note: "Community discussion and solutions for previous GATE questions. Cross-check disputed answers." },
