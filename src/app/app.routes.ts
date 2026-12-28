@@ -3,6 +3,7 @@ import { SECTIONS, SECTION_GROUPS, getSectionTopics, topicHref } from "@/lib/con
 import { MainLayout } from "@/app/layout/main";
 import { Home } from "@/app/pages/home/home";
 
+const loadGate = () => import("@/app/pages/gate/gate").then((m) => m.GatePage);
 const loadGroup = () => import("@/app/pages/group/group").then((m) => m.GroupPage);
 const loadSubjectPage = () => import("@/app/pages/subject/subject").then((m) => m.SubjectPage);
 const loadLesson = () => import("@/app/pages/lesson/lesson").then((m) => m.LessonPage);
@@ -48,6 +49,7 @@ export const routes: Routes = [
     component: MainLayout,
     children: [
       { path: "", component: Home, title: "CS — Learn computer science in depth" },
+      { path: "gate", loadComponent: loadGate, title: "GATE CSE 2027 Preparation · Computer Science" },
       { path: "library/:slug", redirectTo: toTopicPage },
       { path: "topics/:slug", redirectTo: toTopicPage },
       { path: "paths/:slug", redirectTo: "/" },
