@@ -94,7 +94,7 @@ export class GatePage {
   startSubject(subject: GateSubject) { this.selectedSubject.set(subject); }
   readonly resources = [
     { name: "GATE 2027 official website", url: "https://gate2027.iitg.ac.in/", note: "Official exam notices, dates, syllabus and information brochure. Verify the active organising institute." },
-    { name: "GATE 2025 question papers archive", url: "https://gate2025.iitr.ac.in/question-papers.html", note: "Official archive from the 2025 organising institute. Use the active GATE 2027 portal for current notices." },
+    { name: "GATE 2027 official mock tests", url: "https://gate2027.iitm.ac.in/mock-test-links", note: "Official mock test links and paper-specific exam interface practice." },
     { name: "NPTEL", url: "https://nptel.ac.in/", note: "University-level lectures for core engineering and computer science subjects." },
     { name: "GATE Overflow", url: "https://gateoverflow.in/", note: "Community discussion and solutions for previous GATE questions. Cross-check disputed answers." },
   ];
