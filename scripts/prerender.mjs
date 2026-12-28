@@ -141,6 +141,12 @@ function renderStaticPageBody(page) {
 
 const staticPages = [
   {
+    path: "/gate",
+    title: "GATE CSE 2027 Preparation · Computer Science",
+    desc: "A structured GATE Computer Science preparation workspace with subject tracking, study planning, revision guidance, practice links, and official exam resources.",
+    h1: "GATE CSE 2027 preparation",
+  },
+  {
     path: "/practice/test",
     title: "Full-length computer science test · CS",
     desc: "A timed full-length computer science test: 65 questions, 100 marks, 3 hours, with a score by subject and worked solutions.",
